@@ -1,0 +1,240 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using FrcInsert.Core;
+using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
+
+namespace FrcInsert.SolidWorks
+{
+    /// <summary>Puts prepared parts into the active assembly or part. All methods run on the SolidWorks thread.</summary>
+    public sealed class InsertService
+    {
+        readonly ISldWorks _sw;
+        readonly PartPreparer _preparer;
+        readonly Func<Settings> _settings;
+
+        public InsertService(ISldWorks sw, PartPreparer preparer, Func<Settings> settings)
+        {
+            _sw = sw;
+            _preparer = preparer;
+            _settings = settings;
+        }
+
+        public string LastNote { get; private set; }
+
+        ModelDoc2 ActiveDoc()
+        {
+            var doc = _sw.ActiveDoc as ModelDoc2 ?? throw new UserException("Open a part or assembly first.");
+            if (doc.GetType() == (int)swDocumentTypes_e.swDocDRAWING)
+                throw new UserException("Parts can only be inserted into a part or an assembly, not a drawing.");
+            return doc;
+        }
+
+        /// <summary>Insert into the active document. Returns the file that was inserted.</summary>
+        /// <param name="mateBy">Connector (coordinate system) of the new part to snap onto the coordinate system
+        /// selected in the assembly. Ignored when nothing suitable is selected.</param>
+        public string Insert(CatalogPart part, IDictionary<string, string> selection, string source = null, string mateBy = null)
+        {
+            LastNote = null;
+            var doc = ActiveDoc();
+            var isAsm = doc.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY;
+            // remember the target before preparing (opening files can clear the selection)
+            var target = isAsm && !string.IsNullOrEmpty(mateBy) ? Connectors.SelectedCoordinateSystem(doc) : null;
+            var prepared = _preparer.Prepare(part, selection, source, isAsm ? ParametricProjectDir(doc, part) : null);
+            Reactivate(doc);
+
+            if (isAsm)
+            {
+                var path = PlaceInProject(doc, prepared, part);
+                var point = SelectionPoint(doc) ?? new double[] { 0, 0, 0 };
+                EnsureLoaded(path, prepared.IsAssembly, doc);
+                var comp = ((AssemblyDoc)doc).AddComponent5(path,
+                    (int)swAddComponentConfigOptions_e.swAddComponentConfigOptions_CurrentSelectedConfig,
+                    "", false, prepared.Configuration ?? "", point[0], point[1], point[2]);
+                if (comp == null) throw new UserException($"SolidWorks couldn't add {Path.GetFileName(path)} to the assembly.");
+                if (target != null)
+                {
+                    var problem = Connectors.Mate(doc, target, comp, mateBy);
+                    LastNote = problem ?? $"Mated {part.Name} by '{mateBy}' to {target.Name}.";
+                }
+                else if (!string.IsNullOrEmpty(mateBy) && LastNote == null)
+                    LastNote = $"Tip: select a coordinate system in the assembly first to snap '{mateBy}' onto it.";
+                doc.ClearSelection2(true);
+                comp.Select4(false, null, false);
+                doc.GraphicsRedraw2();
+                return path;
+            }
+
+            if (prepared.IsAssembly) throw new UserException($"{part.Name} is an assembly; insert it into an assembly instead.");
+            var source2 = part.Mode == PartMode.Variants ? _preparer.OpenFileWithSameName(prepared.Path) ?? prepared.Path : prepared.Path;
+            var feat = ((PartDoc)doc).InsertPart3(source2,
+                (int)swInsertPartOptions_e.swInsertPartImportSolids, prepared.Configuration ?? "");
+            if (feat == null) throw new UserException($"SolidWorks couldn't insert {part.Name} into this part.");
+            doc.GraphicsRedraw2();
+            return prepared.Path;
+        }
+
+        /// <summary>Replace every selected component (or the one owning the selected face/edge) with this selection.</summary>
+        public string ReplaceSelected(CatalogPart part, IDictionary<string, string> selection, string source = null)
+        {
+            LastNote = null;
+            var doc = ActiveDoc();
+            if (doc.GetType() != (int)swDocumentTypes_e.swDocASSEMBLY)
+                throw new UserException("Replace works in assemblies: select the component you want to swap.");
+            var comp = SelectedComponent(doc) ?? throw new UserException("Select the component to replace first.");
+
+            var prepared = _preparer.Prepare(part, selection, source, ParametricProjectDir(doc, part));
+            Reactivate(doc);
+            var path = PlaceInProject(doc, prepared, part);
+            EnsureLoaded(path, prepared.IsAssembly, doc);
+
+            // same file (equation-driven part): just switch the component to the new configuration
+            if (!string.IsNullOrEmpty(prepared.Configuration) &&
+                string.Equals(Path.GetFullPath(comp.GetPathName()), Path.GetFullPath(path), StringComparison.OrdinalIgnoreCase))
+            {
+                comp.ReferencedConfiguration = prepared.Configuration;
+                doc.EditRebuild3();
+                doc.GraphicsRedraw2();
+                return path;
+            }
+
+            doc.ClearSelection2(true);
+            comp.Select4(false, null, false);
+            var useConfig = !string.IsNullOrEmpty(prepared.Configuration);
+            var ok = ((AssemblyDoc)doc).ReplaceComponents2(path, prepared.Configuration ?? "", false,
+                useConfig ? (int)swReplaceComponentsConfiguration_e.swReplaceComponentsConfiguration_ManuallySelect
+                          : (int)swReplaceComponentsConfiguration_e.swReplaceComponentsConfiguration_MatchName,
+                true);
+            if (!ok) throw new UserException("SolidWorks couldn't replace the selected component.");
+            doc.GraphicsRedraw2();
+            return path;
+        }
+
+        /// <summary>Prepare a file for drag-and-drop from the task pane.</summary>
+        public string PrepareForDrop(CatalogPart part, IDictionary<string, string> selection, string source = null)
+        {
+            LastNote = null;
+            var doc = _sw.ActiveDoc as ModelDoc2;
+            var isAsm = doc != null && doc.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY;
+            var prepared = _preparer.Prepare(part, selection, source, isAsm ? ParametricProjectDir(doc, part) : null);
+            // a dropped file opens in its saved configuration, so make the chosen one active
+            _preparer.MakeActiveConfiguration(prepared);
+            if (doc != null) Reactivate(doc);
+            return isAsm ? PlaceInProject(doc, prepared, part) : prepared.Path;
+        }
+
+        /// <summary>Reads which library part/values the selected component came from.</summary>
+        public (string id, Dictionary<string, string> values)? ReadSelected()
+        {
+            var doc = _sw.ActiveDoc as ModelDoc2;
+            if (doc == null) return null;
+            if (doc.GetType() == (int)swDocumentTypes_e.swDocPART)
+            {
+                object active = doc.GetActiveConfiguration();
+                return PartPreparer.ReadProperties(doc, (active as Configuration)?.Name);
+            }
+            var comp = SelectedComponent(doc);
+            if (comp == null) return null;
+            if (comp.GetSuppression2() == (int)swComponentSuppressionState_e.swComponentLightweight)
+                comp.SetSuppression2((int)swComponentSuppressionState_e.swComponentFullyResolved);
+            object model = comp.GetModelDoc2();
+            return PartPreparer.ReadProperties(model as ModelDoc2, comp.ReferencedConfiguration);
+        }
+
+        // ---------------------------------------------------------------- helpers
+
+        /// <summary>
+        /// The assembly's COTS folder ("&lt;assembly folder&gt;\COTS\"), so parts travel with the project
+        /// (Git / GrabCAD / OneDrive). Null when copying is off or the assembly hasn't been saved yet.
+        /// </summary>
+        string CotsDir(ModelDoc2 asm)
+        {
+            var settings = _settings();
+            if (!settings.CopyIntoProject) return null;
+            var asmPath = asm.GetPathName();
+            if (string.IsNullOrEmpty(asmPath))
+            {
+                LastNote = "Tip: save the assembly first so inserted parts go into its COTS folder.";
+                return null;
+            }
+            var folder = string.IsNullOrWhiteSpace(settings.CotsFolderName) ? "COTS" : settings.CotsFolderName.Trim();
+            return AppPaths.Ensure(Path.Combine(Path.GetDirectoryName(asmPath), folder));
+        }
+
+        /// <summary>Equation-driven parts are created directly in the COTS folder (one file, many configurations).</summary>
+        string ParametricProjectDir(ModelDoc2 asm, CatalogPart part) => part.Mode == PartMode.Parametric ? CotsDir(asm) : null;
+
+        /// <summary>Copies a per-variant file into the COTS folder (parametric files are already there).</summary>
+        string PlaceInProject(ModelDoc2 asm, PreparedPart prepared, CatalogPart part)
+        {
+            if (part.Mode == PartMode.Parametric || prepared.IsAssembly) return prepared.Path;
+            var dir = CotsDir(asm);
+            if (dir == null) return prepared.Path;
+            var target = Path.Combine(dir, Path.GetFileName(prepared.Path));
+
+            if (File.Exists(target))
+            {
+                // never touch a file SolidWorks has open (it's locked); the existing copy is used instead
+                if (IsOpen(target)) return target;
+                try
+                {
+                    if (Library.Sha256(target) == Library.Sha256(prepared.Path)) return target;
+                }
+                catch (IOException) { return target; } // locked by something else: keep using it
+            }
+            File.Copy(prepared.Path, target, true);
+            File.SetAttributes(target, FileAttributes.Normal);
+            return target;
+        }
+
+        // Typed as object on purpose: with embedded interop an `object` return is `dynamic`, and dynamic
+        // calls go through IDispatch type info, which is broken on some SOLIDWORKS installs.
+        bool IsOpen(string path)
+        {
+            object doc = _sw.GetOpenDocumentByName(path);
+            return doc != null;
+        }
+
+        void EnsureLoaded(string path, bool isAssembly, ModelDoc2 returnTo)
+        {
+            if (IsOpen(path)) return;
+            var type = isAssembly ? (int)swDocumentTypes_e.swDocASSEMBLY : (int)swDocumentTypes_e.swDocPART;
+            _sw.DocumentVisible(false, type);
+            try
+            {
+                int e = 0, w = 0;
+                if (_sw.OpenDoc6(path, type, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref e, ref w) == null)
+                    throw new UserException($"Couldn't open {Path.GetFileName(path)} (error {e}).");
+            }
+            finally
+            {
+                _sw.DocumentVisible(true, type);
+            }
+            Reactivate(returnTo);
+        }
+
+        void Reactivate(ModelDoc2 doc)
+        {
+            if (ReferenceEquals((object)_sw.ActiveDoc, doc)) return;
+            int err = 0;
+            _sw.ActivateDoc3(doc.GetTitle(), false, (int)swRebuildOnActivation_e.swDontRebuildActiveDoc, ref err);
+        }
+
+        static double[] SelectionPoint(ModelDoc2 doc)
+        {
+            var sm = (SelectionMgr)(object)doc.SelectionManager;
+            if (sm == null || sm.GetSelectedObjectCount2(-1) < 1) return null;
+            return sm.GetSelectionPoint2(1, -1) is double[] p && p.Length >= 3 ? p : null;
+        }
+
+        static Component2 SelectedComponent(ModelDoc2 doc)
+        {
+            var sm = (SelectionMgr)(object)doc.SelectionManager;
+            if (sm == null) return null;
+            for (var i = 1; i <= sm.GetSelectedObjectCount2(-1); i++)
+                if (sm.GetSelectedObjectsComponent4(i, -1) is Component2 c) return c;
+            return null;
+        }
+    }
+}

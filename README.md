@@ -1,0 +1,201 @@
+# Redbacks Design Lib for SOLIDWORKS
+
+A SOLIDWORKS task-pane add-in for FRC teams: browse a shared library of COTS parts (tube, spacers,
+bearings, gears, motors…), pick options, and insert the right variant into a part or assembly in one click.
+It's inspired by the Onshape insert workflow teams already know.
+
+<img src="docs/taskpane.jpg" width="270" alt="Redbacks Design Lib task pane">
+
+- **Favorites, Recently Used, and a category browser**, plus search and a vendor filter
+- **Part page** with a large preview and one row per option (dropdowns, numbers with units, checkboxes)
+- **Equation-driven configurations**: each size you insert becomes a configuration of one part file, not a new file
+- **Insert** into the active assembly (at the selected point) or part (as a body), or **drag** a row into the assembly
+- **Mate connectors**: Onshape mate connectors come across as coordinate systems. Select one in the assembly, pick
+  **Mate by**, and the new part snaps on fully constrained, like an Onshape fasten
+- **Replace selected component** / **Load options from selected component** to change a part later
+- Inserted parts are copied into a **`COTS/` folder next to the assembly**, so teammates never get missing references
+- BOM-ready **custom properties** (vendor, part number, description, category)
+- **Bearing builder**: type a code (`6205ZZ`, `F608-2RS`, `FR8ZZ-HEX`, `1611-0514-0008`) or enter sizes, and get any ball bearing
+- Dark and light themes
+
+## Install (no admin rights needed)
+
+1. Download `FrcInsert-<version>.zip` from Releases, or build it yourself (below).
+2. Close SOLIDWORKS, unzip, and run:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File install.ps1
+   ```
+3. Start SOLIDWORKS with the new **SOLIDWORKS + Redbacks Design Lib** shortcut (Desktop / Start menu).
+   The Redbacks Design Lib tab appears in the Task Pane on the right.
+
+Already have SOLIDWORKS open? Use **Tools › Macro › Run** and pick
+`%LOCALAPPDATA%\Programs\FrcInsert\FrcInsertStart.swb`.
+
+> **Why a shortcut?** SOLIDWORKS only lists add-ins registered machine-wide (HKLM), which needs admin.
+> The per-user install registers the add-in for your account and starts it with a one-line macro instead.
+> If you *do* have admin rights, `install.ps1 -AllUsers` registers a normal add-in that loads automatically.
+
+Remove it with `uninstall.ps1` (add `-Purge` to also delete settings and cache).
+
+## Using it
+
+| Action | How |
+|---|---|
+| Insert with default options | Hover a part row › **+ Insert** |
+| Choose options | Click a part row › set options › **+ Insert** |
+| Drag into an assembly | Drag a part row onto the graphics area |
+| Snap onto another part | Select a coordinate system in the assembly › open the part › **Mate by** › **+ Insert** |
+| Favourite | ♥ on the row or part page |
+| Change an inserted part | Select it in the assembly › ✎ in the header › change options › ⋯ › **Replace selected component** |
+| Point at another library | ⚙ › Library: a URL to `catalog.json` or a folder containing it |
+
+Save the assembly before inserting so parts get copied into its `COTS` folder.
+
+## The parts library
+
+A library is a folder (or URL) with `catalog.json`, the part files, and thumbnails. There are two kinds of part.
+
+### Equation-driven parts (recommended)
+
+One native SOLIDWORKS **master** per part, with **global variables** driving the geometry through equations
+(e.g. `"Length" = 12in` and `"D1@Boss-Extrude1" = "Length"`).
+
+When you insert one:
+- The project gets **one file per part**, `COTS/<part>.SLDPRT`.
+- Each size/option combination becomes a **configuration** in that file
+  (e.g. `Size=2x1 Wall=0.125in Length=20in`), with the global variables set *for that configuration only*.
+- Inserting a combination that already exists reuses its configuration.
+- **Replace selected component** on the same part just switches the configuration.
+- Each configuration gets its own BOM description.
+
+How options map to equations in `catalog.json`:
+
+```json
+"parameters": [
+  { "key": "Size", "type": "enum", "options": ["2x1", "1x1"],
+    "values": { "2x1": { "Width": "2 in", "Height": "1 in" },
+                "1x1": { "Width": "1 in", "Height": "1 in" } } },
+  { "key": "Wall", "type": "quantity", "options": ["0.0625 in", "0.125 in"], "drives": "Wall@GlobalVariables" },
+  { "key": "Holes", "type": "boolean", "drives": "Holes@GlobalVariables" },
+  { "key": "Length", "type": "number", "unit": "in", "min": 0.5, "max": 72, "drives": "Length@GlobalVariables" }
+]
+```
+
+| Option kind | What it sets |
+|---|---|
+| number (`"unit"`) | the driven variable to the typed value, e.g. `"Length" = 20in` |
+| dropdown of quantities | the driven variable to the chosen quantity, e.g. `"Wall" = 0.125in` |
+| dropdown with `"values"` | every variable listed for the chosen option (several at once) |
+| checkbox (`boolean`) | the driven variable to `1` / `0`, so equations can do `IIF("Holes" = 1, "unsuppressed", "suppressed")` |
+| `"drives": "D1@Sketch1"` | that dimension directly, in this configuration |
+| `"drives": "config"` | which existing master configuration the new one is based on |
+
+**Authoring a master:** model the part once, add the global variables (Tools › Equations), link dimensions
+to them, and save. [`samples/library`](samples/library) has two working examples, a box tube (Size / Wall / Length)
+and a spacer (ID / Length). `FrcInsert.DevTools make-samples` shows how they're built.
+
+### Exported variants
+
+One file per option combination, e.g. exported from Onshape with [`tools/onshape_export`](tools/onshape_export/README.md).
+The add-in imports Parasolid/STEP once, saves it as `.sldprt` in your SOLIDWORKS version, and caches it.
+Use this for vendor parts you can't remodel. Exported geometry has no features, so equations can't drive it.
+
+## Mate connectors
+
+Onshape exports don't include mate connectors, so the exporter fetches them separately:
+- For every configuration it evaluates the Part Studio's connectors with a little FeatureScript (one extra API call).
+- It stores each connector's name, origin and X/Z axes on that variant in `catalog.json`. Connectors that move with
+  the configuration therefore stay right.
+
+```json
+"connectors": [ { "name": "Top", "origin": [0, 0, 0.0079375], "x": [1, 0, 0], "z": [0, 0, 1] } ]
+```
+
+When the add-in converts the Parasolid file, it rebuilds each connector as a **named coordinate system** in the
+part. Inserting with **Mate by** adds a SOLIDWORKS *Coordinate* mate between that coordinate system and the one
+selected in the assembly: origins coincident and axes aligned, fully constrained in one mate.
+
+For equation-driven masters, add the coordinate systems in the master yourself (they follow the geometry in
+every configuration) and list their names: `"connectors": ["Start"]`.
+
+## Bearing builder
+
+**Bearing builder (any size)** is always in the list (Motion › Bearings), even without a library.
+
+- **Code ↔ sizes, both ways.** Type a code and the bore, OD, width, flange and seal fill in. Change a size and the
+  code updates, or shows "Custom size" with the nearest standard bearing.
+- **Understands codes like:** `6205ZZ`, `F6205-2RS`, `608RS`, `MF105ZZ` (flanged MR), `R8`/`FR8ZZ` (inch), `FR8ZZ-HEX` /
+  `FR6ZZ-HEX` (FRC ½″ / ⅜″ hex bore) and goBILDA SKUs (`1611-0514-0006`, `1611-0514-0008`).
+- **Options:** round or hex bore, flanged (flange diameter and width), seal (open, Z, ZZ, RS, 2RS), mm or inches.
+- **Standard bearings:** the library button lists FRC/inch, goBILDA, miniature (6xx, 68x, 69x, MR), and 60xx, 62xx,
+  63xx, 68xx and 69xx. Sizes are nominal catalogue values. Flanges marked "estimated" (e.g. flanged 62xx, goBILDA
+  flange thickness) should be checked against the datasheet.
+- **How it's built:** the add-in builds one equation-driven bearing master the first time you use it. Every bearing
+  you insert is a **configuration** of `COTS/frc-bearing.SLDPRT`, named like `F608ZZ 8x22x7 F25x1.5`, with the code
+  as its part number. Equations switch the flange and the round/hex bore on and off. It has a **Face** coordinate system
+  for **Mate by**.
+
+**Team bearings:** put a `bearings.json` next to `catalog.json` (or in `%APPDATA%\FrcInsert`):
+
+```json
+[
+  { "code": "TB-1", "name": "Team thunderhex bearing", "bore": 0.5, "od": 1.125, "width": 0.3125,
+    "flangeOD": 1.25, "flangeWidth": 0.0625, "hex": true, "inch": true, "sku": true, "alwaysFlanged": true }
+]
+```
+
+`sku: true` means the code is used as-is (no F prefix or ZZ suffix). Sizes are mm unless `"inch": true`.
+
+## Building
+
+Requirements: Windows, SOLIDWORKS (for the interop DLLs), and Visual Studio 2022+ or the VS Build Tools.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build.ps1            # build + run Core tests
+powershell -ExecutionPolicy Bypass -File scripts\build.ps1 -Package   # also make dist\FrcInsert-<ver>.zip
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -Dev     # register build\Release in place
+```
+
+Open `FrcInsert.sln` in Visual Studio to debug: the add-in project's Debug config starts `SLDWORKS.exe`.
+
+### Testing inside SOLIDWORKS
+
+`src/FrcInsert.DevTools` drives a running SOLIDWORKS from outside:
+
+```powershell
+build\devtools\FrcInsert.DevTools.exe make-samples samples\library            # regenerate the sample library
+build\devtools\FrcInsert.DevTools.exe smoke-test $env:TEMP\frc-smoke samples\library
+```
+
+The smoke test inserts several tube sizes and checks they all land in **one** `COTS/sample-tube.SLDPRT` as separate
+configurations with the right geometry. It also imports the exported sample bearing, checks its connectors became
+coordinate systems, and snaps it onto the tube by its "Top" and rotated "Side" connectors (position and axes). It also checks that re-inserting reuses a configuration, that each
+configuration has its own BOM description, that out-of-range input is rejected, and that parts can be inserted
+into a part document. Start SOLIDWORKS with the
+shortcut first. A SOLIDWORKS started over COM can't see per-user COM registrations.
+
+## Layout
+
+```
+src/FrcInsert.AddIn/
+  Core/         catalog model, variant resolution, library download/cache, settings (no SOLIDWORKS)
+  SolidWorks/   add-in entry + automation API, part preparation (import / parametric), insert service
+  UI/           task pane, browser list, part page, themed controls
+src/FrcInsert.Tests/      dependency-free tests for Core (incl. a catalog produced by the Python exporter)
+src/FrcInsert.DevTools/   sample-library generator + in-SOLIDWORKS smoke test
+tools/onshape_export/     Python: export Onshape configurations -> library
+scripts/                  build / install / uninstall
+docs/OUTLINE.md           design notes and roadmap
+```
+
+## Scripting
+
+The running add-in is reachable from VBA, PowerShell or Python:
+
+```vb
+Set frc = GetObject(, "FrcInsert.SwAddin")
+frc.Insert "sample-tube", "{""Size"":""2x1"",""Wall"":""0.125 in"",""Length"":""12""}"
+```
+
+From another process, use `InsertDeferred` and poll `LastResult`. SOLIDWORKS refuses equation edits inside a
+cross-process call.

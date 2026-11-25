@@ -1,0 +1,428 @@
+using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace FrcInsert.UI
+{
+    public enum ButtonKind { Ghost, Outline, Primary }
+
+    /// <summary>Flat icon(+text) button drawn with the theme: ghost, outlined accent, or filled accent.</summary>
+    public class GlyphButton : Control
+    {
+        bool _hover, _down;
+        string _glyph = "", _label = "";
+        public ButtonKind Kind { get; set; } = ButtonKind.Ghost;
+        public Func<Color> GlyphColor { get; set; }
+        public Font GlyphFontOverride { get; set; }
+
+        public string Glyph { get => _glyph; set { _glyph = value ?? ""; Invalidate(); } }
+        public string Label { get => _label; set { _label = value ?? ""; Invalidate(); } }
+
+        public GlyphButton(string glyph, string label = "", ButtonKind kind = ButtonKind.Ghost)
+        {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
+                     ControlStyles.ResizeRedraw | ControlStyles.SupportsTransparentBackColor, true);
+            SetStyle(ControlStyles.Selectable, false);
+            _glyph = glyph; _label = label; Kind = kind;
+            Cursor = Cursors.Hand;
+            Size = string.IsNullOrEmpty(label) ? new Size(30, 30) : new Size(TextRenderer.MeasureText(label, Theme.UiBold).Width + 46, 32);
+            Margin = new Padding(2);
+        }
+
+        protected override void OnMouseEnter(EventArgs e) { _hover = true; Invalidate(); base.OnMouseEnter(e); }
+        protected override void OnMouseLeave(EventArgs e) { _hover = _down = false; Invalidate(); base.OnMouseLeave(e); }
+        protected override void OnMouseDown(MouseEventArgs e) { _down = true; Invalidate(); base.OnMouseDown(e); }
+        protected override void OnMouseUp(MouseEventArgs e) { _down = false; Invalidate(); base.OnMouseUp(e); }
+        protected override void OnEnabledChanged(EventArgs e) { Invalidate(); base.OnEnabledChanged(e); }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var t = Theme.Current;
+            var g = e.Graphics;
+            Theme.Prepare(g);
+            g.Clear(Parent?.BackColor ?? t.Bg);
+            var r = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
+            Color fg;
+            using (var path = Theme.Rounded(r, 5))
+            {
+                switch (Kind)
+                {
+                    case ButtonKind.Primary:
+                        using (var b = new SolidBrush(!Enabled ? t.Border : _hover ? t.AccentHover : t.Accent)) g.FillPath(b, path);
+                        fg = t.AccentText;
+                        break;
+                    case ButtonKind.Outline:
+                        if (_hover) using (var b = new SolidBrush(Color.FromArgb(40, t.Accent))) g.FillPath(b, path);
+                        using (var p = new Pen(Enabled ? t.Accent : t.Border, 1.2f)) g.DrawPath(p, path);
+                        fg = Enabled ? t.Accent : t.Muted;
+                        break;
+                    default:
+                        if (_hover || _down) using (var b = new SolidBrush(t.Hover)) g.FillPath(b, path);
+                        fg = Enabled ? t.Text : t.Muted;
+                        break;
+                }
+            }
+            var glyphColor = GlyphColor?.Invoke() ?? fg;
+            var gf = GlyphFontOverride ?? Theme.Glyph;
+            if (string.IsNullOrEmpty(_label))
+            {
+                Theme.DrawGlyph(g, _glyph, gf, glyphColor, ClientRectangle);
+                return;
+            }
+            var textSize = TextRenderer.MeasureText(_label, Theme.UiBold);
+            var total = (string.IsNullOrEmpty(_glyph) ? 0 : 22) + textSize.Width;
+            var x = (Width - total) / 2;
+            if (!string.IsNullOrEmpty(_glyph))
+            {
+                Theme.DrawGlyph(g, _glyph, gf, glyphColor, new Rectangle(x, 0, 18, Height));
+                x += 22;
+            }
+            TextRenderer.DrawText(g, _label, Theme.UiBold, new Rectangle(x, 0, textSize.Width + 2, Height), fg,
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.NoPadding);
+        }
+    }
+
+    /// <summary>A borderless TextBox inside a rounded, themed frame, with an optional leading glyph.</summary>
+    public sealed class InputBox : Control
+    {
+        public readonly TextBox Box = new TextBox { BorderStyle = BorderStyle.None, Font = Theme.Ui };
+        readonly string _glyph;
+        string _cue;
+
+        public InputBox(string glyph = null, string cue = null)
+        {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+            _glyph = glyph;
+            Height = 32;
+            Controls.Add(Box);
+            Box.GotFocus += (s, e) => Invalidate();
+            Box.LostFocus += (s, e) => Invalidate();
+            Box.HandleCreated += (s, e) => ApplyCue();
+            Cue = cue;
+            Theme.Changed += ApplyTheme;
+            ApplyTheme();
+        }
+
+        public string Cue { get => _cue; set { _cue = value; ApplyCue(); } }
+        public override string Text { get => Box.Text; set => Box.Text = value; }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        static extern IntPtr SendMessage(IntPtr h, int msg, IntPtr w, string l);
+
+        void ApplyCue()
+        {
+            if (Box.IsHandleCreated && _cue != null) SendMessage(Box.Handle, 0x1501, (IntPtr)1, _cue);
+        }
+
+        void ApplyTheme()
+        {
+            Box.BackColor = Theme.Current.InputBg;
+            Box.ForeColor = Theme.Current.Text;
+            Invalidate();
+        }
+
+        protected override void OnLayout(LayoutEventArgs e)
+        {
+            var left = _glyph != null ? 34 : 10;
+            Box.SetBounds(left, (Height - Box.PreferredHeight) / 2 + 1, Math.Max(10, Width - left - 10), Box.PreferredHeight);
+            base.OnLayout(e);
+        }
+
+        protected override void OnMouseDown(MouseEventArgs e) { Box.Focus(); base.OnMouseDown(e); }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var t = Theme.Current;
+            Theme.Prepare(e.Graphics);
+            e.Graphics.Clear(Parent?.BackColor ?? t.Bg);
+            using (var path = Theme.Rounded(new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f), 5))
+            using (var fill = new SolidBrush(t.InputBg))
+            using (var pen = new Pen(Box.Focused ? t.Accent : t.InputBorder))
+            {
+                e.Graphics.FillPath(fill, path);
+                e.Graphics.DrawPath(pen, path);
+            }
+            if (_glyph != null) Theme.DrawGlyph(e.Graphics, _glyph, Theme.Glyph, t.Muted, new Rectangle(8, 0, 22, Height));
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) Theme.Changed -= ApplyTheme;
+            base.Dispose(disposing);
+        }
+    }
+
+    /// <summary>Owner-drawn drop-down list that follows the theme (closed box and list).</summary>
+    public sealed class ThemedCombo : ComboBox
+    {
+        public ThemedCombo()
+        {
+            DropDownStyle = ComboBoxStyle.DropDownList;
+            DrawMode = DrawMode.OwnerDrawFixed;
+            FlatStyle = FlatStyle.Flat;
+            Font = Theme.Ui;
+            ItemHeight = 22;
+            Theme.Changed += ApplyTheme;
+            ApplyTheme();
+        }
+
+        void ApplyTheme()
+        {
+            BackColor = Theme.Current.InputBg;
+            ForeColor = Theme.Current.Text;
+            Invalidate();
+        }
+
+        protected override void OnDrawItem(DrawItemEventArgs e)
+        {
+            var t = Theme.Current;
+            var selected = (e.State & DrawItemState.Selected) != 0 && (e.State & DrawItemState.ComboBoxEdit) == 0;
+            using (var b = new SolidBrush(selected ? t.Hover : t.InputBg)) e.Graphics.FillRectangle(b, e.Bounds);
+            if (e.Index >= 0)
+                TextRenderer.DrawText(e.Graphics, GetItemText(Items[e.Index]), Font,
+                    new Rectangle(e.Bounds.X + 6, e.Bounds.Y, e.Bounds.Width - 6, e.Bounds.Height), t.Text,
+                    TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) Theme.Changed -= ApplyTheme;
+            base.Dispose(disposing);
+        }
+    }
+
+    /// <summary>
+    /// Themed drop-down: a rounded box showing the current value with a ⌃⌄ glyph; clicking opens a
+    /// themed menu of the options. (WinForms' ComboBox can't be fully dark-styled.)
+    /// </summary>
+    public sealed class OptionPicker : Control
+    {
+        object[] _items = new object[0];
+        int _index = -1;
+        bool _hover;
+        public event EventHandler SelectedIndexChanged;
+
+        public OptionPicker()
+        {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
+            Height = 32;
+            Cursor = Cursors.Hand;
+            TabStop = true;
+        }
+
+        public void SetItems(System.Collections.Generic.IEnumerable<string> items)
+        {
+            _items = items.Cast<object>().ToArray();
+            if (_index >= _items.Length) _index = -1;
+            Invalidate();
+        }
+
+        public int SelectedIndex
+        {
+            get => _index;
+            set
+            {
+                var v = value < -1 || value >= _items.Length ? -1 : value;
+                if (v == _index) return;
+                _index = v;
+                Invalidate();
+                SelectedIndexChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        public string SelectedItem => _index >= 0 ? _items[_index] as string : null;
+        public int Count => _items.Length;
+
+        protected override void OnMouseEnter(EventArgs e) { _hover = true; Invalidate(); base.OnMouseEnter(e); }
+        protected override void OnMouseLeave(EventArgs e) { _hover = false; Invalidate(); base.OnMouseLeave(e); }
+
+        protected override void OnClick(EventArgs e)
+        {
+            base.OnClick(e);
+            if (_items.Length == 0) return;
+            var menu = MenuRenderer.NewMenu();
+            for (var i = 0; i < _items.Length; i++)
+            {
+                var idx = i;
+                var item = new ToolStripMenuItem(_items[i].ToString()) { Checked = i == _index };
+                item.Click += (s, a) => SelectedIndex = idx;
+                menu.Items.Add(item);
+            }
+            menu.MinimumSize = new Size(Width, 0);
+            menu.Closed += (s, a) => BeginInvoke((Action)menu.Dispose);
+            menu.Show(this, new Point(0, Height));
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Down && _index < _items.Length - 1) SelectedIndex = _index + 1;
+            else if (e.KeyCode == Keys.Up && _index > 0) SelectedIndex = _index - 1;
+            base.OnKeyDown(e);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var t = Theme.Current;
+            var g = e.Graphics;
+            Theme.Prepare(g);
+            g.Clear(Parent?.BackColor ?? t.Bg);
+            using (var path = Theme.Rounded(new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f), 5))
+            using (var fill = new SolidBrush(_hover ? t.Hover : t.InputBg))
+            using (var pen = new Pen(Focused ? t.Accent : t.InputBorder))
+            {
+                g.FillPath(fill, path);
+                g.DrawPath(pen, path);
+            }
+            TextRenderer.DrawText(g, SelectedItem ?? "", Theme.Ui, new Rectangle(10, 0, Width - 40, Height), Enabled ? t.Text : t.Muted,
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+            var chev = new Rectangle(Width - 28, 0, 20, Height);
+            Theme.DrawGlyph(g, Glyphs.ChevronUp, Theme.GlyphFont(6.5f), t.Muted, new Rectangle(chev.X, -5, chev.Width, Height));
+            Theme.DrawGlyph(g, Glyphs.ChevronDown, Theme.GlyphFont(6.5f), t.Muted, new Rectangle(chev.X, 5, chev.Width, Height));
+        }
+
+        protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); }
+        protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
+    }
+
+    /// <summary>Square themed checkbox (accent fill + tick when checked).</summary>
+    public sealed class ThemedCheck : Control
+    {
+        bool _checked;
+        public event EventHandler CheckedChanged;
+        public bool Checked { get => _checked; set { if (_checked == value) return; _checked = value; Invalidate(); CheckedChanged?.Invoke(this, EventArgs.Empty); } }
+
+        public ThemedCheck()
+        {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+            Size = new Size(22, 22);
+            Cursor = Cursors.Hand;
+        }
+
+        protected override void OnClick(EventArgs e) { Checked = !Checked; base.OnClick(e); }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var t = Theme.Current;
+            var g = e.Graphics;
+            Theme.Prepare(g);
+            g.Clear(Parent?.BackColor ?? t.Bg);
+            var r = new RectangleF(1.5f, 1.5f, 18, 18);
+            using (var path = Theme.Rounded(r, 3))
+            {
+                using (var b = new SolidBrush(_checked ? t.Accent : t.InputBg)) g.FillPath(b, path);
+                using (var p = new Pen(_checked ? t.Accent : t.InputBorder)) g.DrawPath(p, path);
+            }
+            if (_checked)
+                using (var p = new Pen(t.AccentText, 2f))
+                    g.DrawLines(p, new[] { new PointF(5.5f, 10.5f), new PointF(9f, 14f), new PointF(15.5f, 7f) });
+        }
+    }
+
+    /// <summary>Large rounded preview of the selected variant.</summary>
+    public sealed class PreviewBox : Control
+    {
+        Image _image;
+        public Image Image { get => _image; set { _image = value; Invalidate(); } }
+
+        public PreviewBox()
+        {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var t = Theme.Current;
+            var g = e.Graphics;
+            Theme.Prepare(g);
+            g.Clear(Parent?.BackColor ?? t.Bg);
+            var r = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
+            using (var path = Theme.Rounded(r, 6))
+            {
+                using (var b = new SolidBrush(t.Header)) g.FillPath(b, path);
+                g.SetClip(path);
+                if (_image != null) Theme.DrawFit(g, _image, Rectangle.Inflate(ClientRectangle, -12, -12));
+                else Theme.DrawGlyph(g, Glyphs.Box, Theme.GlyphLarge, t.Muted, ClientRectangle);
+                g.ResetClip();
+                using (var p = new Pen(t.Border)) g.DrawPath(p, path);
+            }
+        }
+    }
+
+    /// <summary>Redbacks Design Lib logo: black tile with the redback spider's red hourglass.</summary>
+    public sealed class Logo : Control
+    {
+        public Logo()
+        {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+            Size = new Size(28, 28);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            Theme.Prepare(g);
+            g.Clear(Parent?.BackColor ?? Theme.Current.Header);
+            Draw(g, new RectangleF(0, 0, Width - 1, Height - 1));
+        }
+
+        /// <summary>Draws the logo into any rectangle (also used for the task pane tab icons).</summary>
+        public static void Draw(Graphics g, RectangleF r)
+        {
+            using (var path = Theme.Rounded(r, r.Width * 0.2f))
+            {
+                using (var b = new SolidBrush(Theme.RedbackBlack)) g.FillPath(b, path);
+                using (var p = new Pen(Color.FromArgb(70, Theme.RedbackRed), Math.Max(1f, r.Width / 28f))) g.DrawPath(p, path);
+            }
+            // hourglass: two triangles meeting in the middle, slightly pinched like the redback's marking
+            float cx = r.X + r.Width / 2, cy = r.Y + r.Height / 2;
+            float hw = r.Width * 0.24f, hh = r.Height * 0.32f, waist = r.Width * 0.035f;
+            using (var red = new SolidBrush(Theme.RedbackRed))
+            {
+                g.FillPolygon(red, new[] { new PointF(cx - hw, cy - hh), new PointF(cx + hw, cy - hh), new PointF(cx + waist, cy), new PointF(cx - waist, cy) });
+                g.FillPolygon(red, new[] { new PointF(cx - waist, cy), new PointF(cx + waist, cy), new PointF(cx + hw, cy + hh), new PointF(cx - hw, cy + hh) });
+            }
+        }
+    }
+
+    /// <summary>Themed context menus.</summary>
+    public sealed class MenuRenderer : ToolStripProfessionalRenderer
+    {
+        public MenuRenderer() : base(new Colors()) { RoundedEdges = false; }
+
+        protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+        {
+            e.TextColor = e.Item.Enabled ? Theme.Current.Text : Theme.Current.Muted;
+            base.OnRenderItemText(e);
+        }
+
+        protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
+        {
+            var r = e.ImageRectangle;
+            Theme.DrawGlyph(e.Graphics, "", Theme.Glyph, Theme.Current.Accent, r);
+        }
+
+        sealed class Colors : ProfessionalColorTable
+        {
+            static Theme T => Theme.Current;
+            public override Color ToolStripDropDownBackground => T.Header;
+            public override Color MenuBorder => T.Border;
+            public override Color MenuItemBorder => T.Hover;
+            public override Color MenuItemSelected => T.Hover;
+            public override Color ImageMarginGradientBegin => T.Header;
+            public override Color ImageMarginGradientMiddle => T.Header;
+            public override Color ImageMarginGradientEnd => T.Header;
+            public override Color SeparatorDark => T.Border;
+            public override Color SeparatorLight => T.Border;
+            public override Color CheckBackground => T.Header;
+            public override Color CheckSelectedBackground => T.Hover;
+            public override Color CheckPressedBackground => T.Hover;
+        }
+
+        public static ContextMenuStrip NewMenu()
+        {
+            return new ContextMenuStrip { Renderer = new MenuRenderer(), Font = Theme.Ui, ShowImageMargin = true };
+        }
+    }
+}

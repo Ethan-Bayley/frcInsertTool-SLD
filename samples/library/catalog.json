@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "name": "Sample Library",
+  "parts": [
+    {
+      "id": "sample-tube",
+      "name": "Box Tube (sample)",
+      "vendor": "Sample",
+      "category": "Structure/Tube",
+      "tags": [
+        "tube",
+        "2x1",
+        "1x1",
+        "aluminium",
+        "sample"
+      ],
+      "mode": "parametric",
+      "file": "parts/sample-tube/sample-tube-master.SLDPRT",
+      "sha256": "7b3a60af26132aaf33abecd816cb82dee78a637c17756d7f047a82f3591d7522",
+      "thumbnail": "thumbs/sample-tube.png",
+      "connectors": [
+        "Start"
+      ],
+      "properties": {
+        "PartNo": "SAMPLE-TUBE",
+        "Material": "6061-T6"
+      },
+      "parameters": [
+        {
+          "key": "Size",
+          "type": "enum",
+          "options": [
+            "2x1",
+            "1x1"
+          ],
+          "default": "2x1",
+          "values": {
+            "2x1": {
+              "Width": "2 in",
+              "Height": "1 in"
+            },
+            "1x1": {
+              "Width": "1 in",
+              "Height": "1 in"
+            }
+          }
+        },
+        {
+          "key": "Wall",
+          "type": "quantity",
+          "options": [
+            "0.0625 in",
+            "0.125 in"
+          ],
+          "default": "0.0625 in",
+          "drives": "Wall@GlobalVariables"
+        },
+        {
+          "key": "Length",
+          "type": "number",
+          "unit": "in",
+          "default": 12,
+          "min": 0.5,
+          "max": 72,
+          "step": 0.25,
+          "drives": "Length@GlobalVariables"
+        }
+      ]
+    },
+    {
+      "id": "sample-spacer",
+      "name": "Round Spacer (sample)",
+      "vendor": "Sample",
+      "category": "Hardware/Spacers",
+      "tags": [
+        "spacer",
+        "sample"
+      ],
+      "mode": "parametric",
+      "file": "parts/sample-spacer/sample-spacer-master.SLDPRT",
+      "sha256": "b89009e92de7ef2d94509e9f1a68cf7c7a92f063bcf1db5a1c2fb083b7152d21",
+      "thumbnail": "thumbs/sample-spacer.png",
+      "connectors": [
+        "Face"
+      ],
+      "properties": {
+        "PartNo": "SAMPLE-SPACER"
+      },
+      "parameters": [
+        {
+          "key": "ID",
+          "label": "Inner diameter",
+          "type": "quantity",
+          "options": [
+            "0.5 in",
+            "0.375 in",
+            "0.257 in"
+          ],
+          "default": "0.5 in",
+          "drives": "ID@GlobalVariables"
+        },
+        {
+          "key": "Length",
+          "type": "number",
+          "unit": "in",
+          "default": 0.5,
+          "min": 0.125,
+          "max": 3,
+          "step": 0.125,
+          "drives": "Length@GlobalVariables"
+        }
+      ]
+    },
+    {
+      "id": "sample-bearing",
+      "name": "Bearing (sample, exported)",
+      "vendor": "Sample",
+      "category": "Motion/Bearings",
+      "tags": [
+        "bearing",
+        "sample",
+        "exported"
+      ],
+      "format": "PARASOLID",
+      "mode": "variants",
+      "parameters": [
+        {
+          "key": "Bore",
+          "type": "enum",
+          "options": [
+            "1/2 in",
+            "3/8 in"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "Bore": "1/2 in"
+          },
+          "file": "parts/sample-bearing/Bore-1-2-in.x_t",
+          "thumbnail": "thumbs/sample-bearing/Bore-1-2-in.png",
+          "sha256": "5337071fde6f38192cc868d3d2340901942a621c72c7d1a73a90859d7f413cc1",
+          "connectors": [
+            {
+              "name": "Center",
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "Top",
+              "origin": [
+                0,
+                0,
+                0.0079375
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "Side",
+              "origin": [
+                0.0142875,
+                0,
+                0.00396875
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "values": {
+            "Bore": "3/8 in"
+          },
+          "file": "parts/sample-bearing/Bore-3-8-in.x_t",
+          "thumbnail": "thumbs/sample-bearing/Bore-3-8-in.png",
+          "sha256": "f3d72673a12acc45a19f4e182bab8b0a65c54aa860bfdc971e2e8beebccb17fd",
+          "connectors": [
+            {
+              "name": "Center",
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "Top",
+              "origin": [
+                0,
+                0,
+                0.00635
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "Side",
+              "origin": [
+                0.0142875,
+                0,
+                0.003175
+              ],
+              "x": [
+                0,
+                0,
+                1
+              ],
+              "z": [
+                1,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
