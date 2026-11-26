@@ -1,0 +1,420 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Sockets;
+using System.Reflection;
+using System.Text;
+using System.Threading;
+using FrcInsert.Core;
+
+namespace FrcInsert.Tests
+{
+    /// <summary>Tiny dependency-free test runner for the SolidWorks-independent Core code.</summary>
+    static class Program
+    {
+        static int _failed;
+
+        static int Main()
+        {
+            var tests = typeof(Program).GetMethods(BindingFlags.NonPublic | BindingFlags.Static)
+                .Where(m => m.Name.StartsWith("Test")).OrderBy(m => m.MetadataToken).ToList();
+            foreach (var t in tests)
+            {
+                try { t.Invoke(null, null); Console.WriteLine($"  ok    {t.Name}"); }
+                catch (TargetInvocationException e)
+                {
+                    _failed++;
+                    Console.WriteLine($"  FAIL  {t.Name}: {e.InnerException?.Message}");
+                }
+            }
+            Console.WriteLine(_failed == 0 ? $"\nAll {tests.Count} tests passed." : $"\n{_failed} of {tests.Count} tests FAILED.");
+            return _failed == 0 ? 0 : 1;
+        }
+
+        // ------------------------------------------------------------------ helpers
+        static void Eq<T>(T expected, T actual, string what = "")
+        {
+            if (!EqualityComparer<T>.Default.Equals(expected, actual))
+                throw new Exception($"{what} expected <{expected}> but got <{actual}>");
+        }
+        static void True(bool cond, string what) { if (!cond) throw new Exception(what); }
+        static void Throws<TEx>(Action a, string contains = null) where TEx : Exception
+        {
+            try { a(); }
+            catch (TEx e)
+            {
+                if (contains != null && !e.Message.Contains(contains)) throw new Exception($"message '{e.Message}' lacks '{contains}'");
+                return;
+            }
+            throw new Exception($"expected {typeof(TEx).Name}");
+        }
+        static string Fixture(string name) => File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "fixtures", name));
+        static Dictionary<string, string> Sel(params string[] kv)
+        {
+            var d = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            for (var i = 0; i < kv.Length; i += 2) d[kv[i]] = kv[i + 1];
+            return d;
+        }
+        static string TempDir()
+        {
+            var d = Path.Combine(Path.GetTempPath(), "frcinsert-test-" + Guid.NewGuid().ToString("N").Substring(0, 8));
+            Directory.CreateDirectory(d);
+            return d;
+        }
+
+        // ------------------------------------------------------------------- tests
+        static void TestParsesPythonExporterOutput()
+        {
+            var cat = Catalog.Parse(Fixture("python_catalog.json"));
+            Eq(1, cat.Parts.Count, "parts");
+            var p = cat.Parts[0];
+            Eq("test-bearing", p.Id);
+            Eq(PartMode.Variants, p.Mode);
+            Eq(4, p.Variants.Count, "variants");
+            Eq("true", p.Variants[0].Values["Flanged"], "bool normalised");
+            Eq("1/2 in Hex", p.Variants[0].Values["bore"], "case-insensitive keys");
+            Eq(ParamType.Boolean, p.Parameters[1].Type);
+            True(p.DisplayThumbnail.StartsWith("thumbs/test-bearing/"), "thumbnail from first variant");
+            Eq(64, p.Variants[0].Sha256.Length, "sha");
+        }
+
+        static void TestDefaultSelectionAndFindVariant()
+        {
+            var p = Catalog.Parse(Fixture("python_catalog.json")).Parts[0];
+            var sel = VariantResolver.DefaultSelection(p);
+            Eq(p.Variants[0], VariantResolver.FindVariant(p, sel));
+            var v = VariantResolver.FindVariant(p, Sel("Bore", "maxspline", "Flanged", "FALSE"));
+            True(v != null && v.File.Contains("MAXSpline__Flanged-False"), "case-insensitive match");
+            Eq(null, VariantResolver.Validate(p, sel));
+        }
+
+        static void TestCascadingOptionsOnlyOfferExistingCombos()
+        {
+            var p = Catalog.Parse(Fixture("parametric_catalog.json")).Find("sparse-bearing");
+            var opts = VariantResolver.ValidOptions(p, "Flanged", Sel("Bore", "MAXSpline", "Flanged", "true"));
+            Eq("false", string.Join(",", opts), "MAXSpline only comes unflanged");
+            opts = VariantResolver.ValidOptions(p, "Bore", Sel("Bore", "1/2 in Hex", "Flanged", "true"));
+            Eq("1/2 in Hex", string.Join(",", opts), "flanged only comes in hex");
+        }
+
+        static void TestReconcileSnapsToValidVariant()
+        {
+            var p = Catalog.Parse(Fixture("parametric_catalog.json")).Find("sparse-bearing");
+            var sel = Sel("Bore", "MAXSpline", "Flanged", "true"); // doesn't exist
+            VariantResolver.Reconcile(p, sel, "Bore");
+            Eq("MAXSpline", sel["Bore"], "keeps the changed key");
+            Eq("false", sel["Flanged"], "snaps the other");
+            True(VariantResolver.FindVariant(p, sel) != null, "valid after reconcile");
+        }
+
+        static void TestSingleFilePartBecomesOneVariant()
+        {
+            var p = Catalog.Parse(Fixture("parametric_catalog.json")).Find("single-file");
+            Eq(1, p.Variants.Count);
+            Eq("parts/single.x_t", p.Variants[0].File);
+            Eq(0, VariantResolver.DefaultSelection(p).Count);
+            True(VariantResolver.FindVariant(p, Sel()) != null, "empty selection finds it");
+            Eq("Uncategorised", Catalog.Parse("{\"parts\":[{\"id\":\"x\",\"file\":\"x.step\"}]}").Parts[0].Category);
+        }
+
+        static void TestParametricDefaultsValidationAndUnits()
+        {
+            var p = Catalog.Parse(Fixture("parametric_catalog.json")).Find("tube-2x1");
+            Eq(PartMode.Parametric, p.Mode);
+            var sel = VariantResolver.DefaultSelection(p);
+            Eq("12", sel["Length"]);
+            Eq("0.5in Grid", sel["Pattern"]);
+            Eq(null, VariantResolver.Validate(p, sel));
+            sel["Length"] = "80";
+            True(VariantResolver.Validate(p, sel).Contains("at most 72"), "max");
+            sel["Length"] = "abc";
+            True(VariantResolver.Validate(p, sel).Contains("enter a number"), "nan");
+            Eq(0.3048, Math.Round(VariantResolver.ToSystemUnits(12, "in"), 6), "in->m");
+            Eq(0.15, VariantResolver.ToSystemUnits(150, "mm"), "mm->m");
+            Eq(Math.Round(Math.PI / 2, 9), Math.Round(VariantResolver.ToSystemUnits(90, "deg"), 9), "deg->rad");
+            Eq("EX-2X1", p.Properties["PartNo"]);
+            Eq("https://example.com/tube", p.ProductUrl);
+        }
+
+        static void TestSlugIsDeterministicAndSafe()
+        {
+            Eq("Length-12.5__Pattern-0.5in-Grid", VariantResolver.Slug(Sel("Pattern", "0.5in Grid", "Length", "12.5")));
+            Eq(VariantResolver.Slug(Sel("a", "1", "b", "2")), VariantResolver.Slug(Sel("b", "2", "a", "1")));
+            Eq("default", VariantResolver.Slug(Sel()));
+            var longSlug = VariantResolver.Slug(Sel("x", new string('y', 300)));
+            True(longSlug.Length <= 90, "long slug truncated");
+            True(longSlug.IndexOfAny(Path.GetInvalidFileNameChars()) < 0, "file-name safe");
+        }
+
+        static void TestBadCatalogGivesHelpfulError()
+        {
+            Throws<FormatException>(() => Catalog.Parse("{\"parts\":[{\"name\":\"no id\"}]}"), "missing 'id'");
+            Throws<FormatException>(() => Catalog.Parse("{\"parts\":[{\"id\":\"p1\"}]}"), "'p1'");
+            Throws<FormatException>(() => Catalog.Parse("{\"parts\":[{\"id\":\"p2\",\"mode\":\"parametric\"}]}"), "master");
+        }
+
+        static void TestLocalLibraryFolder()
+        {
+            var dir = TempDir();
+            Directory.CreateDirectory(Path.Combine(dir, "parts"));
+            File.WriteAllText(Path.Combine(dir, "catalog.json"), "{\"parts\":[{\"id\":\"p\",\"file\":\"parts/p.x_t\"}]}");
+            File.WriteAllText(Path.Combine(dir, "parts", "p.x_t"), "geometry");
+            var lib = new Library(dir, TempDir());
+            True(!lib.IsRemote, "local");
+            Eq(1, lib.Load().Parts.Count);
+            Eq(Path.Combine(dir, "parts", "p.x_t"), lib.GetFile("parts/p.x_t"));
+            Throws<LibraryException>(() => lib.GetFile("parts/missing.x_t"), "missing");
+            Throws<LibraryException>(() => new Library(Path.Combine(dir, "nope")).Load(), "No catalog.json");
+        }
+
+        static void TestRemoteLibraryDownloadsVerifiesCachesAndWorksOffline()
+        {
+            var files = new Dictionary<string, byte[]>
+            {
+                ["/lib/catalog.json"] = Encoding.UTF8.GetBytes(
+                    "{\"parts\":[{\"id\":\"p\",\"variants\":[{\"values\":{},\"file\":\"parts/p.x_t\"," +
+                    "\"sha256\":\"" + Sha("geometry") + "\"}]}]}"),
+                ["/lib/parts/p.x_t"] = Encoding.UTF8.GetBytes("geometry"),
+                ["/lib/bad.x_t"] = Encoding.UTF8.GetBytes("tampered"),
+            };
+            using (var server = new MiniHttpServer(files))
+            {
+                var cache = TempDir();
+                var lib = new Library($"http://127.0.0.1:{server.Port}/lib/", cache);
+                True(lib.IsRemote, "remote");
+                Eq(1, lib.Load().Parts.Count);
+                True(!lib.LoadedFromCache, "fresh");
+                var v = lib.Catalog.Parts[0].Variants[0];
+                var path = lib.GetFile(v.File, v.Sha256);
+                Eq("geometry", File.ReadAllText(path));
+                True(path.StartsWith(cache), "cached under cache dir");
+                var hits = server.Requests;
+                lib.GetFile(v.File, v.Sha256);
+                Eq(hits, server.Requests, "second GetFile served from cache");
+                Throws<LibraryException>(() => lib.GetFile("bad.x_t", Sha("geometry")), "Checksum");
+                Throws<LibraryException>(() => lib.GetFile("nothere.x_t"), "404");
+
+                server.Dispose(); // go "offline"
+                var offline = new Library($"http://127.0.0.1:{server.Port}/lib/", cache);
+                Eq(1, offline.Load().Parts.Count);
+                True(offline.LoadedFromCache, "falls back to cached catalog");
+            }
+        }
+
+        static void TestSettingsRoundTripFavoritesRecent()
+        {
+            var file = Path.Combine(TempDir(), "settings.json");
+            var s = new Settings { CatalogSource = @"D:\library", CopyIntoProject = false };
+            s.ToggleFavorite("a");
+            for (var i = 0; i < 20; i++) s.AddRecent("p" + i);
+            s.AddRecent("p5");
+            s.Save(file);
+            var back = Settings.Load(file);
+            Eq(@"D:\library", back.CatalogSource);
+            Eq(false, back.CopyIntoProject);
+            True(back.IsFavorite("A"), "favourite (case-insensitive)");
+            Eq(15, back.Recent.Count, "recent capped");
+            Eq("p5", back.Recent[0], "most recent first");
+            back.ToggleFavorite("a");
+            True(!back.IsFavorite("a"), "unfavourite");
+            Eq(Settings.DefaultCatalog, Settings.Load(Path.Combine(TempDir(), "none.json")).CatalogSource, "defaults");
+        }
+
+        static void TestEquationPlanForConfigurations()
+        {
+            var p = Catalog.Parse(Fixture("parametric_catalog.json")).Find("eq-tube");
+            var sel = VariantResolver.DefaultSelection(p);
+            Eq("2x1", sel["Size"]);
+            Eq("false", sel["Holes"], "boolean default");
+            Eq("Plain", sel["Style"]);
+            sel["Style"] = "Plain";
+            // Style has no values map and isn't a quantity -> a readable validation error
+            True(VariantResolver.Validate(p, sel).Contains("\"values\" map"), "unmapped option rejected");
+            p.Parameters.RemoveAt(4); sel.Remove("Style");
+
+            sel["Wall"] = "0.125 in"; sel["Holes"] = "true"; sel["Length"] = "20";
+            Eq(null, VariantResolver.Validate(p, sel));
+            var plan = VariantResolver.Plan(p, sel);
+            Eq("Size=2x1 Wall=0.125in Holes=true Length=20in", plan.ConfigurationName);
+            Eq("Width = 2in; Height = 1in; Wall = 0.125in; Holes = 1; Length = 20in", string.Join("; ", plan.Assignments));
+            True(plan.Assignments.All(a => !a.IsDimension), "all global variables");
+
+            // same values written differently -> same configuration (so re-insert reuses it)
+            var again = new Dictionary<string, string>(sel, StringComparer.OrdinalIgnoreCase) { ["Length"] = "20.0", ["Wall"] = "0.125in" };
+            Eq(plan.ConfigurationName, VariantResolver.ConfigurationName(p, again));
+            sel["Size"] = "1x1";
+            Eq("Width = 1in; Height = 1in", string.Join("; ", VariantResolver.Plan(p, sel).Assignments.Take(2)));
+        }
+
+        static void TestPlanDimensionsConfigsAndQuantities()
+        {
+            var tube = Catalog.Parse(Fixture("parametric_catalog.json")).Find("tube-2x1");
+            var plan = VariantResolver.Plan(tube, VariantResolver.DefaultSelection(tube));
+            Eq("0.5in Grid", plan.BaseConfiguration, "config-driven param picks the base configuration");
+            Eq("Length = 12in", string.Join("; ", plan.Assignments));
+
+            var dimPart = Catalog.Parse("{\"parts\":[{\"id\":\"d\",\"mode\":\"parametric\",\"file\":\"d.SLDPRT\",\"parameters\":[" +
+                "{\"key\":\"Len\",\"type\":\"number\",\"unit\":\"mm\",\"default\":150,\"drives\":\"D1@Boss-Extrude1\"}]}]}").Parts[0];
+            var a = VariantResolver.Plan(dimPart, VariantResolver.DefaultSelection(dimPart)).Assignments.Single();
+            True(a.IsDimension, "D1@... is a dimension");
+            Eq(0.15, Math.Round(a.SystemValue.Value, 9), "mm -> m");
+            Eq("0.125in", VariantResolver.ParseQuantity(" 0.125 in ").Value.rhs);
+            Eq("3", VariantResolver.ParseQuantity("3").Value.rhs);
+            True(VariantResolver.ParseQuantity("1/2 in Hex") == null, "not a quantity");
+            Eq("Bore=1-2 in Hex", VariantResolver.ConfigurationName(
+                new CatalogPart { Id = "x", Parameters = new List<CatalogParameter> { new CatalogParameter { Key = "Bore", Options = { "1/2 in Hex" } } } },
+                Sel("Bore", "1/2 in Hex")), "illegal characters replaced");
+        }
+
+        static void TestMateConnectorsFromExporter()
+        {
+            var p = Catalog.Parse(Fixture("python_catalog.json")).Parts[0];
+            var flanged = p.Variants.First(v => v.Values["Flanged"] == "true");
+            var plain = p.Variants.First(v => v.Values["Flanged"] == "false");
+            Eq("Center,Top", string.Join(",", flanged.Connectors.Select(c => c.Name)));
+            True(flanged.Connectors.All(c => c.HasFrame), "exported connectors carry a full frame");
+            Eq(0.0079375, flanged.Connectors[1].Origin[2], "Top position for this configuration");
+            Eq(0.00635, plain.Connectors[1].Origin[2], "Top moves with the configuration");
+            Eq("Center,Top", string.Join(",", p.ConnectorNames), "names offered for mating");
+
+            var names = Catalog.Parse("{\"parts\":[{\"id\":\"m\",\"mode\":\"parametric\",\"file\":\"m.SLDPRT\",\"connectors\":[\"Start\",\"End\"]}]}").Parts[0];
+            Eq("Start,End", string.Join(",", names.ConnectorNames), "masters list coordinate system names only");
+            True(names.Connectors.All(c => !c.HasFrame), "name-only connectors have no frame");
+        }
+
+        static void TestBearingCodesParse()
+        {
+            var m = Bearings.Parse("6205ZZ");
+            Eq("6205ZZ", m.Code); Eq(25.0, m.Spec.Bore); Eq(52.0, m.Spec.OD); Eq(15.0, m.Spec.Width);
+            Eq(Seal.ZZ, m.Spec.Seal); True(!m.Spec.Flanged, "not flanged");
+
+            m = Bearings.Parse(" f608-2rs ");
+            Eq("F608-2RS", m.Code); Eq(8.0, m.Spec.Bore); Eq(22.0, m.Spec.OD); Eq(7.0, m.Spec.Width);
+            True(m.Spec.Flanged, "F = flanged"); Eq(25.0, m.Spec.FlangeOD); Eq(1.5, m.Spec.FlangeWidth); Eq(Seal.TwoRS, m.Spec.Seal);
+
+            m = Bearings.Parse("F6205ZZ");
+            True(m.Spec.Flanged && m.Estimated && m.Spec.FlangeOD > 52, "flanged 6205 gets an estimated flange");
+
+            m = Bearings.Parse("FR8ZZ-HEX");
+            Eq(BoreShape.Hex, m.Spec.Shape); Eq(12.7, Math.Round(m.Spec.Bore, 3)); Eq(28.575, Math.Round(m.Spec.OD, 3));
+            Eq(31.75, Math.Round(m.Spec.FlangeOD, 3), "1.25 in flange"); Eq("FR8ZZ-HEX", m.Code);
+
+            m = Bearings.Parse("MF105ZZ");
+            Eq("MF105ZZ", m.Code); Eq(5.0, m.Spec.Bore); Eq(10.0, m.Spec.OD); True(m.Spec.Flanged, "MF = flanged MR");
+
+            m = Bearings.Parse("GB-1611-0514-0008");
+            Eq("1611-0514-0008", m.Code); Eq(8.0, m.Spec.Bore); Eq(14.0, m.Spec.OD); True(m.Spec.Flanged && m.Estimated, "goBILDA flanged, thickness estimated");
+
+            True(Bearings.Parse("banana") == null, "unknown code");
+            True(Bearings.Parse("6299") == null, "unknown size");
+        }
+
+        static void TestBearingDimensionsToCode()
+        {
+            var s = new BearingSpec { Bore = 25, OD = 52, Width = 15, Seal = Seal.ZZ };
+            Eq("6205ZZ", Bearings.Match(s).Code);
+            s.Seal = Seal.TwoRS; Eq("6205-2RS", Bearings.Match(s).Code);
+            s.Seal = Seal.Open; s.Flanged = true; s.FlangeOD = 57; s.FlangeWidth = 2; Eq("F6205", Bearings.Match(s).Code);
+
+            // inch numbers typed in mm (rounded) still match
+            var r8 = new BearingSpec { Bore = 12.7, OD = 28.58, Width = 7.94, Seal = Seal.ZZ, Flanged = true, FlangeOD = 31.75, FlangeWidth = 1.5875 };
+            Eq("FR8ZZ", Bearings.Match(r8).Code);
+            r8.Shape = BoreShape.Hex; Eq("FR8ZZ-HEX", Bearings.Match(r8).Code);
+
+            var gb = Bearings.Parse("1611-0514-0006").Spec;
+            Eq("1611-0514-0006", Bearings.Match(gb).Code, "goBILDA round-trips");
+            gb.Flanged = false;
+            True(Bearings.Match(gb).Code == "", "unflanged goBILDA size isn't a standard bearing");
+
+            var custom = Bearings.Match(new BearingSpec { Bore = 26, OD = 52, Width = 15 });
+            Eq("", custom.Code);
+            True(custom.Message.Contains("6205"), "suggests nearest: " + custom.Message);
+
+            // round trip: code -> spec -> code for every database entry
+            foreach (var e in Bearings.All)
+            {
+                var code = e.FixedCode ? e.Code : e.Code + (e.Shape == BoreShape.Hex ? "ZZ-HEX" : "ZZ");
+                var parsed = Bearings.Parse(code);
+                True(parsed != null, "parses " + code);
+                Eq(parsed.Code, Bearings.Match(parsed.Spec).Code, "round trip " + code);
+            }
+        }
+
+        static void TestBearingSelectionAndValidation()
+        {
+            var m = Bearings.Parse("F608ZZ");
+            var sel = Bearings.ToSelection(m.Spec, m.Code);
+            Eq("F608ZZ 8x22x7 F25x1.5", Bearings.ConfigurationName(sel));
+            var back = Bearings.FromSelection(sel);
+            Eq(m.Code, Bearings.Match(back).Code, "selection round trip");
+            Eq(null, Bearings.Validate(back));
+            back.FlangeOD = 21; True(Bearings.Validate(back).Contains("flange diameter"), "flange smaller than OD");
+            back = Bearings.FromSelection(sel); back.Bore = 21; True(Bearings.Validate(back).Contains("bore"), "bore too big");
+            Eq(2, Bearings.AddFromJson("[{\"code\":\"TEAM-1\",\"bore\":0.5,\"od\":1,\"width\":0.25,\"inch\":true,\"sku\":true}," +
+                                      "{\"code\":\"X9\",\"bore\":10,\"od\":20,\"width\":5}]"), "team entries");
+            Eq(12.7, Math.Round(Bearings.Parse("TEAM-1").Spec.Bore, 3));
+        }
+
+        static string Sha(string s)
+        {
+            var f = Path.GetTempFileName();
+            File.WriteAllText(f, s);
+            try { return Library.Sha256(f); } finally { File.Delete(f); }
+        }
+    }
+
+    /// <summary>Minimal HTTP/1.1 file server on 127.0.0.1 (HttpListener needs admin URL ACLs).</summary>
+    sealed class MiniHttpServer : IDisposable
+    {
+        readonly TcpListener _listener = new TcpListener(IPAddress.Loopback, 0);
+        readonly Dictionary<string, byte[]> _files;
+        readonly Thread _thread;
+        volatile bool _stopped;
+        int _requests;
+
+        public int Port { get; }
+        public int Requests => _requests;
+
+        public MiniHttpServer(Dictionary<string, byte[]> files)
+        {
+            _files = files;
+            _listener.Start();
+            Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
+            _thread = new Thread(Loop) { IsBackground = true };
+            _thread.Start();
+        }
+
+        void Loop()
+        {
+            while (!_stopped)
+            {
+                TcpClient client;
+                try { client = _listener.AcceptTcpClient(); } catch { return; }
+                using (client)
+                using (var stream = client.GetStream())
+                {
+                    var reader = new StreamReader(stream, Encoding.ASCII);
+                    var requestLine = reader.ReadLine() ?? "";
+                    while (!string.IsNullOrEmpty(reader.ReadLine())) { }
+                    Interlocked.Increment(ref _requests);
+                    var path = requestLine.Split(' ').Skip(1).FirstOrDefault() ?? "/";
+                    var found = _files.TryGetValue(path, out var body);
+                    body = body ?? Encoding.ASCII.GetBytes("not found");
+                    var head = $"HTTP/1.1 {(found ? "200 OK" : "404 Not Found")}\r\nContent-Length: {body.Length}\r\nConnection: close\r\n\r\n";
+                    var bytes = Encoding.ASCII.GetBytes(head);
+                    stream.Write(bytes, 0, bytes.Length);
+                    stream.Write(body, 0, body.Length);
+                }
+            }
+        }
+
+        public void Dispose()
+        {
+            if (_stopped) return;
+            _stopped = true;
+            _listener.Stop();
+        }
+    }
+}

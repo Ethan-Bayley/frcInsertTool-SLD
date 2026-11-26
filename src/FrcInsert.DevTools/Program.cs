@@ -1,0 +1,600 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Threading;
+using System.Web.Script.Serialization;
+using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
+
+namespace FrcInsert.DevTools
+{
+    /// <summary>
+    /// Developer utilities that drive a running SOLIDWORKS from outside:
+    ///   make-samples &lt;outDir&gt;               build the demo library: equation-driven master parts
+    ///   smoke-test &lt;workDir&gt; [libraryDir]    insert parts through the add-in's automation API and check them
+    /// Start SOLIDWORKS with the "SOLIDWORKS + Redbacks Design Lib" shortcut first.
+    /// </summary>
+    static class Program
+    {
+        const double IN = 0.0254;
+        const string AddinProgId = "FrcInsert.SwAddin";
+        static ISldWorks _sw;
+
+        [STAThread]
+        static int Main(string[] args)
+        {
+            if (args.Length < 2) { Console.WriteLine("usage: FrcInsert.DevTools make-samples|smoke-test <dir> [libraryDir]"); return 2; }
+            try
+            {
+                _sw = Connect();
+                switch (args[0])
+                {
+                    case "make-samples": MakeSamples(Path.GetFullPath(args[1])); return 0;
+                    case "smoke-test": return SmokeTest(Path.GetFullPath(args[1]), args.Length > 2 ? Path.GetFullPath(args[2]) : null);
+                    default: Console.WriteLine("unknown command " + args[0]); return 2;
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("ERROR: " + e);
+                return 1;
+            }
+        }
+
+        static ISldWorks Connect()
+        {
+            Console.WriteLine("Connecting to SOLIDWORKS (starting it if needed)...");
+            var sw = (ISldWorks)Activator.CreateInstance(Type.GetTypeFromProgID("SldWorks.Application"));
+            sw.Visible = true; // views must render for thumbnails, and equations can't be edited on hidden docs
+            Console.WriteLine("  SOLIDWORKS " + sw.RevisionNumber());
+            return sw;
+        }
+
+        // ============================================================ sample library
+        static void MakeSamples(string outDir)
+        {
+            // Snapping would merge sketch points, and the "modify dimension" box would block; turn both off.
+            var toggles = new[]
+            {
+                swUserPreferenceToggle_e.swSketchInference, swUserPreferenceToggle_e.swSnapToPoints,
+                swUserPreferenceToggle_e.swInputDimValOnCreate,
+            };
+            var previous = toggles.Select(t => _sw.GetUserPreferenceToggle((int)t)).ToArray();
+            foreach (var t in toggles) _sw.SetUserPreferenceToggle((int)t, false);
+            try
+            {
+                Directory.CreateDirectory(outDir);
+                var parts = new List<object> { MakeTube(outDir), MakeSpacer(outDir), MakeBearing(outDir) };
+                var json = new JavaScriptSerializer().Serialize(new Dictionary<string, object>
+                {
+                    ["schemaVersion"] = 1, ["name"] = "Sample Library", ["parts"] = parts,
+                });
+                File.WriteAllText(Path.Combine(outDir, "catalog.json"), PrettyJson(json));
+                Console.WriteLine($"Wrote {Path.Combine(outDir, "catalog.json")} ({parts.Count} parts)");
+            }
+            finally
+            {
+                for (var i = 0; i < toggles.Length; i++) _sw.SetUserPreferenceToggle((int)toggles[i], previous[i]);
+            }
+        }
+
+        /// <summary>Box tube: outer rectangle (Width x Height) extruded Length, shelled to Wall with open ends.</summary>
+        static object MakeTube(string outDir)
+        {
+            var doc = NewPart();
+            var sketch = StartSketch(doc);
+            var lines = ((object[])doc.SketchManager.CreateCenterRectangle(0, 0, 0, 1 * IN, 0.5 * IN, 0))
+                .Cast<SketchSegment>().Where(s => !s.ConstructionGeometry).ToList();
+            string widthDim = null, heightDim = null;
+            foreach (var line in lines.Take(2))
+            {
+                var (name, horizontal) = DimensionLine(doc, (SketchLine)line);
+                if (horizontal) widthDim = name; else heightDim = name;
+            }
+            var sketchName = EndSketch(doc, sketch);
+            var extrude = Extrude(doc, sketchName, 12 * IN);
+
+            // shell inward, removing both end faces
+            var body = (Body2)((object[])((PartDoc)doc).GetBodies2((int)swBodyType_e.swSolidBody, true))[0];
+            doc.ClearSelection2(true);
+            foreach (Face2 face in (object[])body.GetFaces())
+                if (face.Normal is double[] n && Math.Abs(n[2]) > 0.99) ((Entity)face).Select4(true, null);
+            doc.InsertFeatureShell(0.0625 * IN, false);
+            var shell = Features(doc).Last(f => f.GetTypeName2() == "Shell").Name;
+
+            AddEquations(doc,
+                "\"Width\" = 2in", "\"Height\" = 1in", "\"Wall\" = 0.0625in", "\"Length\" = 12in",
+                $"\"{widthDim}@{sketchName}\" = \"Width\"", $"\"{heightDim}@{sketchName}\" = \"Height\"",
+                $"\"D1@{extrude}\" = \"Length\"", $"\"D1@{shell}\" = \"Wall\"");
+            AddOriginCoordinateSystem(doc, "Start");
+
+            var file = SaveMaster(doc, outDir, "sample-tube");
+            return new Dictionary<string, object>
+            {
+                ["id"] = "sample-tube", ["name"] = "Box Tube (sample)", ["vendor"] = "Sample",
+                ["category"] = "Structure/Tube", ["tags"] = new[] { "tube", "2x1", "1x1", "aluminium", "sample" },
+                ["mode"] = "parametric", ["file"] = file, ["sha256"] = Sha(Path.Combine(outDir, file)),
+                ["thumbnail"] = "thumbs/sample-tube.png",
+                ["connectors"] = new[] { "Start" },
+                ["properties"] = new Dictionary<string, object> { ["PartNo"] = "SAMPLE-TUBE", ["Material"] = "6061-T6" },
+                ["parameters"] = new object[]
+                {
+                    new Dictionary<string, object>
+                    {
+                        ["key"] = "Size", ["type"] = "enum", ["options"] = new[] { "2x1", "1x1" }, ["default"] = "2x1",
+                        ["values"] = new Dictionary<string, object>
+                        {
+                            ["2x1"] = new Dictionary<string, object> { ["Width"] = "2 in", ["Height"] = "1 in" },
+                            ["1x1"] = new Dictionary<string, object> { ["Width"] = "1 in", ["Height"] = "1 in" },
+                        },
+                    },
+                    new Dictionary<string, object>
+                    {
+                        ["key"] = "Wall", ["type"] = "quantity", ["options"] = new[] { "0.0625 in", "0.125 in" },
+                        ["default"] = "0.0625 in", ["drives"] = "Wall@GlobalVariables",
+                    },
+                    new Dictionary<string, object>
+                    {
+                        ["key"] = "Length", ["type"] = "number", ["unit"] = "in", ["default"] = 12, ["min"] = 0.5, ["max"] = 72,
+                        ["step"] = 0.25, ["drives"] = "Length@GlobalVariables",
+                    },
+                },
+            };
+        }
+
+        /// <summary>Round spacer: concentric circles (0.75 in OD, ID) extruded Length.</summary>
+        static object MakeSpacer(string outDir)
+        {
+            var doc = NewPart();
+            var sketch = StartSketch(doc);
+            var sm = doc.SketchManager;
+            var outer = sm.CreateCircleByRadius(0, 0, 0, 0.375 * IN);
+            var inner = sm.CreateCircleByRadius(0, 0, 0, 0.25 * IN);
+            doc.ClearSelection2(true);
+            outer.Select4(false, null);
+            inner.Select4(true, null);
+            doc.SketchAddConstraints("sgCONCENTRIC");
+            DimensionCircle(doc, outer, 0.375 * IN);
+            var idDim = DimensionCircle(doc, inner, 0.25 * IN);
+            var sketchName = EndSketch(doc, sketch);
+            var extrude = Extrude(doc, sketchName, 0.5 * IN);
+
+            AddEquations(doc, "\"ID\" = 0.5in", "\"Length\" = 0.5in",
+                $"\"{idDim}@{sketchName}\" = \"ID\"", $"\"D1@{extrude}\" = \"Length\"");
+            AddOriginCoordinateSystem(doc, "Face");
+
+            var file = SaveMaster(doc, outDir, "sample-spacer");
+            return new Dictionary<string, object>
+            {
+                ["id"] = "sample-spacer", ["name"] = "Round Spacer (sample)", ["vendor"] = "Sample",
+                ["category"] = "Hardware/Spacers", ["tags"] = new[] { "spacer", "sample" },
+                ["mode"] = "parametric", ["file"] = file, ["sha256"] = Sha(Path.Combine(outDir, file)),
+                ["thumbnail"] = "thumbs/sample-spacer.png",
+                ["connectors"] = new[] { "Face" },
+                ["properties"] = new Dictionary<string, object> { ["PartNo"] = "SAMPLE-SPACER" },
+                ["parameters"] = new object[]
+                {
+                    new Dictionary<string, object>
+                    {
+                        ["key"] = "ID", ["label"] = "Inner diameter", ["type"] = "quantity",
+                        ["options"] = new[] { "0.5 in", "0.375 in", "0.257 in" }, ["default"] = "0.5 in", ["drives"] = "ID@GlobalVariables",
+                    },
+                    new Dictionary<string, object>
+                    {
+                        ["key"] = "Length", ["type"] = "number", ["unit"] = "in", ["default"] = 0.5, ["min"] = 0.125, ["max"] = 3,
+                        ["step"] = 0.125, ["drives"] = "Length@GlobalVariables",
+                    },
+                },
+            };
+        }
+
+        /// <summary>
+        /// Bearing exported like an Onshape part: one Parasolid file per bore, with mate connectors stored in the
+        /// catalog (the add-in turns them into coordinate systems). "Top" moves with the thickness; "Side" is rotated.
+        /// </summary>
+        static object MakeBearing(string outDir)
+        {
+            var variants = new List<object>();
+            foreach (var (bore, boreIn, t) in new[] { ("1/2 in", 0.5, 0.3125), ("3/8 in", 0.375, 0.25) })
+            {
+                var doc = NewPart();
+                var sketch = StartSketch(doc);
+                var outer = doc.SketchManager.CreateCircleByRadius(0, 0, 0, 0.5625 * IN);
+                var inner = doc.SketchManager.CreateCircleByRadius(0, 0, 0, boreIn / 2 * IN);
+                doc.ClearSelection2(true);
+                outer.Select4(false, null);
+                inner.Select4(true, null);
+                doc.SketchAddConstraints("sgCONCENTRIC");
+                Extrude(doc, EndSketch(doc, sketch), t * IN);
+
+                var slug = "Bore-" + bore.Replace("/", "-").Replace(" ", "-");
+                var partDir = Directory.CreateDirectory(Path.Combine(outDir, "parts", "sample-bearing")).FullName;
+                var thumbDir = Directory.CreateDirectory(Path.Combine(outDir, "thumbs", "sample-bearing")).FullName;
+                var x_t = Path.Combine(partDir, slug + ".x_t");
+                int e = 0, w = 0;
+                if (!doc.Extension.SaveAs3(x_t, 0, (int)swSaveAsOptions_e.swSaveAsOptions_Silent | (int)swSaveAsOptions_e.swSaveAsOptions_Copy, null, null, ref e, ref w))
+                    throw new Exception("couldn't export " + x_t);
+                Thumb(doc, Path.Combine(thumbDir, slug + ".png"));
+                _sw.CloseDoc(doc.GetTitle());
+                Console.WriteLine($"  sample-bearing: {slug}.x_t");
+
+                object Conn(string name, double[] o, double[] x, double[] z) =>
+                    new Dictionary<string, object> { ["name"] = name, ["origin"] = o.Select(v => v * IN).ToArray(), ["x"] = x, ["z"] = z };
+                variants.Add(new Dictionary<string, object>
+                {
+                    ["values"] = new Dictionary<string, object> { ["Bore"] = bore },
+                    ["file"] = $"parts/sample-bearing/{slug}.x_t",
+                    ["thumbnail"] = $"thumbs/sample-bearing/{slug}.png",
+                    ["sha256"] = Sha(x_t),
+                    ["connectors"] = new[]
+                    {
+                        Conn("Center", new[] { 0.0, 0, 0 }, new[] { 1.0, 0, 0 }, new[] { 0.0, 0, 1 }),
+                        Conn("Top", new[] { 0.0, 0, t }, new[] { 1.0, 0, 0 }, new[] { 0.0, 0, 1 }),
+                        Conn("Side", new[] { 0.5625, 0, t / 2 }, new[] { 0.0, 0, 1 }, new[] { 1.0, 0, 0 }),
+                    },
+                });
+            }
+            return new Dictionary<string, object>
+            {
+                ["id"] = "sample-bearing", ["name"] = "Bearing (sample, exported)", ["vendor"] = "Sample",
+                ["category"] = "Motion/Bearings", ["tags"] = new[] { "bearing", "sample", "exported" },
+                ["format"] = "PARASOLID", ["mode"] = "variants",
+                ["parameters"] = new object[]
+                {
+                    new Dictionary<string, object> { ["key"] = "Bore", ["type"] = "enum", ["options"] = new[] { "1/2 in", "3/8 in" } },
+                },
+                ["variants"] = variants,
+            };
+        }
+
+        /// <summary>Coordinate system at the part origin, aligned with the part axes.</summary>
+        static void AddOriginCoordinateSystem(ModelDoc2 doc, string name)
+        {
+            doc.ClearSelection2(true);
+            doc.Extension.SelectByID2("Point1@Origin", "EXTSKETCHPOINT", 0, 0, 0, false, 1, null, 0);
+            var cs = doc.FeatureManager.InsertCoordinateSystem(false, false, false);
+            if (cs == null) throw new Exception("couldn't add coordinate system " + name);
+            cs.Name = name;
+            doc.ClearSelection2(true);
+        }
+
+        // ------------------------------------------------------------- modelling helpers
+        static ModelDoc2 NewPart()
+        {
+            var template = _sw.GetUserPreferenceStringValue((int)swUserPreferenceStringValue_e.swDefaultTemplatePart);
+            return (ModelDoc2)_sw.NewDocument(template, 0, 0, 0)
+                   ?? throw new Exception("Couldn't create a part. Set a default part template in SOLIDWORKS options.");
+        }
+
+        static IEnumerable<Feature> Features(ModelDoc2 doc)
+        {
+            for (var f = (Feature)doc.FirstFeature(); f != null; f = (Feature)f.GetNextFeature()) yield return f;
+        }
+
+        static Feature StartSketch(ModelDoc2 doc)
+        {
+            Features(doc).First(f => f.GetTypeName2() == "RefPlane").Select2(false, 0); // front plane (any language)
+            doc.SketchManager.InsertSketch(true);
+            return (Feature)doc.SketchManager.ActiveSketch;
+        }
+
+        static string EndSketch(ModelDoc2 doc, Feature sketch)
+        {
+            var name = sketch.Name;
+            doc.SketchManager.InsertSketch(true);
+            return name;
+        }
+
+        /// <summary>Adds a length dimension to a line; returns its name (e.g. "D1") and whether the line is horizontal.</summary>
+        static (string name, bool horizontal) DimensionLine(ModelDoc2 doc, SketchLine line)
+        {
+            var a = (SketchPoint)line.GetStartPoint2();
+            var b = (SketchPoint)line.GetEndPoint2();
+            var horizontal = Math.Abs(a.Y - b.Y) < Math.Abs(a.X - b.X);
+            double mx = (a.X + b.X) / 2, my = (a.Y + b.Y) / 2;
+            doc.ClearSelection2(true);
+            ((SketchSegment)line).Select4(false, null);
+            var dd = (DisplayDimension)doc.AddDimension2(horizontal ? mx : mx + Math.Sign(mx) * 0.3 * IN,
+                                                        horizontal ? my + Math.Sign(my) * 0.3 * IN : my, 0);
+            if (dd == null) throw new Exception("couldn't dimension sketch line");
+            return (dd.GetDimension2(0).Name, horizontal);
+        }
+
+        static string DimensionCircle(ModelDoc2 doc, SketchSegment circle, double radius)
+        {
+            doc.ClearSelection2(true);
+            circle.Select4(false, null);
+            var dd = (DisplayDimension)doc.AddDimension2(radius + 0.3 * IN, radius + 0.3 * IN, 0);
+            if (dd == null) throw new Exception("couldn't dimension circle");
+            return dd.GetDimension2(0).Name;
+        }
+
+        static string Extrude(ModelDoc2 doc, string sketchName, double depth)
+        {
+            doc.ClearSelection2(true);
+            Features(doc).Last(f => f.Name == sketchName).Select2(false, 0);
+            var feat = doc.FeatureManager.FeatureExtrusion2(true, false, false, 0, 0, depth, 0, false, false, false, false,
+                0, 0, false, false, false, false, true, true, true, 0, 0, false);
+            if (feat == null) throw new Exception("extrusion failed");
+            doc.ClearSelection2(true);
+            return feat.Name;
+        }
+
+        static void AddEquations(ModelDoc2 doc, params string[] equations)
+        {
+            var eq = doc.GetEquationMgr();
+            foreach (var e in equations)
+                if (eq.Add2(-1, e, true) < 0) throw new Exception("couldn't add equation " + e);
+            doc.ForceRebuild3(false);
+        }
+
+        static string SaveMaster(ModelDoc2 doc, string outDir, string id)
+        {
+            var rel = $"parts/{id}/{id}-master.SLDPRT";
+            var path = Path.Combine(outDir, rel.Replace('/', Path.DirectorySeparatorChar));
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            int e = 0, w = 0;
+            if (!doc.Extension.SaveAs3(path, (int)swSaveAsVersion_e.swSaveAsCurrentVersion,
+                    (int)swSaveAsOptions_e.swSaveAsOptions_Silent | (int)swSaveAsOptions_e.swSaveAsOptions_Copy, null, null, ref e, ref w)
+                || !File.Exists(path))
+                throw new Exception($"SaveAs {path} failed ({e})");
+            Thumb(doc, Path.Combine(Directory.CreateDirectory(Path.Combine(outDir, "thumbs")).FullName, id + ".png"));
+            _sw.CloseDoc(doc.GetTitle());
+            Console.WriteLine($"  {id}: {rel}");
+            return rel;
+        }
+
+        static void Thumb(ModelDoc2 doc, string png)
+        {
+            doc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewDisplayHideAllTypes, 0, true);
+            doc.ShowNamedView2("*Isometric", (int)swStandardViews_e.swIsometricView);
+            doc.ViewZoomtofit2();
+            var bmp = Path.ChangeExtension(png, ".bmp");
+            if (!doc.SaveBMP(bmp, 256, 256) || !File.Exists(bmp)) { Console.WriteLine("  (thumbnail failed)"); return; }
+            using (var img = Image.FromFile(bmp)) img.Save(png, ImageFormat.Png);
+            File.Delete(bmp);
+        }
+
+        static string Sha(string path)
+        {
+            using (var sha = SHA256.Create())
+            using (var fs = File.OpenRead(path))
+                return BitConverter.ToString(sha.ComputeHash(fs)).Replace("-", "").ToLowerInvariant();
+        }
+
+        static string PrettyJson(string json)
+        {
+            var sb = new System.Text.StringBuilder();
+            int indent = 0; bool inStr = false;
+            for (var i = 0; i < json.Length; i++)
+            {
+                var c = json[i];
+                if (c == '"' && (i == 0 || json[i - 1] != '\\')) inStr = !inStr;
+                if (inStr) { sb.Append(c); continue; }
+                switch (c)
+                {
+                    case '{': case '[': sb.Append(c).AppendLine().Append(' ', (++indent) * 2); break;
+                    case '}': case ']': sb.AppendLine().Append(' ', (--indent) * 2).Append(c); break;
+                    case ',': sb.Append(c).AppendLine().Append(' ', indent * 2); break;
+                    case ':': sb.Append(": "); break;
+                    default: sb.Append(c); break;
+                }
+            }
+            return sb.AppendLine().ToString();
+        }
+
+        // ================================================================ smoke test
+        static int _fails;
+
+        static void Check(bool ok, string what)
+        {
+            Console.WriteLine($"  {(ok ? "ok  " : "FAIL")}  {what}");
+            if (!ok) _fails++;
+        }
+
+        static object RunningAddin()
+        {
+            try { return Marshal.GetActiveObject(AddinProgId); }
+            catch (COMException) { return _sw.GetAddInObject(AddinProgId); }
+        }
+
+        /// <summary>Inserts on SOLIDWORKS' own message loop (equations can't be edited inside a cross-process call).</summary>
+        static string Insert(dynamic api, string id, string json)
+        {
+            api.InsertDeferred(id, json);
+            string r = "pending";
+            for (var t = 0; t < 240 && r == "pending"; t++) { Thread.Sleep(250); r = api.LastResult; }
+            return r;
+        }
+
+        static double[] Extent(Component2 c)
+        {
+            var b = (double[])c.GetBox(false, false);
+            return new[] { Math.Abs(b[3] - b[0]) / IN, Math.Abs(b[4] - b[1]) / IN, Math.Abs(b[5] - b[2]) / IN };
+        }
+
+        static List<Component2> Components(AssemblyDoc asm) =>
+            ((object[])asm.GetComponents(true) ?? new object[0]).Cast<Component2>().ToList();
+
+        static string Prop(ModelDoc2 doc, string config, string name)
+        {
+            doc.Extension.CustomPropertyManager[config].Get6(name, false, out var val, out var resolved, out _, out _);
+            return string.IsNullOrEmpty(resolved) ? val : resolved;
+        }
+
+        // component transform (row-vector convention: rows 0-2 = rotated axes, 9-11 = translation, metres)
+        static double[] World(double[] t, double[] p, bool isPoint) => new[]
+        {
+            p[0] * t[0] + p[1] * t[3] + p[2] * t[6] + (isPoint ? t[9] : 0),
+            p[0] * t[1] + p[1] * t[4] + p[2] * t[7] + (isPoint ? t[10] : 0),
+            p[0] * t[2] + p[1] * t[5] + p[2] * t[8] + (isPoint ? t[11] : 0),
+        };
+
+        /// <summary>The component's connector frame must coincide with the tube's origin frame.</summary>
+        static void CheckSnapped(Component2 comp, double[] tubeT, double[] origin, double[] x, double[] z, string what)
+        {
+            if (comp == null) { Check(false, what + " (component missing)"); return; }
+            var t = (double[])comp.Transform2.ArrayData;
+            var o = World(t, origin, true);
+            var want = World(tubeT, new double[] { 0, 0, 0 }, true);
+            var miss = Math.Sqrt(Enumerable.Range(0, 3).Sum(i => (o[i] - want[i]) * (o[i] - want[i]))) / IN;
+            var wx = World(t, x, false); var tx = World(tubeT, new double[] { 1, 0, 0 }, false);
+            var wz = World(t, z, false); var tz = World(tubeT, new double[] { 0, 0, 1 }, false);
+            var ax = wx[0] * tx[0] + wx[1] * tx[1] + wx[2] * tx[2];
+            var az = wz[0] * tz[0] + wz[1] * tz[1] + wz[2] * tz[2];
+            Check(miss < 0.001 && ax > 0.999 && az > 0.999, $"{what} (off by {miss:0.####} in, X·X={ax:0.###}, Z·Z={az:0.###})");
+        }
+
+        static int SmokeTest(string workDir, string libraryDir)
+        {
+            _sw.CloseAllDocuments(true); // release files from a previous run before deleting them
+            if (Directory.Exists(workDir)) Directory.Delete(workDir, true);
+            Directory.CreateDirectory(workDir);
+
+            if (libraryDir != null)
+            {
+                var settingsPath = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData), "FrcInsert", "settings.json");
+                Directory.CreateDirectory(Path.GetDirectoryName(settingsPath));
+                var ser = new JavaScriptSerializer();
+                var settings = File.Exists(settingsPath)
+                    ? (Dictionary<string, object>)ser.DeserializeObject(File.ReadAllText(settingsPath))
+                    : new Dictionary<string, object>();
+                settings["CatalogSource"] = libraryDir;
+                File.WriteAllText(settingsPath, ser.Serialize(settings));
+                Console.WriteLine("  library set to " + libraryDir);
+            }
+
+            dynamic api = RunningAddin();
+            Check(api != null, "add-in running in SOLIDWORKS");
+            if (api == null) return 1;
+            int count = api.ReloadCatalog();
+            Check(count >= 2, $"catalog loaded ({count} parts)");
+
+            var asmDoc = (ModelDoc2)_sw.NewDocument(_sw.GetUserPreferenceStringValue((int)swUserPreferenceStringValue_e.swDefaultTemplateAssembly), 0, 0, 0);
+            var asmPath = Path.Combine(workDir, "SmokeTest.SLDASM");
+            int e = 0, w = 0;
+            asmDoc.Extension.SaveAs3(asmPath, 0, (int)swSaveAsOptions_e.swSaveAsOptions_Silent, null, null, ref e, ref w);
+            var asm = (AssemblyDoc)asmDoc;
+            var cots = Path.Combine(workDir, "COTS");
+
+            string p1 = Insert(api, "sample-tube", "{\"Size\":\"2x1\",\"Wall\":\"0.125 in\",\"Length\":\"12\"}");
+            Check(p1 == Path.Combine(cots, "sample-tube.SLDPRT"), $"tube goes into one project file: {p1}");
+            string p2 = Insert(api, "sample-tube", "{\"Size\":\"2x1\",\"Wall\":\"0.125 in\",\"Length\":\"20\"}");
+            string p3 = Insert(api, "sample-tube", "{\"Size\":\"1x1\",\"Wall\":\"0.0625 in\",\"Length\":\"6\"}");
+            Check(p2 == p1 && p3 == p1, $"other sizes reuse the same file ({p2} / {p3})");
+            Check(Directory.Exists(cots) && Directory.GetFiles(cots, "sample-tube*").Length == 1, "only one tube file in COTS");
+
+            var tubeDoc = (ModelDoc2)_sw.GetOpenDocumentByName(p1);
+            var configs = tubeDoc == null ? new List<string>() : ((object[])tubeDoc.GetConfigurationNames()).Cast<string>().ToList();
+            Check(configs.Contains("Size=2x1 Wall=0.125in Length=12in") && configs.Contains("Size=2x1 Wall=0.125in Length=20in")
+                  && configs.Contains("Size=1x1 Wall=0.0625in Length=6in"), $"one configuration per size ({configs.Count}: {string.Join(" | ", configs)})");
+
+            var comps = Components(asm);
+            Check(comps.Count == 3, $"3 components ({comps.Count})");
+            foreach (var (cfg, len, width) in new[] { ("Length=12in", 12.0, 2.0), ("Length=20in", 20.0, 2.0), ("Length=6in", 6.0, 1.0) })
+            {
+                var c = comps.FirstOrDefault(x => x.ReferencedConfiguration.EndsWith(cfg));
+                var ext = c != null ? Extent(c) : new double[3];
+                Check(c != null && Math.Abs(ext[2] - len) < 0.01 && Math.Abs(ext[0] - width) < 0.01,
+                    $"'{c?.ReferencedConfiguration}' measures {ext[0]:0.###} x {ext[1]:0.###} x {ext[2]:0.###} in (want {width} wide, {len} long)");
+            }
+
+            if (tubeDoc != null)
+            {
+                var before = configs.Count;
+                Insert(api, "sample-tube", "{\"Size\":\"2x1\",\"Wall\":\"0.125in\",\"Length\":\"20.0\"}");
+                var after = ((object[])tubeDoc.GetConfigurationNames()).Length;
+                Check(after == before && Components(asm).Count == 4, "re-inserting a size reuses its configuration");
+                var desc = Prop(tubeDoc, "Size=2x1 Wall=0.125in Length=20in", "Description") ?? "";
+                Check(desc.Contains("Length=20"), $"per-configuration BOM description: '{desc}'");
+                Check(Prop(tubeDoc, "", "PartNo") == "SAMPLE-TUBE", "file-level catalog properties (PartNo)");
+            }
+
+            string s1 = Insert(api, "sample-spacer", "{\"ID\":\"0.375 in\",\"Length\":\"1\"}");
+            Check(s1 == Path.Combine(cots, "sample-spacer.SLDPRT"), $"spacer goes into its own single file ({s1})");
+            var spacer = Components(asm).FirstOrDefault(c => c.GetPathName().EndsWith("sample-spacer.SLDPRT", StringComparison.OrdinalIgnoreCase));
+            Check(spacer != null && Math.Abs(Extent(spacer)[2] - 1) < 0.01, "spacer length 1 in");
+
+            // ---- mate connectors: snap exported bearings onto the tube's "Start" coordinate system
+            var tube12 = Components(asm).FirstOrDefault(c => c.ReferencedConfiguration == "Size=2x1 Wall=0.125in Length=12in");
+            var start = tube12?.FeatureByName("Start");
+            Check(start != null, "tube master carries its 'Start' coordinate system");
+            if (start != null)
+            {
+                asmDoc.ClearSelection2(true);
+                start.Select2(false, 0);
+                string b1 = Insert(api, "sample-bearing", "{\"Bore\":\"1/2 in\",\"_mate\":\"Top\"}");
+                Check(!b1.StartsWith("ERROR"), $"bearing inserted ({b1})");
+                var bearingDoc = b1.StartsWith("ERROR") ? null : (ModelDoc2)_sw.GetOpenDocumentByName(b1);
+                foreach (var n in new[] { "Center", "Top", "Side" })
+                    Check(bearingDoc != null && ((PartDoc)bearingDoc).FeatureByName(n) != null, $"imported bearing has coordinate system '{n}' (from catalog connectors)");
+                var tubeT = (double[])tube12.Transform2.ArrayData;
+                var bearing1 = Components(asm).LastOrDefault(c => string.Equals(c.GetPathName(), b1, StringComparison.OrdinalIgnoreCase));
+                CheckSnapped(bearing1, tubeT, new[] { 0, 0, 0.3125 * IN }, new[] { 1.0, 0, 0 }, new[] { 0.0, 0, 1 }, "bearing 'Top' snapped onto tube 'Start'");
+
+                asmDoc.ClearSelection2(true);
+                start.Select2(false, 0);
+                string b2 = Insert(api, "sample-bearing", "{\"Bore\":\"3/8 in\",\"_mate\":\"Side\"}");
+                var bearing2 = Components(asm).LastOrDefault(c => string.Equals(c.GetPathName(), b2, StringComparison.OrdinalIgnoreCase));
+                CheckSnapped(bearing2, tubeT, new[] { 0.5625 * IN, 0, 0.125 * IN }, new[] { 0.0, 0, 1 }, new[] { 1.0, 0, 0 },
+                    "rotated 'Side' connector snapped onto tube 'Start' (position and axes)");
+            }
+
+            // ---- bearing builder (built-in, equation-driven master built by the add-in)
+            const string common = "\"Bore\":\"Round\",\"Seal\":\"ZZ\"";
+            string br1 = Insert(api, "frc-bearing", "{\"Code\":\"6205ZZ\"," + common + ",\"ID\":\"25\",\"OD\":\"52\",\"Width\":\"15\",\"Flanged\":\"false\",\"FlangeOD\":\"57\",\"FlangeWidth\":\"2\"}");
+            string br2 = Insert(api, "frc-bearing", "{\"Code\":\"F608ZZ\"," + common + ",\"ID\":\"8\",\"OD\":\"22\",\"Width\":\"7\",\"Flanged\":\"true\",\"FlangeOD\":\"25\",\"FlangeWidth\":\"1.5\"}");
+            if (start != null) { asmDoc.ClearSelection2(true); start.Select2(false, 0); }
+            string br3 = Insert(api, "frc-bearing", "{\"Code\":\"FR8ZZ-HEX\",\"Bore\":\"Hex\",\"Seal\":\"ZZ\",\"ID\":\"12.7\",\"OD\":\"28.575\",\"Width\":\"7.9375\",\"Flanged\":\"true\",\"FlangeOD\":\"31.75\",\"FlangeWidth\":\"1.5875\",\"_mate\":\"Face\"}");
+            var bearingFile = Path.Combine(cots, "frc-bearing.SLDPRT");
+            Check(br1 == bearingFile && br2 == bearingFile && br3 == bearingFile, $"bearing builder: all sizes in one file ({br1} | {br2} | {br3})");
+            var bDoc = (ModelDoc2)_sw.GetOpenDocumentByName(bearingFile);
+            if (bDoc != null)
+            {
+                var bCfgs = ((object[])bDoc.GetConfigurationNames()).Cast<string>().ToList();
+                Console.WriteLine("        bearing configurations: " + string.Join(" | ", bCfgs));
+                var cfg1 = "6205ZZ 25x52x15"; var cfg2 = "F608ZZ 8x22x7 F25x1.5"; var cfg3 = "FR8ZZ-HEX 12.7x28.575x7.938 F31.75x1.588 hex";
+                Check(bCfgs.Contains(cfg1) && bCfgs.Contains(cfg2) && bCfgs.Contains(cfg3), "bearing configurations named by code and size");
+                foreach (var (cfg, dia, width) in new[] { (cfg1, 52.0, 15.0), (cfg2, 25.0, 7.0), (cfg3, 31.75, 7.9375) })
+                {
+                    var c = Components(asm).FirstOrDefault(x => x.ReferencedConfiguration == cfg);
+                    var ext = c != null ? Extent(c).Select(v => v * 25.4).ToArray() : new double[3];
+                    Check(c != null && Math.Abs(ext[0] - dia) < 0.05 && Math.Abs(ext[2] - width) < 0.05,
+                        $"'{cfg}' measures {ext[0]:0.###} x {ext[1]:0.###} x {ext[2]:0.###} mm (want {dia} dia, {width} wide)");
+                }
+                bool Suppressed(string feature, string cfg)
+                {
+                    var f = ((PartDoc)bDoc).FeatureByName(feature);
+                    object r = f?.IsSuppressed2((int)swInConfigurationOpts_e.swSpecifyConfiguration, new[] { cfg });
+                    return r is bool[] b && b.Length > 0 && b[0];
+                }
+                Check(Suppressed("Flange", cfg1) && !Suppressed("Flange", cfg2), "equations switch the flange per configuration");
+                Check(Suppressed("HexBore", cfg2) && !Suppressed("HexBore", cfg3) && Suppressed("RoundBore", cfg3), "equations switch round/hex bore per configuration");
+                Check(Prop(bDoc, cfg2, "PartNo") == "F608ZZ", "bearing code stored as the configuration's part number");
+                var hexComp = Components(asm).FirstOrDefault(x => x.ReferencedConfiguration == cfg3);
+                if (tube12 != null && hexComp != null)
+                    CheckSnapped(hexComp, (double[])tube12.Transform2.ArrayData, new double[] { 0, 0, 0 }, new[] { 1.0, 0, 0 }, new[] { 0.0, 0, 1 },
+                        "hex bearing 'Face' snapped onto tube 'Start'");
+            }
+            else Check(false, "bearing file open");
+
+            string bad = Insert(api, "sample-tube", "{\"Length\":\"500\"}");
+            Check(bad.StartsWith("ERROR") && bad.Contains("72"), "out-of-range length rejected");
+            asmDoc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent, ref e, ref w);
+
+            var partDoc = (ModelDoc2)_sw.NewDocument(_sw.GetUserPreferenceStringValue((int)swUserPreferenceStringValue_e.swDefaultTemplatePart), 0, 0, 0);
+            string r = Insert(api, "sample-spacer", "{\"ID\":\"0.5 in\",\"Length\":\"0.25\"}");
+            var bodies = (object[])((PartDoc)partDoc).GetBodies2((int)swBodyType_e.swSolidBody, true);
+            Check(!r.StartsWith("ERROR") && bodies != null && bodies.Length == 1, $"inserted into a part document as a body ({r})");
+
+            _sw.CloseAllDocuments(true);
+            Console.WriteLine(_fails == 0 ? "\nSmoke test passed." : $"\n{_fails} smoke check(s) FAILED.");
+            return _fails == 0 ? 0 : 1;
+        }
+    }
+}

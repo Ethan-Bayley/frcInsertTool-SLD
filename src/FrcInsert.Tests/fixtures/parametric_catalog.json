@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "parts": [
+    {
+      "id": "tube-2x1",
+      "name": "2x1 Box Tube",
+      "vendor": "Example",
+      "category": "Structure/Tube",
+      "tags": [
+        "tube",
+        "2x1"
+      ],
+      "mode": "parametric",
+      "file": "parts/tube-2x1/tube-2x1-master.SLDPRT",
+      "thumbnail": "thumbs/tube-2x1.png",
+      "properties": {
+        "PartNo": "EX-2X1",
+        "Url": "https://example.com/tube"
+      },
+      "parameters": [
+        {
+          "key": "Length",
+          "type": "number",
+          "unit": "in",
+          "default": 12,
+          "min": 0.5,
+          "max": 72,
+          "step": 0.25,
+          "drives": "Length@GlobalVariables"
+        },
+        {
+          "key": "Pattern",
+          "type": "enum",
+          "options": [
+            "None",
+            "0.5in Grid"
+          ],
+          "default": "0.5in Grid",
+          "drives": "config"
+        }
+      ]
+    },
+    {
+      "id": "single-file",
+      "name": "Plain Part",
+      "category": "Hardware",
+      "file": "parts/single.x_t"
+    },
+    {
+      "id": "sparse-bearing",
+      "name": "Sparse Bearing",
+      "vendor": "Other",
+      "category": "Motion/Bearings",
+      "parameters": [
+        {
+          "key": "Bore",
+          "type": "enum",
+          "options": [
+            "1/2 in Hex",
+            "MAXSpline"
+          ]
+        },
+        {
+          "key": "Flanged",
+          "type": "boolean",
+          "options": [
+            true,
+            false
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "Bore": "1/2 in Hex",
+            "Flanged": true
+          },
+          "file": "a.x_t"
+        },
+        {
+          "values": {
+            "Bore": "1/2 in Hex",
+            "Flanged": false
+          },
+          "file": "b.x_t"
+        },
+        {
+          "values": {
+            "Bore": "MAXSpline",
+            "Flanged": false
+          },
+          "file": "c.x_t"
+        }
+      ]
+    },
+    {
+      "id": "eq-tube",
+      "name": "Box Tube (equations)",
+      "category": "Structure/Tube",
+      "mode": "parametric",
+      "file": "parts/eq-tube.SLDPRT",
+      "parameters": [
+        {
+          "key": "Size",
+          "type": "enum",
+          "options": [
+            "2x1",
+            "1x1"
+          ],
+          "default": "2x1",
+          "values": {
+            "2x1": {
+              "Width": "2 in",
+              "Height": "1 in"
+            },
+            "1x1": {
+              "Width": "1 in",
+              "Height": "1 in"
+            }
+          }
+        },
+        {
+          "key": "Wall",
+          "type": "quantity",
+          "options": [
+            "0.0625 in",
+            "0.125 in"
+          ],
+          "drives": "Wall@GlobalVariables"
+        },
+        {
+          "key": "Holes",
+          "type": "boolean",
+          "drives": "Holes@GlobalVariables"
+        },
+        {
+          "key": "Length",
+          "type": "number",
+          "unit": "in",
+          "default": 12,
+          "min": 0.5,
+          "max": 72,
+          "drives": "Length@GlobalVariables"
+        },
+        {
+          "key": "Style",
+          "type": "enum",
+          "options": [
+            "Plain",
+            "Fancy"
+          ],
+          "drives": "Style@GlobalVariables"
+        }
+      ]
+    }
+  ]
+}

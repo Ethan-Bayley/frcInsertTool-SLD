@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "parts": [
+    {
+      "id": "test-bearing",
+      "name": "Test Bearing",
+      "vendor": "",
+      "category": "Motion/Bearings",
+      "tags": [],
+      "format": "PARASOLID",
+      "mode": "variants",
+      "source": {
+        "url": "https://cad.onshape.com/documents/aaaaaaaaaaaaaaaaaaaaaaaa/v/bbbbbbbbbbbbbbbbbbbbbbbb/e/cccccccccccccccccccccccc",
+        "elementType": "PARTSTUDIO"
+      },
+      "properties": {},
+      "parameters": [
+        {
+          "key": "Bore",
+          "label": "Bore",
+          "type": "enum",
+          "options": [
+            "1/2 in Hex",
+            "MAXSpline"
+          ]
+        },
+        {
+          "key": "Flanged",
+          "label": "Flanged",
+          "type": "boolean",
+          "options": [
+            true,
+            false
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "values": {
+            "Bore": "1/2 in Hex",
+            "Flanged": true
+          },
+          "file": "parts/test-bearing/Bore-1-2-in-Hex__Flanged-True.x_t",
+          "thumbnail": "thumbs/test-bearing/Bore-1-2-in-Hex__Flanged-True.png",
+          "sha256": "15d361fd2108fb6f07ca1afb3503b5d1c47a67c226a97fe4e10c8f203bb1060d",
+          "connectors": [
+            {
+              "name": "Center",
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "Top",
+              "origin": [
+                0,
+                0,
+                0.0079375
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "values": {
+            "Bore": "1/2 in Hex",
+            "Flanged": false
+          },
+          "file": "parts/test-bearing/Bore-1-2-in-Hex__Flanged-False.x_t",
+          "thumbnail": "thumbs/test-bearing/Bore-1-2-in-Hex__Flanged-False.png",
+          "sha256": "d6982e44257ea5a5360b0d236a65ef392fc06fa36babcbf097ba0d54475ea492",
+          "connectors": [
+            {
+              "name": "Center",
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "Top",
+              "origin": [
+                0,
+                0,
+                0.00635
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "values": {
+            "Bore": "MAXSpline",
+            "Flanged": true
+          },
+          "file": "parts/test-bearing/Bore-MAXSpline__Flanged-True.x_t",
+          "thumbnail": "thumbs/test-bearing/Bore-MAXSpline__Flanged-True.png",
+          "sha256": "e89f6baab9d6bda8789a9b38d67f01a34e3bdf3193cf54a3d9947ae9fa799523",
+          "connectors": [
+            {
+              "name": "Center",
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "Top",
+              "origin": [
+                0,
+                0,
+                0.0079375
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "values": {
+            "Bore": "MAXSpline",
+            "Flanged": false
+          },
+          "file": "parts/test-bearing/Bore-MAXSpline__Flanged-False.x_t",
+          "thumbnail": "thumbs/test-bearing/Bore-MAXSpline__Flanged-False.png",
+          "sha256": "1854958f25b52c34bf201ce1564a755bac478dee50dff42bf5a90ffe9d72bf60",
+          "connectors": [
+            {
+              "name": "Center",
+              "origin": [
+                0,
+                0,
+                0
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "Top",
+              "origin": [
+                0,
+                0,
+                0.00635
+              ],
+              "x": [
+                1,
+                0,
+                0
+              ],
+              "z": [
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

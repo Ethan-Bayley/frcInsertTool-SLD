@@ -1,0 +1,373 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Web.Script.Serialization;
+using FrcInsert.Core;
+using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
+
+namespace FrcInsert.SolidWorks
+{
+    public sealed class PreparedPart
+    {
+        public string Path;
+        public string Configuration;
+        public bool IsAssembly;
+    }
+
+    /// <summary>Thrown for problems the user can fix; shown as a message, not a stack trace.</summary>
+    public sealed class UserException : Exception
+    {
+        public UserException(string message) : base(message) { }
+    }
+
+    /// <summary>
+    /// Turns a catalog selection into a SolidWorks file ready to insert:
+    ///  - exported variants (.x_t/.step): import once, save as .sldprt in the user's SW version, cache
+    ///  - native variants (.sldprt): copy to an id-prefixed name (SW can't open two files with the same name)
+    ///  - parametric masters: copy, drive dimensions / global variables / configuration, rebuild, save
+    /// Every produced file is named "&lt;partId&gt;__&lt;variant&gt;" and carries FrcInsert custom properties.
+    /// </summary>
+    public sealed class PartPreparer
+    {
+        static readonly string[] Importable = { ".x_t", ".x_b", ".xmt_txt", ".xmt_bin", ".step", ".stp", ".igs", ".iges" };
+        public const string PropId = "FrcInsertId";
+        public const string PropValues = "FrcInsertValues";
+
+        readonly ISldWorks _sw;
+        readonly Func<Library> _library;
+
+        public PartPreparer(ISldWorks sw, Func<Library> library)
+        {
+            _sw = sw;
+            _library = library;
+        }
+
+        Library Lib => _library() ?? throw new UserException("The parts library hasn't loaded yet.");
+
+        string OutputDir(CatalogPart part)
+        {
+            var rev = (_sw.RevisionNumber() ?? "0").Split('.')[0];
+            if (part.Builtin != null)
+                return AppPaths.Ensure(Path.Combine(AppPaths.Converted, "builtin", "sw" + rev, SafeName(part.Id)));
+            return AppPaths.Ensure(Path.Combine(AppPaths.Converted, Library.ShortHash(Lib.CatalogUri.AbsoluteUri), "sw" + rev, SafeName(part.Id)));
+        }
+
+        /// <summary>Downloads the source file for a selection. Safe to call off the SolidWorks thread.</summary>
+        public string FetchSource(CatalogPart part, IDictionary<string, string> selection)
+        {
+            if (part.Builtin != null) return null; // built on the SOLIDWORKS thread in Prepare
+            if (part.Mode == PartMode.Parametric) return Lib.GetFile(part.File, part.Sha256);
+            var v = VariantResolver.FindVariant(part, selection) ?? throw new UserException("That combination isn't in the library.");
+            return Lib.GetFile(v.File, v.Sha256);
+        }
+
+        /// <summary>Must run on the SolidWorks thread.</summary>
+        /// <param name="projectDir">COTS folder of the target assembly, or null to keep the file in the cache.</param>
+        public PreparedPart Prepare(CatalogPart part, IDictionary<string, string> selection, string source = null, string projectDir = null)
+        {
+            var problem = VariantResolver.Validate(part, selection);
+            if (problem != null) throw new UserException(problem);
+            if (part.Builtin == "bearing") source = BearingMaster.Ensure(_sw);
+            source = source ?? FetchSource(part, selection);
+            return part.Mode == PartMode.Parametric
+                ? PrepareParametric(part, selection, source, projectDir)
+                : PrepareVariant(part, selection, source);
+        }
+
+        // ------------------------------------------------------------------ variants
+        PreparedPart PrepareVariant(CatalogPart part, IDictionary<string, string> selection, string source)
+        {
+            var variant = VariantResolver.FindVariant(part, selection);
+            var ext = Path.GetExtension(source).ToLowerInvariant();
+            var outDir = OutputDir(part);
+            var baseName = SafeName(part.Id) + "__" + SafeName(Path.GetFileNameWithoutExtension(source));
+
+            if (ext == ".sldprt" || ext == ".sldasm")
+            {
+                var target = Path.Combine(outDir, baseName + ext.ToUpperInvariant());
+                if (!UpToDate(target, source))
+                {
+                    File.Copy(source, target, true);
+                    File.SetAttributes(target, FileAttributes.Normal);
+                }
+                return new PreparedPart { Path = target, Configuration = variant?.Configuration, IsAssembly = ext == ".sldasm" };
+            }
+
+            if (!Importable.Contains(ext))
+                throw new UserException($"Don't know how to insert '{ext}' files ({Path.GetFileName(source)}).");
+
+            foreach (var existing in new[] { ".SLDPRT", ".SLDASM" }.Select(e => Path.Combine(outDir, baseName + e)))
+                if (UpToDate(existing, source))
+                    return new PreparedPart { Path = existing, IsAssembly = existing.EndsWith(".SLDASM") };
+
+            return Import(part, selection, source, outDir, baseName);
+        }
+
+        PreparedPart Import(CatalogPart part, IDictionary<string, string> selection, string source, string outDir, string baseName)
+        {
+            var diagToggle = (int)swUserPreferenceToggle_e.swImportAutoRunImportDiagnostics;
+            var prevDiag = _sw.GetUserPreferenceToggle(diagToggle);
+            _sw.SetUserPreferenceToggle(diagToggle, false);
+            _sw.DocumentVisible(false, (int)swDocumentTypes_e.swDocPART);
+            _sw.DocumentVisible(false, (int)swDocumentTypes_e.swDocASSEMBLY);
+            ModelDoc2 doc = null;
+            try
+            {
+                int err = 0;
+                object importData = _sw.GetImportFileData(source);
+                doc = _sw.LoadFile4(source, "r", importData, ref err);
+                if (doc == null)
+                    throw new UserException($"SolidWorks couldn't import {Path.GetFileName(source)} (error {err}).");
+
+                var isAsm = doc.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY;
+                var target = Path.Combine(outDir, baseName + (isAsm ? ".SLDASM" : ".SLDPRT"));
+                WriteProperties(doc, part, selection);
+                if (!isAsm)
+                {
+                    // Onshape mate connectors -> coordinate systems (the variant's own, else the part's)
+                    var variant = VariantResolver.FindVariant(part, selection);
+                    var connectors = variant?.Connectors.Any(c => c.HasFrame) == true ? variant.Connectors : part.Connectors;
+                    var made = Connectors.Build(doc, connectors);
+                    if (made > 0) AppPaths.WriteLog($"{part.Id}: {made} coordinate system(s) from mate connectors");
+                }
+
+                int errors = 0, warnings = 0;
+                var options = (int)swSaveAsOptions_e.swSaveAsOptions_Silent;
+                if (isAsm) options |= (int)swSaveAsOptions_e.swSaveAsOptions_SaveReferenced;
+                if (!doc.Extension.SaveAs3(target, (int)swSaveAsVersion_e.swSaveAsCurrentVersion, options, null, null, ref errors, ref warnings))
+                    throw new UserException($"Couldn't save converted part to {target} (error {errors}).");
+                AppPaths.WriteLog($"converted {source} -> {target}");
+                return new PreparedPart { Path = target, IsAssembly = isAsm };
+            }
+            finally
+            {
+                if (doc != null) _sw.CloseDoc(doc.GetTitle());
+                _sw.DocumentVisible(true, (int)swDocumentTypes_e.swDocPART);
+                _sw.DocumentVisible(true, (int)swDocumentTypes_e.swDocASSEMBLY);
+                _sw.SetUserPreferenceToggle(diagToggle, prevDiag);
+            }
+        }
+
+        // ---------------------------------------------------------------- parametric
+        /// <summary>
+        /// Equation-driven parts live in ONE file per library part ("&lt;partId&gt;.SLDPRT", in the project's COTS
+        /// folder when there is one). Each selection becomes a configuration in that file whose global variables /
+        /// dimensions are set for that configuration only. Re-inserting the same selection reuses its configuration.
+        /// </summary>
+        PreparedPart PrepareParametric(CatalogPart part, IDictionary<string, string> selection, string master, string projectDir)
+        {
+            VariantResolver.ParametricPlan plan;
+            try { plan = VariantResolver.Plan(part, selection); }
+            catch (FormatException e) { throw new UserException(e.Message); }
+
+            var ext = Path.GetExtension(master).ToUpperInvariant();
+            var isAsm = ext == ".SLDASM";
+            var docType = (int)(isAsm ? swDocumentTypes_e.swDocASSEMBLY : swDocumentTypes_e.swDocPART);
+            var dir = projectDir ?? OutputDir(part);
+            var target = Path.Combine(dir, SafeName(part.Id) + ext);
+            // SOLIDWORKS can't open two files with the same name: if this part's file from another folder
+            // (e.g. a project's COTS copy) is already open, add the configuration there instead of the cache.
+            var twin = OpenFileWithSameName(target);
+            if (twin != null)
+            {
+                if (projectDir != null)
+                    throw new UserException($"Close {twin} first: SOLIDWORKS can't open two files named {Path.GetFileName(target)}.");
+                target = twin;
+            }
+            if (!File.Exists(target))
+            {
+                Directory.CreateDirectory(dir);
+                File.Copy(master, target);
+                File.SetAttributes(target, FileAttributes.Normal);
+                AppPaths.WriteLog($"{part.Id}: new part file {target}");
+            }
+            var result = new PreparedPart { Path = target, Configuration = plan.ConfigurationName, IsAssembly = isAsm };
+
+            object already = _sw.GetOpenDocumentByName(target);
+            var wasOpen = already != null;
+            ModelDoc2 doc = null;
+            var madeVisible = false;
+            _sw.DocumentVisible(false, docType);
+            try
+            {
+                int e = 0, w = 0;
+                doc = wasOpen ? (ModelDoc2)already
+                              : _sw.OpenDoc6(target, docType, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref e, ref w);
+                if (doc == null) throw new UserException($"Couldn't open {Path.GetFileName(target)} (error {e}).");
+
+                object rawNames = doc.GetConfigurationNames();
+                var names = ((object[])rawNames ?? new object[0]).Cast<string>().ToList();
+                if (names.Contains(plan.ConfigurationName, StringComparer.OrdinalIgnoreCase))
+                    return result; // this size/option combination already exists in the file
+
+                // SOLIDWORKS refuses equation edits on hidden documents: show it for a moment
+                if (!doc.Visible) { doc.Visible = true; madeVisible = true; }
+                _sw.ActivateDoc3(doc.GetTitle(), false, (int)swRebuildOnActivation_e.swDontRebuildActiveDoc, ref e);
+
+                if (plan.BaseConfiguration != null)
+                {
+                    if (!names.Contains(plan.BaseConfiguration, StringComparer.OrdinalIgnoreCase))
+                        throw new UserException($"{part.Name}: configuration '{plan.BaseConfiguration}' isn't in the master file.");
+                    doc.ShowConfiguration2(plan.BaseConfiguration);
+                }
+                var summary = VariantResolver.Summary(selection);
+                var cfg = doc.ConfigurationManager.AddConfiguration2(plan.ConfigurationName, "Added by Redbacks Design Lib", "", 0, "",
+                    string.IsNullOrEmpty(summary) ? part.Name : $"{part.Name} ({summary})", true);
+                if (cfg == null) throw new UserException($"{part.Name}: couldn't add configuration '{plan.ConfigurationName}'.");
+                doc.ShowConfiguration2(plan.ConfigurationName);
+
+                foreach (var a in plan.Assignments)
+                    if (a.IsDimension) SetDimension(doc, a, part);
+                    else SetConfigurationVariable(doc, a, part);
+
+                doc.GetEquationMgr().EvaluateAll();
+                doc.ForceRebuild3(false);
+                doc.EditRebuild3();
+                WriteProperties(doc, part, selection, plan.ConfigurationName);
+                if (!doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent, ref e, ref w))
+                    throw new UserException($"Couldn't save {Path.GetFileName(target)} (error {e}).");
+                AppPaths.WriteLog($"{part.Id}: added configuration '{plan.ConfigurationName}' to {target}: {string.Join("; ", plan.Assignments)}");
+                return result;
+            }
+            finally
+            {
+                _sw.DocumentVisible(true, docType);
+                if (doc != null)
+                {
+                    if (!wasOpen) _sw.CloseDoc(doc.GetTitle());   // stays loaded if an assembly references it
+                    else if (madeVisible) doc.Visible = false;
+                }
+            }
+        }
+
+        /// <summary>Path of an open document with the same file name as <paramref name="path"/> but in another folder.</summary>
+        public string OpenFileWithSameName(string path)
+        {
+            object docs = _sw.GetDocuments();
+            foreach (var o in (object[])docs ?? new object[0])
+            {
+                var open = (o as ModelDoc2)?.GetPathName();
+                if (string.IsNullOrEmpty(open)) continue;
+                if (string.Equals(Path.GetFileName(open), Path.GetFileName(path), StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(Path.GetFullPath(open), Path.GetFullPath(path), StringComparison.OrdinalIgnoreCase))
+                    return open;
+            }
+            return null;
+        }
+
+        /// <summary>Activates a configuration and saves, so a dropped file opens in that configuration.</summary>
+        public void MakeActiveConfiguration(PreparedPart prepared)
+        {
+            if (string.IsNullOrEmpty(prepared.Configuration)) return;
+            object already = _sw.GetOpenDocumentByName(prepared.Path);
+            var type = (int)(prepared.IsAssembly ? swDocumentTypes_e.swDocASSEMBLY : swDocumentTypes_e.swDocPART);
+            int e = 0, w = 0;
+            _sw.DocumentVisible(false, type);
+            ModelDoc2 doc = null;
+            try
+            {
+                doc = already != null ? (ModelDoc2)already
+                                      : _sw.OpenDoc6(prepared.Path, type, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref e, ref w);
+                if (doc == null) return;
+                object active = doc.GetActiveConfiguration();
+                if ((active as Configuration)?.Name == prepared.Configuration) return;
+                doc.ShowConfiguration2(prepared.Configuration);
+                doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent, ref e, ref w);
+            }
+            finally
+            {
+                _sw.DocumentVisible(true, type);
+                if (doc != null && already == null) _sw.CloseDoc(doc.GetTitle());
+            }
+        }
+
+        static void SetDimension(ModelDoc2 doc, VariantResolver.Assignment a, CatalogPart part)
+        {
+            object found = doc.Parameter(a.Target);
+            var dim = found as Dimension ?? throw new UserException($"{part.Name}: dimension '{a.Target}' isn't in the master file.");
+            if (!a.SystemValue.HasValue) throw new UserException($"{part.Name}: '{a.Rhs}' isn't a value for {a.Target}.");
+            dim.SetSystemValue3(a.SystemValue.Value, (int)swSetValueInConfiguration_e.swSetValue_InThisConfiguration, null);
+        }
+
+        /// <summary>Sets a global variable for the ACTIVE configuration only ("this configuration" in the Equations dialog).</summary>
+        static void SetConfigurationVariable(ModelDoc2 doc, VariantResolver.Assignment a, CatalogPart part)
+        {
+            // the equation manager must be fetched after switching configuration, or edits land in the old one
+            var eq = doc.GetEquationMgr();
+            var pattern = new Regex("^\\s*\"" + Regex.Escape(a.Target) + "\"\\s*=", RegexOptions.IgnoreCase);
+            var i = FindEquation(eq, pattern);
+            if (i < 0) throw new UserException($"{part.Name}: global variable \"{a.Target}\" isn't in the master file.");
+            var text = $"\"{a.Target}\" = {a.Rhs}";
+            var rc = eq.SetEquationAndConfigurationOption(i, text, (int)swInConfigurationOpts_e.swThisConfiguration, null);
+            if (rc < 0)
+                throw new UserException($"{part.Name}: couldn't set \"{a.Target}\" for this configuration (SOLIDWORKS error {rc}).");
+        }
+
+        static int FindEquation(EquationMgr eq, Regex pattern)
+        {
+            for (var i = 0; i < eq.GetCount(); i++)
+                if (pattern.IsMatch(eq.Equation[i] ?? "")) return i;
+            return -1;
+        }
+
+        // ---------------------------------------------------------------- properties
+        /// <summary>
+        /// File-level: id, vendor, category and catalog properties. Configuration-level (when
+        /// <paramref name="configuration"/> is given): description and chosen values, so each configuration
+        /// shows its own size in a BOM.
+        /// </summary>
+        public static void WriteProperties(ModelDoc2 doc, CatalogPart part, IDictionary<string, string> selection, string configuration = null)
+        {
+            var file = doc.Extension.CustomPropertyManager[""];
+            var config = configuration != null ? doc.Extension.CustomPropertyManager[configuration] : file;
+            void Set(CustomPropertyManager mgr, string name, string value)
+            {
+                if (value == null) return;
+                mgr.Add3(name, (int)swCustomInfoType_e.swCustomInfoText, value,
+                    (int)swCustomPropertyAddOption_e.swCustomPropertyReplaceValue);
+            }
+            var summary = VariantResolver.Summary(selection);
+            Set(file, PropId, part.Id);
+            Set(file, "Vendor", part.Vendor);
+            Set(file, "Category", part.Category);
+            foreach (var kv in part.Properties) Set(file, kv.Key, kv.Value);
+            Set(config, PropValues, new JavaScriptSerializer().Serialize(selection));
+            if (selection.TryGetValue("Code", out var code) && !string.IsNullOrWhiteSpace(code)) Set(config, "PartNo", code.Trim());
+            Set(config, "Description", string.IsNullOrEmpty(summary) ? part.Name : $"{part.Name} ({summary})");
+        }
+
+        public static (string id, Dictionary<string, string> values)? ReadProperties(ModelDoc2 doc, string configuration = null)
+        {
+            if (doc == null) return null;
+            var file = doc.Extension.CustomPropertyManager[""];
+            var config = string.IsNullOrEmpty(configuration) ? null : doc.Extension.CustomPropertyManager[configuration];
+            string Get(CustomPropertyManager mgr, string name)
+            {
+                if (mgr == null) return null;
+                mgr.Get6(name, false, out var val, out var resolved, out _, out _);
+                return string.IsNullOrEmpty(resolved) ? val : resolved;
+            }
+            var id = Get(file, PropId);
+            if (string.IsNullOrEmpty(id)) return null;
+            var json = Get(config, PropValues);
+            if (string.IsNullOrEmpty(json)) json = Get(file, PropValues);
+            var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                if (new JavaScriptSerializer().DeserializeObject(json ?? "{}") is Dictionary<string, object> d)
+                    foreach (var kv in d) values[kv.Key] = Catalog.ValueToString(kv.Value);
+            }
+            catch (ArgumentException) { /* malformed: return id only */ }
+            return (id, values);
+        }
+
+        // ------------------------------------------------------------------- helpers
+        static bool UpToDate(string target, string source) =>
+            File.Exists(target) && File.GetLastWriteTimeUtc(target) >= File.GetLastWriteTimeUtc(source);
+
+        public static string SafeName(string s) => Regex.Replace(s ?? "", "[^A-Za-z0-9._-]+", "-").Trim('-');
+    }
+}

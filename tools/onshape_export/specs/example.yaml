@@ -1,0 +1,47 @@
+# Export spec: one entry per Onshape Part Studio / Assembly you want in the library.
+#
+# Tip: run `python export_onshape.py inspect <url>` first to see the exact
+# parameter names and options, then copy them in here.
+
+library_name: Team Library          # shown in the add-in header
+output_dir: ../../../library     # relative to this file -> <repo>/library
+format: PARASOLID                # PARASOLID (recommended) | STEP | SOLIDWORKS
+
+parts:
+  # --- Enumerate every option of a dropdown with `all` -----------------------
+  - id: example-bearing
+    name: Flanged Bearing
+    vendor: Example
+    category: Motion/Bearings
+    tags: [bearing, hex, flanged]
+    # Use a VERSION url (/v/) so exports are reproducible
+    url: https://cad.onshape.com/documents/000000000000000000000000/v/000000000000000000000000/e/000000000000000000000000
+    configs:
+      Bore: all            # every enum option
+      Flanged: all         # booleans -> true and false
+    properties:            # copied into the catalog -> SolidWorks custom properties
+      PartNo: EX-0001
+      Url: https://example.com/bearing
+
+  # --- Quantities: list the values you want (each one becomes a file) --------
+  - id: example-tube
+    name: 2x1 Box Tube
+    vendor: Example
+    category: Structure/Tube
+    tags: [tube, 2x1]
+    url: https://cad.onshape.com/documents/000000000000000000000000/v/000000000000000000000000/e/000000000000000000000000
+    configs:
+      Length: [6 in, 12 in, 18 in, 24 in, 36 in]
+      Wall: [0.0625 in, 0.125 in]
+    # part_ids: JHD        # optional: export only this part from the Part Studio
+
+  # --- Or list exact combinations instead of a cartesian product -------------
+  - id: example-gear
+    name: 20DP Spur Gear
+    vendor: Example
+    category: Motion/Gears
+    url: https://cad.onshape.com/documents/000000000000000000000000/v/000000000000000000000000/e/000000000000000000000000
+    variants:
+      - { Teeth: "24", Bore: 1/2 in Hex }
+      - { Teeth: "36", Bore: 1/2 in Hex }
+      - { Teeth: "48", Bore: MAXSpline }

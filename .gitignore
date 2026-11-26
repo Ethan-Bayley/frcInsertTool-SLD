@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+
+# SolidWorks temp/lock files
+~$*
+
+# Build output
+build/
+dist/
