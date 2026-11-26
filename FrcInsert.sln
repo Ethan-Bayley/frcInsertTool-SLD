@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrcInsert.AddIn", "src\FrcI
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrcInsert.Tests", "src\FrcInsert.Tests\FrcInsert.Tests.csproj", "{8E0C2B44-1D2F-4B8E-A3F1-7C5D9E6A2B31}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrcInsert.Launcher", "src\FrcInsert.Launcher\FrcInsert.Launcher.csproj", "{6C2D8E4A-9B1F-4E37-A5D2-3F8B7C1E0A94}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,5 +23,9 @@ Global
 		{8E0C2B44-1D2F-4B8E-A3F1-7C5D9E6A2B31}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8E0C2B44-1D2F-4B8E-A3F1-7C5D9E6A2B31}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8E0C2B44-1D2F-4B8E-A3F1-7C5D9E6A2B31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C2D8E4A-9B1F-4E37-A5D2-3F8B7C1E0A94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C2D8E4A-9B1F-4E37-A5D2-3F8B7C1E0A94}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C2D8E4A-9B1F-4E37-A5D2-3F8B7C1E0A94}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C2D8E4A-9B1F-4E37-A5D2-3F8B7C1E0A94}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

@@ -87,5 +87,11 @@
       <SubType>UserControl</SubType>
     </Compile>
   </ItemGroup>
+  <ItemGroup>
+    <!-- Bearing builder master, shipped so it isn't modelled on each computer (built in SOLIDWORKS 2025) -->
+    <None Include="Resources\frc-bearing-master-v1.SLDPRT">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

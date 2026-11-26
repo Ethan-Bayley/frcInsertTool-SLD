@@ -20,22 +20,29 @@ It's inspired by the Onshape insert workflow teams already know.
 
 ## Install (no admin rights needed)
 
-1. Download `FrcInsert-<version>.zip` from Releases, or build it yourself (below).
+1. Download `RedbacksDesignLib-<version>.zip` from Releases, or build it yourself (below).
 2. Close SOLIDWORKS, unzip, and run:
    ```powershell
    powershell -ExecutionPolicy Bypass -File install.ps1
    ```
-3. Start SOLIDWORKS with the new **SOLIDWORKS + Redbacks Design Lib** shortcut (Desktop / Start menu).
-   The Redbacks Design Lib tab appears in the Task Pane on the right.
+3. Open SOLIDWORKS **however you normally do**: Start menu, taskbar, or double-clicking a part. About 20 seconds after
+   it opens, the Redbacks Design Lib tab appears in the Task Pane on the right.
 
-Already have SOLIDWORKS open? Use **Tools › Macro › Run** and pick
-`%LOCALAPPDATA%\Programs\FrcInsert\FrcInsertStart.swb`.
+**How it starts without admin:** SOLIDWORKS only auto-loads add-ins registered for the whole computer (needs admin).
+The per-user install adds a small background helper, `RedbacksDesignLib.Launcher`, that starts when you log in.
+When it sees SOLIDWORKS open, it switches the add-in on. It does nothing if the add-in is already running.
+Its log is `%LOCALAPPDATA%\FrcInsert\launcher.log`.
+- Don't want the helper? Use `install.ps1 -NoLauncher` and start SOLIDWORKS with the
+  **SOLIDWORKS + Redbacks Design Lib** shortcut instead.
+- Already in SOLIDWORKS without it? Use **Tools › Macro › Run** and pick
+  `%LOCALAPPDATA%\Programs\FrcInsert\FrcInsertStart.swb`.
+- If you *do* have admin rights, `install.ps1 -AllUsers` registers a normal add-in that loads automatically,
+  with no helper needed.
 
-> **Why a shortcut?** SOLIDWORKS only lists add-ins registered machine-wide (HKLM), which needs admin.
-> The per-user install registers the add-in for your account and starts it with a one-line macro instead.
-> If you *do* have admin rights, `install.ps1 -AllUsers` registers a normal add-in that loads automatically.
+The bearing builder's model ships with the add-in (`Resources\`), so nothing gets modelled on your screen. If your
+SOLIDWORKS is older than the version it was saved in (2025), it builds its own copy the first time instead.
 
-Remove it with `uninstall.ps1` (add `-Purge` to also delete settings and cache).
+Remove everything with `uninstall.ps1` (add `-Purge` to also delete settings and cache).
 
 ## Using it
 

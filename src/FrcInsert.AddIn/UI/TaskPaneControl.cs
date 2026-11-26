@@ -60,7 +60,6 @@ namespace FrcInsert.UI
         readonly ToolTip _tips = new ToolTip();
         readonly System.Windows.Forms.Timer _searchTimer = new System.Windows.Forms.Timer { Interval = 200 };
         bool _statusIsError;
-        int _dividerX;
 
         public TaskPaneControl()
         {
@@ -176,7 +175,6 @@ namespace FrcInsert.UI
             _appName.AutoEllipsis = true;
             _appName.Bounds = new Rectangle(left, top, width, nameH);
             _libName.Bounds = new Rectangle(left, top + nameH, width, libH);
-            _dividerX = -1;
             _header.Invalidate();
         }
 

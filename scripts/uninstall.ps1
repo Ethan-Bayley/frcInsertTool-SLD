@@ -15,6 +15,11 @@ if (Get-Process SLDWORKS -ErrorAction SilentlyContinue) {
     Write-Warning "SOLIDWORKS is running; close it so the DLL can be deleted."
 }
 
+# background launcher: stop it and remove it from login
+Get-Process 'RedbacksDesignLib.Launcher' -ErrorAction SilentlyContinue | Stop-Process -Force
+$runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+if (Get-ItemProperty $runKey -Name 'RedbacksDesignLib' -ErrorAction SilentlyContinue) { Remove-ItemProperty $runKey -Name 'RedbacksDesignLib' }
+
 if ($AllUsers) {
     $regasm = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\RegAsm.exe'
     & $regasm /unregister (Join-Path $installDir 'FrcInsert.dll')

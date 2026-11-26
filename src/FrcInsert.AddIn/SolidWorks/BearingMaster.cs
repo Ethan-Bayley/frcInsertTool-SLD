@@ -18,13 +18,64 @@ namespace FrcInsert.SolidWorks
         const int Version = 1; // bump when the model changes so a new master gets built
         const double MM = 0.001;
 
+        static string FileName => $"frc-bearing-master-v{Version}.SLDPRT";
+
+        /// <summary>The master shipped next to the add-in DLL (Resources folder), if installed.</summary>
+        static string ShippedPath
+        {
+            get
+            {
+                var dll = typeof(BearingMaster).Assembly.Location;
+                return string.IsNullOrEmpty(dll) ? null : Path.Combine(Path.GetDirectoryName(dll), "Resources", FileName);
+            }
+        }
+
+        /// <summary>
+        /// Path of a bearing master this SOLIDWORKS can use. Prefers the copy shipped with the add-in; builds one
+        /// only if there isn't one or this SOLIDWORKS can't open it (e.g. an older version than it was saved in).
+        /// </summary>
         public static string Ensure(ISldWorks sw)
         {
             var rev = (sw.RevisionNumber() ?? "0").Split('.')[0];
             var dir = AppPaths.Ensure(Path.Combine(AppPaths.Local, "builtin", "sw" + rev));
-            var path = Path.Combine(dir, $"frc-bearing-master-v{Version}.SLDPRT");
-            if (!File.Exists(path)) Build(sw, path);
+            var path = Path.Combine(dir, FileName);
+            if (File.Exists(path)) return path;
+
+            var shipped = ShippedPath;
+            if (shipped != null && File.Exists(shipped))
+            {
+                File.Copy(shipped, path, true);
+                File.SetAttributes(path, FileAttributes.Normal);
+                if (CanOpen(sw, path, out var error))
+                {
+                    AppPaths.WriteLog("using shipped bearing master " + shipped);
+                    return path;
+                }
+                AppPaths.WriteLog($"shipped bearing master won't open here (error {error}); building one");
+                File.Delete(path);
+            }
+            Build(sw, path);
             return path;
+        }
+
+        /// <summary>Opens the file hidden and read-only to check this SOLIDWORKS version can load it.</summary>
+        static bool CanOpen(ISldWorks sw, string path, out int error)
+        {
+            int warn = 0;
+            error = 0;
+            sw.DocumentVisible(false, (int)swDocumentTypes_e.swDocPART);
+            try
+            {
+                var doc = sw.OpenDoc6(path, (int)swDocumentTypes_e.swDocPART,
+                    (int)(swOpenDocOptions_e.swOpenDocOptions_Silent | swOpenDocOptions_e.swOpenDocOptions_ReadOnly), "", ref error, ref warn);
+                if (doc == null) return false;
+                sw.CloseDoc(doc.GetTitle());
+                return true;
+            }
+            finally
+            {
+                sw.DocumentVisible(true, (int)swDocumentTypes_e.swDocPART);
+            }
         }
 
         static void Build(ISldWorks sw, string path)

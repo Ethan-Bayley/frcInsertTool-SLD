@@ -28,6 +28,8 @@ if ($SolidWorksDir) { $props += "-p:SolidWorksDir=$SolidWorksDir" }
 
 & $msbuild "$root\src\FrcInsert.AddIn\FrcInsert.AddIn.csproj" @props
 if ($LASTEXITCODE -ne 0) { throw "Add-in build failed." }
+& $msbuild "$root\src\FrcInsert.Launcher\FrcInsert.Launcher.csproj" @props
+if ($LASTEXITCODE -ne 0) { throw "Launcher build failed." }
 
 if (-not $SkipTests) {
     & $msbuild "$root\src\FrcInsert.Tests\FrcInsert.Tests.csproj" @props
@@ -44,7 +46,8 @@ if ($Package) {
     $stage = Join-Path $root "dist\RedbacksDesignLib-$ver"
     if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
     New-Item -ItemType Directory -Force $stage | Out-Null
-    Copy-Item $dll, "$root\scripts\install.ps1", "$root\scripts\uninstall.ps1" $stage
+    Copy-Item $dll, "$root\build\$Configuration\RedbacksDesignLib.Launcher.exe", "$root\scripts\install.ps1", "$root\scripts\uninstall.ps1" $stage
+    Copy-Item "$root\build\$Configuration\Resources" $stage -Recurse   # shipped bearing master
     @"
 Redbacks Design Lib $ver for SOLIDWORKS
 ==============================
