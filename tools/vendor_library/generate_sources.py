@@ -31,7 +31,7 @@ RULES = [
     ("Motors/Servos", r"\bservos?\b(?!.*(hub|block|power|bracket|cable|horn|extension|programmer|tester|shaft|mount|plate))"),
     ("Motors", r"\bmotor\b(?!.*(controller|mount|bracket|cable|plate|adapter|shaft|spacer|gearbox|kit|gear|pinion))|\bneo\b(?!.*(cable|adapter))|vortex brushless|yellow jacket|kraken x|falcon 500|\bminion\b|neverest|\bcim\b(?!.*(gear|pinion|plate|mount))"),
     ("Gearboxes", r"planetary|gearbox|cartridge|gear motor|ultraplanetary|maxplanetary|gear reduction"),
-    ("Electronics", r"\bhub\b(?!.*(shaft|mount|clamp))|encoder|sensor|blinkin|radio|power (distribution|module|switch|injector)|battery|fuse|\bled\b|camera|odometry|pinpoint|breakout|limit switch|voltage|breaker|limelight|signal light|\bcan\b|roborio|\bpdh\b|\bpdp\b|canivore|cancoder|pigeon|candle|candi\b|canrange|\bimu\b|\bvrm\b|\bpcm\b|navx|photon|slip ring|meter\b|development board"),
+    ("Electronics", r"\b(control|expansion|driver|pneumatic|usb|sensor|power distribution) hub\b|^servo hub$|encoder(?!.*(spacer|mount))|sensor|blinkin|radio|power (distribution|module|switch|injector)|battery|fuse|\bled\b|camera|odometry|pinpoint|breakout|limit switch|voltage|breaker|limelight|signal light|\bcan\b|roborio|\bpdh\b|\bpdp\b|canivore|cancoder|pigeon|candle|candi\b|canrange|\bimu\b|\bvrm\b|\bpcm\b|navx|photon|slip ring|meter\b|development board"),
     ("Wheels/Swerve", r"swerve"),
     ("Drivetrain & Chassis", r"chassis|drive ?base|drivetrain|frame only|am14u|kitbot|drive kit"),
     ("Wheels", r"\bwheel|tread|tire|mecanum|omni"),
@@ -207,9 +207,18 @@ def andymark_sources(path: Path) -> list[dict]:
 ACRONYMS = {"htd", "gt2", "dp", "od", "id", "cnc", "x2", "x2i", "x2c", "x2t", "x2s", "x2st", "frc", "ftc", "led", "sls", "fim", "wcp", "ctre", "xl", "xs"}
 
 
+SPECIAL = {"greyt": "GreyT", "splinexs": "SplineXS", "splinexl": "SplineXL", "talonfx": "TalonFX", "talonfxs": "TalonFXS",
+           "kraken": "Kraken", "colson": "Colson", "cancoder": "CANcoder", "superpit": "SuperPit", "throughbore": "ThroughBore"}
+
+
 def _title(slug_: str) -> str:
+    """Page slug -> name: "greyt-shooter-9-5" -> "GreyT Shooter 9.5", "arm-components-1" -> "Arm Components"."""
+    slug_ = re.sub(r"-1$", "", slug_)                       # Shopify's duplicate-handle suffix
+    slug_ = re.sub(r"(?<!\d)(?<!\d-)(1-2|1-4|3-4|3-8|5-8|7-8|1-8|3-16|5-16|7-16)(?![\d])", lambda m: m.group(1).replace("-", "/"), slug_)
+    slug_ = re.sub(r"(?<=\d)-(?=\d)", ".", slug_)           # 9-5 -> 9.5
     words = slug_.replace("-", " ").split()
-    return " ".join(w.upper() if w in ACRONYMS or re.match(r"^\d+(dp|t|mm)$", w) else w.capitalize() for w in words)
+    return " ".join(SPECIAL.get(w) or (w.upper() if w in ACRONYMS or re.match(r"^\d+(dp|t|mm)$", w) else w.capitalize())
+                    for w in words)
 
 
 def wcp_sources(folder: Path) -> list[dict]:
@@ -221,24 +230,27 @@ def wcp_sources(folder: Path) -> list[dict]:
                  if len(r) > 3 and r[0].upper().startswith("WCP") and re.match(r"https?://\S+\.(step|stp|zip)$", r[3].strip(), re.I)]
         if not files:
             continue
-        name = re.sub(r"\s+\d+$", "", _title(f.stem))
+        name = _title(f.stem)
         if SKIP.search(name):
             continue
         # a WCP page can mix things (the Kraken page lists motors, spacers, pulleys and gears): one part per
         # category, unless the page is a mechanism/system where everything belongs together
-        by_cat: "OrderedDict[str, list]" = OrderedDict()
         page_cat = categorize(name)
-        for o, u, pn in files:
-            c = page_cat if page_cat in ("Wheels/Swerve", "Drivetrain & Chassis") else (categorize(o) if categorize(o) != "Other" else page_cat)
-            by_cat.setdefault(c, []).append((o, u, pn))
-        if len(by_cat) > 1 and page_cat in by_cat and len(by_cat[page_cat]) >= 0.6 * len(files):
-            by_cat = OrderedDict([(page_cat, files)])          # mostly one thing: keep the page together
+        row_cats = [page_cat if page_cat in ("Wheels/Swerve", "Drivetrain & Chassis", "Mechanisms") else categorize(o) for o, _, _ in files]
+        counts = {c: row_cats.count(c) for c in row_cats}
+        main = page_cat if page_cat != "Other" else max(counts, key=lambda c: (c != "Other", counts[c]))
+        by_cat: "OrderedDict[str, list]" = OrderedDict()
+        for (o, u, pn), c in zip(files, row_cats):
+            # only a real group (3+ items) gets its own part; stragglers stay with the page's main category
+            by_cat.setdefault(c if c != "Other" and c != main and counts[c] >= 3 else main, []).append((o, u, pn))
+        if len(by_cat) > 1 and len(by_cat.get(main, [])) >= 0.6 * len(files):
+            by_cat = OrderedDict([(main, files)])               # mostly one thing: keep the page together
         for cat, group in by_cat.items():
             split = len(by_cat) > 1
             leaf = cat.split("/")[-1]
             entry = {"id": "wcp-" + slug(f.stem) + ("-" + slug(leaf) if split else ""),
                      "name": f"{name} - {leaf}" if split and leaf.lower() not in name.lower() else name,
-                     "vendor": "WCP", "category": cat if cat != "Other" else page_cat, "programs": ["FRC"],
+                     "vendor": "WCP", "category": cat, "programs": ["FRC"],
                      "page": "https://wcproducts.com/products/" + f.stem, "tags": ["wcp"] + [pn.lower() for _, _, pn in group][:20]}
             out += _variants_or_single(entry, group)
     return out

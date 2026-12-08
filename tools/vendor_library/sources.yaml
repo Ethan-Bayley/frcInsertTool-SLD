@@ -980,7 +980,7 @@ parts:
 - id: rev-21-4418
   name: 4in Spiky Wheel - Aluminum Hub
   vendor: REV Robotics
-  category: Electronics
+  category: Wheels
   programs:
   - FRC
   partNo: REV-21-4418
@@ -1004,7 +1004,7 @@ parts:
 - id: rev-21-4426
   name: Unofficial Hub Funnel Kit - FRC 2026
   vendor: REV Robotics
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FRC
   partNo: REV-21-4426
@@ -1264,7 +1264,7 @@ parts:
 - id: rev-41-1147
   name: High Strength Hex Hub - 2 Pack
   vendor: REV Robotics
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   partNo: REV-41-1147
@@ -1612,7 +1612,7 @@ parts:
 - id: rev-41-1719
   name: Locking Motion Hub - 2 Pack
   vendor: REV Robotics
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   partNo: REV-41-1719
@@ -4490,7 +4490,7 @@ parts:
 - id: gb-1300-0016-1006
   name: 1300 Series Set Screw Hub (6mm D-Bore)
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1300-series-set-screw-hub-6mm-d-bore/
@@ -4502,7 +4502,7 @@ parts:
 - id: gb-1301-series-clamping-hub
   name: 1301 Series Clamping Hub
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1301-series-clamping-hub-10mm-bore/
@@ -4547,7 +4547,7 @@ parts:
 - id: gb-1302-series-clamping-hub
   name: 1302 Series Clamping Hub
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1302-series-clamping-hub-15mm-bore/
@@ -4582,7 +4582,7 @@ parts:
 - id: gb-1305-series-thru-hole-clamping-hub
   name: 1305 Series Thru-Hole Clamping Hub
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1305-series-thru-hole-clamping-hub-15mm-bore/
@@ -4617,7 +4617,7 @@ parts:
 - id: gb-1306-0016-1006
   name: 1306 Series HD Clamping Hub (6mm D-Bore)
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1306-series-hd-clamping-hub-6mm-d-bore/
@@ -4629,7 +4629,7 @@ parts:
 - id: gb-1308-series-lightweight-set-screw-hub
   name: 1308 Series Lightweight Set-Screw Hub
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1308-series-lightweight-set-screw-hub-1-8-bore/
@@ -4664,7 +4664,7 @@ parts:
 - id: gb-1308-series-lightweight-set-screw-hub-2
   name: 1308 Series Lightweight Set Screw Hub
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1308-series-lightweight-set-screw-hub-4mm-bore/
@@ -4684,7 +4684,7 @@ parts:
 - id: gb-1309-series-sonic-hub
   name: 1309 Series Sonic Hub
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1309-series-sonic-hub-1-4-bore/
@@ -4744,7 +4744,7 @@ parts:
 - id: gb-1310-series-hyper-hub
   name: 1310 Series Hyper Hub
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1310-series-hyper-hub-1-2-bore/
@@ -4819,7 +4819,7 @@ parts:
 - id: gb-1311-series-thru-hole-sonic-hub
   name: 1311 Series Thru-Hole Sonic Hub
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1311-series-thru-hole-sonic-hub-6mm-d-bore/
@@ -4839,7 +4839,7 @@ parts:
 - id: gb-1312-0016-1006
   name: 1312 Series Double Sonic Hub (6mm D-Bore)
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1312-series-double-sonic-hub-6mm-d-bore/
@@ -4851,7 +4851,7 @@ parts:
 - id: gb-1313-series-hyper-hub
   name: 1313 Series Hyper Hub
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1313-series-hyper-hub-12mm-rex-bore/
@@ -4871,7 +4871,7 @@ parts:
 - id: gb-1314-0016-0250
   name: 1314 Series Steel Set-Screw Hub (1/4" Bore)
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs: &id003
   - FTC
   page: https://www.gobilda.com/1314-series-steel-set-screw-hub-1-4-bore/
@@ -4888,7 +4888,7 @@ parts:
 - id: gb-1314-0016-0125
   name: 1314 Series Steel Set-Screw Hub (1/4" Bore)
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs: *id003
   page: https://www.gobilda.com/1314-series-steel-set-screw-hub-1-8-bore/
   tags: *id004
@@ -4897,7 +4897,7 @@ parts:
 - id: gb-1314-0016-0003
   name: 1314 Series Steel Set-Screw Hub (3mm Bore)
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs: *id003
   page: https://www.gobilda.com/1314-series-steel-set-screw-hub-3mm-bore/
   tags: *id004
@@ -4906,7 +4906,7 @@ parts:
 - id: gb-1314-0016-0004
   name: 1314 Series Steel Set-Screw Hub (4mm Bore)
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs: *id003
   page: https://www.gobilda.com/1314-series-steel-set-screw-hub-4mm-bore/
   tags: *id004
@@ -4915,7 +4915,7 @@ parts:
 - id: gb-1314-0016-0005
   name: 1314 Series Steel Set-Screw Hub (5mm Bore)
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs: *id003
   page: https://www.gobilda.com/1314-series-steel-set-screw-hub-5mm-bore/
   tags: *id004
@@ -4924,7 +4924,7 @@ parts:
 - id: gb-1314-0016-0006
   name: 1314 Series Steel Set-Screw Hub (6mm Bore)
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs: *id003
   page: https://www.gobilda.com/1314-series-steel-set-screw-hub-6mm-bore/
   tags: *id004
@@ -4933,7 +4933,7 @@ parts:
 - id: gb-1315-0016-4008
   name: 1315 Series Polycarbonate Hyper Hub (8mm REX Bore)
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1315-series-polycarbonate-hyper-hub-8mm-rex-bore-2-pack/
@@ -6435,7 +6435,7 @@ parts:
 - id: gb-1906-series-low-profile-servo-hub
   name: 1906 Series Low-Profile Servo Hub
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1906-series-lightweight-servo-hub-25-tooth-spline-32mm-diameter/
@@ -6455,7 +6455,7 @@ parts:
 - id: gb-1908-series-servo-hub
   name: 1908 Series Servo Hub
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/1908-series-servo-hub-24-tooth-spline-32mm-diameter/
@@ -12595,7 +12595,7 @@ parts:
 - id: gb-1608-0001-0001
   name: Idler Bearing-Hub (32mm OD, 16mm Height)
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Bearings
   programs:
   - FTC
   page: https://www.gobilda.com/idler-bearing-hub-32mm-od-16mm-height/
@@ -13237,7 +13237,7 @@ parts:
 - id: gb-1921-0025-0032
   name: Plastic Servo Hub (H25T Spline, 32mm Diameter)
   vendor: goBILDA
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://www.gobilda.com/plastic-servo-hub-h25t-spline-32mm-diameter/
@@ -15984,7 +15984,7 @@ parts:
 - id: am-encoder-mount-pad-spacer-v2
   name: Encoder Mount Pad Spacer V2
   vendor: AndyMark
-  category: Electronics
+  category: Motion/Shafts & Spacers
   programs:
   - FRC
   page: https://andymark.com/products/encoder-mount-pad-spacer-v2
@@ -17453,7 +17453,7 @@ parts:
 - id: am-0-5-hex-hub-extrusion
   name: 0.5 Hex Hub Extrusion
   vendor: AndyMark
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FRC
   page: https://andymark.com/products/0-5-hex-hub-extrusion
@@ -18116,7 +18116,7 @@ parts:
 - id: am-6-in-pneumatic-wheel-hub-assembly
   name: 6 in. Pneumatic Wheel Hub Assembly
   vendor: AndyMark
-  category: Electronics
+  category: Wheels
   programs:
   - FRC
   page: https://andymark.com/products/6-in-pneumatic-wheel-hub-assembly
@@ -18201,7 +18201,7 @@ parts:
 - id: am-25-series-symmetrical-hub-sprockets
   name: 25 Series Symmetrical Hub Sprockets
   vendor: AndyMark
-  category: Electronics
+  category: Motion/Sprockets & Chain
   programs:
   - FTC
   page: https://andymark.com/products/25-series-symmetrical-hub-sprockets
@@ -18837,7 +18837,7 @@ parts:
 - id: am-35-series-symmetrical-hub-sprockets
   name: 35 Series Symmetrical Hub Sprockets
   vendor: AndyMark
-  category: Electronics
+  category: Motion/Sprockets & Chain
   programs:
   - FRC
   page: https://andymark.com/products/35-series-symmetrical-hub-sprockets
@@ -19151,7 +19151,7 @@ parts:
 - id: am-8-in-hd-pneumatic-wheel-hub-assembly-1-125-in-bearing-bore
   name: 8 in. HD Pneumatic Wheel Hub Assembly 1.125 in. Bearing Bore
   vendor: AndyMark
-  category: Electronics
+  category: Wheels
   programs:
   - FRC
   page: https://andymark.com/products/8-in-hd-pneumatic-wheel-hub-assembly-1-125-in-bearing-bore
@@ -19163,7 +19163,7 @@ parts:
 - id: am-8-in-hd-pneumatic-wheel-hub-assembly-0-5-in-hex-bore
   name: 8 in. HD Pneumatic Wheel Hub Assembly 0.5 in. Hex Bore
   vendor: AndyMark
-  category: Electronics
+  category: Wheels
   programs:
   - FRC
   page: https://andymark.com/products/8-in-hd-pneumatic-wheel-hub-assembly-0-5-in-hex-bore
@@ -20186,7 +20186,7 @@ parts:
 - id: am-3-in-omni-wheel-hex-hub
   name: 3 in. Omni Wheel Hex Hub
   vendor: AndyMark
-  category: Electronics
+  category: Wheels
   programs:
   - FRC
   page: https://andymark.com/products/3-in-omni-wheel-hex-hub
@@ -20862,7 +20862,7 @@ parts:
 - id: am-5-mm-hex-servo-hub
   name: 5 mm Hex Servo Hub
   vendor: AndyMark
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FTC
   page: https://andymark.com/products/5-mm-hex-servo-hub
@@ -23344,10 +23344,10 @@ parts:
       Option: 8t Steel Spur Gear (20 DP, 10t Center Distance, BAG Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-0905.step
     partNo: WCP-0905
-- id: wcp-25-sprockets-electronics
-  name: 25 Sprockets - Electronics
+- id: wcp-25-sprockets
+  name: 25 Sprockets
   vendor: WCP
-  category: Electronics
+  category: Motion/Sprockets & Chain
   programs:
   - FRC
   page: https://wcproducts.com/products/25-sprockets
@@ -23458,21 +23458,6 @@ parts:
       Option: 18t Aluminum Hub Double Sprocket (#25 Chain, 1/2" Hex Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-0089.step
     partNo: WCP-0089
-- id: wcp-25-sprockets-sprockets-chain
-  name: 25 Sprockets - Sprockets & Chain
-  vendor: WCP
-  category: Motion/Sprockets & Chain
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/25-sprockets
-  tags:
-  - wcp
-  - wcp-0964
-  - wcp-0965
-  - wcp-0969
-  - wcp-0971
-  - wcp-0972
-  variants:
   - values:
       Option: 24t Aluminum Plate Sprocket (#25 Chain, SplineXL Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-0964.step
@@ -23543,10 +23528,10 @@ parts:
       Option: 100t Steel Spur Gear (32 DP, 3/8" Hex Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-0749.step
     partNo: WCP-0749
-- id: wcp-35-sprockets-electronics
-  name: 35 Sprockets - Electronics
+- id: wcp-35-sprockets
+  name: 35 Sprockets
   vendor: WCP
-  category: Electronics
+  category: Motion/Sprockets & Chain
   programs:
   - FRC
   page: https://wcproducts.com/products/35-sprockets
@@ -23559,6 +23544,14 @@ parts:
   - wcp-0977
   - wcp-0978
   - wcp-0979
+  - wcp-0980
+  - wcp-0984
+  - wcp-0985
+  - wcp-0986
+  - wcp-0987
+  - wcp-0988
+  - wcp-0989
+  - wcp-1377
   variants:
   - values:
       Option: 12t Aluminum Double Hub Sprocket (#35 Chain, 1/2" Hex Bore)
@@ -23588,24 +23581,6 @@ parts:
       Option: 18t Steel Double Hub Sprocket (#35 Chain, 1/2" Hex Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-0979.step
     partNo: WCP-0979
-- id: wcp-35-sprockets-sprockets-chain
-  name: 35 Sprockets - Sprockets & Chain
-  vendor: WCP
-  category: Motion/Sprockets & Chain
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/35-sprockets
-  tags:
-  - wcp
-  - wcp-0980
-  - wcp-0984
-  - wcp-0985
-  - wcp-0986
-  - wcp-0987
-  - wcp-0988
-  - wcp-0989
-  - wcp-1377
-  variants:
   - values:
       Option: 18t Aluminum Plate Sprocket (#35 Chain, SplineXL Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-0980.step
@@ -23728,7 +23703,7 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-1021.step
     partNo: WCP-1021
 - id: wcp-aluminum-3-8-hex-bore-gears
-  name: Aluminum 3 8 Hex Bore Gears
+  name: Aluminum 3/8 Hex Bore Gears
   vendor: WCP
   category: Motion/Gears
   programs:
@@ -24399,7 +24374,7 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-0566.step
     partNo: WCP-0566
 - id: wcp-aluminum-splinexl-gears
-  name: Aluminum Splinexl Gears
+  name: Aluminum SplineXL Gears
   vendor: WCP
   category: Motion/Gears
   programs:
@@ -24669,6 +24644,7 @@ parts:
   - wcp
   - wcp-1112
   - wcp-0365
+  - wcp-1729
   variants:
   - values:
       Option: WCP Swerve XS (3" Wheel, .875" Bearing Bore)
@@ -24678,18 +24654,10 @@ parts:
       Option: WCP Swerve X (4" Wheel, 1.125" Bearing Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-0365.step
     partNo: WCP-0365
-- id: wcp-aluminum-wheels-electronics
-  name: Aluminum Wheels - Electronics
-  vendor: WCP
-  category: Electronics
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/aluminum-wheels
-  tags:
-  - wcp
-  - wcp-1729
-  cad: https://wcproducts.info/files/frc/cad/WCP-1729.step
-  partNo: WCP-1729
+  - values:
+      Option: WCP Swerve X2 Aluminum Wheel Hub (4" OD x 2" WD, 1.125" Bore)
+    cad: https://wcproducts.info/files/frc/cad/WCP-1729.step
+    partNo: WCP-1729
 - id: wcp-angle-c-channel-aluminum
   name: Angle C Channel Aluminum
   vendor: WCP
@@ -24720,10 +24688,10 @@ parts:
       Option: 1" x 2" x 1" x 2.5mm Aluminum C-Channel with Hole Pattern (47")
     cad: https://wcproducts.info/files/frc/cad/WCP-0932.step
     partNo: WCP-0932
-- id: wcp-arm-components-1-electronics
-  name: Arm Components - Electronics
+- id: wcp-arm-components-1
+  name: Arm Components
   vendor: WCP
-  category: Electronics
+  category: Mechanisms
   programs:
   - FRC
   page: https://wcproducts.com/products/arm-components-1
@@ -24732,6 +24700,19 @@ parts:
   - wcp-1388
   - wcp-1122
   - wcp-1124
+  - wcp-0590
+  - wcp-0592
+  - wcp-0882
+  - wcp-1022
+  - wcp-1024
+  - wcp-1058
+  - wcp-1060
+  - wcp-1061
+  - wcp-1062
+  - wcp-1063
+  - wcp-0200
+  - wcp-0200
+  - wcp-0201
   variants:
   - values:
       Option: '1/2" Hex ID x 1-1/8" OD MotionX Hub (Aluminum, #10-32 Clearance)'
@@ -24745,17 +24726,6 @@ parts:
       Option: '1/2" Hex ID x SplineXL OD MotionX Hub (Aluminum, #10-32 Tapped)'
     cad: https://wcproducts.info/files/frc/cad/WCP-1124.step
     partNo: WCP-1124
-- id: wcp-arm-components-1-bearings
-  name: Arm Components - Bearings
-  vendor: WCP
-  category: Motion/Bearings
-  programs: []
-  page: https://wcproducts.com/products/arm-components-1
-  tags:
-  - wcp
-  - wcp-0590
-  - wcp-0592
-  variants:
   - values:
       Option: 2" Bearing Block (Centered, SplineXL Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-0590.step
@@ -24764,47 +24734,14 @@ parts:
       Option: 2.5" Bearing Block (Centered, SplineXL Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-0592.step
     partNo: WCP-0592
-- id: wcp-arm-components-1-springs-hinges-linkages
-  name: Arm Components - Springs, Hinges & Linkages
-  vendor: WCP
-  category: Motion/Springs, Hinges & Linkages
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/arm-components-1
-  tags:
-  - wcp
-  - wcp-0882
-  cad: https://wcproducts.info/files/frc/cad/WCP-0882.step
-  partNo: WCP-0882
-- id: wcp-arm-components-1-channel-tube
-  name: Arm Components - Channel & Tube
-  vendor: WCP
-  category: Structure/Channel & Tube
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/arm-components-1
-  tags:
-  - wcp
-  - wcp-1022
-  cad: https://wcproducts.info/files/frc/cad/WCP-1022.step
-  partNo: WCP-1022
-- id: wcp-arm-components-1-brackets-plates
-  name: Arm Components - Brackets & Plates
-  vendor: WCP
-  category: Structure/Brackets & Plates
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/arm-components-1
-  tags:
-  - wcp
-  - wcp-1024
-  - wcp-1058
-  - wcp-1060
-  - wcp-1061
-  - wcp-1062
-  - wcp-1063
-  - wcp-0201
-  variants:
+  - values:
+      Option: WCP Cam
+    cad: https://wcproducts.info/files/frc/cad/WCP-0882.step
+    partNo: WCP-0882
+  - values:
+      Option: 1" x 1" x 0.125" Aluminum Tube Stock (47")
+    cad: https://wcproducts.info/files/frc/cad/WCP-1022.step
+    partNo: WCP-1022
   - values:
       Option: 2" x 1" x 0.125" Aluminum Tube Stock 1" Pattern (47")
     cad: https://wcproducts.info/files/frc/cad/WCP-1024.step
@@ -24830,22 +24767,6 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-1063.step
     partNo: WCP-1063
   - values:
-      Option: Friction Brake Pad (2" Bolt Pattern, Silicone Rubber, 45A)
-    cad: https://wcproducts.info/files/frc/cad/WCP-0201.step
-    partNo: WCP-0201
-- id: wcp-arm-components-1-mechanisms
-  name: Arm Components - Mechanisms
-  vendor: WCP
-  category: Mechanisms
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/arm-components-1
-  tags:
-  - wcp
-  - wcp-0200
-  - wcp-0200
-  variants:
-  - values:
       Option: Friction Brake (3/8" Hex)
     cad: https://wcproducts.info/files/frc/cad/WCP-0200-Brake%20(375%20Hex).step
     partNo: WCP-0200
@@ -24853,6 +24774,10 @@ parts:
       Option: Friction Brake (1/2" Hex)
     cad: https://wcproducts.info/files/frc/cad/WCP-0200-Brake%20(500%20Hex).step
     partNo: WCP-0200
+  - values:
+      Option: Friction Brake Pad (2" Bolt Pattern, Silicone Rubber, 45A)
+    cad: https://wcproducts.info/files/frc/cad/WCP-0201.step
+    partNo: WCP-0201
 - id: wcp-ball-bearings
   name: Ball Bearings
   vendor: WCP
@@ -25929,18 +25854,6 @@ parts:
       Option: 2"x1"x.125" Aluminum Tube Plug (#10-32 Tapped)
     cad: https://wcproducts.info/files/frc/cad/WCP-2067.step
     partNo: WCP-2067
-- id: wcp-elevator-components-springs-hinges-linkages
-  name: Elevator Components - Springs, Hinges & Linkages
-  vendor: WCP
-  category: Motion/Springs, Hinges & Linkages
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/elevator-components
-  tags:
-  - wcp
-  - wcp-2073
-  cad: https://wcproducts.info/files/frc/cad/WCP-2073.STEP
-  partNo: WCP-2073
 - id: wcp-elevator-components-linear-motion
   name: Elevator Components - Linear Motion
   vendor: WCP
@@ -25950,21 +25863,25 @@ parts:
   page: https://wcproducts.com/products/elevator-components
   tags:
   - wcp
+  - wcp-2073
   - wcp-2115
-  cad: https://wcproducts.info/files/frc/cad/WCP-2115.STEP
-  partNo: WCP-2115
-- id: wcp-elevator-components-electronics
-  name: Elevator Components - Electronics
-  vendor: WCP
-  category: Electronics
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/elevator-components
-  tags:
-  - wcp
   - wcp-0157
   - wcp-0159
+  - wcp-0247
+  - wcp-0051
+  - wcp-0200
+  - wcp-0222
+  - wcp-0201
+  - wcp-1409
   variants:
+  - values:
+      Option: 0.625" OD Cam Follower (#10-32) (2-Pack)
+    cad: https://wcproducts.info/files/frc/cad/WCP-2073.STEP
+    partNo: WCP-2073
+  - values:
+      Option: '#10-32 x .156" L Alignment Pin (Steel, Black Oxide) (20-Pack)'
+    cad: https://wcproducts.info/files/frc/cad/WCP-2115.STEP
+    partNo: WCP-2115
   - values:
       Option: 15mm x 30mm, Semi-Enclosed Energy Chain (1 meter length)
     cad: https://wcproducts.info/files/frc/cad/WCP-0157.step
@@ -25973,18 +25890,6 @@ parts:
       Option: 15mm x 45mm, Semi-Enclosed Energy Chain (1 meter length)
     cad: https://wcproducts.info/files/frc/cad/WCP-0159.step
     partNo: WCP-0159
-- id: wcp-elevator-components-sprockets-chain
-  name: Elevator Components - Sprockets & Chain
-  vendor: WCP
-  category: Motion/Sprockets & Chain
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/elevator-components
-  tags:
-  - wcp
-  - wcp-0247
-  - wcp-0051
-  variants:
   - values:
       Option: '#25 Chain TurnBuckle'
     cad: https://wcproducts.info/files/frc/cad/WCP-0247.step
@@ -25993,42 +25898,14 @@ parts:
       Option: 'Spartan #25 Chain Tensioner'
     cad: https://wcproducts.info/files/frc/cad/WCP-0051.step
     partNo: WCP-0051
-- id: wcp-elevator-components-mechanisms
-  name: Elevator Components - Mechanisms
-  vendor: WCP
-  category: Mechanisms
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/elevator-components
-  tags:
-  - wcp
-  - wcp-0200
-  cad: https://wcproducts.info/files/frc/cad/WCP-0200-Brake%20(500%20Hex).step
-  partNo: WCP-0200
-- id: wcp-elevator-components-shafts-spacers
-  name: Elevator Components - Shafts & Spacers
-  vendor: WCP
-  category: Motion/Shafts & Spacers
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/elevator-components
-  tags:
-  - wcp
-  - wcp-0222
-  cad: https://wcproducts.info/files/frc/cad/WCP-0222.step
-  partNo: WCP-0222
-- id: wcp-elevator-components-brackets-plates
-  name: Elevator Components - Brackets & Plates
-  vendor: WCP
-  category: Structure/Brackets & Plates
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/elevator-components
-  tags:
-  - wcp
-  - wcp-0201
-  - wcp-1409
-  variants:
+  - values:
+      Option: Friction Brake (1/2" Hex)
+    cad: https://wcproducts.info/files/frc/cad/WCP-0200-Brake%20(500%20Hex).step
+    partNo: WCP-0200
+  - values:
+      Option: Aluminum Spacers (.196" ID x 3/8" OD x 1-1/4" WD) (5-Pack)
+    cad: https://wcproducts.info/files/frc/cad/WCP-0222.step
+    partNo: WCP-0222
   - values:
       Option: Friction Brake Pad (2" Bolt Pattern, Silicone Rubber, 45A)
     cad: https://wcproducts.info/files/frc/cad/WCP-0201.step
@@ -26105,7 +25982,7 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-0291.step
     partNo: WCP-0291
 - id: wcp-greyt-cascade-elevator
-  name: Greyt Cascade Elevator
+  name: GreyT Cascade Elevator
   vendor: WCP
   category: Linear Motion
   programs:
@@ -26117,7 +25994,7 @@ parts:
   cad: https://wcproducts.info/files/frc/cad/WCP%20-%20GreyT%20Elevator%20(Cascade,%201%20Stage).step
   partNo: WCP-0583
 - id: wcp-greyt-roller-claw-v2
-  name: Greyt Roller Claw V2
+  name: GreyT Roller Claw V2
   vendor: WCP
   category: Mechanisms
   programs:
@@ -26129,7 +26006,7 @@ parts:
   cad: https://wcproducts.info/files/frc/cad/WCP-0224.zip
   partNo: WCP-0224
 - id: wcp-greyt-shooter-9-5
-  name: Greyt Shooter 9
+  name: GreyT Shooter 9.5
   vendor: WCP
   category: Mechanisms
   programs:
@@ -26141,7 +26018,7 @@ parts:
   cad: https://wcproducts.info/files/frc/cad/WCP-0499.zip
   partNo: WCP-0499
 - id: wcp-greyt-shooter-turret-4-6
-  name: Greyt Shooter Turret 4
+  name: GreyT Shooter Turret 4.6
   vendor: WCP
   category: Mechanisms
   programs:
@@ -26160,10 +26037,10 @@ parts:
       Option: GreyT Turret (7" ID)
     cad: https://wcproducts.info/files/frc/cad/WCP-1372.STEP
     partNo: WCP-1372
-- id: wcp-greyt-telescope-springs-hinges-linkages
-  name: Greyt Telescope - Springs, Hinges & Linkages
+- id: wcp-greyt-telescope
+  name: GreyT Telescope
   vendor: WCP
-  category: Motion/Springs, Hinges & Linkages
+  category: Mechanisms
   programs:
   - FRC
   page: https://wcproducts.com/products/greyt-telescope
@@ -26172,6 +26049,7 @@ parts:
   - wcp-0438
   - wcp-0439
   - wcp-0440
+  - wcp-0502
   variants:
   - values:
       Option: 0.50" Width, 4 lbs Constant Force Spring (48" Extension)
@@ -26185,20 +26063,12 @@ parts:
       Option: 1" Width, 8 lbs Constant Force Spring (48" Extension)
     cad: https://wcproducts.info/files/frc/cad/WCP-0440.step
     partNo: WCP-0440
-- id: wcp-greyt-telescope-mechanisms
-  name: Greyt Telescope - Mechanisms
-  vendor: WCP
-  category: Mechanisms
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/greyt-telescope
-  tags:
-  - wcp
-  - wcp-0502
-  cad: https://wcproducts.info/files/frc/cad/WCP-0502.step
-  partNo: WCP-0502
+  - values:
+      Option: GreyT Telescope Hardstop
+    cad: https://wcproducts.info/files/frc/cad/WCP-0502.step
+    partNo: WCP-0502
 - id: wcp-greyt-turret-11-id
-  name: Greyt Turret 11 ID
+  name: GreyT Turret 11 ID
   vendor: WCP
   category: Mechanisms
   programs:
@@ -26555,6 +26425,10 @@ parts:
   - wcp-2083
   - wcp-1737
   - wcp-1733
+  - wcp-1019
+  - wcp-1020
+  - wcp-1118
+  - wcp-1021
   variants:
   - values:
       Option: Kraken X60 Powered by TalonFX
@@ -26588,6 +26462,22 @@ parts:
       Option: 5/8" L Aluminum Motor Spacer (Kraken X60/X44) (60mm OD, .875" Nub)
     cad: https://wcproducts.info/files/frc/cad/WCP-1733.step
     partNo: WCP-1733
+  - values:
+      Option: 10t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)
+    cad: https://wcproducts.info/files/frc/cad/WCP-1019.step
+    partNo: WCP-1019
+  - values:
+      Option: 12t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)
+    cad: https://wcproducts.info/files/frc/cad/WCP-1020.step
+    partNo: WCP-1020
+  - values:
+      Option: 8mm SplineXS to 1/2" Rounded Hex Adapter (1" WD) (2-Pack)
+    cad: https://wcproducts.info/files/frc/cad/WCP-1118.step
+    partNo: WCP-1118
+  - values:
+      Option: 8mm SplineXS to 3D Print Adapter (1/4" WD) (5-Pack)
+    cad: https://wcproducts.info/files/frc/cad/WCP-1021.step
+    partNo: WCP-1021
 - id: wcp-kraken-motor-controllers
   name: Kraken - Motor Controllers
   vendor: WCP
@@ -26613,26 +26503,6 @@ parts:
       Option: Kraken X44 Powered by TalonFX Flipped PowerPole Adapter Board
     cad: https://wcproducts.info/files/frc/cad/WCP-1904.STEP
     partNo: WCP-1904
-- id: wcp-kraken-electronics
-  name: Kraken - Electronics
-  vendor: WCP
-  category: Electronics
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/kraken
-  tags:
-  - wcp
-  - wcp-1019
-  - wcp-1020
-  variants:
-  - values:
-      Option: 10t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)
-    cad: https://wcproducts.info/files/frc/cad/WCP-1019.step
-    partNo: WCP-1019
-  - values:
-      Option: 12t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)
-    cad: https://wcproducts.info/files/frc/cad/WCP-1020.step
-    partNo: WCP-1020
 - id: wcp-kraken-pulleys-belts
   name: Kraken - Pulleys & Belts
   vendor: WCP
@@ -26768,26 +26638,6 @@ parts:
       Option: 15t Steel Spur Gear (32 DP, 8mm SplineXS Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-1464.step
     partNo: WCP-1464
-- id: wcp-kraken-hubs-couplers
-  name: Kraken - Hubs & Couplers
-  vendor: WCP
-  category: Motion/Hubs & Couplers
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/kraken
-  tags:
-  - wcp
-  - wcp-1118
-  - wcp-1021
-  variants:
-  - values:
-      Option: 8mm SplineXS to 1/2" Rounded Hex Adapter (1" WD) (2-Pack)
-    cad: https://wcproducts.info/files/frc/cad/WCP-1118.step
-    partNo: WCP-1118
-  - values:
-      Option: 8mm SplineXS to 3D Print Adapter (1/4" WD) (5-Pack)
-    cad: https://wcproducts.info/files/frc/cad/WCP-1021.step
-    partNo: WCP-1021
 - id: wcp-kraken-shafts-spacers
   name: Kraken - Shafts & Spacers
   vendor: WCP
@@ -27233,24 +27083,20 @@ parts:
   tags:
   - wcp
   - wcp-2023
-  cad: https://wcproducts.info/files/frc/cad/WCP-2023.STEP
-  partNo: WCP-2023
-- id: wcp-motion-blocks-gearboxes
-  name: Motion Blocks - Gearboxes
-  vendor: WCP
-  category: Gearboxes
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/motion-blocks
-  tags:
-  - wcp
   - wcp-0595
-  cad: https://wcproducts.info/files/frc/cad/WCP-0595.step
-  partNo: WCP-0595
+  variants:
+  - values:
+      Option: 2" HXL Bore Motion Block (Centered)
+    cad: https://wcproducts.info/files/frc/cad/WCP-2023.STEP
+    partNo: WCP-2023
+  - values:
+      Option: Gearbox Bearing Block (#10, 2" C-C)
+    cad: https://wcproducts.info/files/frc/cad/WCP-0595.step
+    partNo: WCP-0595
 - id: wcp-motionx-hubs
   name: Motionx Hubs
   vendor: WCP
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FRC
   page: https://wcproducts.com/products/motionx-hubs
@@ -27329,6 +27175,7 @@ parts:
   - wcp-2352
   - wcp-0305
   - wcp-0306
+  - wcp-0297
   - wcp-0469
   - wcp-0470
   variants:
@@ -27353,6 +27200,10 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-0306.step
     partNo: WCP-0306
   - values:
+      Option: '#10-32 x .375L HeatSet Insert (Brass) (20-Pack)'
+    cad: https://wcproducts.info/files/frc/cad/WCP-0297.step
+    partNo: WCP-0297
+  - values:
       Option: '#10-32 Back Side Screw to Expand Insert (Brass) (20-Pack)'
     cad: https://wcproducts.info/files/frc/cad/WCP-0469.step
     partNo: WCP-0469
@@ -27360,18 +27211,6 @@ parts:
       Option: '#10-32 Front Side Screw to Expand Insert (Brass) (20-Pack)'
     cad: https://wcproducts.info/files/frc/cad/WCP-0470.step
     partNo: WCP-0470
-- id: wcp-nuts-springs-hinges-linkages
-  name: Nuts - Springs, Hinges & Linkages
-  vendor: WCP
-  category: Motion/Springs, Hinges & Linkages
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/nuts
-  tags:
-  - wcp
-  - wcp-0297
-  cad: https://wcproducts.info/files/frc/cad/WCP-0297.step
-  partNo: WCP-0297
 - id: wcp-nuts-channel-tube
   name: Nuts - Channel & Tube
   vendor: WCP
@@ -27799,12 +27638,11 @@ parts:
       Option: 1/2" WD x HXL Bore x 2-1/2" OD MotionX Spacer (2-Pack)
     cad: https://wcproducts.info/files/frc/cad/WCP-2195.step
     partNo: WCP-2195
-- id: wcp-plastic-washers-channel-tube
-  name: Plastic Washers - Channel & Tube
+- id: wcp-plastic-washers-hardware
+  name: Plastic Washers - Hardware
   vendor: WCP
-  category: Structure/Channel & Tube
-  programs:
-  - FRC
+  category: Hardware
+  programs: []
   page: https://wcproducts.com/products/plastic-washers
   tags:
   - wcp
@@ -27975,10 +27813,10 @@ parts:
       Option: Pneumatic Wheel Tire & Tube (8" OD, Diamond) (Wheel Assembly)
     cad: https://wcproducts.info/files/frc/cad/WCP-0049-8INCH.step
     partNo: WCP-0167
-- id: wcp-pneumatics-brackets-plates
-  name: Pneumatics - Brackets & Plates
+- id: wcp-pneumatics
+  name: Pneumatics
   vendor: WCP
-  category: Structure/Brackets & Plates
+  category: Pneumatics
   programs:
   - FRC
   page: https://wcproducts.com/products/pneumatics
@@ -27986,6 +27824,9 @@ parts:
   - wcp
   - wcp-0303
   - wcp-0304
+  - wcp-0019
+  - wcp-0020
+  - wcp-0802
   variants:
   - values:
       Option: .188" Hole, Air Cylinder Mounting Blocks (90 Degree Rotation)
@@ -27995,18 +27836,6 @@ parts:
       Option: .250" Hole, Air Cylinder Mounting Blocks (90 Degree Rotation)
     cad: https://wcproducts.info/files/frc/cad/WCP-0304.step
     partNo: WCP-0304
-- id: wcp-pneumatics-springs-hinges-linkages
-  name: Pneumatics - Springs, Hinges & Linkages
-  vendor: WCP
-  category: Motion/Springs, Hinges & Linkages
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/pneumatics
-  tags:
-  - wcp
-  - wcp-0019
-  - wcp-0020
-  variants:
   - values:
       Option: '.188" ID, #10-32 Aluminum Female Rod End'
     cad: https://wcproducts.info/files/frc/cad/WCP-0019.step
@@ -28015,18 +27844,10 @@ parts:
       Option: .250" ID, 1/4"-28 Aluminum Female Rod End
     cad: https://wcproducts.info/files/frc/cad/WCP-0020.step
     partNo: WCP-0020
-- id: wcp-pneumatics-pneumatics
-  name: Pneumatics
-  vendor: WCP
-  category: Pneumatics
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/pneumatics
-  tags:
-  - wcp
-  - wcp-0802
-  cad: https://wcproducts.info/files/frc/cad/WCP-0802.step
-  partNo: WCP-0802
+  - values:
+      Option: 3/4" Bore x 1/2" Travel Pancake Pneumatic Cylinder
+    cad: https://wcproducts.info/files/frc/cad/WCP-0802.step
+    partNo: WCP-0802
 - id: wcp-polycarb-round-tubing
   name: Polycarb Round Tubing
   vendor: WCP
@@ -28092,8 +27913,8 @@ parts:
       Option: 1.5" OD x 1.25" ID x 0.125" Polycarbonate Round Tube Stock (47")
     cad: https://wcproducts.info/files/frc/cad/WCP-2233.step
     partNo: WCP-2233
-- id: wcp-polycord-pulleys-belts
-  name: Polycord - Pulleys & Belts
+- id: wcp-polycord
+  name: Polycord
   vendor: WCP
   category: Motion/Pulleys & Belts
   programs:
@@ -28105,6 +27926,7 @@ parts:
   - wcp-0097
   - wcp-0358
   - wcp-0359
+  - wcp-0356
   variants:
   - values:
       Option: 1.625" Pulley (1/4" Groove, Single)
@@ -28122,17 +27944,10 @@ parts:
       Option: 2" Pulley (1/4" Groove, Double)
     cad: https://wcproducts.info/files/frc/cad/WCP-0359.step
     partNo: WCP-0359
-- id: wcp-polycord-hardware
-  name: Polycord - Hardware
-  vendor: WCP
-  category: Hardware
-  programs: []
-  page: https://wcproducts.com/products/polycord
-  tags:
-  - wcp
-  - wcp-0356
-  cad: https://wcproducts.info/files/frc/cad/WCP-0356.step
-  partNo: WCP-0356
+  - values:
+      Option: '#2-28 x .375" L Thread Forming Screw (Plastic, Black Zinc) (50-Pack)'
+    cad: https://wcproducts.info/files/frc/cad/WCP-0356.step
+    partNo: WCP-0356
 - id: wcp-punched-tubing
   name: Punched Tubing
   vendor: WCP
@@ -28381,10 +28196,10 @@ parts:
       Option: '#35 Half Link (5 Pack)'
     cad: https://wcproducts.info/files/frc/cad/WCP-0772.step
     partNo: WCP-0772
-- id: wcp-round-roller-system-channel-tube
-  name: Round Roller System - Channel & Tube
+- id: wcp-round-roller-system
+  name: Round Roller System
   vendor: WCP
-  category: Structure/Channel & Tube
+  category: Mechanisms
   programs:
   - FRC
   page: https://wcproducts.com/products/round-roller-system
@@ -28392,6 +28207,20 @@ parts:
   - wcp
   - wcp-1270
   - wcp-1271
+  - wcp-1389
+  - wcp-1390
+  - wcp-1238
+  - wcp-1239
+  - wcp-2599
+  - wcp-2773
+  - wcp-1396
+  - wcp-1397
+  - wcp-0443
+  - wcp-0444
+  - wcp-0779
+  - wcp-0106
+  - wcp-0104
+  - wcp-0105
   variants:
   - values:
       Option: 1" OD x .875" ID Aluminum Round Tube Stock (47")
@@ -28401,22 +28230,6 @@ parts:
       Option: 1.25" OD x 1.125" ID Aluminum Round Tube Stock (47")
     cad: https://wcproducts.info/files/frc/cad/WCP-1271.step
     partNo: WCP-1271
-- id: wcp-round-roller-system-electronics
-  name: Round Roller System - Electronics
-  vendor: WCP
-  category: Electronics
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/round-roller-system
-  tags:
-  - wcp
-  - wcp-1389
-  - wcp-1390
-  - wcp-1238
-  - wcp-1239
-  - wcp-1396
-  - wcp-1397
-  variants:
   - values:
       Option: 5/16-18 Tapped ID 1-1/8" OD x 1/2" WD Aluminum Roller Hub
     cad: https://wcproducts.info/files/frc/cad/WCP-1389.step
@@ -28434,28 +28247,6 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-1239.step
     partNo: WCP-1239
   - values:
-      Option: 3" L x 1/2" Hex OD Roller Hub Hex Insert (5/16-18 Tapped Bore)
-    cad: https://wcproducts.info/files/frc/cad/WCP-1396.step
-    partNo: WCP-1396
-  - values:
-      Option: 1-1/4" L x 1/2" Hex OD Roller Hub Hex Insert (5/16-18 Tapped Bore)
-    cad: https://wcproducts.info/files/frc/cad/WCP-1397.step
-    partNo: WCP-1397
-- id: wcp-round-roller-system-mechanisms
-  name: Round Roller System - Mechanisms
-  vendor: WCP
-  category: Mechanisms
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/round-roller-system
-  tags:
-  - wcp
-  - wcp-2599
-  - wcp-2773
-  - wcp-0443
-  - wcp-0444
-  variants:
-  - values:
       Option: 1" ID x 1-1/16" Hex OD SLS Roller Sleeve (5-Pack)
     cad: https://wcproducts.info/files/frc/cad/WCP-2599.step
     partNo: WCP-2599
@@ -28464,6 +28255,14 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-2773.step
     partNo: WCP-2773
   - values:
+      Option: 3" L x 1/2" Hex OD Roller Hub Hex Insert (5/16-18 Tapped Bore)
+    cad: https://wcproducts.info/files/frc/cad/WCP-1396.step
+    partNo: WCP-1396
+  - values:
+      Option: 1-1/4" L x 1/2" Hex OD Roller Hub Hex Insert (5/16-18 Tapped Bore)
+    cad: https://wcproducts.info/files/frc/cad/WCP-1397.step
+    partNo: WCP-1397
+  - values:
       Option: 1-3/4" OD x 1" ID C-Bore Roller Flange (2-Pack)
     cad: https://wcproducts.info/files/frc/cad/WCP-0443.step
     partNo: WCP-0443
@@ -28471,40 +28270,14 @@ parts:
       Option: 2" OD x 1-1/4" ID C-Bore Roller Flange (2-Pack)
     cad: https://wcproducts.info/files/frc/cad/WCP-0444.step
     partNo: WCP-0444
-- id: wcp-round-roller-system-bearings
-  name: Round Roller System - Bearings
-  vendor: WCP
-  category: Motion/Bearings
-  programs: []
-  page: https://wcproducts.com/products/round-roller-system
-  tags:
-  - wcp
-  - wcp-0779
-  cad: https://wcproducts.info/files/frc/cad/WCP-0779.step
-  partNo: WCP-0779
-- id: wcp-round-roller-system-hardware
-  name: Round Roller System - Hardware
-  vendor: WCP
-  category: Hardware
-  programs: []
-  page: https://wcproducts.com/products/round-roller-system
-  tags:
-  - wcp
-  - wcp-0106
-  cad: https://wcproducts.info/files/frc/cad/WCP-0106.step
-  partNo: WCP-0106
-- id: wcp-round-roller-system-brackets-plates
-  name: Round Roller System - Brackets & Plates
-  vendor: WCP
-  category: Structure/Brackets & Plates
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/round-roller-system
-  tags:
-  - wcp
-  - wcp-0104
-  - wcp-0105
-  variants:
+  - values:
+      Option: 0.375" ID x 0.875" OD x 0.280" WD (Flanged Bearing)
+    cad: https://wcproducts.info/files/frc/cad/WCP-0779.step
+    partNo: WCP-0779
+  - values:
+      Option: 5/16"-18 x 5/16" L x 3/8" Round Shoulder Bolt (Steel) (2-Pack)
+    cad: https://wcproducts.info/files/frc/cad/WCP-0106.step
+    partNo: WCP-0106
   - values:
       Option: .875" Bore Roller End Plate (2-Pack)
     cad: https://wcproducts.info/files/frc/cad/WCP-0104.step
@@ -29068,7 +28841,7 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-0352.step
     partNo: WCP-0352
 - id: wcp-splinexl-bearings
-  name: Splinexl - Bearings
+  name: SplineXL - Bearings
   vendor: WCP
   category: Motion/Bearings
   programs: []
@@ -29096,10 +28869,10 @@ parts:
       Option: 2.5" Bearing Block (.06" Offset, SplineXL Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-0593.step
     partNo: WCP-0593
-- id: wcp-splinexl-electronics
-  name: Splinexl - Electronics
+- id: wcp-splinexl-hubs-couplers
+  name: SplineXL - Hubs & Couplers
   vendor: WCP
-  category: Electronics
+  category: Motion/Hubs & Couplers
   programs:
   - FRC
   page: https://wcproducts.com/products/splinexl
@@ -29131,10 +28904,10 @@ parts:
       Option: SplineXL ID Aluminum Roller Hub (5/16-18 Tapped Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-1392.step
     partNo: WCP-1392
-- id: wcp-splinexs-accessories-hubs-couplers
-  name: Splinexs Accessories - Hubs & Couplers
+- id: wcp-splinexs-accessories
+  name: SplineXS Accessories
   vendor: WCP
-  category: Motion/Hubs & Couplers
+  category: Motion/Pulleys & Belts
   programs:
   - FRC
   page: https://wcproducts.com/products/splinexs-accessories
@@ -29142,6 +28915,22 @@ parts:
   - wcp
   - wcp-1118
   - wcp-1021
+  - wcp-1019
+  - wcp-1020
+  - wcp-1178
+  - wcp-1179
+  - wcp-1017
+  - wcp-1801
+  - wcp-1802
+  - wcp-1634
+  - wcp-1018
+  - wcp-1803
+  - wcp-1804
+  - wcp-1805
+  - wcp-0946
+  - wcp-1403
+  - wcp-1404
+  - wcp-1405
   - wcp-1125
   variants:
   - values:
@@ -29153,22 +28942,6 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-1021.step
     partNo: WCP-1021
   - values:
-      Option: 8mm SplineXS Clamping Shaft Collar (Split)
-    cad: https://wcproducts.info/files/frc/cad/WCP-1125.STEP
-    partNo: WCP-1125
-- id: wcp-splinexs-accessories-electronics
-  name: Splinexs Accessories - Electronics
-  vendor: WCP
-  category: Electronics
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/splinexs-accessories
-  tags:
-  - wcp
-  - wcp-1019
-  - wcp-1020
-  variants:
-  - values:
       Option: 10t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-1019.step
     partNo: WCP-1019
@@ -29176,26 +28949,6 @@ parts:
       Option: 12t Steel Double Hub Sprocket (#25 Chain, 8mm SplineXS Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-1020.step
     partNo: WCP-1020
-- id: wcp-splinexs-accessories-pulleys-belts
-  name: Splinexs Accessories - Pulleys & Belts
-  vendor: WCP
-  category: Motion/Pulleys & Belts
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/splinexs-accessories
-  tags:
-  - wcp
-  - wcp-1178
-  - wcp-1179
-  - wcp-1017
-  - wcp-1801
-  - wcp-1802
-  - wcp-1634
-  - wcp-1018
-  - wcp-1803
-  - wcp-1804
-  - wcp-1805
-  variants:
   - values:
       Option: 16t x 9mm Wide Aluminum Pulley (GT2 3mm, 8mm SplineXS Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-1178.step
@@ -29236,31 +28989,10 @@ parts:
       Option: 18t x 15mm Wide Aluminum Pulley (HTD 5mm, 8mm SplineXS Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-1805.STEP
     partNo: WCP-1805
-- id: wcp-splinexs-accessories-other
-  name: Splinexs Accessories - Other
-  vendor: WCP
-  category: Other
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/splinexs-accessories
-  tags:
-  - wcp
-  - wcp-0946
-  cad: https://wcproducts.info/files/frc/cad/WCP-0946.STEP
-  partNo: WCP-0946
-- id: wcp-splinexs-accessories-shafts-spacers
-  name: Splinexs Accessories - Shafts & Spacers
-  vendor: WCP
-  category: Motion/Shafts & Spacers
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/splinexs-accessories
-  tags:
-  - wcp
-  - wcp-1403
-  - wcp-1404
-  - wcp-1405
-  variants:
+  - values:
+      Option: 3" SplineXS Steel Stock (8mm OD, 3")
+    cad: https://wcproducts.info/files/frc/cad/WCP-0946.STEP
+    partNo: WCP-0946
   - values:
       Option: 1/16" WD x 5/8" OD x 8mm SplineXS ID Spacer (10-Pack)
     cad: https://wcproducts.info/files/frc/cad/WCP-1403.step
@@ -29273,8 +29005,12 @@ parts:
       Option: 1/4" WD x 5/8" OD x 8mm SplineXS ID Spacer (10-Pack)
     cad: https://wcproducts.info/files/frc/cad/WCP-1405.step
     partNo: WCP-1405
+  - values:
+      Option: 8mm SplineXS Clamping Shaft Collar (Split)
+    cad: https://wcproducts.info/files/frc/cad/WCP-1125.STEP
+    partNo: WCP-1125
 - id: wcp-splinexs-htd-timing-pulleys
-  name: Splinexs HTD Timing Pulleys
+  name: SplineXS HTD Timing Pulleys
   vendor: WCP
   category: Motion/Pulleys & Belts
   programs:
@@ -29454,7 +29190,7 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-1357.step
     partNo: WCP-1357
 - id: wcp-steel-3-8-hex-bore-gears
-  name: Steel 3 8 Hex Bore Gears
+  name: Steel 3/8 Hex Bore Gears
   vendor: WCP
   category: Motion/Gears
   programs:
@@ -29739,7 +29475,7 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-1439.step
     partNo: WCP-1439
 - id: wcp-steel-splinexl-gears
-  name: Steel Splinexl Gears
+  name: Steel SplineXL Gears
   vendor: WCP
   category: Motion/Gears
   programs:
@@ -30071,10 +29807,10 @@ parts:
       Option: 4" OD x 1" Wide Straight Flex Wheel (1-1/4" Round Stretch, 60A)
     cad: https://wcproducts.info/files/frc/cad/WCP-1363.step
     partNo: WCP-1363
-- id: wcp-stub-roller-system-shafts-spacers
-  name: Stub Roller System - Shafts & Spacers
+- id: wcp-stub-roller-system
+  name: Stub Roller System
   vendor: WCP
-  category: Motion/Shafts & Spacers
+  category: Mechanisms
   programs:
   - FRC
   page: https://wcproducts.com/products/stub-roller-system
@@ -30086,6 +29822,12 @@ parts:
   - wcp-2502
   - wcp-2503
   - wcp-2504
+  - wcp-1745
+  - wcp-1746
+  - wcp-1751
+  - wcp-1752
+  - wcp-1747
+  - wcp-1748
   - wcp-1744
   - wcp-2505
   variants:
@@ -30114,30 +29856,6 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-2504.STEP
     partNo: WCP-2504
   - values:
-      Option: Stub Shaft Wrench (7/16" ID, .090" Thick)
-    cad: https://wcproducts.info/files/frc/cad/WCP-1744.step
-    partNo: WCP-1744
-  - values:
-      Option: Stub Shaft Wrench (5/16" ID, .090" Thick)
-    cad: https://wcproducts.info/files/frc/cad/WCP-2505.STEP
-    partNo: WCP-2505
-- id: wcp-stub-roller-system-electronics
-  name: Stub Roller System - Electronics
-  vendor: WCP
-  category: Electronics
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/stub-roller-system
-  tags:
-  - wcp
-  - wcp-1745
-  - wcp-1746
-  - wcp-1751
-  - wcp-1752
-  - wcp-1747
-  - wcp-1748
-  variants:
-  - values:
       Option: SplineXL ID Aluminum Stub Roller Hub
     cad: https://wcproducts.info/files/frc/cad/WCP-1745.step
     partNo: WCP-1745
@@ -30161,6 +29879,14 @@ parts:
       Option: 20t Pulley w/ 1-1/8" OD Aluminum Stub Roller Hub (5mm HTD)
     cad: https://wcproducts.info/files/frc/cad/WCP-1748.step
     partNo: WCP-1748
+  - values:
+      Option: Stub Shaft Wrench (7/16" ID, .090" Thick)
+    cad: https://wcproducts.info/files/frc/cad/WCP-1744.step
+    partNo: WCP-1744
+  - values:
+      Option: Stub Shaft Wrench (5/16" ID, .090" Thick)
+    cad: https://wcproducts.info/files/frc/cad/WCP-2505.STEP
+    partNo: WCP-2505
 - id: wcp-swerve-x-flipped
   name: Swerve X Flipped
   vendor: WCP
@@ -31156,8 +30882,8 @@ parts:
       Option: 45t Steel Bevel Gear (1.25 Module, Round Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-1114.step
     partNo: WCP-1114
-- id: wcp-talonfxs-motor-controller-and-motors-motor-controllers
-  name: Talonfxs Motor Controller And Motors - Motor Controllers
+- id: wcp-talonfxs-motor-controller-and-motors
+  name: TalonFXS Motor Controller And Motors
   vendor: WCP
   category: Electronics/Motor Controllers
   programs:
@@ -31166,20 +30892,16 @@ parts:
   tags:
   - wcp
   - wcp-1692
-  cad: https://wcproducts.info/files/frc/cad/WCP-1692.STEP
-  partNo: WCP-1692
-- id: wcp-talonfxs-motor-controller-and-motors-motors
-  name: Talonfxs Motor Controller And Motors
-  vendor: WCP
-  category: Motors
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/talonfxs-motor-controller-and-motors
-  tags:
-  - wcp
   - wcp-1691
-  cad: https://wcproducts.info/files/frc/cad/WCP-1691.STEP
-  partNo: WCP-1691
+  variants:
+  - values:
+      Option: CTR TalonFXS Motor Controller
+    cad: https://wcproducts.info/files/frc/cad/WCP-1692.STEP
+    partNo: WCP-1692
+  - values:
+      Option: CTR Minion
+    cad: https://wcproducts.info/files/frc/cad/WCP-1691.STEP
+    partNo: WCP-1691
 - id: wcp-tube-plugs
   name: Tube Plugs
   vendor: WCP
@@ -31393,7 +31115,7 @@ parts:
     cad: https://wcproducts.info/files/frc/cad/WCP-1470.step
     partNo: WCP-1470
 - id: wcp-wcp-1481
-  name: WCP
+  name: WCP 1481
   vendor: WCP
   category: Gearboxes
   programs:
