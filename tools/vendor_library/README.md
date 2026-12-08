@@ -7,7 +7,7 @@ vendor CAD isn't ours to redistribute, so `sources.yaml` holds only names, categ
 crawl (once in a while)        generate                    build                      thumbnails
 crawl_rev.py      ┐
 crawl_gobilda.py  ├─> crawl/*.json ─> generate_sources.py ─> sources.yaml ─> build_library.py ─> DevTools thumbnails
-crawl_wcp.py      │                                                          (%LOCALAPPDATA%\RedbacksDesignLib\vendor-library)
+crawl_wcp.py      │                                                          (%USERPROFILE%\RedbacksDesignLib\vendor-library)
 shopify_crawl.js  ┘
 ```
 
@@ -18,8 +18,8 @@ Requires Python 3.9+ and `pip install pyyaml`.
 `sources.yaml` is committed, so usually you only need:
 
 ```powershell
-python build_library.py --include-samples     # ~1,250 parts, ~4,200 files, a few GB, resumable
-..\..\build\devtools\FrcInsert.DevTools.exe thumbnails "$env:LOCALAPPDATA\RedbacksDesignLib\vendor-library"
+python build_library.py --include-samples     # ~1,300 parts, ~4,300 files, a few GB, resumable
+..\..\build\devtools\FrcInsert.DevTools.exe thumbnails "$env:USERPROFILE\RedbacksDesignLib\vendor-library"
 ```
 
 | Option | |

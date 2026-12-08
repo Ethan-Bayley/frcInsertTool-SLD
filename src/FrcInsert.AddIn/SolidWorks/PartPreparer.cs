@@ -55,6 +55,26 @@ namespace FrcInsert.SolidWorks
             return AppPaths.Ensure(Path.Combine(AppPaths.Converted, Library.ShortHash(Lib.CatalogUri.AbsoluteUri), "sw" + rev, SafeName(part.Id)));
         }
 
+        /// <summary>
+        /// Where imported vendor files are saved as .sldprt: inside a local library's own "converted" folder when
+        /// it's writable (so a library pre-converted by the thumbnail tool, or shared on a network drive, gives instant
+        /// inserts to everyone), otherwise the per-user cache.
+        /// </summary>
+        string ImportDir(CatalogPart part)
+        {
+            if (!Lib.IsRemote)
+            {
+                try
+                {
+                    var rev = (_sw.RevisionNumber() ?? "0").Split('.')[0];
+                    var root = Path.GetDirectoryName(Lib.CatalogUri.LocalPath);
+                    return AppPaths.Ensure(Path.Combine(root, "converted", "sw" + rev, SafeName(part.Id)));
+                }
+                catch (Exception e) when (e is UnauthorizedAccessException || e is IOException) { /* read-only library */ }
+            }
+            return OutputDir(part);
+        }
+
         /// <summary>Downloads the source file for a selection. Safe to call off the SolidWorks thread.</summary>
         public string FetchSource(CatalogPart part, IDictionary<string, string> selection)
         {
@@ -101,7 +121,7 @@ namespace FrcInsert.SolidWorks
         {
             var variant = VariantResolver.FindVariant(part, selection);
             var ext = Path.GetExtension(source).ToLowerInvariant();
-            var outDir = OutputDir(part);
+            var outDir = ImportDir(part);
             var baseName = SafeName(part.Id) + "__" + SafeName(Path.GetFileNameWithoutExtension(source));
 
             if (ext == ".sldprt" || ext == ".sldasm")

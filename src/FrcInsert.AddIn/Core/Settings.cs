@@ -15,6 +15,10 @@ namespace FrcInsert.Core
         public static string Icons => Ensure(Path.Combine(Local, "icons"));
         public static string Log => Path.Combine(Local, "frcinsert.log");
 
+        /// <summary>Where tools/vendor_library builds the vendor library (outside AppData and OneDrive).</summary>
+        public static string VendorLibrary =>
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "RedbacksDesignLib", "vendor-library");
+
         public static string Ensure(string dir) { Directory.CreateDirectory(dir); return dir; }
 
         public static void WriteLog(string msg)
@@ -44,14 +48,26 @@ namespace FrcInsert.Core
         public static Settings Load(string path = null)
         {
             path = path ?? FilePath;
+            Settings s = null;
             try
             {
                 if (File.Exists(path))
-                    return new JavaScriptSerializer().Deserialize<Settings>(File.ReadAllText(path)) ?? new Settings();
+                    s = new JavaScriptSerializer().Deserialize<Settings>(File.ReadAllText(path));
             }
             catch (Exception e) { AppPaths.WriteLog("settings load failed: " + e.Message); }
-            return new Settings();
+            s = s ?? new Settings();
+            // never pointed anywhere on purpose (the default, or the repo's sample library, which the vendor library
+            // includes): use the vendor library if one has been built on this computer
+            if (IsPlaceholderSource(s.CatalogSource) && VendorLibraryBuilt)
+                s.CatalogSource = AppPaths.VendorLibrary;
+            return s;
         }
+
+        public static bool IsPlaceholderSource(string source) =>
+            string.IsNullOrWhiteSpace(source) || source == DefaultCatalog ||
+            source.TrimEnd('\\', '/').EndsWith(Path.Combine("samples", "library"), StringComparison.OrdinalIgnoreCase);
+
+        static bool VendorLibraryBuilt => File.Exists(Path.Combine(AppPaths.VendorLibrary, "catalog.json"));
 
         public void Save(string path = null)
         {

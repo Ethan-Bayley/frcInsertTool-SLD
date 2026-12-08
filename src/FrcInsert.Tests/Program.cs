@@ -219,7 +219,9 @@ namespace FrcInsert.Tests
             Eq("p5", back.Recent[0], "most recent first");
             back.ToggleFavorite("a");
             True(!back.IsFavorite("a"), "unfavourite");
-            Eq(Settings.DefaultCatalog, Settings.Load(Path.Combine(TempDir(), "none.json")).CatalogSource, "defaults");
+            // no settings file: the default catalog, or the vendor library when one has been built on this computer
+            var expected = File.Exists(Path.Combine(AppPaths.VendorLibrary, "catalog.json")) ? AppPaths.VendorLibrary : Settings.DefaultCatalog;
+            Eq(expected, Settings.Load(Path.Combine(TempDir(), "none.json")).CatalogSource, "defaults");
         }
 
         static void TestEquationPlanForConfigurations()
@@ -386,6 +388,14 @@ namespace FrcInsert.Tests
             var cat = Builtins.AddTo(new Catalog());
             Eq(6, cat.Parts.Count, "bearing + 2 screw + shaft + 2 nut builders");
             True(cat.Parts.All(x => x.Programs.Count == 0 && x.IsFor("FRC") && x.IsFor("FTC")), "builders show on both tabs");
+        }
+
+        static void TestPlaceholderLibrarySources()
+        {
+            True(Settings.IsPlaceholderSource(null) && Settings.IsPlaceholderSource(Settings.DefaultCatalog), "default");
+            True(Settings.IsPlaceholderSource(@"C:\Repo\frcInsertTool-SLD\samples\library\"), "repo sample library");
+            True(!Settings.IsPlaceholderSource(@"\\server\team\library") && !Settings.IsPlaceholderSource("https://example.com/catalog.json"),
+                "a library someone chose stays");
         }
 
         static void TestNutBuilder()

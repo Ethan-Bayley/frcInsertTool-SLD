@@ -191,18 +191,23 @@ part-numbered like `1/2 hex x 6 in`. The **End** coordinate system is on the axi
 | CTRE | ~20 (Talon FX/FXS, CANcoder, Pigeon, CANivore, CANdle, PDP…) | store.ctr-electronics.com / CTRE's GitHub | FRC |
 | SDS | a few (billet wheel, bevel gears, flywheel) | swervedrivespecialties.com | FRC |
 
+Bearings and hardware from AndyMark, WCP, CTRE and SDS, and REV's control-system parts (Control Hub, sensors), show
+under both tabs. goBILDA and REV DUO parts stay FTC-only.
+
 Vendor CAD isn't ours to redistribute, so none of it is in this repository. Each person builds their own copy
-(a few GB) into `%LOCALAPPDATA%\RedbacksDesignLib\vendor-library`, outside OneDrive:
+(a few GB) into `%USERPROFILE%\RedbacksDesignLib\vendor-library`, outside OneDrive and AppData:
 
 ```powershell
 cd tools\vendor_library
 python build_library.py --include-samples                                   # download (resumable; about an hour)
-..\..\build\devtools\FrcInsert.DevTools.exe thumbnails "$env:LOCALAPPDATA\RedbacksDesignLib\vendor-library"
+..\..\build\devtools\FrcInsert.DevTools.exe thumbnails "$env:USERPROFILE\RedbacksDesignLib\vendor-library"
 ```
 
-Then ⚙ › Library › that folder. The thumbnail step needs SOLIDWORKS open (start it with the shortcut). It does every
-part's first option first, so the grid has pictures quickly, and can be stopped and resumed. Files SOLIDWORKS can't
-import get `"importError"` in `catalog.json`. Big libraries load thumbnails only as you scroll, and search also matches
+The add-in uses that folder automatically once it exists, unless ⚙ › Library points somewhere else. The thumbnail
+step needs SOLIDWORKS open with the add-in (start it with the shortcut). It converts each file through the add-in into
+the library's `converted\` folder, so later inserts don't wait for a STEP import, and does every part's first option
+first so the grid gets pictures quickly. It can be stopped and resumed. Files SOLIDWORKS can't import get
+`"importError"` in `catalog.json`. Big libraries load thumbnails only as you scroll, and search also matches
 option names and part numbers: searching `x60` or `WCP-1444` finds the right part and opens it on that option.
 
 Inserting a vendor part works like any exported variant: the STEP is imported once (assemblies become one multibody
