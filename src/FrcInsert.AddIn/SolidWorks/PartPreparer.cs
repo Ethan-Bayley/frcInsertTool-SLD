@@ -349,6 +349,8 @@ namespace FrcInsert.SolidWorks
             foreach (var kv in part.Properties) Set(file, kv.Key, kv.Value);
             Set(config, PropValues, new JavaScriptSerializer().Serialize(selection));
             if (selection.TryGetValue("Code", out var code) && !string.IsNullOrWhiteSpace(code)) Set(config, "PartNo", code.Trim());
+            else if (part.Mode == PartMode.Variants && VariantResolver.FindVariant(part, selection)?.PartNo is string pn && pn != "")
+                Set(file, "PartNo", pn);   // each vendor option is its own file, so its part number is file-level
             Set(config, "Description", string.IsNullOrEmpty(summary) ? part.Name : $"{part.Name} ({summary})");
         }
 

@@ -1,6 +1,6 @@
 """Builds a Redbacks Design Lib parts library from vendors' own CAD downloads.
 
-    python build_library.py                     # download everything in sources.yaml into ../../vendor-library
+    python build_library.py                     # download everything in sources.yaml (see output_dir there)
     python build_library.py --only rev-neo      # just some parts
     python build_library.py --include-samples   # also copy the sample library's parts in
     python build_library.py --force             # re-download files that already exist
@@ -15,19 +15,27 @@ import argparse
 import hashlib
 import io
 import json
+import os
+import re
 import shutil
+import threading
 import sys
 import time
 import zipfile
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
 import yaml
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) RedbacksDesignLib/1.0"}
+# some vendor sites (WCP) refuse requests that don't look like a browser
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/130.0 Safari/537.36 RedbacksDesignLib/1.0",
+      "Accept": "*/*", "Accept-Language": "en-US,en;q=0.9"}
 CAD_EXT = (".step", ".stp", ".x_t", ".x_b", ".sldprt", ".sldasm", ".igs", ".iges")
 MAX_BYTES = 120 * 1024 * 1024  # skip giant downloads (whole robots etc.)
 
@@ -41,6 +49,7 @@ def sha256(path: Path) -> str:
 
 
 def download(url: str) -> bytes:
+    url = quote(url, safe=":/?&=%#+,;@~!$'()*")   # vendor links often contain raw spaces
     last = None
     for attempt in range(3):
         try:
@@ -75,12 +84,16 @@ def pick_cad(names: list[str]) -> str | None:
 
 
 def safe(s: str) -> str:
-    return "".join(c if c.isalnum() or c in "-_." else "-" for c in s).strip("-")
+    s = re.sub(r"-{2,}", "-", "".join(c if c.isalnum() or c in "-_." else "-" for c in s)).strip("-")
+    if len(s) > 72:   # keep paths well under Windows' 260-character limit
+        s = s[:63].rstrip("-") + "-" + hashlib.sha1(s.encode()).hexdigest()[:8]
+    return s
 
 
 def build(args) -> int:
     spec = yaml.safe_load((HERE / args.sources).read_text(encoding="utf-8"))
-    out = (HERE / spec.get("output_dir", "../../vendor-library")).resolve() if not args.out else Path(args.out).resolve()
+    out_dir = args.out or os.path.expandvars(spec.get("output_dir", "../../vendor-library"))
+    out = (HERE / out_dir).resolve()
     out.mkdir(parents=True, exist_ok=True)
     catalog_path = out / "catalog.json"
     old = {}
@@ -90,7 +103,11 @@ def build(args) -> int:
     parts = spec.get("parts") or []
     if args.only:
         parts = [p for p in parts if p["id"] in args.only]
-    entries, ok, skipped, failed = dict(old), 0, 0, []
+        entries = dict(old)
+    else:   # a full build drops parts that are no longer in sources.yaml
+        wanted_ids = {p["id"] for p in parts}
+        entries = {k: v for k, v in old.items() if k in wanted_ids}
+    ok, skipped, failed = 0, 0, []
 
     def fetch(url: str, dest_dir: Path, stem: str) -> Path:
         """Downloads one CAD file (unzipping if needed) into dest_dir as <stem>.<ext>."""
@@ -113,7 +130,10 @@ def build(args) -> int:
         f.write_bytes(data)
         return f
 
-    for i, p in enumerate(parts, 1):
+    lock = threading.Lock()
+    counts = {"ok": 0, "skipped": 0}
+
+    def process(i, p):
         pid = p["id"]
         part_dir = out / "parts" / pid
         prefix = f"[{i}/{len(parts)}] {pid:34s}"
@@ -128,15 +148,18 @@ def build(args) -> int:
             try:
                 if existing and not args.force:
                     cad_file = existing[0]
-                    skipped += 1
+                    with lock:
+                        counts["skipped"] += 1
                 else:
                     for f in existing:
                         f.unlink()
                     cad_file = fetch(v["cad"], part_dir, stem)
-                    ok += 1
+                    with lock:
+                        counts["ok"] += 1
                     time.sleep(args.delay)
             except Exception as e:
-                failed.append((f"{pid} {v['values'] or ''}".strip(), str(e)))
+                with lock:
+                    failed.append((f"{pid} {v['values'] or ''}".strip(), str(e)))
                 part_failed = True
                 continue
             rec = {"values": v["values"], "file": cad_file.relative_to(out).as_posix(), "sha256": sha256(cad_file)}
@@ -148,7 +171,7 @@ def build(args) -> int:
             records.append(rec)
         print(f"{prefix} {len(records)}/{len(wanted)} file(s)" + (" (some FAILED)" if part_failed else ""))
         if not records:
-            continue
+            return
 
         props = {"PartNo": p.get("partNo", "") if len(records) == 1 else "", "Url": p.get("page", "")}
         props.update(p.get("properties") or {})
@@ -159,7 +182,7 @@ def build(args) -> int:
                 if r["values"][key] not in opts:
                     opts.append(r["values"][key])
             params.append({"key": key, "label": key, "type": "enum", "options": opts})
-        entries[pid] = {
+        entry = {
             "id": pid,
             "name": p["name"],
             "vendor": p.get("vendor", ""),
@@ -167,15 +190,23 @@ def build(args) -> int:
             "tags": p.get("tags", []),
             # FRC / FTC tab in the add-in; leave out for parts used by both
             **({"programs": p["programs"]} if p.get("programs") else {}),
-            "format": Path(rel).suffix.lstrip(".").upper(),
+            "format": Path(records[0]["file"]).suffix.lstrip(".").upper(),
             "mode": "variants",
-            "source": {"cad": p["cad"], "page": p.get("page", "")},
+            "source": {"page": p.get("page", "")},
             "properties": {k: v for k, v in props.items() if v},
             # every vendor part gets its part origin as a connector, so "Mate by" works out of the box
             "connectors": [{"name": "Origin", "origin": [0, 0, 0], "x": [1, 0, 0], "z": [0, 0, 1]}],
             "parameters": params,
             "variants": records,
         }
+
+        with lock:
+            entries[pid] = entry
+
+    with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        for f in [pool.submit(process, i, p) for i, p in enumerate(parts, 1)]:
+            f.result()
+    ok, skipped = counts["ok"], counts["skipped"]
 
     if args.include_samples:
         samples = REPO / "samples" / "library"
@@ -204,7 +235,8 @@ def main(argv=None):
     ap.add_argument("--only", nargs="+")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--include-samples", action="store_true")
-    ap.add_argument("--delay", type=float, default=1.0, help="seconds between downloads (be polite)")
+    ap.add_argument("--delay", type=float, default=1.0, help="seconds between downloads per worker (be polite)")
+    ap.add_argument("--jobs", type=int, default=6, help="parts downloaded in parallel")
     sys.exit(build(ap.parse_args(argv)))
 
 

@@ -1,0 +1,313 @@
+"""Turns vendor crawl results into sources.yaml for build_library.py.
+
+    python generate_sources.py --rev crawl/rev.json --gobilda crawl/gobilda.json \
+        --andymark crawl/andymark.json --ctre crawl/ctre.json --sds crawl/sds.json --wcp crawl/wcp_csv
+
+Inputs come from crawl_rev.py, crawl_gobilda.py, crawl_wcp.py and shopify_crawl.js (see README.md).
+
+Categories come from product names; goBILDA products of the same series (same name before the
+brackets) become one part whose bracketed text is the option, e.g. all "1611 Series Flanged Ball
+Bearing (...)" sizes. REV REV-4x-xxxx (DUO / FTC) parts are tagged FTC, other REV parts FRC, goBILDA FTC.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+from collections import OrderedDict
+from pathlib import Path
+
+import yaml
+
+HERE = Path(__file__).resolve().parent
+
+# (category, regex on the product name) - first match wins
+RULES = [
+    ("Field & Game Elements", r"biobuzz|decode|into the deep|reefscape|crescendo|centerstage|power play|scoring element|game element|\bfield\b|perimeter|\bhive\b|driver station"),
+    ("Motors", r"(\bkraken\b|falcon 500|\bminion\b)(?!.*(gear|pinion|adapter|spacer|board|pulley|sprocket|hub|shaft|mount|plate))"),
+    ("Electronics/Motor Controllers", r"\bspark (max|flex|mini|lite)\b|motor controller|talon|victor"),
+    ("Motors/Servos", r"\bservos?\b(?!.*(hub|block|power|bracket|cable|horn|extension|programmer|tester|shaft|mount|plate))"),
+    ("Motors", r"\bmotor\b(?!.*(controller|mount|bracket|cable|plate|adapter|shaft|spacer|gearbox|kit|gear|pinion))|\bneo\b(?!.*(cable|adapter))|vortex brushless|yellow jacket|kraken x|falcon 500|\bminion\b|neverest|\bcim\b(?!.*(gear|pinion|plate|mount))"),
+    ("Gearboxes", r"planetary|gearbox|cartridge|gear motor|ultraplanetary|maxplanetary|gear reduction"),
+    ("Electronics", r"\bhub\b(?!.*(shaft|mount|clamp))|encoder|sensor|blinkin|radio|power (distribution|module|switch|injector)|battery|fuse|\bled\b|camera|odometry|pinpoint|breakout|limit switch|voltage|breaker|limelight|signal light|\bcan\b|roborio|\bpdh\b|\bpdp\b|canivore|cancoder|pigeon|candle|candi\b|canrange|\bimu\b|\bvrm\b|\bpcm\b|navx|photon|slip ring|meter\b|development board"),
+    ("Wheels/Swerve", r"swerve"),
+    ("Drivetrain & Chassis", r"chassis|drive ?base|drivetrain|frame only|am14u|kitbot|drive kit"),
+    ("Wheels", r"\bwheel|tread|tire|mecanum|omni"),
+    ("Motion/Gears", r"\bgear\b|gears\b|\bpinion|worm|miter|bevel|\bdp\b|rack"),
+    ("Motion/Sprockets & Chain", r"sprocket|chain"),
+    ("Motion/Pulleys & Belts", r"pulley|belt"),
+    ("Motion/Bearings", r"bearing|bushing|pillow block"),
+    ("Structure/Beams", r"\bbeam\b"),
+    ("Motion/Hubs & Couplers", r"\bhub\b|coupler|clamping|set-screw|hub mount|adapter|pivot|joint|universal"),
+    ("Motion/Shafts & Spacers", r"shaft|spacer|collar|axle|standoff"),
+    ("Structure/Brackets & Plates", r"bracket|plate|mount|gusset|corner|pattern|block"),
+    ("Structure/Channel & Tube", r"channel|tube|maxtube|extrusion|gorail|rail|\bangle\b"),
+    ("Hardware", r"screw|bolt|\bnut|washer|rivet|hardware|thread|zip tie|grommet|retaining ring"),
+    ("Linear Motion", r"linear|slide|lead screw|actuator|elevator"),
+    ("Pneumatics", r"pneumatic|cylinder|solenoid|compressor|air tank"),
+    ("Motion/Springs, Hinges & Linkages", r"hinge|shock|spring|linkage|turnbuckle|rod end|caster|plunger|\bcam\b|spool|turntable|strut|"
+                                          r"dowel|v-guide|magnet|shim|reducer|insert|rubber foot|servo horn|connecting link"),
+    ("Structure/Sheet & Plastics", r"polycarbonate|\bsheets?\b|acrylic|hdpe|abs\b|carbon fiber"),
+    ("Wheels", r"\brim\b|compliant star|\bcog\b"),
+    ("Mechanisms", r"shooter|turret|claw|telescope|roller|flywheel|intake|climber|cascad|lift kit|conveyance|launcher|arm component|ratchet|brake|"
+                   r"robot platform|mobility kit|structures kit|carrier"),
+    ("Structure/Beams", r"\bbeams\b"),
+    ("Motion/Hubs & Couplers", r"\bhubs\b|key stock"),
+    ("Electronics", r"enclosure|switch|grounding|smart dock|receiver"),
+]
+
+
+def categorize(name: str) -> str:
+    low = name.lower()
+    for cat, rx in RULES:
+        if re.search(rx, low):
+            return cat
+    return "Other"
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
+
+
+SKIP = re.compile(r"guidebook|t-shirt|shirt|hoodie|sticker|gift card|repair service|curriculum|book\b|bundle|starter kit|"
+                  r"kit of parts|tool kit|license|subscription|cables?\b|wire\b|wiring|adapter cable|organizer|container|"
+                  r"\btray\b|\btools?\b|wrench|allen key|hex key|screwdriver|drivers\b|pliers|repair|cart top|zipties|zip ties|"
+                  r"resource guide|master .*kit|edu kit|replacement pack|competition table", re.I)
+
+
+def rev_sources(path: Path) -> list[dict]:
+    out = []
+    for p in json.loads(path.read_text(encoding="utf-8")):
+        if not p.get("cad") or SKIP.search(p["name"]):
+            continue
+        name = re.sub(r"[®™�]", "", re.sub(r"\s+", " ", p["name"])).replace("–", "-").strip()
+        ftc = p["sku"].upper().startswith("REV-4")
+        out.append({
+            "id": "rev-" + p["sku"][4:].lower(),
+            "name": name,
+            "vendor": "REV Robotics",
+            "category": categorize(name),
+            "programs": ["FTC"] if ftc else ["FRC"],
+            "partNo": p["sku"],
+            "page": p["url"],
+            "cad": p["cad"],
+            "tags": ["rev", p["sku"].lower()],
+        })
+    return out
+
+
+def gobilda_sources(path: Path) -> list[dict]:
+    groups: "OrderedDict[str, list]" = OrderedDict()
+    for p in json.loads(path.read_text(encoding="utf-8")):
+        if not p.get("cad") or SKIP.search(p["title"]):
+            continue
+        title = re.sub(r"[®™�]", "", p["title"])          # ®, ™ and mangled versions
+        title = re.sub(r"\s*-\s*goBILDA.*$", "", title, flags=re.I)       # " - goBILDA®" suffix
+        title = re.sub(r"\s+", " ", title).strip()
+        title = re.sub(r"\s*-\s*\d+\s*pack$", "", title, flags=re.I)
+        m = re.match(r"^(.*?)\s*\((.+)\)\s*(.*)$", title)
+        base, option = (m.group(1).strip(), (m.group(2) + (" " + m.group(3) if m.group(3) else "")).strip()) if m else (title, "")
+        groups.setdefault(base, []).append((option, p))
+    out = []
+    for base, items in groups.items():
+        entry = {
+            "id": "gb-" + slug(base),
+            "name": base,
+            "vendor": "goBILDA",
+            "category": categorize(base),
+            "programs": ["FTC"],
+            "page": items[0][1]["url"],
+            "tags": ["gobilda"] + [i[1]["sku"].lower() for i in items if i[1].get("sku")][:20],
+        }
+        options = [o for o, _ in items]
+        if len(items) == 1 or len(set(options)) != len(options) or not all(options):
+            # one product, or options we can't tell apart: list each as its own part
+            for o, p in items:
+                e = dict(entry)
+                e["id"] = "gb-" + (p.get("sku") or slug(o or base)).lower()
+                e["name"] = base + (f" ({o})" if o else "")
+                e["partNo"] = p.get("sku") or ""
+                e["page"] = p["url"]
+                e["cad"] = p["cad"]
+                out.append(e)
+            continue
+        entry["variants"] = [{"values": {"Option": o}, "cad": p["cad"], "partNo": p.get("sku") or ""} for o, p in items]
+        out.append(entry)
+    return out
+
+
+def _clean(name: str) -> str:
+    name = re.sub(r"[®™�]", "", name).replace("–", "-").replace("\u00a0", " ")
+    return re.sub(r"\s+", " ", name).strip(" -")
+
+
+def _variants_or_single(entry: dict, files: list) -> list[dict]:
+    """files: [(option, url, partNo)] -> one part with an Option parameter, or a plain part for one file."""
+    seen, uniq = set(), []
+    for o, u, pn in files:
+        if u in seen:
+            continue
+        seen.add(u)
+        uniq.append((o, u, pn))
+    if not uniq:
+        return []
+    if len(uniq) == 1:
+        e = dict(entry, cad=uniq[0][1], partNo=uniq[0][2])
+        return [e]
+    opts, out = {}, []
+    for o, u, pn in uniq:
+        o = o or pn or Path(u.split("?")[0]).stem
+        n = opts.get(o.lower(), 0)
+        opts[o.lower()] = n + 1
+        out.append({"values": {"Option": o if not n else f"{o} ({n + 1})"}, "cad": u, "partNo": pn})
+    return [dict(entry, variants=out)]
+
+
+def _program_andymark(x: dict) -> list[str]:
+    blob = " ".join([x.get("pt") or ""] + (x.get("tags") or []) + [x.get("t") or ""])
+    return ["FTC"] if re.search(r"\bFTC\b|Tech Challenge|Robits|NeveRest|goBILDA", blob, re.I) else ["FRC"]
+
+
+def andymark_sources(path: Path) -> list[dict]:
+    """shopify_crawl.js output for andymark.com: each product's CAD Files list (documents.andymark.com)."""
+    items = json.loads(path.read_text(encoding="utf-8"))["items"]
+    claimed, out = set(), []
+    for x in items:
+        if not x.get("cad") or "Discontinued" in (x.get("tags") or []) or SKIP.search(x["t"]):
+            continue
+        if re.search(r"bundle|kit of parts", x["t"] + " " + (x.get("pt") or ""), re.I):
+            continue
+        files = []
+        for u in x["cad"]:
+            if u in claimed or not re.search(r"\.(step|stp|zip)$", u, re.I):
+                continue
+            claimed.add(u)
+            stem = re.sub(r"%20", " ", Path(u).stem)
+            m = re.match(r"^((?:am-[\w-]+\s+)+)(.*)$", stem, re.I)          # "am-4729_pin am-4729_mag ToughBox ..."
+            pn, desc = (m.group(1).split()[0], m.group(2)) if m else ("", stem)
+            files.append((_clean(desc), u, pn))
+        if not files:
+            continue
+        name = _clean(re.sub(r"\s+-\s+\w[\w ]*:.*$", "", x["t"]))      # "SDS MK4 Swerve Modules - Motor Pinion Type:..." -> base
+        cat = categorize(name)
+        if cat == "Other":
+            cat = categorize(x.get("pt") or "")
+        entry = {"id": "am-" + slug(x["h"]), "name": name, "vendor": "AndyMark", "category": cat,
+                 "programs": _program_andymark(x), "page": "https://andymark.com/products/" + x["h"],
+                 "tags": ["andymark"] + [s[0].lower() for s in x.get("skus", []) if s[0]][:10]}
+        out += _variants_or_single(entry, files)
+    return out
+
+
+ACRONYMS = {"htd", "gt2", "dp", "od", "id", "cnc", "x2", "x2i", "x2c", "x2t", "x2s", "x2st", "frc", "ftc", "led", "sls", "fim", "wcp", "ctre", "xl", "xs"}
+
+
+def _title(slug_: str) -> str:
+    words = slug_.replace("-", " ").split()
+    return " ".join(w.upper() if w in ACRONYMS or re.match(r"^\d+(dp|t|mm)$", w) else w.capitalize() for w in words)
+
+
+def wcp_sources(folder: Path) -> list[dict]:
+    """crawl_wcp.py output: one CSV per wcproducts.com product page (P/N, Description, ..., CAD URL)."""
+    out = []
+    for f in sorted(folder.glob("*.csv")):
+        rows = [r for r in csv.reader(f.read_text(encoding="utf-8").splitlines(True))]
+        files = [(_clean(r[1]), r[3].strip(), r[0].strip()) for r in rows
+                 if len(r) > 3 and r[0].upper().startswith("WCP") and re.match(r"https?://\S+\.(step|stp|zip)$", r[3].strip(), re.I)]
+        if not files:
+            continue
+        name = re.sub(r"\s+\d+$", "", _title(f.stem))
+        # a WCP page can mix things (the Kraken page lists motors, spacers, pulleys and gears): one part per
+        # category, unless the page is a mechanism/system where everything belongs together
+        by_cat: "OrderedDict[str, list]" = OrderedDict()
+        page_cat = categorize(name)
+        for o, u, pn in files:
+            c = page_cat if page_cat in ("Wheels/Swerve", "Drivetrain & Chassis") else (categorize(o) if categorize(o) != "Other" else page_cat)
+            by_cat.setdefault(c, []).append((o, u, pn))
+        if len(by_cat) > 1 and page_cat in by_cat and len(by_cat[page_cat]) >= 0.6 * len(files):
+            by_cat = OrderedDict([(page_cat, files)])          # mostly one thing: keep the page together
+        for cat, group in by_cat.items():
+            split = len(by_cat) > 1
+            leaf = cat.split("/")[-1]
+            entry = {"id": "wcp-" + slug(f.stem) + ("-" + slug(leaf) if split else ""),
+                     "name": f"{name} - {leaf}" if split and leaf.lower() not in name.lower() else name,
+                     "vendor": "WCP", "category": cat if cat != "Other" else page_cat, "programs": ["FRC"],
+                     "page": "https://wcproducts.com/products/" + f.stem, "tags": ["wcp"] + [pn.lower() for _, _, pn in group][:20]}
+            out += _variants_or_single(entry, group)
+    return out
+
+
+def _shopify_simple(path: Path, vendor: str, prefix: str, host_ok, page_root: str, programs=("FRC",)) -> list[dict]:
+    out = []
+    for x in json.loads(path.read_text(encoding="utf-8"))["items"]:
+        cads = [u for u in (x.get("cad") or []) if host_ok(u)]
+        if not cads or SKIP.search(x["t"]) or re.search(r"discontinued", x["t"], re.I):
+            continue
+        # prefer STEP over Parasolid when a page offers both of the same model
+        steps = [u for u in cads if re.search(r"\.(step|stp)(\?|$)", u, re.I)] or cads
+        name = _clean(re.sub(r"\s*[-:]\s.*$", "", x["t"]))              # "CANivore- CAN FD Bus Expansion" -> "CANivore"
+        files = [(_clean(re.sub(r"%20|%2C", " ", Path(u.split("?")[0]).stem)), u, "") for u in steps]
+        entry = {"id": prefix + slug(x["h"]), "name": name, "vendor": vendor, "category": categorize(name + " " + (x.get("pt") or "")),
+                 "programs": list(programs), "page": page_root + x["h"], "tags": [vendor.lower()] + [s[0].lower() for s in x.get("skus", []) if s[0]][:10]}
+        out += _variants_or_single(entry, files)
+    return out
+
+
+def ctre_sources(path: Path) -> list[dict]:
+    """CTRE's own devices (WCP mechanical parts come from the WCP sheets instead)."""
+    return _shopify_simple(path, "CTRE", "ctre-", lambda u: "/wcp/" not in u and "wcproducts" not in u,
+                           "https://store.ctr-electronics.com/products/")
+
+
+def sds_sources(path: Path) -> list[dict]:
+    return _shopify_simple(path, "SDS", "sds-", lambda u: "dropbox.com" in u or u.lower().endswith((".step", ".stp", ".zip")),
+                           "https://www.swervedrivespecialties.com/products/")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--rev", type=Path)
+    ap.add_argument("--gobilda", type=Path)
+    ap.add_argument("--andymark", type=Path)
+    ap.add_argument("--ctre", type=Path)
+    ap.add_argument("--sds", type=Path)
+    ap.add_argument("--wcp", type=Path, help="folder of WCP CAD-table CSVs")
+    ap.add_argument("--out", type=Path, default=HERE / "sources.yaml")
+    a = ap.parse_args()
+    parts = []
+    if a.rev:
+        parts += rev_sources(a.rev)
+    if a.gobilda:
+        parts += gobilda_sources(a.gobilda)
+    if a.andymark:
+        parts += andymark_sources(a.andymark)
+    if a.wcp:
+        parts += wcp_sources(a.wcp)
+    if a.ctre:
+        parts += ctre_sources(a.ctre)
+    if a.sds:
+        parts += sds_sources(a.sds)
+    # unique ids
+    seen = {}
+    for p in parts:
+        n = seen.get(p["id"], 0)
+        seen[p["id"]] = n + 1
+        if n:
+            p["id"] = f"{p['id']}-{n + 1}"
+    # outside the repo (and out of OneDrive/Dropbox sync): this is several GB of vendor CAD
+    doc = {"name": "Redbacks Library", "output_dir": "%LOCALAPPDATA%/RedbacksDesignLib/vendor-library", "parts": parts}
+    header = ("# Generated by generate_sources.py from the vendors' own catalogues. Each 'cad' link is the vendor's\n"
+              "# official download; build_library.py fetches them into output_dir (never committed).\n")
+    a.out.write_text(header + yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=200), encoding="utf-8")
+    cats = {}
+    for p in parts:
+        cats[p["category"]] = cats.get(p["category"], 0) + 1
+    print(f"{len(parts)} parts ({sum(len(p.get('variants', [])) or 1 for p in parts)} files) -> {a.out}")
+    for c, n in sorted(cats.items()):
+        print(f"  {n:4d}  {c}")
+
+
+if __name__ == "__main__":
+    main()

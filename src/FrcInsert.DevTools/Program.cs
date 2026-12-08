@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Web.Script.Serialization;
 using SolidWorks.Interop.sldworks;
@@ -35,6 +36,7 @@ namespace FrcInsert.DevTools
                 switch (args[0])
                 {
                     case "make-samples": MakeSamples(Path.GetFullPath(args[1])); return 0;
+                    case "thumbnails": return Thumbnails(Path.GetFullPath(args[1]), args.Length > 2 ? int.Parse(args[2]) : int.MaxValue);
                     case "smoke-test": return SmokeTest(Path.GetFullPath(args[1]), args.Length > 2 ? Path.GetFullPath(args[2]) : null);
                     default: Console.WriteLine("unknown command " + args[0]); return 2;
                 }
@@ -263,6 +265,88 @@ namespace FrcInsert.DevTools
             doc.ClearSelection2(true);
         }
 
+        // ================================================================ thumbnails
+        /// <summary>
+        /// For every variant in &lt;library&gt;/catalog.json without a thumbnail: import its CAD file the way the
+        /// add-in does (STEP assemblies as one multibody part), save an isometric PNG, and record import failures
+        /// ("importError") so broken downloads are easy to find. Saves progress as it goes; re-run to resume.
+        /// </summary>
+        static int Thumbnails(string libraryDir, int max)
+        {
+            var catalogPath = Path.Combine(libraryDir, "catalog.json");
+            var ser = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
+            var catalog = (Dictionary<string, object>)ser.DeserializeObject(File.ReadAllText(catalogPath));
+            var parts = ((object[])catalog["parts"]).Cast<Dictionary<string, object>>().ToList();
+            // every part's first variant first (that's the picture in the parts grid), then the other options
+            var todo = new List<(Dictionary<string, object> part, Dictionary<string, object> variant, int index)>();
+            foreach (var p in parts)
+            {
+                int i = 0;
+                foreach (Dictionary<string, object> v in (object[])(p.TryGetValue("variants", out var vs) ? vs : new object[0]))
+                {
+                    if (!v.ContainsKey("thumbnail") && !v.ContainsKey("importError") && v.TryGetValue("file", out var f) &&
+                        Regex.IsMatch((string)f, "\\.(step|stp|x_t|x_b|igs|iges|sldprt|sldasm)$", RegexOptions.IgnoreCase))
+                        todo.Add((p, v, i));
+                    i++;
+                }
+            }
+            todo = todo.OrderBy(t => t.index == 0 ? 0 : 1).ToList();
+            Console.WriteLine($"{todo.Count} thumbnails to make");
+
+            var mapping = (int)swUserPreferenceIntegerValue_e.swImportNeutralAssemblyStructureMapping;
+            var prevMapping = _sw.GetUserPreferenceIntegerValue(mapping);
+            var diag = (int)swUserPreferenceToggle_e.swImportAutoRunImportDiagnostics;
+            var prevDiag = _sw.GetUserPreferenceToggle(diag);
+            _sw.SetUserPreferenceIntegerValue(mapping, (int)swImportNeutralAssemblyStructureMapping_e.swImportNeutralAssemblyStructureMapping_MultibodyPart);
+            _sw.SetUserPreferenceToggle(diag, false);
+            int done = 0, failed = 0;
+            try
+            {
+                foreach (var (part, variant, _) in todo.Take(max))
+                {
+                    var rel = (string)variant["file"];
+                    var file = Path.Combine(libraryDir, rel.Replace('/', Path.DirectorySeparatorChar));
+                    var thumbRel = "thumbs/" + Path.ChangeExtension(rel.Substring(rel.IndexOf('/') + 1), ".png");
+                    var thumb = Path.Combine(libraryDir, thumbRel.Replace('/', Path.DirectorySeparatorChar));
+                    var sw = System.Diagnostics.Stopwatch.StartNew();
+                    ModelDoc2 doc = null;
+                    try
+                    {
+                        if (!File.Exists(file)) throw new Exception("file missing");
+                        int err = 0;
+                        object importData = _sw.GetImportFileData(file);
+                        doc = _sw.LoadFile4(file, "r", importData, ref err);
+                        if (doc == null) throw new Exception($"import failed (error {err})");
+                        Directory.CreateDirectory(Path.GetDirectoryName(thumb));
+                        Thumb(doc, thumb);
+                        if (!File.Exists(thumb)) throw new Exception("thumbnail not saved");
+                        variant["thumbnail"] = thumbRel;
+                        done++;
+                        Console.WriteLine($"  ok   {part["id"]} {rel} ({sw.Elapsed.TotalSeconds:0.0}s)");
+                    }
+                    catch (Exception e)
+                    {
+                        variant["importError"] = e.Message;
+                        failed++;
+                        Console.WriteLine($"  FAIL {part["id"]} {rel}: {e.Message}");
+                    }
+                    finally
+                    {
+                        if (doc != null) _sw.CloseDoc(doc.GetTitle());
+                    }
+                    if ((done + failed) % 10 == 0) File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
+                }
+            }
+            finally
+            {
+                _sw.SetUserPreferenceIntegerValue(mapping, prevMapping);
+                _sw.SetUserPreferenceToggle(diag, prevDiag);
+                File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
+            }
+            Console.WriteLine($"\n{done} thumbnails, {failed} failed imports");
+            return 0;
+        }
+
         // ------------------------------------------------------------- modelling helpers
         static ModelDoc2 NewPart()
         {
@@ -355,9 +439,42 @@ namespace FrcInsert.DevTools
             doc.ShowNamedView2("*Isometric", (int)swStandardViews_e.swIsometricView);
             doc.ViewZoomtofit2();
             var bmp = Path.ChangeExtension(png, ".bmp");
-            if (!doc.SaveBMP(bmp, 256, 256) || !File.Exists(bmp)) { Console.WriteLine("  (thumbnail failed)"); return; }
-            using (var img = Image.FromFile(bmp)) img.Save(png, ImageFormat.Png);
+            if (!doc.SaveBMP(bmp, 768, 768) || !File.Exists(bmp)) { Console.WriteLine("  (thumbnail failed)"); return; }
+            using (var img = new Bitmap(bmp))
+            using (var square = CropToContent(img, 256))
+                square.Save(png, ImageFormat.Png);
             File.Delete(bmp);
+        }
+
+        /// <summary>
+        /// SOLIDWORKS' zoom-to-fit doesn't match the bitmap size, so parts come out small and off-centre:
+        /// trim to the pixels that differ from the background, add a margin, centre in a square, scale.
+        /// </summary>
+        static Bitmap CropToContent(Bitmap src, int size)
+        {
+            var bg = src.GetPixel(2, 2);
+            bool Differs(Color c) => Math.Abs(c.R - bg.R) + Math.Abs(c.G - bg.G) + Math.Abs(c.B - bg.B) > 40;
+            int minX = src.Width, minY = src.Height, maxX = -1, maxY = -1;
+            for (var y = 0; y < src.Height; y += 2)
+                for (var x = 0; x < src.Width; x += 2)
+                    if (Differs(src.GetPixel(x, y)))
+                    {
+                        if (x < minX) minX = x; if (x > maxX) maxX = x;
+                        if (y < minY) minY = y; if (y > maxY) maxY = y;
+                    }
+            var outBmp = new Bitmap(size, size);
+            using (var g = Graphics.FromImage(outBmp))
+            {
+                g.Clear(bg);
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                if (maxX < 0) { g.DrawImage(src, 0, 0, size, size); return outBmp; }
+                var w = maxX - minX + 1; var h = maxY - minY + 1;
+                var side = Math.Max(w, h) * 1.12f;                       // 6% margin each side
+                var scale = size / side;
+                var dw = w * scale; var dh = h * scale;
+                g.DrawImage(src, new RectangleF((size - dw) / 2, (size - dh) / 2, dw, dh), new RectangleF(minX, minY, w, h), GraphicsUnit.Pixel);
+            }
+            return outBmp;
         }
 
         static string Sha(string path)

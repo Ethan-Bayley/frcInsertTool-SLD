@@ -132,8 +132,8 @@ namespace FrcInsert.UI
                 Thumb(p.DisplayThumbnail);
             _list.CategoryThumb = CategoryThumb;
             _list.IsFavorite = p => _ctx?.Settings.IsFavorite(p.Id) == true;
-            _list.OpenPart += p => OpenPart(p, null);
-            _list.InsertPart += p => DoInsert(p, VariantResolver.DefaultSelection(p), false, p.ConnectorNames.FirstOrDefault());
+            _list.OpenPart += p => OpenPart(p, SearchSelection(p));
+            _list.InsertPart += p => DoInsert(p, SearchSelection(p) ?? VariantResolver.DefaultSelection(p), false, p.ConnectorNames.FirstOrDefault());
             _list.ToggleFavorite += ToggleFavorite;
             _list.PartMenu += ShowPartMenu;
             _list.OpenCategory += c => { _category = c; RefreshList(); };
@@ -259,6 +259,25 @@ namespace FrcInsert.UI
         IEnumerable<CatalogPart> Filtered => _catalog?.Parts.Where(p => p.IsFor(_programTabs.Selected) && (_vendor == null || p.Vendor == _vendor))
                                              ?? Enumerable.Empty<CatalogPart>();
 
+        /// <summary>
+        /// While searching, the option that best matches the search ("x60" in a page of Kraken parts, "24t" in a
+        /// pulley table), so opening or inserting a result picks it instead of the first option.
+        /// </summary>
+        IDictionary<string, string> SearchSelection(CatalogPart p)
+        {
+            var tokens = _search.Text.ToLowerInvariant().Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (tokens.Length == 0 || p.Mode != PartMode.Variants || p.Variants.Count < 2) return null;
+            CatalogVariant best = null;
+            int bestScore = 0;
+            foreach (var v in p.Variants)
+            {
+                var s = string.Join(" ", v.Values.Values.Concat(new[] { v.PartNo ?? "" })).ToLowerInvariant();
+                var score = tokens.Count(s.Contains);
+                if (score > bestScore) { best = v; bestScore = score; }
+            }
+            return best == null ? null : new Dictionary<string, string>(best.Values, StringComparer.OrdinalIgnoreCase);
+        }
+
         static bool InCategory(CatalogPart p, string cat) =>
             p.Category.Equals(cat, StringComparison.OrdinalIgnoreCase) || p.Category.StartsWith(cat + "/", StringComparison.OrdinalIgnoreCase);
 
@@ -336,9 +355,17 @@ namespace FrcInsert.UI
             return null;
         }
 
-        Image CategoryThumb(string cat) =>
-            Filtered.Where(p => InCategory(p, cat)).Select(p => p.DisplayThumbnail)
-                .Where(r => r != null && _thumbs.ContainsKey(r)).Select(r => _thumbs[r]).FirstOrDefault();
+        /// <summary>A category tile shows its first part that has a picture (loading it on demand).</summary>
+        Image CategoryThumb(string cat)
+        {
+            string first = null;
+            foreach (var r in Filtered.Where(p => InCategory(p, cat)).Select(p => p.DisplayThumbnail).Where(r => r != null))
+            {
+                if (_thumbs.TryGetValue(r, out var img)) return img;
+                if (first == null) first = r;
+            }
+            return first == null ? null : Thumb(first);
+        }
 
         void ResetThumbnails()
         {
@@ -348,8 +375,13 @@ namespace FrcInsert.UI
             _thumbLoading.Clear();
         }
 
+        /// <summary>
+        /// Small libraries: load every picture up front. Big vendor libraries (1000+ parts) load pictures only as
+        /// rows scroll into view (Thumb() starts the load), so SOLIDWORKS doesn't hold hundreds of MB of images.
+        /// </summary>
         void LoadThumbnailsAsync(Catalog cat)
         {
+            if (cat.Parts.Count > 150) return;
             foreach (var rel in cat.Parts.Select(p => p.DisplayThumbnail).Where(r => r != null).Distinct())
                 LoadThumb(rel);
         }
@@ -383,11 +415,12 @@ namespace FrcInsert.UI
             {
                 using (var src = Image.FromFile(path))
                 {
-                    var bmp = new Bitmap(256, 256, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+                    const int size = 192;   // sharp in the detail view, ~150 KB each in memory
+                    var bmp = new Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
                     using (var g = Graphics.FromImage(bmp))
                     {
                         g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-                        Theme.DrawFit(g, src, new Rectangle(0, 0, 256, 256));
+                        Theme.DrawFit(g, src, new Rectangle(0, 0, size, size));
                     }
                     ImageTools.RemoveBackground(bmp);
                     return bmp;

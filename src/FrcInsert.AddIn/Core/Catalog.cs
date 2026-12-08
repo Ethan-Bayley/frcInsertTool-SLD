@@ -51,6 +51,7 @@ namespace FrcInsert.Core
         public string Thumbnail;
         public string Sha256;
         public string Configuration; // optional: SolidWorks configuration inside File
+        public string PartNo;        // optional: vendor part number of this option (WCP-1444, am-4462 ...)
     }
 
     public sealed class CatalogPart
@@ -94,8 +95,12 @@ namespace FrcInsert.Core
             }
         }
 
-        public string SearchText =>
-            string.Join(" ", new[] { Id, Name, Vendor, Category }.Concat(Tags).Concat(Properties.Values)).ToLowerInvariant();
+        string _searchText;
+        /// <summary>Everything a search matches: names, tags, properties, option names and part numbers.</summary>
+        public string SearchText => _searchText ?? (_searchText = string.Join(" ",
+            new[] { Id, Name, Vendor, Category }.Concat(Tags).Concat(Properties.Values)
+                .Concat(Parameters.SelectMany(p => p.Options))
+                .Concat(Variants.Select(v => v.PartNo).Where(n => !string.IsNullOrEmpty(n)))).ToLowerInvariant());
     }
 
     public sealed class Catalog
@@ -192,6 +197,7 @@ namespace FrcInsert.Core
                     Thumbnail = Str(vd, "thumbnail"),
                     Sha256 = Str(vd, "sha256"),
                     Configuration = Str(vd, "configuration"),
+                    PartNo = Str(vd, "partNo"),
                 };
                 if (Get(vd, "values") is Dictionary<string, object> vals)
                     foreach (var kv in vals) v.Values[kv.Key] = ValueToString(kv.Value);

@@ -16,6 +16,11 @@ It's inspired by the Onshape insert workflow teams already know.
 - Inserted parts are copied into a **`COTS/` folder next to the assembly**, so teammates never get missing references
 - BOM-ready **custom properties** (vendor, part number, description, category)
 - **Bearing builder**: type a code (`6205ZZ`, `F608-2RS`, `FR8ZZ-HEX`, `1611-0514-0008`) or enter sizes, and get any ball bearing
+- **Screw builder**: socket head, button head or flat head, metric (M2–M8) or inch (#4-40 to 3/8-16), any length
+- **FRC / FTC tabs** at the top: goBILDA, REV DUO and other FTC parts only show under FTC, FRC parts under FRC, and
+  common parts (bearings, screws) under both
+- **Vendor library**: about 1,250 parts / 4,200 CAD files from REV, goBILDA, AndyMark, WCP, CTRE and SDS, pulled
+  straight from each vendor's own CAD downloads (see [Vendor parts](#vendor-parts-rev-gobilda-andymark-wcp-ctre-sds))
 - Dark and light themes
 
 ## Install (no admin rights needed)
@@ -153,6 +158,44 @@ every configuration) and list their names: `"connectors": ["Start"]`.
 
 `sku: true` means the code is used as-is (no F prefix or ZZ suffix). Sizes are mm unless `"inch": true`.
 
+## Screw builder
+
+**Socket head screw (metric)** and **(inch)** are always in the list (Hardware › Screws). Pick the head
+(socket/SHCS, button/BHCS, flat/FHCS), the size and the length. Like the bearing, each screw is a configuration of
+one shipped, equation-driven master (`COTS/frc-screw-metric.SLDPRT` / `frc-screw-inch.SLDPRT`), named and part-numbered
+like `M3x10 SHCS` or `#10-32 x 0.5 BHCS`. Head sizes follow ISO 4762 / 7380 / 10642 and ASME B18.3. Its **Seat**
+coordinate system sits under the head, so **Mate by** puts the screw into a hole.
+
+## Vendor parts (REV, goBILDA, AndyMark, WCP, CTRE, SDS)
+
+[`tools/vendor_library`](tools/vendor_library/README.md) builds a library from the vendors' own official CAD downloads:
+
+| Vendor | Parts | Where the CAD comes from | Tab |
+|---|---|---|---|
+| goBILDA | ~500 (grouped by series, e.g. every 1611 bearing size is one part) | `gobilda.com/content/step_files/<SKU>.zip` | FTC |
+| AndyMark | ~410 | each product page's CAD Files list | FRC, or FTC for Robits / FTC parts |
+| REV Robotics | ~150 | `revrobotics.com/content/cad/<SKU>.STEP` | FRC (ION), FTC (REV-4x DUO) |
+| WCP | ~150 (gears, pulleys, sprockets, Kraken, swerve X2, Colsons…) | the CAD table on each wcproducts.com page | FRC |
+| CTRE | ~20 (Talon FX/FXS, CANcoder, Pigeon, CANivore, CANdle, PDP…) | store.ctr-electronics.com / CTRE's GitHub | FRC |
+| SDS | a few (billet wheel, bevel gears, flywheel) | swervedrivespecialties.com | FRC |
+
+Vendor CAD isn't ours to redistribute, so none of it is in this repository. Each person builds their own copy
+(a few GB) into `%LOCALAPPDATA%\RedbacksDesignLib\vendor-library`, outside OneDrive:
+
+```powershell
+cd tools\vendor_library
+python build_library.py --include-samples                                   # download (resumable; about an hour)
+..\..\build\devtools\FrcInsert.DevTools.exe thumbnails "$env:LOCALAPPDATA\RedbacksDesignLib\vendor-library"
+```
+
+Then ⚙ › Library › that folder. The thumbnail step needs SOLIDWORKS open (start it with the shortcut). It does every
+part's first option first, so the grid has pictures quickly, and can be stopped and resumed. Files SOLIDWORKS can't
+import get `"importError"` in `catalog.json`. Big libraries load thumbnails only as you scroll, and search also matches
+option names and part numbers: searching `x60` or `WCP-1444` finds the right part and opens it on that option.
+
+Inserting a vendor part works like any exported variant: the STEP is imported once (assemblies become one multibody
+part), saved as `.sldprt`, cached, and copied into `COTS/` with its vendor, part number and URL as properties.
+
 ## Building
 
 Requirements: Windows, SOLIDWORKS (for the interop DLLs), and Visual Studio 2022+ or the VS Build Tools.
@@ -191,6 +234,7 @@ src/FrcInsert.AddIn/
 src/FrcInsert.Tests/      dependency-free tests for Core (incl. a catalog produced by the Python exporter)
 src/FrcInsert.DevTools/   sample-library generator + in-SOLIDWORKS smoke test
 tools/onshape_export/     Python: export Onshape configurations -> library
+tools/vendor_library/     Python: crawl vendor sites -> sources.yaml -> downloaded vendor library
 scripts/                  build / install / uninstall
 docs/OUTLINE.md           design notes and roadmap
 ```

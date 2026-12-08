@@ -19,3 +19,7 @@ obj/
 # Build output
 build/
 dist/
+
+# Vendor CAD downloaded by tools/vendor_library (not ours to redistribute)
+vendor-library/
+tools/vendor_library/crawl/
