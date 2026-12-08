@@ -39,6 +39,7 @@ namespace FrcInsert.DevTools
                     case "thumbnails": return Thumbnails(Path.GetFullPath(args[1]), args.Length > 2 ? int.Parse(args[2]) : int.MaxValue);
                     case "smoke-test": return SmokeTest(Path.GetFullPath(args[1]), args.Length > 2 ? Path.GetFullPath(args[2]) : null);
                     case "inspect": return Inspect(Path.GetFullPath(args[1]));
+                    case "try-insert": return TryInsert(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), args.Skip(3).ToArray());
                     default: Console.WriteLine("unknown command " + args[0]); return 2;
                 }
             }
@@ -56,6 +57,59 @@ namespace FrcInsert.DevTools
             sw.Visible = true; // views must render for thumbnails, and equations can't be edited on hidden docs
             Console.WriteLine("  SOLIDWORKS " + sw.RevisionNumber());
             return sw;
+        }
+
+        // ============================================================ try-insert
+        /// <summary>
+        /// try-insert &lt;workDir&gt; &lt;libraryDir&gt; id[=json] ...: inserts library parts into a new assembly
+        /// through the running add-in (like clicking Insert) and prints time, size and part number for each.
+        /// </summary>
+        static int TryInsert(string workDir, string libraryDir, string[] items)
+        {
+            _sw.CloseAllDocuments(true);
+            if (Directory.Exists(workDir)) Directory.Delete(workDir, true);
+            Directory.CreateDirectory(workDir);
+            var settingsPath = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData), "FrcInsert", "settings.json");
+            var ser = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
+            var settings = File.Exists(settingsPath) ? (Dictionary<string, object>)ser.DeserializeObject(File.ReadAllText(settingsPath)) : new Dictionary<string, object>();
+            settings["CatalogSource"] = libraryDir;
+            File.WriteAllText(settingsPath, ser.Serialize(settings));
+
+            dynamic api = RunningAddin();
+            if (api == null) { Console.WriteLine("add-in isn't running"); return 1; }
+            int count = api.ReloadCatalog();
+            Console.WriteLine($"  catalog: {count} parts");
+            var asmDoc = (ModelDoc2)_sw.NewDocument(_sw.GetUserPreferenceStringValue((int)swUserPreferenceStringValue_e.swDefaultTemplateAssembly), 0, 0, 0);
+            int e = 0, w = 0;
+            asmDoc.Extension.SaveAs3(Path.Combine(workDir, "TryInsert.SLDASM"), 0, (int)swSaveAsOptions_e.swSaveAsOptions_Silent, null, null, ref e, ref w);
+            var asm = (AssemblyDoc)asmDoc;
+            var fails = 0;
+            foreach (var item in items)
+            {
+                var eqAt = item.IndexOf('=');
+                var id = eqAt < 0 ? item : item.Substring(0, eqAt);
+                var json = eqAt < 0 ? "{}" : item.Substring(eqAt + 1);
+                var before = Components(asm).Count;
+                var sw = System.Diagnostics.Stopwatch.StartNew();
+                api.InsertDeferred(id, json);
+                string r = "pending";
+                for (var t = 0; t < 1200 && r == "pending"; t++) { Thread.Sleep(250); r = api.LastResult; }
+                var after = Components(asm);
+                if (r.StartsWith("ERROR") || r == "pending" || after.Count <= before)
+                {
+                    fails++;
+                    Console.WriteLine($"  FAIL {id} {json}: {r} ({sw.Elapsed.TotalSeconds:0.0}s)");
+                    continue;
+                }
+                var c = after.Last();
+                var ext = Extent(c);
+                var model = (ModelDoc2)c.GetModelDoc2();
+                var pn = model == null ? "" : Prop(model, "", "PartNo");
+                Console.WriteLine($"  ok   {id} -> {Path.GetFileName(r)} in {sw.Elapsed.TotalSeconds:0.0}s, {ext[0]:0.###} x {ext[1]:0.###} x {ext[2]:0.###} in, PartNo '{pn}'");
+            }
+            asmDoc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent, ref e, ref w);
+            Console.WriteLine(fails == 0 ? "all inserted" : $"{fails} failed");
+            return fails == 0 ? 0 : 1;
         }
 
         // ============================================================ inspect

@@ -74,7 +74,7 @@ def slug(s: str) -> str:
 SKIP = re.compile(r"guidebook|t-shirt|shirt|hoodie|sticker|gift card|repair service|curriculum|book\b|bundle|starter kit|"
                   r"kit of parts|tool kit|license|subscription|cables?\b|wire\b|wiring|adapter cable|organizer|container|"
                   r"\btray\b|\btools?\b|wrench|allen key|hex key|screwdriver|drivers\b|pliers|repair|cart top|zipties|zip ties|"
-                  r"resource guide|master .*kit|edu kit|replacement pack|competition table", re.I)
+                  r"resource guide|master .*kit|edu kit|replacement pack|competition table|superpit", re.I)
 
 
 def rev_sources(path: Path) -> list[dict]:
@@ -219,6 +219,8 @@ def wcp_sources(folder: Path) -> list[dict]:
         if not files:
             continue
         name = re.sub(r"\s+\d+$", "", _title(f.stem))
+        if SKIP.search(name):
+            continue
         # a WCP page can mix things (the Kraken page lists motors, spacers, pulleys and gears): one part per
         # category, unless the page is a mechanism/system where everything belongs together
         by_cat: "OrderedDict[str, list]" = OrderedDict()

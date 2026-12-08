@@ -12949,6 +12949,8 @@ parts:
   - gobilda
   - 3103-0001-0002
   - 3103-0001-0001
+  - 3103-0001-0004
+  - 3103-0001-0003
   variants:
   - values:
       Option: Bump Lever
@@ -12958,6 +12960,14 @@ parts:
       Option: Roller Lever
     cad: https://www.gobilda.com/content/step_files/3103-0001-0001.zip
     partNo: 3103-0001-0001
+  - values:
+      Option: No Lever
+    cad: https://www.gobilda.com/content/step_files/3103-0001-0004.zip
+    partNo: 3103-0001-0004
+  - values:
+      Option: Straight Lever
+    cad: https://www.gobilda.com/content/step_files/3103-0001-0003.zip
+    partNo: 3103-0001-0003
 - id: gb-5000-0002-0117
   name: Modern Robotics/MATRIX 12VDC Motor with 17 Tooth Gear
   vendor: goBILDA
@@ -13378,6 +13388,1255 @@ parts:
       Option: Steel Gears, 180° Rotation, Torque Ratio
     cad: https://www.gobilda.com/content/step_files/2002-0180-0002.zip
     partNo: 2002-0180-0002
+- id: gb-3209-0004-0001
+  name: Recon Chassis Kit
+  vendor: goBILDA
+  category: Drivetrain & Chassis
+  programs:
+  - FTC
+  page: https://www.gobilda.com/recon-chassis/
+  tags:
+  - gobilda
+  - 3209-0004-0001
+  partNo: 3209-0004-0001
+  cad: https://www.gobilda.com/content/step_files/3209-0004-0001.zip
+- id: gb-3118-0808-0002
+  name: RGB Indicator Light (PWM Controlled)
+  vendor: goBILDA
+  category: Other
+  programs:
+  - FTC
+  page: https://www.gobilda.com/rgb-indicator-light-pwm-controlled/
+  tags:
+  - gobilda
+  - 3118-0808-0002
+  partNo: 3118-0808-0002
+  cad: https://www.gobilda.com/content/step_files/3118-0808-0002.zip
+- id: gb-3122-0003-0001
+  name: Rolling Shutter USB Camera with goBILDA Case (30 FPS)
+  vendor: goBILDA
+  category: Electronics
+  programs:
+  - FTC
+  page: https://www.gobilda.com/rolling-shutter-usb-camera-with-gobilda-case-30-fps/
+  tags:
+  - gobilda
+  - 3122-0003-0001
+  partNo: 3122-0003-0001
+  cad: https://www.gobilda.com/content/step_files/3122-0003-0001.zip
+- id: gb-1141-0001-0001
+  name: Round-End Steel L-Bracket
+  vendor: goBILDA
+  category: Motion/Gears
+  programs:
+  - FTC
+  page: https://www.gobilda.com/round-end-steel-l-bracket-2-pack/
+  tags:
+  - gobilda
+  - 1141-0001-0001
+  partNo: 1141-0001-0001
+  cad: https://www.gobilda.com/content/step_files/1141-0001-0001.zip
+- id: gb-1141-0002-0001
+  name: Round-End Steel U-Bracket
+  vendor: goBILDA
+  category: Motion/Gears
+  programs:
+  - FTC
+  page: https://www.gobilda.com/round-end-steel-u-bracket/
+  tags:
+  - gobilda
+  - 1141-0002-0001
+  partNo: 1141-0002-0001
+  cad: https://www.gobilda.com/content/step_files/1141-0002-0001.zip
+- id: gb-2911-0014-0003
+  name: Rubber Grommet (14-3)
+  vendor: goBILDA
+  category: Hardware
+  programs:
+  - FTC
+  page: https://www.gobilda.com/rubber-grommet-14-3-4-pack/
+  tags:
+  - gobilda
+  - 2911-0014-0003
+  partNo: 2911-0014-0003
+  cad: https://www.gobilda.com/content/step_files/2911-0014-0003.zip
+- id: gb-2408-0001-0001
+  name: Rubber Tread for 3313 Series Grid-Chain (50A Durometer)
+  vendor: goBILDA
+  category: Wheels
+  programs:
+  - FTC
+  page: https://www.gobilda.com/rubber-tread-for-3313-series-grid-chain-50a-durometer-50-pack/
+  tags:
+  - gobilda
+  - 2408-0001-0001
+  partNo: 2408-0001-0001
+  cad: https://www.gobilda.com/content/step_files/2408-0001-0001.zip
+- id: gb-3109-0004-0001
+  name: Servo Commander [V1]
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/servo-commander-v1/
+  tags:
+  - gobilda
+  - 3109-0004-0001
+  partNo: 3109-0004-0001
+  cad: https://www.gobilda.com/content/step_files/3109-0004-0001.zip
+- id: gb-3109-0004-0002
+  name: Servo Commander
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/servo-commander/
+  tags:
+  - gobilda
+  - 3109-0004-0002
+  partNo: 3109-0004-0002
+  cad: https://www.gobilda.com/content/step_files/3109-0004-0002.zip
+- id: gb-2917-0001-0001
+  name: Servo Connector Clip (Yellow)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/servo-connector-clip-yellow-6-pack/
+  tags:
+  - gobilda
+  - 2917-0001-0001
+  partNo: 2917-0001-0001
+  cad: https://www.gobilda.com/content/step_files/2917-0001-0001.zip
+- id: gb-servo-driven-gear-rack-kit
+  name: Servo-Driven Gear Rack Kit
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/servo-driven-gear-rack-kit-11kg-thrust-145-mm-sec-dual-gear-rack/
+  tags:
+  - gobilda
+  - 3207-0002-0002
+  - 3207-0002-0001
+  - 3207-0001-0002
+  - 3207-0001-0001
+  - 3207-0003-0002
+  - 3207-0003-0001
+  variants:
+  - values:
+      Option: 11kg Thrust, 145 mm/sec, Dual Gear Rack
+    cad: https://www.gobilda.com/content/step_files/3207-0002-0002.zip
+    partNo: 3207-0002-0002
+  - values:
+      Option: 11kg Thrust, 145 mm/sec, Single Gear Rack
+    cad: https://www.gobilda.com/content/step_files/3207-0002-0001.zip
+    partNo: 3207-0002-0001
+  - values:
+      Option: 27kg Thrust, 60 mm/sec, Dual Gear Rack
+    cad: https://www.gobilda.com/content/step_files/3207-0001-0002.zip
+    partNo: 3207-0001-0002
+  - values:
+      Option: 27kg Thrust, 60 mm/sec, Single Gear Rack
+    cad: https://www.gobilda.com/content/step_files/3207-0001-0001.zip
+    partNo: 3207-0001-0001
+  - values:
+      Option: 5kg Thrust, 290 mm/sec, Dual Gear Rack
+    cad: https://www.gobilda.com/content/step_files/3207-0003-0002.zip
+    partNo: 3207-0003-0002
+  - values:
+      Option: 5kg Thrust, 290 mm/sec, Single Gear Rack
+    cad: https://www.gobilda.com/content/step_files/3207-0003-0001.zip
+    partNo: 3207-0003-0001
+- id: gb-3109-0008-0001
+  name: Servo Joystick (2 Channel)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/servo-joystick-2-channel/
+  tags:
+  - gobilda
+  - 3109-0008-0001
+  partNo: 3109-0008-0001
+  cad: https://www.gobilda.com/content/step_files/3109-0008-0001.zip
+- id: gb-3109-0005-0001
+  name: Servo Monitor [V1]
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/servo-monitor-v1/
+  tags:
+  - gobilda
+  - 3109-0005-0001
+  partNo: 3109-0005-0001
+  cad: https://www.gobilda.com/content/step_files/3109-0005-0001.zip
+- id: gb-3109-0005-0002
+  name: Servo Monitor
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/servo-monitor/
+  tags:
+  - gobilda
+  - 3109-0005-0002
+  partNo: 3109-0005-0002
+  cad: https://www.gobilda.com/content/step_files/3109-0005-0002.zip
+- id: gb-3108-2827-0801
+  name: Servo Power Distribution Board (8 Channel)
+  vendor: goBILDA
+  category: Electronics
+  programs:
+  - FTC
+  page: https://www.gobilda.com/servo-power-distribution-board-8-channel/
+  tags:
+  - gobilda
+  - 3108-2827-0801
+  partNo: 3108-2827-0801
+  cad: https://www.gobilda.com/content/step_files/3108-2827-0801.zip
+- id: gb-3109-0009-0001
+  name: Servo Speed Tuner
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/servo-speed-tuner/
+  tags:
+  - gobilda
+  - 3109-0009-0001
+  partNo: 3109-0009-0001
+  cad: https://www.gobilda.com/content/step_files/3109-0009-0001.zip
+- id: gb-3109-0002-0001
+  name: Servo Travel Tuner
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/servo-travel-tuner/
+  tags:
+  - gobilda
+  - 3109-0002-0001
+  partNo: 3109-0002-0001
+  cad: https://www.gobilda.com/content/step_files/3109-0002-0001.zip
+- id: gb-servoblock
+  name: ServoBlock
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs:
+  - FTC
+  page: https://www.gobilda.com/servoblock-large-size-24-tooth-spline-hub-shaft/
+  tags:
+  - gobilda
+  - 3202-0002-2401
+  - 3202-0002-2502
+  - 3202-0002-2501
+  - 3202-0001-2402
+  - 3202-0001-2401
+  - 3202-0001-2502
+  - 3202-0001-2503
+  - 3202-0001-2501
+  variants:
+  - values:
+      Option: Large Size, 24 Tooth Spline, Hub-Shaft
+    cad: https://www.gobilda.com/content/step_files/3202-0002-2401.zip
+    partNo: 3202-0002-2401
+  - values:
+      Option: Large Size, 25 Tooth Spline, 10mm OD Shaft
+    cad: https://www.gobilda.com/content/step_files/3202-0002-2502.zip
+    partNo: 3202-0002-2502
+  - values:
+      Option: Large Size, 25 Tooth Spline, Hub Shaft
+    cad: https://www.gobilda.com/content/step_files/3202-0002-2501.zip
+    partNo: 3202-0002-2501
+  - values:
+      Option: Standard Size, 24 Tooth Spline, 10mm OD Shaft
+    cad: https://www.gobilda.com/content/step_files/3202-0001-2402.zip
+    partNo: 3202-0001-2402
+  - values:
+      Option: Standard Size, 24 Tooth Spline, Hub-Shaft
+    cad: https://www.gobilda.com/content/step_files/3202-0001-2401.zip
+    partNo: 3202-0001-2401
+  - values:
+      Option: Standard Size, 25 Tooth Spline, 10mm OD Shaft
+    cad: https://www.gobilda.com/content/step_files/3202-0001-2502.zip
+    partNo: 3202-0001-2502
+  - values:
+      Option: Standard Size, 25 Tooth Spline, 8mm OD Shaft
+    cad: https://www.gobilda.com/content/step_files/3202-0001-2503.zip
+    partNo: 3202-0001-2503
+  - values:
+      Option: Standard Size, 25 Tooth Spline, Hub-Shaft
+    cad: https://www.gobilda.com/content/step_files/3202-0001-2501.zip
+    partNo: 3202-0001-2501
+- id: gb-3216-0001-0002
+  name: Shark-2 Servo Gearbox (0.28 sec/60°, 36 RPM, 944 oz-in Torque, 1260° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/shark-2-servo-gearbox-0-28-sec-60-36-rpm-944-oz-in-torque-1260-rotation/
+  tags:
+  - gobilda
+  - 3216-0001-0002
+  partNo: 3216-0001-0002
+  cad: https://www.gobilda.com/content/step_files/3216-0001-0002.zip
+- id: gb-3216-0001-0003
+  name: Shark-3 Servo Gearbox (0.42 sec/60°, 24 RPM, 1416 oz-in Torque, 840° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/shark-3-servo-gearbox-0-42-sec-60-24-rpm-1416-oz-in-torque-840-rotation/
+  tags:
+  - gobilda
+  - 3216-0001-0003
+  partNo: 3216-0001-0003
+  cad: https://www.gobilda.com/content/step_files/3216-0001-0003.zip
+- id: gb-3216-0001-0004
+  name: Shark-4 Servo Gearbox (0.56 sec/60°, 18 RPM, 1888 oz-in Torque, 630° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/shark-4-servo-gearbox-0-56-sec-60-18-rpm-1888-oz-in-torque-630-rotation/
+  tags:
+  - gobilda
+  - 3216-0001-0004
+  partNo: 3216-0001-0004
+  cad: https://www.gobilda.com/content/step_files/3216-0001-0004.zip
+- id: gb-3216-0001-0005
+  name: Shark-5 Servo Gearbox (0.70 sec/60°, 14 RPM 2360 oz-in Torque, 504° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/shark-5-servo-gearbox-0-70-sec-60-14-rpm-2360-oz-in-torque-504-rotation/
+  tags:
+  - gobilda
+  - 3216-0001-0005
+  partNo: 3216-0001-0005
+  cad: https://www.gobilda.com/content/step_files/3216-0001-0005.zip
+- id: gb-3216-0001-0007
+  name: Shark-7 Servo Gearbox (0.98 sec/60°, 10 RPM, 3304 oz-in Torque, 360° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/shark-7-servo-gearbox-0-98-sec-60-10-rpm-3304-oz-in-torque-360-rotation/
+  tags:
+  - gobilda
+  - 3216-0001-0007
+  partNo: 3216-0001-0007
+  cad: https://www.gobilda.com/content/step_files/3216-0001-0007.zip
+- id: gb-3216-0001-0009
+  name: Shark-9 Servo Gearbox (1.26 sec/60°, 8 RPM, 4248 oz-in Torque, 280° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/shark-9-servo-gearbox-1-26-sec-60-8-rpm-4248-oz-in-torque-280-rotation/
+  tags:
+  - gobilda
+  - 3216-0001-0009
+  partNo: 3216-0001-0009
+  cad: https://www.gobilda.com/content/step_files/3216-0001-0009.zip
+- id: gb-2406-0001-0001
+  name: Short Tensioner Kit for 2400 Series Tracks (1-1)
+  vendor: goBILDA
+  category: Motion/Gears
+  programs:
+  - FTC
+  page: https://www.gobilda.com/short-tensioner-kit-for-2400-series-tracks-1-1-2-pack/
+  tags:
+  - gobilda
+  - 2406-0001-0001
+  partNo: 2406-0001-0001
+  cad: https://www.gobilda.com/content/step_files/2406-0001-0001.zip
+- id: gb-2110-0608-0002
+  name: Shouldered 8mm REX Hub-Shaft (70mm Length)
+  vendor: goBILDA
+  category: Motion/Hubs & Couplers
+  programs: &id015
+  - FTC
+  page: https://www.gobilda.com/shouldered-8mm-rex-hub-shaft-20mm-hub-offset/
+  tags: &id016
+  - gobilda
+  - 2110-0608-0002
+  - 2110-0608-0001
+  partNo: 2110-0608-0002
+  cad: https://www.gobilda.com/content/step_files/2110-0608-0002.zip
+- id: gb-2110-0608-0001
+  name: Shouldered 8mm REX Hub-Shaft (70mm Length)
+  vendor: goBILDA
+  category: Motion/Hubs & Couplers
+  programs: *id015
+  page: https://www.gobilda.com/shouldered-8mm-rex-hub-shaft-70mm-length/
+  tags: *id016
+  partNo: 2110-0608-0001
+  cad: https://www.gobilda.com/content/step_files/2110-0608-0001.zip
+- id: gb-slip-fit-steel-pinion-gear
+  name: Slip-Fit Steel Pinion Gear
+  vendor: goBILDA
+  category: Motion/Gears
+  programs:
+  - FTC
+  page: https://www.gobilda.com/slip-fit-steel-pinion-gear-8mm-rex-bore-mod-0-8-20t/
+  tags:
+  - gobilda
+  - 2322-4008-0020
+  - 2322-4008-0024
+  - 2322-4008-0030
+  - 2322-4008-0036
+  - 2322-4008-0040
+  variants:
+  - values:
+      Option: 8mm REX Bore, MOD 0.8, 20T
+    cad: https://www.gobilda.com/content/step_files/2322-4008-0020.zip
+    partNo: 2322-4008-0020
+  - values:
+      Option: 8mm REX Bore, MOD 0.8, 24T
+    cad: https://www.gobilda.com/content/step_files/2322-4008-0024.zip
+    partNo: 2322-4008-0024
+  - values:
+      Option: 8mm REX Bore, MOD 0.8, 30T
+    cad: https://www.gobilda.com/content/step_files/2322-4008-0030.zip
+    partNo: 2322-4008-0030
+  - values:
+      Option: 8mm REX Bore, MOD 0.8, 36T
+    cad: https://www.gobilda.com/content/step_files/2322-4008-0036.zip
+    partNo: 2322-4008-0036
+  - values:
+      Option: 8mm REX Bore, MOD 0.8, 40T
+    cad: https://www.gobilda.com/content/step_files/2322-4008-0040.zip
+    partNo: 2322-4008-0040
+- id: gb-3201-0009-0001
+  name: Spur Gear Starter Pack (MOD 0.8, 8mm REX Bore)
+  vendor: goBILDA
+  category: Motion/Gears
+  programs:
+  - FTC
+  page: https://www.gobilda.com/spur-gear-starter-pack-mod-0-8-8mm-rex-bore/
+  tags:
+  - gobilda
+  - 3201-0009-0001
+  partNo: 3201-0009-0001
+  cad: https://www.gobilda.com/content/step_files/3201-0009-0001.zip
+- id: gb-1216-0001-0001
+  name: Steel 90 Degree Angle Bracket (1-1)
+  vendor: goBILDA
+  category: Motion/Gears
+  programs:
+  - FTC
+  page: https://www.gobilda.com/steel-90-degree-angle-bracket-1-1-4-pack/
+  tags:
+  - gobilda
+  - 1216-0001-0001
+  partNo: 1216-0001-0001
+  cad: https://www.gobilda.com/content/step_files/1216-0001-0001.zip
+- id: gb-1806-0001-0001
+  name: Steel 90° Servo Mounting Brackets (for Standard Size Servo)
+  vendor: goBILDA
+  category: Motion/Gears
+  programs:
+  - FTC
+  page: https://www.gobilda.com/steel-90-servo-mounting-brackets-for-standard-size-servo/
+  tags:
+  - gobilda
+  - 1806-0001-0001
+  partNo: 1806-0001-0001
+  cad: https://www.gobilda.com/content/step_files/1806-0001-0001.zip
+- id: gb-3409-0004-0001
+  name: Steel Belt-Clamp for 2mm Pitch GT2 Timing Belt
+  vendor: goBILDA
+  category: Motion/Pulleys & Belts
+  programs:
+  - FTC
+  page: https://www.gobilda.com/steel-belt-clamp-for-2mm-pitch-gt2-timing-belt-2-pack/
+  tags:
+  - gobilda
+  - 3409-0004-0001
+  partNo: 3409-0004-0001
+  cad: https://www.gobilda.com/content/step_files/3409-0004-0001.zip
+- id: gb-2803-0039-0022
+  name: Steel Channel-Connector Plate
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs:
+  - FTC
+  page: https://www.gobilda.com/steel-channel-connector-plate-2-pack/
+  tags:
+  - gobilda
+  - 2803-0039-0022
+  partNo: 2803-0039-0022
+  cad: https://www.gobilda.com/content/step_files/2803-0039-0022.zip
+- id: gb-2501-0001-0001
+  name: Steel End-Stop for Viper-Slide (1-1)
+  vendor: goBILDA
+  category: Linear Motion
+  programs:
+  - FTC
+  page: https://www.gobilda.com/steel-end-stop-for-viper-slide-1-1-6-pack/
+  tags:
+  - gobilda
+  - 2501-0001-0001
+  partNo: 2501-0001-0001
+  cad: https://www.gobilda.com/content/step_files/2501-0001-0001.zip
+- id: gb-steel-flywheel
+  name: Steel Flywheel
+  vendor: goBILDA
+  category: Mechanisms
+  programs:
+  - FTC
+  page: https://www.gobilda.com/steel-flywheel-60mm-diameter-115g-551-g-cm/
+  tags:
+  - gobilda
+  - 3628-0014-0060
+  - 3628-0032-0082
+  variants:
+  - values:
+      Option: 82mm Diameter, 152g, 840 g·cm²
+    cad: https://www.gobilda.com/content/step_files/3628-0014-0060.zip
+    partNo: 3628-0014-0060
+  - values:
+      Option: 82mm Diameter, 152g, 1651 g·cm²
+    cad: https://www.gobilda.com/content/step_files/3628-0032-0082.zip
+    partNo: 3628-0032-0082
+- id: gb-1126-0090-0001
+  name: Steel Gusset-Plate (3 x 3 Hole)
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs:
+  - FTC
+  page: https://www.gobilda.com/steel-gusset-plate-3-x-3-hole-4-pack/
+  tags:
+  - gobilda
+  - 1126-0090-0001
+  partNo: 1126-0090-0001
+  cad: https://www.gobilda.com/content/step_files/1126-0090-0001.zip
+- id: gb-1531-0032-0020
+  name: Steel Pattern Spacer (14mm Bore, 32mm OD, 2mm Thickness)
+  vendor: goBILDA
+  category: Motion/Shafts & Spacers
+  programs:
+  - FTC
+  page: https://www.gobilda.com/steel-pattern-spacer-14mm-bore-32mm-od-2mm-thickness-2-pack/
+  tags:
+  - gobilda
+  - 1531-0032-0020
+  partNo: 1531-0032-0020
+  cad: https://www.gobilda.com/content/step_files/1531-0032-0020.zip
+- id: gb-2501-0001-0002
+  name: Steel Pulley Bracket for Viper-Slide (1-2)
+  vendor: goBILDA
+  category: Motion/Gears
+  programs:
+  - FTC
+  page: https://www.gobilda.com/steel-pulley-bracket-for-viper-slide-1-2-4-pack/
+  tags:
+  - gobilda
+  - 2501-0001-0002
+  partNo: 2501-0001-0002
+  cad: https://www.gobilda.com/content/step_files/2501-0001-0002.zip
+- id: gb-steel-viper-slide
+  name: Steel Viper-Slide
+  vendor: goBILDA
+  category: Linear Motion
+  programs:
+  - FTC
+  page: https://www.gobilda.com/steel-viper-slide-10-ball-carriage-240mm-length-174mm-travel/
+  tags:
+  - gobilda
+  - 2500-0010-0240
+  - 2500-0014-0336
+  variants:
+  - values:
+      Option: 10-Ball Carriage, 240mm Length, 174mm Travel
+    cad: https://www.gobilda.com/content/step_files/2500-0010-0240.zip
+    partNo: 2500-0010-0240
+  - values:
+      Option: 14-Ball Carriage, 336mm Length, 244mm Travel
+    cad: https://www.gobilda.com/content/step_files/2500-0014-0336.zip
+    partNo: 2500-0014-0336
+- id: gb-3215-0001-0002
+  name: Stingray-2 Servo Gearbox (0.33 sec/60°, 30RPM, 700 oz-in Torque, 900° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs: &id017
+  - FTC
+  page: https://www.gobilda.com/stingray-2-servo-gearbox-0-33-sec-60-30rpm-700-oz-in-torque-900-rotation/
+  tags: &id018
+  - gobilda
+  - 3215-0001-0002
+  - 3215-0001-0002
+  partNo: 3215-0001-0002
+  cad: https://www.gobilda.com/content/step_files/3215-0001-0002.zip
+- id: gb-3215-0001-0002-2
+  name: Stingray-2 Servo Gearbox (0.33 sec/60°, 30RPM, 700 oz-in Torque, 900° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs: *id017
+  page: https://www.gobilda.com/stingray-2-servo-gearbox-0-33-sec-60-700-oz-in-torque-900-rotation-position-control/
+  tags: *id018
+  partNo: 3215-0001-0002
+  cad: https://www.gobilda.com/content/step_files/3215-0001-0002.zip
+- id: gb-3215-0001-0003
+  name: Stingray-3 Servo Gearbox (0.50 sec/60°, 20RPM, 1050 oz-in Torque, 600° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/stingray-3-servo-gearbox-0-50-sec-60-20rpm-1050-oz-in-torque-600-rotation/
+  tags:
+  - gobilda
+  - 3215-0001-0003
+  partNo: 3215-0001-0003
+  cad: https://www.gobilda.com/content/step_files/3215-0001-0003.zip
+- id: gb-3215-0001-0004
+  name: Stingray-4 Servo Gearbox (0.67 sec/60°, 15 RPM, 1400 oz-in Torque, 450° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/stingray-4-servo-gearbox-0-67-sec-60-15-rpm-1400-oz-in-torque-450-rotation/
+  tags:
+  - gobilda
+  - 3215-0001-0004
+  partNo: 3215-0001-0004
+  cad: https://www.gobilda.com/content/step_files/3215-0001-0004.zip
+- id: gb-3215-0001-0005
+  name: Stingray-5 Servo Gearbox (0.83 sec/60°, 12 RPM, 1750 oz-in Torque, 360° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/stingray-5-servo-gearbox-0-85-sec-60-12-rpm-1750-oz-in-torque-360-rotation/
+  tags:
+  - gobilda
+  - 3215-0001-0005
+  partNo: 3215-0001-0005
+  cad: https://www.gobilda.com/content/step_files/3215-0001-0005.zip
+- id: gb-3215-0001-0007
+  name: Stingray-7 Servo Gearbox (1.17 sec/60°, 8.6 RPM, 2450 oz-in Torque, 257° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/stingray-7-servo-gearbox-1-17-sec-60-8-6-rpm-2450-oz-in-torque-257-rotation/
+  tags:
+  - gobilda
+  - 3215-0001-0007
+  partNo: 3215-0001-0007
+  cad: https://www.gobilda.com/content/step_files/3215-0001-0007.zip
+- id: gb-3215-0001-0009
+  name: Stingray-9 Servo Gearbox (1.50 sec/60°, 6.7 RPM, 3150 oz-in Torque, 200° Rotation)
+  vendor: goBILDA
+  category: Motors/Servos
+  programs:
+  - FTC
+  page: https://www.gobilda.com/stingray-9-servo-gearbox-1-50-sec-60-6-7-rpm-3150-oz-in-torque-200-rotation/
+  tags:
+  - gobilda
+  - 3215-0001-0009
+  partNo: 3215-0001-0009
+  cad: https://www.gobilda.com/content/step_files/3215-0001-0009.zip
+- id: gb-strafer-chassis-kit
+  name: Strafer Chassis Kit
+  vendor: goBILDA
+  category: Drivetrain & Chassis
+  programs:
+  - FTC
+  page: https://www.gobilda.com/strafer-chassis-kit-104mm-gripforce-mecanum-wheels/
+  tags:
+  - gobilda
+  - 3209-0001-0007
+  - 3209-0012-0001
+  - 3209-0012-0002
+  - 3209-0001-0006
+  - 3209-0001-0001
+  variants:
+  - values:
+      Option: 104mm GripForce Mecanum Wheels
+    cad: https://www.gobilda.com/content/step_files/3209-0001-0007.zip
+    partNo: 3209-0001-0007
+  - values:
+      Option: 140mm Mecanum Wheels V1
+    cad: https://www.gobilda.com/content/step_files/3209-0012-0001.zip
+    partNo: 3209-0012-0001
+  - values:
+      Option: 140mm Mecanum Wheels
+    cad: https://www.gobilda.com/content/step_files/3209-0012-0002.zip
+    partNo: 3209-0012-0002
+  - values:
+      Option: 96mm Mecanum Wheels
+    cad: https://www.gobilda.com/content/step_files/3209-0001-0006.zip
+    partNo: 3209-0001-0006
+  - values:
+      Option: No Wheels
+    cad: https://www.gobilda.com/content/step_files/3209-0001-0001.zip
+    partNo: 3209-0001-0001
+- id: gb-3209-0001-0002
+  name: Strafer Chassis Kit V2
+  vendor: goBILDA
+  category: Drivetrain & Chassis
+  programs:
+  - FTC
+  page: https://www.gobilda.com/strafer-chassis-kit-v2/
+  tags:
+  - gobilda
+  - 3209-0001-0002
+  partNo: 3209-0001-0002
+  cad: https://www.gobilda.com/content/step_files/3209-0001-0002.zip
+- id: gb-3209-0001-0003
+  name: Strafer Chassis Kit V3
+  vendor: goBILDA
+  category: Drivetrain & Chassis
+  programs:
+  - FTC
+  page: https://www.gobilda.com/strafer-chassis-kit-v3/
+  tags:
+  - gobilda
+  - 3209-0001-0003
+  partNo: 3209-0001-0003
+  cad: https://www.gobilda.com/content/step_files/3209-0001-0003.zip
+- id: gb-3209-0001-0004-v4.1
+  name: Strafer Chassis Kit V4
+  vendor: goBILDA
+  category: Drivetrain & Chassis
+  programs:
+  - FTC
+  page: https://www.gobilda.com/strafer-chassis-kit-v4/
+  tags:
+  - gobilda
+  - 3209-0001-0004-v4.1
+  partNo: 3209-0001-0004-v4.1
+  cad: https://www.gobilda.com/content/step_files/3209-0001-0004-v4.1.zip
+- id: gb-3209-0001-0005
+  name: Strafer Chassis Kit V5
+  vendor: goBILDA
+  category: Drivetrain & Chassis
+  programs:
+  - FTC
+  page: https://www.gobilda.com/strafer-chassis-kit-v5/
+  tags:
+  - gobilda
+  - 3209-0001-0005
+  partNo: 3209-0001-0005
+  cad: https://www.gobilda.com/content/step_files/3209-0001-0005.zip
+- id: gb-3208-0002-0028
+  name: Super-Duty Worm Drive Gearbox (28:1 Ratio)
+  vendor: goBILDA
+  category: Gearboxes
+  programs:
+  - FTC
+  page: https://www.gobilda.com/super-duty-worm-drive-gearbox-28-1-ratio/
+  tags:
+  - gobilda
+  - 3208-0002-0028
+  partNo: 3208-0002-0028
+  cad: https://www.gobilda.com/content/step_files/3208-0002-0028.zip
+- id: gb-3208-0001-0028
+  name: Super Duty Worm Drive Pan Kit (28:1 Ratio)
+  vendor: goBILDA
+  category: Motion/Gears
+  programs:
+  - FTC
+  page: https://www.gobilda.com/super-duty-worm-drive-pan-kit-28-1-ratio/
+  tags:
+  - gobilda
+  - 3208-0001-0028
+  partNo: 3208-0001-0028
+  cad: https://www.gobilda.com/content/step_files/3208-0001-0028.zip
+- id: gb-3203-3110-0001
+  name: Swingarm Odometry Pack (2 Pods, 1 Pinpoint Computer)
+  vendor: goBILDA
+  category: Electronics
+  programs:
+  - FTC
+  page: https://www.gobilda.com/swingarm-odometry-pack-2-pods-1-pinpoint-computer/
+  tags:
+  - gobilda
+  - 3203-3110-0001
+  partNo: 3203-3110-0001
+  cad: https://www.gobilda.com/content/step_files/3203-3110-0001.zip
+- id: gb-3110-0001-0001
+  name: Swingarm Odometry Pod (48mm Wheel)
+  vendor: goBILDA
+  category: Electronics
+  programs:
+  - FTC
+  page: https://www.gobilda.com/swingarm-odometry-pod-48mm-wheel/
+  tags:
+  - gobilda
+  - 3110-0001-0001
+  partNo: 3110-0001-0001
+  cad: https://www.gobilda.com/content/step_files/3110-0001-0001.zip
+- id: gb-3621-0001-0001
+  name: Swivel Caster Wheel (M8 x 1.25mm Male Stud)
+  vendor: goBILDA
+  category: Wheels
+  programs:
+  - FTC
+  page: https://www.gobilda.com/swivel-caster-wheel-m8-x-1-25mm-male-stud/
+  tags:
+  - gobilda
+  - 3621-0001-0001
+  partNo: 3621-0001-0001
+  cad: https://www.gobilda.com/content/step_files/3621-0001-0001.zip
+- id: gb-2402-0016-0001
+  name: terraGROUSER (16mm Height)
+  vendor: goBILDA
+  category: Other
+  programs:
+  - FTC
+  page: https://www.gobilda.com/terragrouser-16mm-height-6-pack/
+  tags:
+  - gobilda
+  - 2402-0016-0001
+  partNo: 2402-0016-0001
+  cad: https://www.gobilda.com/content/step_files/2402-0016-0001.zip
+- id: gb-1206-0016-0007
+  name: Threaded Actobotics to Thru-Hole goBILDA Pattern Adaptor
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs:
+  - FTC
+  page: https://www.gobilda.com/threaded-actobotics-to-thru-hole-gobilda-pattern-adaptor/
+  tags:
+  - gobilda
+  - 1206-0016-0007
+  partNo: 1206-0016-0007
+  cad: https://www.gobilda.com/content/step_files/1206-0016-0007.zip
+- id: gb-1206-0016-0009
+  name: Threaded REV to Thru-Hole goBILDA Pattern Adaptor
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs:
+  - FTC
+  page: https://www.gobilda.com/threaded-rev-to-thru-hole-gobilda-pattern-adaptor/
+  tags:
+  - gobilda
+  - 1206-0016-0009
+  partNo: 1206-0016-0009
+  cad: https://www.gobilda.com/content/step_files/1206-0016-0009.zip
+- id: gb-threaded-steel-l-bracket
+  name: Threaded Steel L-Bracket
+  vendor: goBILDA
+  category: Motion/Gears
+  programs:
+  - FTC
+  page: https://www.gobilda.com/threaded-steel-l-bracket-1-hole-12-pack/
+  tags:
+  - gobilda
+  - 1147-0001-0001
+  - 1147-0001-0003
+  - 1147-0001-0005
+  variants:
+  - values:
+      Option: 1 Hole
+    cad: https://www.gobilda.com/content/step_files/1147-0001-0001.zip
+    partNo: 1147-0001-0001
+  - values:
+      Option: 3 Hole
+    cad: https://www.gobilda.com/content/step_files/1147-0001-0003.zip
+    partNo: 1147-0001-0003
+  - values:
+      Option: 5 Hole
+    cad: https://www.gobilda.com/content/step_files/1147-0001-0005.zip
+    partNo: 1147-0001-0005
+- id: gb-1206-0016-0008
+  name: Threaded Tetrix to Thru-Hole goBILDA Pattern Adaptor
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs:
+  - FTC
+  page: https://www.gobilda.com/threaded-tetrix-to-thru-hole-gobilda-pattern-adaptor-16-8/
+  tags:
+  - gobilda
+  - 1206-0016-0008
+  partNo: 1206-0016-0008
+  cad: https://www.gobilda.com/content/step_files/1206-0016-0008.zip
+- id: gb-1206-0016-0006
+  name: Thru-Hole Actobotics to Threaded goBILDA Pattern Adaptor
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs:
+  - FTC
+  page: https://www.gobilda.com/thru-hole-actobotics-to-threaded-gobilda-pattern-adaptor/
+  tags:
+  - gobilda
+  - 1206-0016-0006
+  partNo: 1206-0016-0006
+  cad: https://www.gobilda.com/content/step_files/1206-0016-0006.zip
+- id: gb-1206-0016-0012
+  name: Thru-Hole Tetrix to Threaded goBILDA Pattern Adaptor (16-11)
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs: &id019
+  - FTC
+  page: https://www.gobilda.com/thru-hole-andymark-robits-to-threaded-gobilda-pattern-adaptor/
+  tags: &id020
+  - gobilda
+  - 1206-0016-0012
+  - 1206-0016-0011
+  partNo: 1206-0016-0012
+  cad: https://www.gobilda.com/content/step_files/1206-0016-0012.zip
+- id: gb-1206-0016-0011
+  name: Thru-Hole Tetrix to Threaded goBILDA Pattern Adaptor
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs: *id019
+  page: https://www.gobilda.com/thru-hole-tetrix-to-threaded-gobilda-pattern-adaptor-16-11/
+  tags: *id020
+  partNo: 1206-0016-0011
+  cad: https://www.gobilda.com/content/step_files/1206-0016-0011.zip
+- id: gb-1206-0016-0010
+  name: Thru-Hole REV to Threaded goBILDA Pattern Adaptor
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs:
+  - FTC
+  page: https://www.gobilda.com/thru-hole-rev-to-threaded-gobilda-pattern-adaptor/
+  tags:
+  - gobilda
+  - 1206-0016-0010
+  partNo: 1206-0016-0010
+  cad: https://www.gobilda.com/content/step_files/1206-0016-0010.zip
+- id: gb-3427-0001-0001
+  name: Timing Belt Idler for 2mm Pitch GT2, 6mm Width Belt
+  vendor: goBILDA
+  category: Motion/Pulleys & Belts
+  programs:
+  - FTC
+  page: https://www.gobilda.com/timing-belt-idler-for-2mm-pitch-gt2-6mm-width-belt-4-pack/
+  tags:
+  - gobilda
+  - 3427-0001-0001
+  partNo: 3427-0001-0001
+  cad: https://www.gobilda.com/content/step_files/3427-0001-0001.zip
+- id: gb-3427-0002-0001
+  name: Timing Belt Idler Pulley for 2mm Pitch GT2, 6mm Width Belt
+  vendor: goBILDA
+  category: Motion/Pulleys & Belts
+  programs:
+  - FTC
+  page: https://www.gobilda.com/timing-belt-idler-pulley-for-2mm-pitch-gt2-6mm-width-belt-4-pack/
+  tags:
+  - gobilda
+  - 3427-0002-0001
+  partNo: 3427-0002-0001
+  cad: https://www.gobilda.com/content/step_files/3427-0002-0001.zip
+- id: gb-transparent-black-polycarbonate-grid-plate
+  name: Transparent Black Polycarbonate Grid Plate
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs:
+  - FTC
+  page: https://www.gobilda.com/transparent-black-polycarbonate-grid-plate-1-5mm-thickness-11-x-44-hole-88-x-352mm/
+  tags:
+  - gobilda
+  - 1127-0088-0352
+  - 1127-0216-0352
+  - 1127-0040-0352
+  variants:
+  - values:
+      Option: 1.5mm Thickness, 11 x 44 Hole, 88 x 352mm
+    cad: https://www.gobilda.com/content/step_files/1127-0088-0352.zip
+    partNo: 1127-0088-0352
+  - values:
+      Option: 1.5mm Thickness, 27 x 44 Hole, 216 x 352mm
+    cad: https://www.gobilda.com/content/step_files/1127-0216-0352.zip
+    partNo: 1127-0216-0352
+  - values:
+      Option: 1.5mm Thickness, 5 x 44 Hole, 40 x 352mm
+    cad: https://www.gobilda.com/content/step_files/1127-0040-0352.zip
+    partNo: 1127-0040-0352
+- id: gb-2409-0001-0001
+  name: Tumbleweed Tank Track (800mm Length, 50A Durometer Treads)
+  vendor: goBILDA
+  category: Motion/Gears
+  programs:
+  - FTC
+  page: https://www.gobilda.com/tumbleweed-tank-track-800mm-length-50a-durometer-treads/
+  tags:
+  - gobilda
+  - 2409-0001-0001
+  partNo: 2409-0001-0001
+  cad: https://www.gobilda.com/content/step_files/2409-0001-0001.zip
+- id: gb-u-wheel
+  name: U-Wheel
+  vendor: goBILDA
+  category: Wheels
+  programs:
+  - FTC
+  page: https://www.gobilda.com/u-wheel-8mm-groove-4mm-id-bearings-32mm-diameter-2-pack/
+  tags:
+  - gobilda
+  - 3627-0004-3212
+  - 3627-0006-3212
+  - 3627-0008-3212
+  - 3627-4008-3212
+  variants:
+  - values:
+      Option: 8mm Groove, 4mm ID Bearings, 32mm Diameter
+    cad: https://www.gobilda.com/content/step_files/3627-0004-3212.zip
+    partNo: 3627-0004-3212
+  - values:
+      Option: 8mm Groove, 6mm ID Bearings, 32mm Diameter
+    cad: https://www.gobilda.com/content/step_files/3627-0006-3212.zip
+    partNo: 3627-0006-3212
+  - values:
+      Option: 8mm Groove, 8mm ID Bearings, 32mm Diameter
+    cad: https://www.gobilda.com/content/step_files/3627-0008-3212.zip
+    partNo: 3627-0008-3212
+  - values:
+      Option: 8mm Groove, 8mm REX ID Bearings, 32mm Diameter
+    cad: https://www.gobilda.com/content/step_files/3627-4008-3212.zip
+    partNo: 3627-4008-3212
+- id: gb-2914-0002-0001
+  name: V-Groove Bearing Shield (2-1)
+  vendor: goBILDA
+  category: Motion/Bearings
+  programs:
+  - FTC
+  page: https://www.gobilda.com/v-groove-bearing-shield-2-1-2-pack/
+  tags:
+  - gobilda
+  - 2914-0002-0001
+  partNo: 2914-0002-0001
+  cad: https://www.gobilda.com/content/step_files/2914-0002-0001.zip
+- id: gb-3205-0003-0001
+  name: V-Guide Lead Screw Dolly Kit
+  vendor: goBILDA
+  category: Hardware
+  programs:
+  - FTC
+  page: https://www.gobilda.com/v-guide-lead-screw-dolly-kit/
+  tags:
+  - gobilda
+  - 3205-0003-0001
+  partNo: 3205-0003-0001
+  cad: https://www.gobilda.com/content/step_files/3205-0003-0001.zip
+- id: gb-3205-0001-0004
+  name: V-Wheel Spacer Kit
+  vendor: goBILDA
+  category: Wheels
+  programs:
+  - FTC
+  page: https://www.gobilda.com/v-wheel-spacer-kit/
+  tags:
+  - gobilda
+  - 3205-0001-0004
+  partNo: 3205-0001-0004
+  cad: https://www.gobilda.com/content/step_files/3205-0001-0004.zip
+- id: gb-v-wheel-standoff-kit
+  name: V-Wheel Standoff Kit
+  vendor: goBILDA
+  category: Wheels
+  programs:
+  - FTC
+  page: https://www.gobilda.com/v-wheel-standoff-kit-13mm-center-height/
+  tags:
+  - gobilda
+  - 3205-0001-0003
+  - 3205-0001-0001
+  - 3205-0001-0002
+  variants:
+  - values:
+      Option: 13mm Center Height
+    cad: https://www.gobilda.com/content/step_files/3205-0001-0003.zip
+    partNo: 3205-0001-0003
+  - values:
+      Option: 21.5mm Center Height
+    cad: https://www.gobilda.com/content/step_files/3205-0001-0001.zip
+    partNo: 3205-0001-0001
+  - values:
+      Option: 24mm Center Height
+    cad: https://www.gobilda.com/content/step_files/3205-0001-0002.zip
+    partNo: 3205-0001-0002
+- id: gb-3205-0002-0003
+  name: W-Wheel Spacer Kit
+  vendor: goBILDA
+  category: Wheels
+  programs:
+  - FTC
+  page: https://www.gobilda.com/w-wheel-spacer-kit/
+  tags:
+  - gobilda
+  - 3205-0002-0003
+  partNo: 3205-0002-0003
+  cad: https://www.gobilda.com/content/step_files/3205-0002-0003.zip
+- id: gb-w-wheel-standoff-kit
+  name: W-Wheel Standoff Kit
+  vendor: goBILDA
+  category: Wheels
+  programs:
+  - FTC
+  page: https://www.gobilda.com/w-wheel-standoff-kit-13mm-center-height/
+  tags:
+  - gobilda
+  - 3205-0002-0001
+  - 3205-0002-0002
+  variants:
+  - values:
+      Option: 13mm Center Height
+    cad: https://www.gobilda.com/content/step_files/3205-0002-0001.zip
+    partNo: 3205-0002-0001
+  - values:
+      Option: 24mm Center Height
+    cad: https://www.gobilda.com/content/step_files/3205-0002-0002.zip
+    partNo: 3205-0002-0002
+- id: gb-wasteland-wheel
+  name: Wasteland Wheel
+  vendor: goBILDA
+  category: Wheels
+  programs:
+  - FTC
+  page: https://www.gobilda.com/wasteland-wheel-144mm-diameter-52mm-width/
+  tags:
+  - gobilda
+  - 3616-0014-0144
+  - 3616-0014-0192
+  variants:
+  - values:
+      Option: 144mm Diameter, 52mm Width
+    cad: https://www.gobilda.com/content/step_files/3616-0014-0144.zip
+    partNo: 3616-0014-0144
+  - values:
+      Option: 192mm Diameter, 72mm Width
+    cad: https://www.gobilda.com/content/step_files/3616-0014-0192.zip
+    partNo: 3616-0014-0192
+- id: gb-worm-gear-set
+  name: Worm Gear Set
+  vendor: goBILDA
+  category: Motion/Gears
+  programs:
+  - FTC
+  page: https://www.gobilda.com/worm-gear-set-24-1-ratio-6mm-d-bore-worm/
+  tags:
+  - gobilda
+  - 3204-0001-0001
+  - 3204-0001-0003
+  - 3204-0001-0002
+  variants:
+  - values:
+      Option: 24:1 Ratio, 6mm D-Bore Worm
+    cad: https://www.gobilda.com/content/step_files/3204-0001-0001.zip
+    partNo: 3204-0001-0001
+  - values:
+      Option: 28:1 Ratio, 6mm D-Bore Worm
+    cad: https://www.gobilda.com/content/step_files/3204-0001-0003.zip
+    partNo: 3204-0001-0003
+  - values:
+      Option: 28:1 Ratio, 8mm REX Bore Worm
+    cad: https://www.gobilda.com/content/step_files/3204-0001-0002.zip
+    partNo: 3204-0001-0002
+- id: gb-xt30-power-distribution-board
+  name: XT30 Power Distribution Board
+  vendor: goBILDA
+  category: Electronics
+  programs:
+  - FTC
+  page: https://www.gobilda.com/xt30-power-distribution-board-xt30-input-8-x-xt30-outputs-v1/
+  tags:
+  - gobilda
+  - 3108-2833-0801
+  - 3108-2833-0802
+  - 3108-4933-0801
+  variants:
+  - values:
+      Option: XT30 Input, 8 x XT30 Outputs [V1]
+    cad: https://www.gobilda.com/content/step_files/3108-2833-0801.zip
+    partNo: 3108-2833-0801
+  - values:
+      Option: XT30 Input, 8 x XT30 Outputs
+    cad: https://www.gobilda.com/content/step_files/3108-2833-0802.zip
+    partNo: 3108-2833-0802
+  - values:
+      Option: XT90 Input, 8 x XT30 Outputs
+    cad: https://www.gobilda.com/content/step_files/3108-4933-0801.zip
+    partNo: 3108-4933-0801
+- id: gb-zinc-plated-steel-hex-head-screw
+  name: Zinc-Plated Steel Hex Head Screw
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs:
+  - FTC
+  page: https://www.gobilda.com/zinc-plated-steel-hex-head-screw-m4-x-0-7mm-10mm-length-25-pack/
+  tags:
+  - gobilda
+  - 2813-0004-0010
+  - 2813-0004-0012
+  - 2813-0004-0016
+  - 2813-0004-0008
+  variants:
+  - values:
+      Option: M4 x 0.7mm, 10mm Length
+    cad: https://www.gobilda.com/content/step_files/2813-0004-0010.zip
+    partNo: 2813-0004-0010
+  - values:
+      Option: M4 x 0.7mm, 12mm Length
+    cad: https://www.gobilda.com/content/step_files/2813-0004-0012.zip
+    partNo: 2813-0004-0012
+  - values:
+      Option: M4 x 0.7mm, 16mm Length
+    cad: https://www.gobilda.com/content/step_files/2813-0004-0016.zip
+    partNo: 2813-0004-0016
+  - values:
+      Option: M4 x 0.7mm, 8mm Length
+    cad: https://www.gobilda.com/content/step_files/2813-0004-0008.zip
+    partNo: 2813-0004-0008
+- id: gb-zinc-plated-steel-socket-head-screw
+  name: Zinc-Plated Steel Socket Head Screw
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs:
+  - FTC
+  page: https://www.gobilda.com/zinc-plated-steel-socket-head-screw-m3-x-0-5mm-10mm-length-6-pack/
+  tags:
+  - gobilda
+  - 2800-0003-0010
+  - 2800-0003-0012
+  - 2800-0003-0006
+  - 2800-0003-0008
+  variants:
+  - values:
+      Option: M3 x 0.5mm, 10mm Length
+    cad: https://www.gobilda.com/content/step_files/2800-0003-0010.zip
+    partNo: 2800-0003-0010
+  - values:
+      Option: M3 x 0.5mm, 12mm Length
+    cad: https://www.gobilda.com/content/step_files/2800-0003-0012.zip
+    partNo: 2800-0003-0012
+  - values:
+      Option: M3 x 0.5mm, 6mm Length
+    cad: https://www.gobilda.com/content/step_files/2800-0003-0006.zip
+    partNo: 2800-0003-0006
+  - values:
+      Option: M3 x 0.5mm, 8mm Length
+    cad: https://www.gobilda.com/content/step_files/2800-0003-0008.zip
+    partNo: 2800-0003-0008
+- id: gb-zinc-plated-steel-thread-forming-socket-head-screw
+  name: Zinc-Plated Steel Thread-Forming Socket Head Screw
+  vendor: goBILDA
+  category: Structure/Brackets & Plates
+  programs:
+  - FTC
+  page: https://www.gobilda.com/zinc-plated-steel-thread-forming-socket-head-screw-m4-x-10mm-length-25-pack/
+  tags:
+  - gobilda
+  - 2815-0004-0010
+  - 2815-0004-0012
+  variants:
+  - values:
+      Option: M4 x 10mm Length
+    cad: https://www.gobilda.com/content/step_files/2815-0004-0010.zip
+    partNo: 2815-0004-0010
+  - values:
+      Option: M4 x 12mm Length
+    cad: https://www.gobilda.com/content/step_files/2815-0004-0012.zip
+    partNo: 2815-0004-0012
 - id: am-0125-in-square-to-0375-in-hex-shaft-adapter
   name: 0.125 in. Square to 0.375 in. Hex Shaft Adapter
   vendor: AndyMark
@@ -24311,76 +25570,6 @@ parts:
       Option: 3.000" ID x 3.250" OD x 0.375" WD Plastic Bushing (Flanged) (5-Pack)
     cad: https://wcproducts.info/files/frc/cad/WCP-2474.step
     partNo: WCP-2474
-- id: wcp-cable-carriers-electronics
-  name: Cable Carriers - Electronics
-  vendor: WCP
-  category: Electronics
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/cable-carriers
-  tags:
-  - wcp
-  - wcp-1079
-  - wcp-1137
-  - wcp-1138
-  - wcp-1139
-  - wcp-0157
-  - wcp-0159
-  variants:
-  - values:
-      Option: 15mm x 15mm, Hinged Energy Chain (1 meter length)
-    cad: https://wcproducts.info/files/frc/cad/WCP-1079.STEP
-    partNo: WCP-1079
-  - values:
-      Option: 15mm x 20mm, Hinged Energy Chain (1 meter length)
-    cad: https://wcproducts.info/files/frc/cad/WCP-1137.STEP
-    partNo: WCP-1137
-  - values:
-      Option: 15mm x 30mm, Hinged Energy Chain (1 meter length)
-    cad: https://wcproducts.info/files/frc/cad/WCP-1138.STEP
-    partNo: WCP-1138
-  - values:
-      Option: 15mm x 40mm, Hinged Energy Chain (1 meter length)
-    cad: https://wcproducts.info/files/frc/cad/WCP-1139.STEP
-    partNo: WCP-1139
-  - values:
-      Option: 15mm x 30mm, Semi-Enclosed Energy Chain (1 meter length)
-    cad: https://wcproducts.info/files/frc/cad/WCP-0157.step
-    partNo: WCP-0157
-  - values:
-      Option: 15mm x 45mm, Semi-Enclosed Energy Chain (1 meter length)
-    cad: https://wcproducts.info/files/frc/cad/WCP-0159.step
-    partNo: WCP-0159
-- id: wcp-cable-carriers-sprockets-chain
-  name: Cable Carriers - Sprockets & Chain
-  vendor: WCP
-  category: Motion/Sprockets & Chain
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/cable-carriers
-  tags:
-  - wcp
-  - wcp-0369
-  - wcp-0370
-  - wcp-0254
-  - wcp-2421
-  variants:
-  - values:
-      Option: .625" ID Bi Directional Energy Chain (3ft Length)
-    cad: https://wcproducts.info/files/frc/cad/WCP-0369.step
-    partNo: WCP-0369
-  - values:
-      Option: 1" ID Bi Directional Energy Chain (3ft Length)
-    cad: https://wcproducts.info/files/frc/cad/WCP-0370.step
-    partNo: WCP-0370
-  - values:
-      Option: 19mm x 19mm Bi Directional Energy Chain (3ft Length)
-    cad: https://wcproducts.info/files/frc/cad/WCP-0254.step
-    partNo: WCP-0254
-  - values:
-      Option: 29mm x 19mm Bi Directional Energy Chain (3ft Length)
-    cad: https://wcproducts.info/files/frc/cad/WCP-2421.step
-    partNo: WCP-2421
 - id: wcp-carbon-fiber-tubing
   name: Carbon Fiber Tubing
   vendor: WCP
@@ -24551,18 +25740,6 @@ parts:
       Option: 6" OD x 1.5" WD Colson Performa (1.1875" Bore)
     cad: https://wcproducts.info/files/frc/cad/WCP-1536.step
     partNo: WCP-1536
-- id: wcp-connectors-cables
-  name: Connectors Cables
-  vendor: WCP
-  category: Electronics/Motor Controllers
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/connectors-cables
-  tags:
-  - wcp
-  - wcp-1380
-  cad: https://wcproducts.info/files/frc/cad/WCP-0940.STEP
-  partNo: WCP-1380
 - id: wcp-ctre-sensors
   name: CTRE Sensors
   vendor: WCP
@@ -29081,41 +30258,6 @@ parts:
       Option: 20t Pulley w/ 1-1/8" OD Aluminum Stub Roller Hub (5mm HTD)
     cad: https://wcproducts.info/files/frc/cad/WCP-1748.step
     partNo: WCP-1748
-- id: wcp-superpit-v2
-  name: Superpit V2
-  vendor: WCP
-  category: Other
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/superpit-v2
-  tags:
-  - wcp
-  - wcp-1154
-  - wcp-1155
-  - wcp-2595
-  - wcp-2572
-  - wcp-2642
-  variants:
-  - values:
-      Option: Single Upper Kit
-    cad: https://wcproducts.info/files/frc/cad/WCP-1154.STEP
-    partNo: WCP-1154
-  - values:
-      Option: Battery Rack Kit
-    cad: https://wcproducts.info/files/frc/cad/WCP-1155.step
-    partNo: WCP-1155
-  - values:
-      Option: Toolbox Kit
-    cad: https://wcproducts.info/files/frc/cad/WCP-2595.STEP
-    partNo: WCP-2595
-  - values:
-      Option: Corner Case Kit
-    cad: https://wcproducts.info/files/frc/cad/WCP-2572.STEP
-    partNo: WCP-2572
-  - values:
-      Option: Table Kit
-    cad: https://wcproducts.info/files/frc/cad/WCP-2642.STEP
-    partNo: WCP-2642
 - id: wcp-swerve-x-flipped
   name: Swerve X Flipped
   vendor: WCP
@@ -30501,31 +31643,6 @@ parts:
   - wcp-0557
   cad: https://wcproducts.info/files/frc/cad/WCP-0557.step
   partNo: WCP-0557
-- id: wcp-zipties
-  name: Zipties
-  vendor: WCP
-  category: Other
-  programs:
-  - FRC
-  page: https://wcproducts.com/products/zipties
-  tags:
-  - wcp
-  - wcp-0435
-  - wcp-0436
-  - wcp-0437
-  variants:
-  - values:
-      Option: 6" Black Ziptie (.100" Width) (100-Pack)
-    cad: https://wcproducts.info/files/frc/cad/WCP-0435.step
-    partNo: WCP-0435
-  - values:
-      Option: 10" Black Ziptie (.140" Width) (100-Pack)
-    cad: https://wcproducts.info/files/frc/cad/WCP-0436.step
-    partNo: WCP-0436
-  - values:
-      Option: 14" Black Ziptie (.190" Width) (100-Pack)
-    cad: https://wcproducts.info/files/frc/cad/WCP-0437.step
-    partNo: WCP-0437
 - id: ctre-4-6-greyt-shooter
   name: WCP GreyT Shooter System
   vendor: CTRE

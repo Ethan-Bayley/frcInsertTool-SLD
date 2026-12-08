@@ -475,28 +475,33 @@ namespace FrcInsert.UI
             {
                 Theme.Prepare(g);
                 g.Clear(Color.Transparent);
-                var light = Color.FromArgb(190, 196, 206);
-                var mid = Color.FromArgb(160, 166, 176);
-                var dark = Color.FromArgb(110, 116, 126);
-                // a long bar from bottom-left to top-right, three visible faces, hex end cap at the top right
-                float s = size, w = s * 0.13f;
-                PointF A(float x, float y) => new PointF(x * s, y * s);
-                var x0 = 0.16f; var y0 = 0.84f; var x1 = 0.74f; var y1 = 0.26f;
-                var dx = w / s * 0.7f; var dy = w / s * 0.7f;
-                using (var edge = new Pen(dark, Math.Max(1f, s / 48f)))
+                var dark = Color.FromArgb(105, 111, 121);
+                // a hex prism lying diagonally (bottom-left to top-right), seen slightly from its top-right end.
+                // Cross-section vertex k = r (cos t * across + sin t * toward), where "toward" (out of the screen)
+                // projects onto the axis, foreshortened, so the near end cap shows as a squashed hexagon.
+                float s = size, r = s * 0.15f;
+                var axis = new PointF(0.7071f, -0.7071f);          // screen direction of the shaft (up-right)
+                var across = new PointF(0.7071f, 0.7071f);         // screen direction across the shaft
+                const float fore = 0.55f;                           // how much "toward the viewer" shows along the axis
+                var c0 = new PointF(s * 0.22f, s * 0.78f);          // far end
+                var c1 = new PointF(s * 0.70f, s * 0.30f);          // near end (cap visible)
+                PointF V(PointF c, double t) => new PointF(
+                    c.X + r * ((float)Math.Cos(t) * across.X + (float)Math.Sin(t) * fore * axis.X),
+                    c.Y + r * ((float)Math.Cos(t) * across.Y + (float)Math.Sin(t) * fore * axis.Y));
+                using (var edge = new Pen(dark, Math.Max(1f, s / 56f)))
                 {
-                    var top = new[] { A(x0 - dx, y0 - dy), A(x1 - dx, y1 - dy), A(x1, y1 - 2 * dy), A(x0, y0 - 2 * dy) };
-                    var face = new[] { A(x0 - dx, y0 - dy), A(x1 - dx, y1 - dy), A(x1 - dx + dx, y1 + dy - dy * 0), A(x0, y0) };
-                    using (var b = new SolidBrush(mid)) g.FillPolygon(b, face);
-                    using (var b = new SolidBrush(light)) g.FillPolygon(b, top);
-                    g.DrawPolygon(edge, face);
-                    g.DrawPolygon(edge, top);
-                    // hex end
-                    var c = A(x1 + 0.04f, y1 - 0.02f);
-                    var r = w * 1.05f;
-                    var hex = Enumerable.Range(0, 6).Select(i => new PointF(c.X + r * (float)Math.Cos(Math.PI / 3 * i), c.Y + r * (float)Math.Sin(Math.PI / 3 * i))).ToArray();
-                    using (var b = new SolidBrush(light)) g.FillPolygon(b, hex);
-                    g.DrawPolygon(edge, hex);
+                    for (var k = 0; k < 6; k++)
+                    {
+                        double t0 = Math.PI / 6 + k * Math.PI / 3, t1 = t0 + Math.PI / 3, mid = (t0 + t1) / 2;
+                        if (Math.Sin(mid) > -0.01) continue;   // faces whose normal points away from the viewer are hidden
+                        var shade = (int)(150 + 50 * Math.Cos(mid + 0.6));
+                        var quad = new[] { V(c0, t0), V(c0, t1), V(c1, t1), V(c1, t0) };
+                        using (var b = new SolidBrush(Color.FromArgb(shade, shade + 6, shade + 16))) g.FillPolygon(b, quad);
+                        g.DrawPolygon(edge, quad);
+                    }
+                    var cap = Enumerable.Range(0, 6).Select(k => V(c1, Math.PI / 6 + k * Math.PI / 3)).ToArray();
+                    using (var b = new SolidBrush(Color.FromArgb(205, 211, 221))) g.FillPolygon(b, cap);
+                    g.DrawPolygon(edge, cap);
                 }
             }
             return bmp;
