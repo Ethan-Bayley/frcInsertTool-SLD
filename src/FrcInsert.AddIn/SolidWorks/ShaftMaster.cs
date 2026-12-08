@@ -42,7 +42,7 @@ namespace FrcInsert.SolidWorks
         /// Extrude as its own body ("merge result" off). Merged, the round boss would be a child of the hex body,
         /// and suppressing the hex for a round shaft would suppress the round too.
         /// </summary>
-        static void SeparateExtrude(ModelDoc2 doc, string sketchName, double depth, string name)
+        internal static void SeparateExtrude(ModelDoc2 doc, string sketchName, double depth, string name)
         {
             SelectSketch(doc, sketchName);
             var feat = doc.FeatureManager.FeatureExtrusion2(true, false, false, (int)swEndConditions_e.swEndCondBlind, 0, depth, 0,

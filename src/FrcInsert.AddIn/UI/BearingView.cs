@@ -508,6 +508,32 @@ namespace FrcInsert.UI
         }
     }
 
+    /// <summary>List icon for the nut & washer builders: a hex nut face-on with its hole.</summary>
+    public static class NutIcon
+    {
+        public static Bitmap Draw(int size)
+        {
+            var bmp = new Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(bmp))
+            {
+                Theme.Prepare(g);
+                g.Clear(Color.Transparent);
+                float c = size / 2f, r = size * 0.40f, hole = size * 0.17f;
+                var hex = Enumerable.Range(0, 6).Select(k => new PointF(c + r * (float)Math.Cos(Math.PI / 3 * k), c + r * (float)Math.Sin(Math.PI / 3 * k))).ToArray();
+                using (var path = new System.Drawing.Drawing2D.GraphicsPath())
+                {
+                    path.AddPolygon(hex);
+                    path.AddEllipse(c - hole, c - hole, hole * 2, hole * 2);   // even-odd fill leaves the hole open
+                    using (var b = new SolidBrush(Color.FromArgb(175, 181, 191))) g.FillPath(b, path);
+                    using (var edge = new Pen(Color.FromArgb(105, 111, 121), Math.Max(1f, size / 48f))) g.DrawPath(edge, path);
+                }
+                using (var chamfer = new Pen(Color.FromArgb(140, 146, 156), Math.Max(1f, size / 64f)))
+                    g.DrawEllipse(chamfer, c - r * 0.86f, c - r * 0.86f, r * 1.72f, r * 1.72f);
+            }
+            return bmp;
+        }
+    }
+
     public static class ScrewIcon
     {
         public static Bitmap Draw(int size)

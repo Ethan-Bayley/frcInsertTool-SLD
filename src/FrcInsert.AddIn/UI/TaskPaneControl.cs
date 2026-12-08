@@ -56,7 +56,7 @@ namespace FrcInsert.UI
         readonly BrowserList _list = new BrowserList { Dock = DockStyle.Fill };
         readonly PartDetailView _detail = new PartDetailView { Dock = DockStyle.Fill, Visible = false };
         readonly BearingView _bearing = new BearingView { Dock = DockStyle.Fill, Visible = false };
-        Image _bearingIcon, _screwIcon, _shaftIcon;
+        Image _bearingIcon, _screwIcon, _shaftIcon, _nutIcon;
         readonly Label _status = new Label { Dock = DockStyle.Bottom, Height = 24, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft, Font = Theme.UiSmall, Padding = new Padding(10, 0, 6, 0) };
         readonly ToolTip _tips = new ToolTip();
         readonly System.Windows.Forms.Timer _searchTimer = new System.Windows.Forms.Timer { Interval = 200 };
@@ -130,6 +130,7 @@ namespace FrcInsert.UI
                 p.Builtin == "bearing" ? (_bearingIcon ?? (_bearingIcon = BearingPreview.Icon(64))) :
                 p.Builtin != null && p.Builtin.StartsWith("screw") ? (_screwIcon ?? (_screwIcon = ScrewIcon.Draw(64))) :
                 p.Builtin == "shaft" ? (_shaftIcon ?? (_shaftIcon = ShaftIcon.Draw(64))) :
+                p.Builtin != null && p.Builtin.StartsWith("nut") ? (_nutIcon ?? (_nutIcon = NutIcon.Draw(64))) :
                 Thumb(p.DisplayThumbnail);
             _list.CategoryThumb = CategoryThumb;
             _list.IsFavorite = p => _ctx?.Settings.IsFavorite(p.Id) == true;

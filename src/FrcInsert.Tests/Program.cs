@@ -384,8 +384,31 @@ namespace FrcInsert.Tests
             True(Math.Abs(Screws.FlatHeadHeight(Screws.Inch.First(x => x.Name == "1/4-20"), false) - (0.507 - 0.25) / 2 / Math.Tan(41 * Math.PI / 180)) < 1e-12, "82° countersink");
 
             var cat = Builtins.AddTo(new Catalog());
-            Eq(4, cat.Parts.Count, "bearing + 2 screw builders + shaft builder");
+            Eq(6, cat.Parts.Count, "bearing + 2 screw + shaft + 2 nut builders");
             True(cat.Parts.All(x => x.Programs.Count == 0 && x.IsFor("FRC") && x.IsFor("FTC")), "builders show on both tabs");
+        }
+
+        static void TestNutBuilder()
+        {
+            var metric = Builtins.Nut(true);
+            var sel = VariantResolver.DefaultSelection(metric);
+            Eq("Hex nut", sel["Type"]); Eq("M3", sel["Size"]);
+            Eq("M3 hex nut", VariantResolver.ConfigurationName(metric, sel));
+            var a = VariantResolver.Plan(metric, sel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("1", a["Type"]); Eq("5.5mm", a["NutAF"]); Eq("2.4mm", a["NutH"]); Eq("7mm", a["WOD"]);
+            sel["Type"] = "Flat washer";
+            Eq("M3 flat washer", VariantResolver.ConfigurationName(metric, sel));
+
+            var inch = Builtins.Nut(false);
+            var isel = VariantResolver.DefaultSelection(inch);
+            Eq("#10-32 hex nut", VariantResolver.ConfigurationName(inch, isel));
+            isel["Type"] = "Flat washer";
+            Eq("#10 flat washer", VariantResolver.ConfigurationName(inch, isel), "washers don't carry the thread");
+            isel["Size"] = "1/4-20";
+            Eq("1⁄4 flat washer", VariantResolver.ConfigurationName(inch, isel));
+            True(Nuts.Inch.Select(s => s.Name).SequenceEqual(Screws.Inch.Select(s => s.Name)) &&
+                 Nuts.Metric.Select(s => s.Name).SequenceEqual(Screws.Metric.Select(s => s.Name)), "same sizes as the screw builder");
+            True(Nuts.Metric.Concat(Nuts.Inch).All(s => s.NutAF > s.D && s.WasherOD > s.WasherID && s.WasherID > s.D), "sane sizes");
         }
 
         static void TestShaftBuilder()

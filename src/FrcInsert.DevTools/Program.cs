@@ -862,6 +862,22 @@ namespace FrcInsert.DevTools
             var shaftDoc = (ModelDoc2)_sw.GetOpenDocumentByName(Path.Combine(cots, "frc-shaft.SLDPRT"));
             Check(shaftDoc != null && Prop(shaftDoc, "1⁄2 hex x 6 in", "PartNo") == "1/2 hex x 6 in", "shaft size stored as part number");
 
+            // ---- nut & washer builders
+            foreach (var (id, json, cfg, small, mid, big) in new[]
+            {
+                ("frc-nut-metric", "{\"Type\":\"Hex nut\",\"Size\":\"M3\"}", "M3 hex nut", 2.4 / 25.4, 5.5 / 25.4, 5.5 / 25.4 / Math.Cos(Math.PI / 6)),
+                ("frc-nut-metric", "{\"Type\":\"Flat washer\",\"Size\":\"M3\"}", "M3 flat washer", 0.5 / 25.4, 7 / 25.4, 7 / 25.4),
+                ("frc-nut-inch", "{\"Type\":\"Hex nut\",\"Size\":\"#10-32\"}", "#10-32 hex nut", 0.125, 0.375, 0.375 / Math.Cos(Math.PI / 6)),
+                ("frc-nut-inch", "{\"Type\":\"Flat washer\",\"Size\":\"1/4-20\"}", "1⁄4 flat washer", 0.065, 0.625, 0.625),
+            })
+            {
+                var nr = Insert(api, id, json);
+                var c = Components(asm).FirstOrDefault(x => x.ReferencedConfiguration == cfg);
+                var ext = c != null ? Extent(c).OrderBy(v => v).ToArray() : new double[3];
+                Check(!nr.StartsWith("ERROR") && c != null && Math.Abs(ext[0] - small) < 0.002 && Math.Abs(ext[1] - mid) < 0.002 && Math.Abs(ext[2] - big) < 0.002,
+                    $"'{cfg}' measures {ext[0]:0.###} x {ext[1]:0.###} x {ext[2]:0.###} in (want {small:0.###} x {mid:0.###} x {big:0.###}) {(nr.StartsWith("ERROR") ? nr : "")}");
+            }
+
             string bad = Insert(api, "sample-tube", "{\"Length\":\"500\"}");
             Check(bad.StartsWith("ERROR") && bad.Contains("72"), "out-of-range length rejected");
             asmDoc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent, ref e, ref w);

@@ -123,6 +123,39 @@ namespace FrcInsert.Core
             return part;
         }
 
+        public const string NutMetricId = "frc-nut-metric", NutInchId = "frc-nut-inch";
+
+        /// <summary>Hex nuts and flat washers for the screw builder's sizes; one master per unit system.</summary>
+        public static CatalogPart Nut(bool metric)
+        {
+            var part = new CatalogPart
+            {
+                Id = metric ? NutMetricId : NutInchId,
+                Name = metric ? "Nut & washer builder (metric)" : "Nut & washer builder (inch)",
+                Vendor = "Built in",
+                Category = "Hardware/Nuts & Washers",
+                Tags = new List<string> { "nut", "hex nut", "washer", "flat washer", "fastener", metric ? "metric" : "inch",
+                                          metric ? "m3" : "10-32", metric ? "m4" : "1/4-20" },
+                Mode = PartMode.Parametric,
+                File = "builtin:" + (metric ? "nut-metric" : "nut-inch"),
+                Builtin = metric ? "nut-metric" : "nut-inch",
+                Connectors = new List<CatalogConnector> { new CatalogConnector { Name = "Face" } },
+            };
+            var type = new CatalogParameter { Key = "Type", Label = "Type", Type = ParamType.Enum, Options = new List<string>(Nuts.Types), DefaultOption = Nuts.Types[0] };
+            for (var i = 0; i < Nuts.Types.Length; i++)
+                type.OptionValues[Nuts.Types[i]] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Type"] = (i + 1).ToString() };
+            part.Parameters.Add(type);
+            var size = new CatalogParameter { Key = "Size", Label = "Size", Type = ParamType.Enum, DefaultOption = metric ? "M3" : "#10-32" };
+            foreach (var s in metric ? Nuts.Metric : Nuts.Inch)
+            {
+                size.Options.Add(s.Name);
+                size.OptionValues[s.Name] = Nuts.Values(s, metric);
+            }
+            part.Parameters.Add(size);
+            part.Properties["Description"] = "Nut / washer";
+            return part;
+        }
+
         /// <summary>Adds the built-in parts to a catalog (once).</summary>
         public static Catalog AddTo(Catalog catalog)
         {
@@ -130,6 +163,8 @@ namespace FrcInsert.Core
             if (catalog.Find(ScrewMetricId) == null) catalog.Parts.Add(Screw(true));
             if (catalog.Find(ScrewInchId) == null) catalog.Parts.Add(Screw(false));
             if (catalog.Find(ShaftId) == null) catalog.Parts.Add(Shaft());
+            if (catalog.Find(NutMetricId) == null) catalog.Parts.Add(Nut(true));
+            if (catalog.Find(NutInchId) == null) catalog.Parts.Add(Nut(false));
             return catalog;
         }
     }

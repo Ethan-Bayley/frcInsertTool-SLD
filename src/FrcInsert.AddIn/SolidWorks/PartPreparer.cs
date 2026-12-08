@@ -78,6 +78,12 @@ namespace FrcInsert.SolidWorks
                 selection = new Dictionary<string, string>(selection, StringComparer.OrdinalIgnoreCase)
                     { ["Code"] = VariantResolver.ConfigurationName(part, selection) };
             }
+            if (part.Builtin == "nut-metric" || part.Builtin == "nut-inch")
+            {
+                source = NutMaster.Ensure(_sw, part.Builtin == "nut-metric");
+                selection = new Dictionary<string, string>(selection, StringComparer.OrdinalIgnoreCase)
+                    { ["Code"] = Nuts.ConfigurationName(selection) };
+            }
             if (part.Builtin == "shaft")
             {
                 source = ShaftMaster.Ensure(_sw);

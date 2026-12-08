@@ -230,6 +230,7 @@ namespace FrcInsert.Core
                 // "/" isn't allowed in configuration names; the fraction slash keeps "1⁄4-20" readable
                 return Screws.ConfigurationName(selection, part.Builtin == "screw-metric").Replace("/", "⁄");
             if (part.Builtin == "shaft") return Shafts.ConfigurationName(selection).Replace("/", "⁄");
+            if (part.Builtin == "nut-metric" || part.Builtin == "nut-inch") return Nuts.ConfigurationName(selection).Replace("/", "⁄");
             var bits = new List<string>();
             var keys = part.Parameters.Count > 0 ? part.Parameters.Select(p => p.Key) : selection.Keys;
             foreach (var key in keys)
