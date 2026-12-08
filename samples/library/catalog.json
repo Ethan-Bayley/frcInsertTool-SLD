@@ -4,15 +4,19 @@
   "parts": [
     {
       "id": "sample-tube",
-      "name": "Box Tube (sample)",
-      "vendor": "Sample",
-      "category": "Structure/Tube",
+      "name": "Box tube (any length)",
+      "vendor": "Redbacks",
+      "category": "Structure/Channel & Tube",
       "tags": [
         "tube",
+        "box tube",
         "2x1",
         "1x1",
+        "2x2",
+        "1.5x1.5",
+        "aluminum",
         "aluminium",
-        "sample"
+        "rectangular"
       ],
       "mode": "parametric",
       "file": "parts/sample-tube/sample-tube-master.SLDPRT",
@@ -31,7 +35,9 @@
           "type": "enum",
           "options": [
             "2x1",
-            "1x1"
+            "1x1",
+            "2x2",
+            "1.5x1.5"
           ],
           "default": "2x1",
           "values": {
@@ -42,6 +48,14 @@
             "1x1": {
               "Width": "1 in",
               "Height": "1 in"
+            },
+            "2x2": {
+              "Width": "2 in",
+              "Height": "2 in"
+            },
+            "1.5x1.5": {
+              "Width": "1.5 in",
+              "Height": "1.5 in"
             }
           }
         },
@@ -50,6 +64,7 @@
           "type": "quantity",
           "options": [
             "0.0625 in",
+            "0.09 in",
             "0.125 in"
           ],
           "default": "0.0625 in",
@@ -69,12 +84,14 @@
     },
     {
       "id": "sample-spacer",
-      "name": "Round Spacer (sample)",
-      "vendor": "Sample",
-      "category": "Hardware/Spacers",
+      "name": "Round spacer (any length)",
+      "vendor": "Redbacks",
+      "category": "Motion/Shafts & Spacers",
       "tags": [
         "spacer",
-        "sample"
+        "standoff",
+        "round spacer",
+        "aluminum"
       ],
       "mode": "parametric",
       "file": "parts/sample-spacer/sample-spacer-master.SLDPRT",
@@ -94,7 +111,8 @@
           "options": [
             "0.5 in",
             "0.375 in",
-            "0.257 in"
+            "0.257 in",
+            "0.196 in"
           ],
           "default": "0.5 in",
           "drives": "ID@GlobalVariables"
@@ -113,8 +131,8 @@
     },
     {
       "id": "sample-bearing",
-      "name": "Bearing (sample, exported)",
-      "vendor": "Sample",
+      "name": "Flanged bearing (exported example)",
+      "vendor": "Redbacks",
       "category": "Motion/Bearings",
       "tags": [
         "bearing",

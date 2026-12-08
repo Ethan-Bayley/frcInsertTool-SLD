@@ -91,6 +91,9 @@ namespace FrcInsert.SolidWorks
         /// </summary>
         string InsertDeferred(string partId, string valuesJson);
         string LastResult { get; }
+        /// <summary>Like <see cref="Prepare"/> but queued like <see cref="InsertDeferred"/>; poll LastResult for the file path.
+        /// Used to pre-convert a vendor library (STEP -> SLDPRT) so later inserts are instant.</summary>
+        string PrepareDeferred(string partId, string valuesJson);
     }
 
     [ComVisible(true)]
@@ -236,13 +239,17 @@ namespace FrcInsert.SolidWorks
 
         public string LastResult { get; private set; } = "";
 
-        public string InsertDeferred(string partId, string valuesJson)
+        public string InsertDeferred(string partId, string valuesJson) => Deferred(() => Insert(partId, valuesJson));
+
+        public string PrepareDeferred(string partId, string valuesJson) => Deferred(() => Prepare(partId, valuesJson));
+
+        string Deferred(Func<string> work)
         {
             if (_control == null || !_control.IsHandleCreated) throw new InvalidOperationException("Task pane not ready.");
             LastResult = "pending";
             _control.BeginInvoke((Action)(() =>
             {
-                try { LastResult = Insert(partId, valuesJson); }
+                try { LastResult = work(); }
                 catch (Exception e) { LastResult = "ERROR: " + e.Message; }
             }));
             return LastResult;

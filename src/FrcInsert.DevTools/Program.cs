@@ -208,8 +208,8 @@ namespace FrcInsert.DevTools
             var file = SaveMaster(doc, outDir, "sample-tube");
             return new Dictionary<string, object>
             {
-                ["id"] = "sample-tube", ["name"] = "Box Tube (sample)", ["vendor"] = "Sample",
-                ["category"] = "Structure/Tube", ["tags"] = new[] { "tube", "2x1", "1x1", "aluminium", "sample" },
+                ["id"] = "sample-tube", ["name"] = "Box tube (any length)", ["vendor"] = "Redbacks",
+                ["category"] = "Structure/Channel & Tube", ["tags"] = new[] { "tube", "box tube", "2x1", "1x1", "2x2", "1.5x1.5", "aluminum", "aluminium", "rectangular" },
                 ["mode"] = "parametric", ["file"] = file, ["sha256"] = Sha(Path.Combine(outDir, file)),
                 ["thumbnail"] = "thumbs/sample-tube.png",
                 ["connectors"] = new[] { "Start" },
@@ -218,16 +218,18 @@ namespace FrcInsert.DevTools
                 {
                     new Dictionary<string, object>
                     {
-                        ["key"] = "Size", ["type"] = "enum", ["options"] = new[] { "2x1", "1x1" }, ["default"] = "2x1",
+                        ["key"] = "Size", ["type"] = "enum", ["options"] = new[] { "2x1", "1x1", "2x2", "1.5x1.5" }, ["default"] = "2x1",
                         ["values"] = new Dictionary<string, object>
                         {
                             ["2x1"] = new Dictionary<string, object> { ["Width"] = "2 in", ["Height"] = "1 in" },
                             ["1x1"] = new Dictionary<string, object> { ["Width"] = "1 in", ["Height"] = "1 in" },
+                            ["2x2"] = new Dictionary<string, object> { ["Width"] = "2 in", ["Height"] = "2 in" },
+                            ["1.5x1.5"] = new Dictionary<string, object> { ["Width"] = "1.5 in", ["Height"] = "1.5 in" },
                         },
                     },
                     new Dictionary<string, object>
                     {
-                        ["key"] = "Wall", ["type"] = "quantity", ["options"] = new[] { "0.0625 in", "0.125 in" },
+                        ["key"] = "Wall", ["type"] = "quantity", ["options"] = new[] { "0.0625 in", "0.09 in", "0.125 in" },
                         ["default"] = "0.0625 in", ["drives"] = "Wall@GlobalVariables",
                     },
                     new Dictionary<string, object>
@@ -263,8 +265,8 @@ namespace FrcInsert.DevTools
             var file = SaveMaster(doc, outDir, "sample-spacer");
             return new Dictionary<string, object>
             {
-                ["id"] = "sample-spacer", ["name"] = "Round Spacer (sample)", ["vendor"] = "Sample",
-                ["category"] = "Hardware/Spacers", ["tags"] = new[] { "spacer", "sample" },
+                ["id"] = "sample-spacer", ["name"] = "Round spacer (any length)", ["vendor"] = "Redbacks",
+                ["category"] = "Motion/Shafts & Spacers", ["tags"] = new[] { "spacer", "standoff", "round spacer", "aluminum" },
                 ["mode"] = "parametric", ["file"] = file, ["sha256"] = Sha(Path.Combine(outDir, file)),
                 ["thumbnail"] = "thumbs/sample-spacer.png",
                 ["connectors"] = new[] { "Face" },
@@ -274,7 +276,7 @@ namespace FrcInsert.DevTools
                     new Dictionary<string, object>
                     {
                         ["key"] = "ID", ["label"] = "Inner diameter", ["type"] = "quantity",
-                        ["options"] = new[] { "0.5 in", "0.375 in", "0.257 in" }, ["default"] = "0.5 in", ["drives"] = "ID@GlobalVariables",
+                        ["options"] = new[] { "0.5 in", "0.375 in", "0.257 in", "0.196 in" }, ["default"] = "0.5 in", ["drives"] = "ID@GlobalVariables",
                     },
                     new Dictionary<string, object>
                     {
@@ -333,7 +335,7 @@ namespace FrcInsert.DevTools
             }
             return new Dictionary<string, object>
             {
-                ["id"] = "sample-bearing", ["name"] = "Bearing (sample, exported)", ["vendor"] = "Sample",
+                ["id"] = "sample-bearing", ["name"] = "Flanged bearing (exported example)", ["vendor"] = "Redbacks",
                 ["category"] = "Motion/Bearings", ["tags"] = new[] { "bearing", "sample", "exported" },
                 ["format"] = "PARASOLID", ["mode"] = "variants",
                 ["parameters"] = new object[]
@@ -383,6 +385,20 @@ namespace FrcInsert.DevTools
             todo = todo.OrderBy(t => t.index == 0 ? 0 : 1).ToList();
             Console.WriteLine($"{todo.Count} thumbnails to make");
 
+            // With the add-in running, each file is converted by the add-in itself (so later inserts are instant);
+            // without it, files are imported directly just for the picture.
+            dynamic api = RunningAddin();
+            if (api != null)
+            {
+                var settingsPath = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData), "FrcInsert", "settings.json");
+                var settings = File.Exists(settingsPath) ? (Dictionary<string, object>)ser.DeserializeObject(File.ReadAllText(settingsPath)) : new Dictionary<string, object>();
+                settings["CatalogSource"] = libraryDir;
+                File.WriteAllText(settingsPath, ser.Serialize(settings));
+                int n = api.ReloadCatalog();
+                Console.WriteLine($"converting through the add-in ({n} parts in its catalog)");
+            }
+            else Console.WriteLine("add-in not running: importing directly (inserts will convert on first use)");
+
             var mapping = (int)swUserPreferenceIntegerValue_e.swImportNeutralAssemblyStructureMapping;
             var prevMapping = _sw.GetUserPreferenceIntegerValue(mapping);
             var diag = (int)swUserPreferenceToggle_e.swImportAutoRunImportDiagnostics;
@@ -403,10 +419,24 @@ namespace FrcInsert.DevTools
                     try
                     {
                         if (!File.Exists(file)) throw new Exception("file missing");
-                        int err = 0;
-                        object importData = _sw.GetImportFileData(file);
-                        doc = _sw.LoadFile4(file, "r", importData, ref err);
-                        if (doc == null) throw new Exception($"import failed (error {err})");
+                        int err = 0, warn = 0;
+                        if (api != null)
+                        {
+                            // convert through the add-in, exactly as Insert would; the .sldprt stays in its cache
+                            api.PrepareDeferred((string)part["id"], ser.Serialize(variant.TryGetValue("values", out var vals) ? vals : new Dictionary<string, object>()));
+                            string r = "pending";
+                            for (var t = 0; t < 2400 && r == "pending"; t++) { Thread.Sleep(250); r = api.LastResult; }
+                            if (r == "pending" || r.StartsWith("ERROR")) throw new Exception(r == "pending" ? "conversion timed out" : r.Substring(7));
+                            var type = r.EndsWith(".SLDASM", StringComparison.OrdinalIgnoreCase) ? swDocumentTypes_e.swDocASSEMBLY : swDocumentTypes_e.swDocPART;
+                            doc = _sw.OpenDoc6(r, (int)type, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref err, ref warn);
+                            if (doc == null) throw new Exception($"couldn't open converted {r} (error {err})");
+                        }
+                        else
+                        {
+                            object importData = _sw.GetImportFileData(file);
+                            doc = _sw.LoadFile4(file, "r", importData, ref err);
+                            if (doc == null) throw new Exception($"import failed (error {err})");
+                        }
                         Directory.CreateDirectory(Path.GetDirectoryName(thumb));
                         Thumb(doc, thumb);
                         if (!File.Exists(thumb)) throw new Exception("thumbnail not saved");
@@ -432,6 +462,7 @@ namespace FrcInsert.DevTools
                 _sw.SetUserPreferenceIntegerValue(mapping, prevMapping);
                 _sw.SetUserPreferenceToggle(diag, prevDiag);
                 File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
+                if (api != null) api.ReloadCatalog();   // the task pane picks up the new pictures
             }
             Console.WriteLine($"\n{done} thumbnails, {failed} failed imports");
             return 0;
