@@ -83,13 +83,16 @@ def rev_sources(path: Path) -> list[dict]:
         if not p.get("cad") or SKIP.search(p["name"]):
             continue
         name = re.sub(r"[®™�]", "", re.sub(r"\s+", " ", p["name"])).replace("–", "-").strip()
-        ftc = p["sku"].upper().startswith("REV-4")
+        # REV-4x-xxxx: DUO build system (FTC); REV-31-xxxx: Control/Expansion Hub and sensors used by both;
+        # REV-11 / REV-21: ION, SPARK, NEO, MAXSwerve (FRC)
+        family = p["sku"].upper()[4:6]
+        programs = ["FTC"] if family.startswith("4") else [] if family == "31" else ["FRC"]
         out.append({
             "id": "rev-" + p["sku"][4:].lower(),
             "name": name,
             "vendor": "REV Robotics",
             "category": categorize(name),
-            "programs": ["FTC"] if ftc else ["FRC"],
+            "programs": programs,
             "partNo": p["sku"],
             "page": p["url"],
             "cad": p["cad"],
@@ -291,6 +294,12 @@ def main():
         parts += ctre_sources(a.ctre)
     if a.sds:
         parts += sds_sources(a.sds)
+    # bearings, screws, nuts etc. are common to FRC and FTC: show them on both tabs, except goBILDA and REV DUO
+    # parts, which stay FTC-only like the rest of those systems
+    for p in parts:
+        if p["vendor"] not in ("goBILDA",) and not p.get("partNo", "").upper().startswith("REV-4") and \
+                (p["category"].startswith("Hardware") or p["category"] == "Motion/Bearings"):
+            p["programs"] = []
     # unique ids
     seen = {}
     for p in parts:

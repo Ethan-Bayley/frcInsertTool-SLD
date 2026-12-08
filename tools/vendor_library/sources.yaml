@@ -247,8 +247,7 @@ parts:
   name: Elevator Bearing Block - 2 Pack
   vendor: REV Robotics
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   partNo: REV-20-2051
   page: https://www.revrobotics.com/rev-20-2051-pk2/
   cad: https://www.revrobotics.com/content/cad/REV-20-2051.STEP
@@ -259,8 +258,7 @@ parts:
   name: Eccentric Bushing
   vendor: REV Robotics
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   partNo: REV-21-1029
   page: https://www.revrobotics.com/rev-21-1029/
   cad: https://www.revrobotics.com/content/cad/REV-21-1029.STEP
@@ -271,8 +269,7 @@ parts:
   name: Concentric Bushing
   vendor: REV Robotics
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   partNo: REV-21-1030
   page: https://www.revrobotics.com/rev-21-1030/
   cad: https://www.revrobotics.com/content/cad/REV-21-1030.STEP
@@ -283,8 +280,7 @@ parts:
   name: Dual Bearing Plate
   vendor: REV Robotics
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   partNo: REV-21-1032
   page: https://www.revrobotics.com/rev-21-1032/
   cad: https://www.revrobotics.com/content/cad/REV-21-1032.STEP
@@ -607,8 +603,7 @@ parts:
   name: Bearing Retaining Plate - 10 Pack
   vendor: REV Robotics
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   partNo: REV-21-2286
   page: https://www.revrobotics.com/rev-21-2286/
   cad: https://revrobotics.com/content/cad/REV-21-2286.STEP
@@ -619,8 +614,7 @@ parts:
   name: 3/4in Needle Bearing Carrier - 2 Pack
   vendor: REV Robotics
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   partNo: REV-21-2385
   page: https://www.revrobotics.com/rev-21-2385/
   cad: https://revrobotics.com/content/cad/REV-21-2385.STEP
@@ -631,8 +625,7 @@ parts:
   name: External Retaining Ring - 3/4in - 10 Pack
   vendor: REV Robotics
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   partNo: REV-21-2394
   page: https://www.revrobotics.com/rev-21-2394/
   cad: https://revrobotics.com/content/cad/REV-21-2394.STEP
@@ -655,8 +648,7 @@ parts:
   name: Stepped Bushing - 3/4in ID
   vendor: REV Robotics
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   partNo: REV-21-2396
   page: https://www.revrobotics.com/rev-21-2396/
   cad: https://revrobotics.com/content/cad/REV-21-2396.STEP
@@ -727,8 +719,7 @@ parts:
   name: MAXSpline Pillow Block
   vendor: REV Robotics
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   partNo: REV-21-2750
   page: https://www.revrobotics.com/rev-21-2750/
   cad: https://www.revrobotics.com/content/cad/REV-21-2750.STEP
@@ -955,8 +946,7 @@ parts:
   name: MAXSpline Grommet - 10 Pack
   vendor: REV Robotics
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   partNo: REV-21-3640
   page: https://www.revrobotics.com/rev-21-3640-pk10/
   cad: https://www.revrobotics.com/content/cad/REV-21-3640.STEP
@@ -1087,8 +1077,7 @@ parts:
   name: '#10-32 Low Profile Nylon Lock Nut - 100 Pack'
   vendor: REV Robotics
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   partNo: REV-29-1016
   page: https://www.revrobotics.com/rev-29-1016/
   cad: https://revrobotics.com/content/cad/REV-29-1016.STEP
@@ -1099,8 +1088,7 @@ parts:
   name: '#10-32 1/2in Flat-head Socket Cap Screw - 25 Pack'
   vendor: REV Robotics
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   partNo: REV-29-1223
   page: https://www.revrobotics.com/rev-29-1223/
   cad: https://www.revrobotics.com/content/cad/REV-29-1223.STEP
@@ -1123,8 +1111,7 @@ parts:
   name: REV Robotics Expansion Hub
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-1153
   page: https://www.revrobotics.com/rev-31-1153/
   cad: https://www.revrobotics.com/content/cad/REV-31-1153.STEP
@@ -1135,8 +1122,7 @@ parts:
   name: Potentiometer
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-1155
   page: https://www.revrobotics.com/rev-31-1155/
   cad: https://www.revrobotics.com/content/cad/REV-31-1155.STEP
@@ -1147,8 +1133,7 @@ parts:
   name: SPARKmini Motor Controller
   vendor: REV Robotics
   category: Electronics/Motor Controllers
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-1230
   page: https://www.revrobotics.com/rev-31-1230/
   cad: https://www.revrobotics.com/content/cad/REV-31-1230.STEP
@@ -1159,8 +1144,7 @@ parts:
   name: XT30 Power Distribution Block
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-1293
   page: https://www.revrobotics.com/rev-31-1293/
   cad: https://www.revrobotics.com/content/cad/REV-31-1293.STEP
@@ -1171,8 +1155,7 @@ parts:
   name: 12V Slim Battery
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-1302
   page: https://www.revrobotics.com/rev-31-1302/
   cad: https://www.revrobotics.com/content/cad/REV-31-1302.STEP
@@ -1183,8 +1166,7 @@ parts:
   name: Touch Sensor
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-1425
   page: https://www.revrobotics.com/rev-31-1425/
   cad: https://www.revrobotics.com/content/cad/REV-31-1425.STEP
@@ -1195,8 +1177,7 @@ parts:
   name: Magnetic Limit Switch
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-1462
   page: https://www.revrobotics.com/rev-31-1462/
   cad: https://www.revrobotics.com/content/cad/REV-31-1462.STEP
@@ -1207,8 +1188,7 @@ parts:
   name: 2m Distance Sensor
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-1505
   page: https://www.revrobotics.com/rev-31-1505/
   cad: https://www.revrobotics.com/content/cad/REV-31-1505.STEP
@@ -1219,8 +1199,7 @@ parts:
   name: Color Sensor V2
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-1537
   page: https://www.revrobotics.com/rev-31-1537/
   cad: https://www.revrobotics.com/content/cad/REV-31-1537.STEP
@@ -1231,8 +1210,7 @@ parts:
   name: Color Sensor V3
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-1557
   page: https://www.revrobotics.com/rev-31-1557/
   cad: https://www.revrobotics.com/content/cad/REV-31-1557.STEP
@@ -1243,8 +1221,7 @@ parts:
   name: Control Hub
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-1595
   page: https://www.revrobotics.com/rev-31-1595/
   cad: https://www.revrobotics.com/content/cad/REV-31-1595.STEP
@@ -1255,8 +1232,7 @@ parts:
   name: Driver Hub
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-1596
   page: https://www.revrobotics.com/rev-31-1596/
   cad: https://www.revrobotics.com/content/cad/REV-31-1596.STEP
@@ -1267,8 +1243,7 @@ parts:
   name: Digital LED Indicator - Red/Green - 4 Pack
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-2010
   page: https://www.revrobotics.com/rev-31-2010/
   cad: https://www.revrobotics.com/content/cad/REV-31-2010.STEP
@@ -1279,8 +1254,7 @@ parts:
   name: 9-Axis IMU
   vendor: REV Robotics
   category: Electronics
-  programs:
-  - FRC
+  programs: []
   partNo: REV-31-3332
   page: https://www.revrobotics.com/rev-31-3332/
   cad: https://www.revrobotics.com/content/cad/REV-31-3332.STEP
@@ -14925,8 +14899,7 @@ parts:
   name: Bearing Retention and Mount Plates
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/bearing-retention-and-mount-plates
   tags:
   - andymark
@@ -15013,8 +14986,7 @@ parts:
   name: Snap Latch
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/snap-latch-a
   tags:
   - andymark
@@ -15307,8 +15279,7 @@ parts:
   name: Robits Nut Strips
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/robits-nut-strips
   tags:
   - andymark
@@ -16827,8 +16798,7 @@ parts:
   name: Robits Core Kit Hardware Tote
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/robits-core-kit-hardware-tote
   tags:
   - andymark
@@ -16851,8 +16821,7 @@ parts:
   name: 1 in. Bearing Side Mount Gusset
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/1-in-bearing-side-mount-gusset-1
   tags:
   - andymark
@@ -17232,8 +17201,7 @@ parts:
   name: 3/8 (0.375) in. Round ID Flanged Shielded Bearing (FR6ZZ)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/3-8-0-375-in-round-id-flanged-shielded-bearing-fr6zz
   tags:
   - andymark
@@ -17244,8 +17212,7 @@ parts:
   name: 1/2 in. Round ID Flanged Shielded Bearing (FR8ZZ)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/1-2-in-round-id-flanged-shielded-bearing-fr8zz
   tags:
   - andymark
@@ -17311,8 +17278,7 @@ parts:
   name: 1/2 in. Round ID Shielded Bearing (R8ZZ)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/1-2-in-round-id-shielded-bearing-r8zz
   tags:
   - andymark
@@ -17335,8 +17301,7 @@ parts:
   name: 3/8 (0.375) in. Round ID Shielded Bearing (1614ZZ)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/3-8-0-375-in-round-id-shielded-bearing-1614zz
   tags:
   - andymark
@@ -17421,8 +17386,7 @@ parts:
   name: 3/8 (0.375) in. Round ID Shielded Bearing (R6ZZ)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/3-8-0-375-in-round-id-shielded-bearing-r6zz
   tags:
   - andymark
@@ -17479,8 +17443,7 @@ parts:
   name: 3/8 (0.375) in. Round ID Shielded Flanged Bearing
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/3-8-0-375-in-round-id-shielded-flanged-bearing
   tags:
   - andymark
@@ -17524,8 +17487,7 @@ parts:
   name: 3/8 (0.375) in. Hex ID Shielded Flanged Bearing (FR6ZZL-Hex)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/3-8-0-375-in-hex-id-shielded-flanged-bearing-fr6zzl-hex
   tags:
   - andymark
@@ -17550,8 +17512,7 @@ parts:
   name: 8 mm ID 19 mm OD Shielded Flanged Bearing (F698ZZ)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/8-mm-id-19-mm-od-shielded-flanged-bearing-f698zz
   tags:
   - andymark
@@ -17562,8 +17523,7 @@ parts:
   name: 10-32 x 0.5 in. Socket Head Cap Screw
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/10-32-x-0-5-in-socket-head-cap-screw-1
   tags:
   - andymark
@@ -17574,8 +17534,7 @@ parts:
   name: 10-32 x 1.5 in. Socket Head Cap Screw
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/10-32-x-1-5-in-socket-head-cap-screw
   tags:
   - andymark
@@ -17598,8 +17557,7 @@ parts:
   name: '#10 Flat Washer'
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/10-flat-washer
   tags:
   - andymark
@@ -17610,8 +17568,7 @@ parts:
   name: 10-32 x 1.25 in. Socket Head Cap Screw
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/10-32-x-1-25-in-socket-head-cap-screw-1
   tags:
   - andymark
@@ -17622,8 +17579,7 @@ parts:
   name: 10-32 x 0.75 in. Socket Head Cap Screw
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/10-32-x-0-75-in-socket-head-cap-screw
   tags:
   - andymark
@@ -17634,8 +17590,7 @@ parts:
   name: 10-32 x 1.75 in. Socket Head Cap Screw
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/10-32-x-1-75-in-socket-head-cap-screw-1
   tags:
   - andymark
@@ -17646,8 +17601,7 @@ parts:
   name: 10-32 x 2 in. Socket Head Cap Screw
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/10-32-x-2-in-socket-head-cap-screw-1
   tags:
   - andymark
@@ -17658,8 +17612,7 @@ parts:
   name: 10-32 x 1 in. Socket Head Cap Screw
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/10-32-x-1-in-socket-head-cap-screw-1
   tags:
   - andymark
@@ -17670,8 +17623,7 @@ parts:
   name: 10-32 Nylock Jam Nut
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/10-32-nylock-jam-nut
   tags:
   - andymark
@@ -17682,8 +17634,7 @@ parts:
   name: 10-32 x 2.25 in. Socket Head Cap Screw
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/10-32-x-2-25-in-socket-head-cap-screw-2
   tags:
   - andymark
@@ -17863,8 +17814,7 @@ parts:
   name: 1/2 in. External Bowed Retaining Ring
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/1-2-in-external-bowed-retaining-ring
   tags:
   - andymark
@@ -17935,8 +17885,7 @@ parts:
   name: M3-0.5 x 12 mm Socket Head Cap Screw with Nylon Patch
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/m3-0-5-x-12-mm-socket-head-cap-screw-with-nylon-patch
   tags:
   - andymark
@@ -17947,8 +17896,7 @@ parts:
   name: 10-32 3 in. Long Threaded Rod
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/10-32-3-in-long-threaded-rod
   tags:
   - andymark
@@ -17959,8 +17907,7 @@ parts:
   name: 10-32 6 in. Long Threaded Rod
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/10-32-6-in-long-threaded-rod
   tags:
   - andymark
@@ -17983,8 +17930,7 @@ parts:
   name: 0.875 In. ID 1.125 In. OD 1.25 in. Long Bushing
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/0-875-in-id-1-125-in-od-bushing
   tags:
   - andymark
@@ -18141,8 +18087,7 @@ parts:
   name: 1/2 in. External Retaining Ring
   vendor: AndyMark
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/1-2-in-external-retaining-ring
   tags:
   - andymark
@@ -18348,8 +18293,7 @@ parts:
   name: 1/2 in. Hex ID 1.125 in. OD Shielded Flanged Bearing (FR8ZZ-HexHD)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/1-2-in-hex-id-1-125-in-od-shielded-flanged-bearing-fr8zz-hexhd
   tags:
   - andymark
@@ -18758,8 +18702,7 @@ parts:
   name: 6 mm ID 12 mm OD Shielded Flanged Bearing (F126ZZ)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/6-mm-id-12-mm-od-shielded-flanged-bearing-f126zz
   tags:
   - andymark
@@ -18952,8 +18895,7 @@ parts:
   name: 0.190 In. ID 3/8 In. OD Extended Race Bearing (R166ZZEE)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/0-190-in-id-3-8-in-od-extended-race-bearing-r166zzee
   tags:
   - andymark
@@ -19459,8 +19401,7 @@ parts:
   name: Double 1.125 in. Bearing Plate
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/double-1-125-in-bearing-plate
   tags:
   - andymark
@@ -19800,8 +19741,7 @@ parts:
   name: 6 mm ID 17 mm OD Shielded Bearing (606ZZ)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/6-mm-id-17-mm-od-shielded-bearing-606zz
   tags:
   - andymark
@@ -19812,8 +19752,7 @@ parts:
   name: 8 mm ID 22 mm OD Shielded Bearing (608ZZ)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/8-mm-id-22-mm-od-shielded-bearing-608zz
   tags:
   - andymark
@@ -19824,8 +19763,7 @@ parts:
   name: 8 mm ID 22 mm OD Shielded Flanged Bearing (F608ZZ)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/8-mm-id-22-mm-od-shielded-flanged-bearing-f608zz
   tags:
   - andymark
@@ -19836,8 +19774,7 @@ parts:
   name: 3/16 in. ID 1/2 in. OD Shielded Bearing (R3ZZ)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/3-16-in-id-1-2-in-od-shielded-bearing-r3zz
   tags:
   - andymark
@@ -19848,8 +19785,7 @@ parts:
   name: 1/4 in. ID 5/8 in. OD Shielded Bearing (R4ZZ)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/1-4-in-id-5-8-in-od-shielded-bearing-r4zz
   tags:
   - andymark
@@ -19860,8 +19796,7 @@ parts:
   name: 3/8 in. ID 7/8 in. OD Sealed Flanged Bearing (FR62RS)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/3-8-in-id-7-8-in-od-sealed-flanged-bearing-fr62rs
   tags:
   - andymark
@@ -19872,8 +19807,7 @@ parts:
   name: 1/2 in. ID 1 1/8 in. OD Sealed Flanged Bearing (FR82RS)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/1-2-in-id-1-1-8-in-od-sealed-flanged-bearing-fr82rs
   tags:
   - andymark
@@ -19884,8 +19818,7 @@ parts:
   name: 3/8 (0.375) in. Hex ID 7/8 (0.875) in. OD Sealed Flanged Bearing (FR62RS-Hex)
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/3-8-0-375-in-hex-id-7-8-0-875-in-od-sealed-flanged-bearing-fr62rs-hex
   tags:
   - andymark
@@ -19924,8 +19857,7 @@ parts:
   name: West Coast Drive Style Bearing Block Kit
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/west-coast-drive-style-bearing-block-kit
   tags:
   - andymark
@@ -19996,8 +19928,7 @@ parts:
   name: 2 in. Tube Bearing Plate
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/2-in-tube-bearing-plate
   tags:
   - andymark
@@ -20008,8 +19939,7 @@ parts:
   name: 1.5 in. Tube Bearing Plate
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/1-5-in-tube-bearing-plate
   tags:
   - andymark
@@ -20203,8 +20133,7 @@ parts:
   name: 1 in. x 1 in. Bearing Block
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/1-in-x-1-in-bearing-block
   tags:
   - andymark
@@ -20597,8 +20526,7 @@ parts:
   name: 0.425 in. ID 0.688 in. OD Robits Flanged Bushing for 0.375 in. Hex Shaft
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/0-425-in-id-0-688-in-od-robits-flanged-bushing-for-0-375-in-hex-shaft
   tags:
   - andymark
@@ -20714,8 +20642,7 @@ parts:
   name: 145 mm ID 203.2 mm OD Turntable Bearing
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FTC
+  programs: []
   page: https://andymark.com/products/145-mm-id-203-2mm-od-turntable-bearing
   tags:
   - andymark
@@ -21375,8 +21302,7 @@ parts:
   name: Climber in a Box Bearing Kits
   vendor: AndyMark
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://andymark.com/products/climber-in-a-box-bearing-kits
   tags:
   - andymark
@@ -23716,8 +23642,7 @@ parts:
   name: 3d Printing Hardware
   vendor: WCP
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/3d-printing-hardware
   tags:
   - wcp
@@ -24824,8 +24749,7 @@ parts:
   name: Arm Components - Bearings
   vendor: WCP
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/arm-components-1
   tags:
   - wcp
@@ -24933,8 +24857,7 @@ parts:
   name: Ball Bearings
   vendor: WCP
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/ball-bearings
   tags:
   - wcp
@@ -25149,8 +25072,7 @@ parts:
   name: Bearing Mounts Retention Plates
   vendor: WCP
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/bearing-mounts-retention-plates
   tags:
   - wcp
@@ -25294,8 +25216,7 @@ parts:
   name: Bolts
   vendor: WCP
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/bolts
   tags:
   - wcp
@@ -25428,8 +25349,7 @@ parts:
   name: Bushings
   vendor: WCP
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/bushings
   tags:
   - wcp
@@ -25909,8 +25829,7 @@ parts:
   name: Elevator Components - Bearings
   vendor: WCP
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/elevator-components
   tags:
   - wcp
@@ -26923,8 +26842,7 @@ parts:
   name: Linear Bearings
   vendor: WCP
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/linear-bearings
   tags:
   - wcp
@@ -26973,8 +26891,7 @@ parts:
   name: Metal Washers
   vendor: WCP
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/metal-washers
   tags:
   - wcp
@@ -27018,8 +26935,7 @@ parts:
   name: Metric Ball Bearings
   vendor: WCP
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/metric-ball-bearings
   tags:
   - wcp
@@ -27252,8 +27168,7 @@ parts:
   name: Motion Blocks - Bearings
   vendor: WCP
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/motion-blocks
   tags:
   - wcp
@@ -27366,8 +27281,7 @@ parts:
   name: Nut Strips
   vendor: WCP
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/nut-strips
   tags:
   - wcp
@@ -27406,8 +27320,7 @@ parts:
   name: Nuts - Hardware
   vendor: WCP
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/nuts
   tags:
   - wcp
@@ -27570,8 +27483,7 @@ parts:
   name: Phcs Bolts
   vendor: WCP
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/phcs-bolts
   tags:
   - wcp
@@ -28214,8 +28126,7 @@ parts:
   name: Polycord - Hardware
   vendor: WCP
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/polycord
   tags:
   - wcp
@@ -28301,8 +28212,7 @@ parts:
   name: Retaining Rings
   vendor: WCP
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/retaining-rings
   tags:
   - wcp
@@ -28336,8 +28246,7 @@ parts:
   name: Rivets
   vendor: WCP
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/rivets
   tags:
   - wcp
@@ -28566,8 +28475,7 @@ parts:
   name: Round Roller System - Bearings
   vendor: WCP
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/round-roller-system
   tags:
   - wcp
@@ -28578,8 +28486,7 @@ parts:
   name: Round Roller System - Hardware
   vendor: WCP
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/round-roller-system
   tags:
   - wcp
@@ -28822,8 +28729,7 @@ parts:
   name: Socket Head Bolts
   vendor: WCP
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/socket-head-bolts
   tags:
   - wcp
@@ -28948,8 +28854,7 @@ parts:
   name: Specialty Bearings
   vendor: WCP
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/specialty-bearings
   tags:
   - wcp
@@ -29053,8 +28958,7 @@ parts:
   name: Specialty Bolts
   vendor: WCP
   category: Hardware
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/specialty-bolts
   tags:
   - wcp
@@ -29167,8 +29071,7 @@ parts:
   name: Splinexl - Bearings
   vendor: WCP
   category: Motion/Bearings
-  programs:
-  - FRC
+  programs: []
   page: https://wcproducts.com/products/splinexl
   tags:
   - wcp
