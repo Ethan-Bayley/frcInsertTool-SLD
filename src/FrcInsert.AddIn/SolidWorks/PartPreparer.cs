@@ -71,6 +71,13 @@ namespace FrcInsert.SolidWorks
             var problem = VariantResolver.Validate(part, selection);
             if (problem != null) throw new UserException(problem);
             if (part.Builtin == "bearing") source = BearingMaster.Ensure(_sw);
+            if (part.Builtin == "screw-metric" || part.Builtin == "screw-inch")
+            {
+                source = ScrewMaster.Ensure(_sw, part.Builtin == "screw-metric");
+                // the designation ("M3x10 SHCS") becomes the configuration's part number
+                selection = new Dictionary<string, string>(selection, StringComparer.OrdinalIgnoreCase)
+                    { ["Code"] = VariantResolver.ConfigurationName(part, selection) };
+            }
             source = source ?? FetchSource(part, selection);
             return part.Mode == PartMode.Parametric
                 ? PrepareParametric(part, selection, source, projectDir)
@@ -111,6 +118,11 @@ namespace FrcInsert.SolidWorks
             var diagToggle = (int)swUserPreferenceToggle_e.swImportAutoRunImportDiagnostics;
             var prevDiag = _sw.GetUserPreferenceToggle(diagToggle);
             _sw.SetUserPreferenceToggle(diagToggle, false);
+            // vendor STEP files are usually assemblies (a motor is dozens of bodies): bring them in as ONE
+            // multibody part, so a COTS item is one file in the COTS folder and one line in the BOM
+            var mapping = (int)swUserPreferenceIntegerValue_e.swImportNeutralAssemblyStructureMapping;
+            var prevMapping = _sw.GetUserPreferenceIntegerValue(mapping);
+            _sw.SetUserPreferenceIntegerValue(mapping, (int)swImportNeutralAssemblyStructureMapping_e.swImportNeutralAssemblyStructureMapping_MultibodyPart);
             _sw.DocumentVisible(false, (int)swDocumentTypes_e.swDocPART);
             _sw.DocumentVisible(false, (int)swDocumentTypes_e.swDocASSEMBLY);
             ModelDoc2 doc = null;
@@ -148,6 +160,7 @@ namespace FrcInsert.SolidWorks
                 _sw.DocumentVisible(true, (int)swDocumentTypes_e.swDocPART);
                 _sw.DocumentVisible(true, (int)swDocumentTypes_e.swDocASSEMBLY);
                 _sw.SetUserPreferenceToggle(diagToggle, prevDiag);
+                _sw.SetUserPreferenceIntegerValue(mapping, prevMapping);
             }
         }
 

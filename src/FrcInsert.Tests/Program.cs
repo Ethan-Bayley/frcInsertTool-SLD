@@ -357,6 +357,44 @@ namespace FrcInsert.Tests
             Eq(12.7, Math.Round(Bearings.Parse("TEAM-1").Spec.Bore, 3));
         }
 
+        static void TestScrewBuilder()
+        {
+            var metric = Builtins.Screw(true);
+            var sel = VariantResolver.DefaultSelection(metric);
+            Eq("M3", sel["Size"]); Eq("10", sel["Length"]); Eq(Screws.Types[0], sel["Type"]);
+            Eq("M3x10 SHCS", VariantResolver.ConfigurationName(metric, sel));
+            Eq(null, VariantResolver.Validate(metric, sel));
+            var plan = VariantResolver.Plan(metric, sel);
+            var a = plan.Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("1", a["Type"]); Eq("3mm", a["D"]); Eq("5.5mm", a["CapD"]); Eq("10mm", a["L"]);
+            Eq("1.86mm", a["FlatH"], "flat head height from 90° countersink");
+
+            sel["Type"] = Screws.Types[2]; sel["Size"] = "M5"; sel["Length"] = "16";
+            Eq("M5x16 FHCS", VariantResolver.ConfigurationName(metric, sel));
+            sel["Length"] = "500";
+            True(VariantResolver.Validate(metric, sel).Contains("at most 200"), "length range");
+
+            var inch = Builtins.Screw(false);
+            var isel = VariantResolver.DefaultSelection(inch);
+            Eq("#10-32 x 0.5 SHCS", VariantResolver.ConfigurationName(inch, isel));
+            isel["Size"] = "1/4-20"; isel["Type"] = Screws.Types[1]; isel["Length"] = "0.75";
+            Eq("1⁄20 x 0.75 BHCS".Replace("1⁄20", "1⁄4-20"), VariantResolver.ConfigurationName(inch, isel), "no '/' in config names");
+            var ia = VariantResolver.Plan(inch, isel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("0.25in", ia["D"]); Eq("0.75in", ia["L"]); Eq("2", ia["Type"]);
+            True(Math.Abs(Screws.FlatHeadHeight(Screws.Inch.First(x => x.Name == "1/4-20"), false) - (0.507 - 0.25) / 2 / Math.Tan(41 * Math.PI / 180)) < 1e-12, "82° countersink");
+
+            var cat = Builtins.AddTo(new Catalog());
+            Eq(3, cat.Parts.Count, "bearing + 2 screw builders");
+            True(cat.Parts.All(x => x.Programs.Count == 0 && x.IsFor("FRC") && x.IsFor("FTC")), "builders show on both tabs");
+        }
+
+        static void TestProgramsTag()
+        {
+            var cat = Catalog.Parse("{\"parts\":[{\"id\":\"a\",\"file\":\"a.step\",\"programs\":[\"FTC\"]},{\"id\":\"b\",\"file\":\"b.step\"}]}");
+            True(cat.Find("a").IsFor("FTC") && !cat.Find("a").IsFor("FRC"), "FTC only");
+            True(cat.Find("b").IsFor("FRC") && cat.Find("b").IsFor("FTC"), "untagged = both");
+        }
+
         static string Sha(string s)
         {
             var f = Path.GetTempFileName();

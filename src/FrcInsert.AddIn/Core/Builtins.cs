@@ -47,10 +47,54 @@ namespace FrcInsert.Core
             return part;
         }
 
+        public const string ScrewMetricId = "frc-screw-metric", ScrewInchId = "frc-screw-inch";
+
+        /// <summary>
+        /// Screw builder: socket / button / flat head, any standard size, any length. One equation-driven master
+        /// per unit system; each screw is a configuration named like "M3x10 SHCS".
+        /// </summary>
+        public static CatalogPart Screw(bool metric)
+        {
+            var sizes = metric ? Screws.Metric : Screws.Inch;
+            var part = new CatalogPart
+            {
+                Id = metric ? ScrewMetricId : ScrewInchId,
+                Name = metric ? "Screw builder (metric)" : "Screw builder (inch)",
+                Vendor = "Built in",
+                Category = "Hardware/Screws",
+                Tags = new List<string> { "screw", "bolt", "shcs", "bhcs", "fhcs", "socket", "button", "flat", "countersunk", "fastener",
+                                          metric ? "metric" : "inch", metric ? "m3" : "10-32", metric ? "m4" : "1/4-20" },
+                Mode = PartMode.Parametric,
+                File = "builtin:" + (metric ? "screw-metric" : "screw-inch"),
+                Builtin = metric ? "screw-metric" : "screw-inch",
+                Connectors = new List<CatalogConnector> { new CatalogConnector { Name = "Seat" } },
+            };
+            var type = new CatalogParameter { Key = "Type", Label = "Head", Type = ParamType.Enum, Options = new List<string>(Screws.Types), DefaultOption = Screws.Types[0] };
+            for (var i = 0; i < Screws.Types.Length; i++)
+                type.OptionValues[Screws.Types[i]] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Type"] = (i + 1).ToString() };
+            part.Parameters.Add(type);
+            var size = new CatalogParameter { Key = "Size", Label = "Size", Type = ParamType.Enum, DefaultOption = metric ? "M3" : "#10-32" };
+            foreach (var s in sizes)
+            {
+                size.Options.Add(s.Name);
+                size.OptionValues[s.Name] = Screws.Values(s, metric);
+            }
+            part.Parameters.Add(size);
+            part.Parameters.Add(new CatalogParameter
+            {
+                Key = "Length", Label = "Length", Type = ParamType.Number, Unit = metric ? "mm" : "in", Drives = "L@GlobalVariables",
+                Default = metric ? 10 : 0.5, Min = metric ? 2 : 0.125, Max = metric ? 200 : 8, Step = metric ? 1 : 0.125,
+            });
+            part.Properties["Description"] = "Screw";
+            return part;
+        }
+
         /// <summary>Adds the built-in parts to a catalog (once).</summary>
         public static Catalog AddTo(Catalog catalog)
         {
             if (catalog.Find(BearingId) == null) catalog.Parts.Add(Bearing());
+            if (catalog.Find(ScrewMetricId) == null) catalog.Parts.Add(Screw(true));
+            if (catalog.Find(ScrewInchId) == null) catalog.Parts.Add(Screw(false));
             return catalog;
         }
     }

@@ -286,6 +286,67 @@ namespace FrcInsert.UI
         protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
     }
 
+    /// <summary>Segmented tabs (e.g. FRC | FTC): equal-width segments, the active one underlined in the accent colour.</summary>
+    public sealed class SegmentTabs : Control
+    {
+        readonly string[] _items;
+        int _index, _hover = -1;
+        public event EventHandler SelectedChanged;
+
+        public SegmentTabs(params string[] items)
+        {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+            _items = items;
+            Height = 36;
+            Cursor = Cursors.Hand;
+            Theme.Changed += Invalidate;
+        }
+
+        public string Selected
+        {
+            get => _items[_index];
+            set
+            {
+                var i = Array.FindIndex(_items, x => string.Equals(x, value, StringComparison.OrdinalIgnoreCase));
+                if (i < 0 || i == _index) return;
+                _index = i;
+                Invalidate();
+                SelectedChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        int IndexAt(int x) => Math.Max(0, Math.Min(_items.Length - 1, x * _items.Length / Math.Max(1, Width)));
+
+        protected override void OnMouseMove(MouseEventArgs e) { var i = IndexAt(e.X); if (i != _hover) { _hover = i; Invalidate(); } base.OnMouseMove(e); }
+        protected override void OnMouseLeave(EventArgs e) { _hover = -1; Invalidate(); base.OnMouseLeave(e); }
+        protected override void OnMouseClick(MouseEventArgs e) { Selected = _items[IndexAt(e.X)]; base.OnMouseClick(e); }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var t = Theme.Current;
+            var g = e.Graphics;
+            Theme.Prepare(g);
+            g.Clear(t.Header);
+            var w = (float)Width / _items.Length;
+            for (var i = 0; i < _items.Length; i++)
+            {
+                var r = new Rectangle((int)(i * w), 0, (int)w, Height);
+                if (i == _hover && i != _index) using (var b = new SolidBrush(t.Hover)) g.FillRectangle(b, r);
+                var active = i == _index;
+                TextRenderer.DrawText(g, _items[i], Theme.UiBold, r, active ? t.Text : t.Muted,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                if (active) using (var b = new SolidBrush(t.Accent)) g.FillRectangle(b, r.X + 12, Height - 3, r.Width - 24, 3);
+            }
+            using (var p = new Pen(t.Border)) g.DrawLine(p, 0, Height - 1, Width, Height - 1);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) Theme.Changed -= Invalidate;
+            base.Dispose(disposing);
+        }
+    }
+
     /// <summary>Square themed checkbox (accent fill + tick when checked).</summary>
     public sealed class ThemedCheck : Control
     {

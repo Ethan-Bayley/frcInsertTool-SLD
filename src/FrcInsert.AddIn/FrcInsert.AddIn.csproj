@@ -63,12 +63,14 @@
     <Compile Include="Core\Builtins.cs" />
     <Compile Include="Core\Catalog.cs" />
     <Compile Include="Core\Library.cs" />
+    <Compile Include="Core\Screws.cs" />
     <Compile Include="Core\Settings.cs" />
     <Compile Include="Core\VariantResolver.cs" />
     <Compile Include="SolidWorks\BearingMaster.cs" />
     <Compile Include="SolidWorks\Connectors.cs" />
     <Compile Include="SolidWorks\InsertService.cs" />
     <Compile Include="SolidWorks\PartPreparer.cs" />
+    <Compile Include="SolidWorks\ScrewMaster.cs" />
     <Compile Include="SolidWorks\SwAddin.cs" />
     <Compile Include="UI\BearingView.cs">
       <SubType>UserControl</SubType>
@@ -90,6 +92,12 @@
   <ItemGroup>
     <!-- Bearing builder master, shipped so it isn't modelled on each computer (built in SOLIDWORKS 2025) -->
     <None Include="Resources\frc-bearing-master-v1.SLDPRT">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\frc-screw-metric-master-v1.SLDPRT">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\frc-screw-inch-master-v1.SLDPRT">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

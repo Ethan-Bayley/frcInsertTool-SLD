@@ -35,6 +35,7 @@ namespace FrcInsert.Core
         public string CotsFolderName { get; set; } = "COTS";
         public int ThumbnailSize { get; set; } = 72;
         public string Theme { get; set; } = "dark";
+        public string Program { get; set; } = "FRC";
         public List<string> Favorites { get; set; } = new List<string>();
         public List<string> Recent { get; set; } = new List<string>();
 

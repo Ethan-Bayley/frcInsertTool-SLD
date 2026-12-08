@@ -48,6 +48,7 @@ namespace FrcInsert.UI
         readonly GlyphButton _settingsBtn = new GlyphButton(Glyphs.Settings);
         // search
         readonly Panel _searchRow = new Panel { Dock = DockStyle.Top, Height = 50 };
+        readonly SegmentTabs _programTabs = new SegmentTabs("FRC", "FTC") { Dock = DockStyle.Top };
         readonly InputBox _search = new InputBox(Glyphs.Search, "Search parts…");
         readonly GlyphButton _filter = new GlyphButton(Glyphs.Filter);
         // body
@@ -55,7 +56,7 @@ namespace FrcInsert.UI
         readonly BrowserList _list = new BrowserList { Dock = DockStyle.Fill };
         readonly PartDetailView _detail = new PartDetailView { Dock = DockStyle.Fill, Visible = false };
         readonly BearingView _bearing = new BearingView { Dock = DockStyle.Fill, Visible = false };
-        Image _bearingIcon;
+        Image _bearingIcon, _screwIcon;
         readonly Label _status = new Label { Dock = DockStyle.Bottom, Height = 24, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft, Font = Theme.UiSmall, Padding = new Padding(10, 0, 6, 0) };
         readonly ToolTip _tips = new ToolTip();
         readonly System.Windows.Forms.Timer _searchTimer = new System.Windows.Forms.Timer { Interval = 200 };
@@ -99,7 +100,17 @@ namespace FrcInsert.UI
             Controls.Add(_content);
             Controls.Add(_status);
             Controls.Add(_searchRow);
+            Controls.Add(_programTabs);
             Controls.Add(_header);
+            _programTabs.SelectedChanged += (s, e) =>
+            {
+                if (_ctx == null) return;
+                _ctx.Settings.Program = _programTabs.Selected;
+                _ctx.SaveSettings();
+                _category = null;
+                if (_detail.Visible || _bearing.Visible) CloseDetail(); else RefreshList();
+                SetStatus($"{Filtered.Count()} {_programTabs.Selected} parts");
+            };
 
             _tips.SetToolTip(_editSel, "Edit the selected component's options");
             _tips.SetToolTip(_refresh, "Reload library");
@@ -115,7 +126,10 @@ namespace FrcInsert.UI
             _editSel.Click += (s, e) => LoadFromSelection();
             _filter.Click += (s, e) => ShowVendorMenu();
 
-            _list.ThumbFor = p => p.Builtin == "bearing" ? (_bearingIcon ?? (_bearingIcon = BearingPreview.Icon(64))) : Thumb(p.DisplayThumbnail);
+            _list.ThumbFor = p =>
+                p.Builtin == "bearing" ? (_bearingIcon ?? (_bearingIcon = BearingPreview.Icon(64))) :
+                p.Builtin != null && p.Builtin.StartsWith("screw") ? (_screwIcon ?? (_screwIcon = ScrewIcon.Draw(64))) :
+                Thumb(p.DisplayThumbnail);
             _list.CategoryThumb = CategoryThumb;
             _list.IsFavorite = p => _ctx?.Settings.IsFavorite(p.Id) == true;
             _list.OpenPart += p => OpenPart(p, null);
@@ -199,6 +213,7 @@ namespace FrcInsert.UI
         {
             _ctx = ctx;
             Theme.Set(ctx.Settings.Theme);
+            _programTabs.Selected = ctx.Settings.Program == "FTC" ? "FTC" : "FRC";
             ReloadCatalog();
         }
 
@@ -240,7 +255,9 @@ namespace FrcInsert.UI
         }
 
         // ================================================================== list
-        IEnumerable<CatalogPart> Filtered => _catalog?.Parts.Where(p => _vendor == null || p.Vendor == _vendor) ?? Enumerable.Empty<CatalogPart>();
+        /// <summary>Parts for the selected program (FRC / FTC) and vendor filter. Untagged parts show in both.</summary>
+        IEnumerable<CatalogPart> Filtered => _catalog?.Parts.Where(p => p.IsFor(_programTabs.Selected) && (_vendor == null || p.Vendor == _vendor))
+                                             ?? Enumerable.Empty<CatalogPart>();
 
         static bool InCategory(CatalogPart p, string cat) =>
             p.Category.Equals(cat, StringComparison.OrdinalIgnoreCase) || p.Category.StartsWith(cat + "/", StringComparison.OrdinalIgnoreCase);
@@ -288,7 +305,7 @@ namespace FrcInsert.UI
                     if (favs.Count == 0) rows.Add(Empty("No favourites yet", Glyphs.Heart));
                 }
 
-                var recent = _ctx.Settings.Recent.Select(id => _catalog.Find(id)).Where(p => p != null && (_vendor == null || p.Vendor == _vendor)).Take(8).ToList();
+                var recent = _ctx.Settings.Recent.Select(id => _catalog.Find(id)).Where(p => p != null && p.IsFor(_programTabs.Selected) && (_vendor == null || p.Vendor == _vendor)).Take(8).ToList();
                 var rec = Section(SecRecent, "Recently Used", Glyphs.History);
                 rows.Add(rec);
                 if (!rec.Collapsed)

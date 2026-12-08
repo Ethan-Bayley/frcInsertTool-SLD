@@ -463,4 +463,33 @@ namespace FrcInsert.UI
             return bmp;
         }
     }
+
+    /// <summary>List icon for the screw builders: a socket head cap screw seen from the side.</summary>
+    public static class ScrewIcon
+    {
+        public static Bitmap Draw(int size)
+        {
+            var bmp = new Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(bmp))
+            {
+                Theme.Prepare(g);
+                g.Clear(Color.Transparent);
+                var metal = Color.FromArgb(170, 176, 186);
+                var dark = Color.FromArgb(110, 116, 126);
+                float cx = size / 2f, headW = size * 0.42f, headH = size * 0.24f, shankW = size * 0.24f, top = size * 0.08f;
+                using (var fill = new SolidBrush(metal))
+                using (var edge = new Pen(dark, Math.Max(1f, size / 40f)))
+                {
+                    var head = new RectangleF(cx - headW / 2, top, headW, headH);
+                    var shank = new RectangleF(cx - shankW / 2, top + headH, shankW, size * 0.62f);
+                    using (var path = Theme.Rounded(head, size * 0.04f)) { g.FillPath(fill, path); g.DrawPath(edge, path); }
+                    g.FillRectangle(fill, shank);
+                    g.DrawRectangle(edge, shank.X, shank.Y, shank.Width, shank.Height);
+                    for (var y = shank.Y + size * 0.08f; y < shank.Bottom - 2; y += size * 0.07f)   // threads
+                        g.DrawLine(edge, shank.X, y, shank.Right, y - size * 0.03f);
+                }
+            }
+            return bmp;
+        }
+    }
 }

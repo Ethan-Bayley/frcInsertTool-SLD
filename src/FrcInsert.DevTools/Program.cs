@@ -583,6 +583,33 @@ namespace FrcInsert.DevTools
             }
             else Check(false, "bearing file open");
 
+            // ---- screw builders (metric + inch)
+            string sc1 = Insert(api, "frc-screw-metric", "{\"Type\":\"Socket head (SHCS)\",\"Size\":\"M3\",\"Length\":\"10\"}");
+            string sc2 = Insert(api, "frc-screw-metric", "{\"Type\":\"Flat head (FHCS)\",\"Size\":\"M5\",\"Length\":\"16\"}");
+            string sc3 = Insert(api, "frc-screw-inch", "{\"Type\":\"Button head (BHCS)\",\"Size\":\"#10-32\",\"Length\":\"0.5\"}");
+            Check(sc1 == Path.Combine(cots, "frc-screw-metric.SLDPRT") && sc2 == sc1 && sc3 == Path.Combine(cots, "frc-screw-inch.SLDPRT"),
+                $"screws: one file per unit system ({sc1} | {sc2} | {sc3})");
+            foreach (var (cfg, dia, tall) in new[] { ("M3x10 SHCS", 5.5, 13.0), ("M5x16 FHCS", 11.2, 16.0), ("#10-32 x 0.5 BHCS", 0.348 * 25.4, 0.596 * 25.4) })
+            {
+                var c = Components(asm).FirstOrDefault(x => x.ReferencedConfiguration == cfg);
+                var ext = c != null ? Extent(c).Select(v => v * 25.4).ToArray() : new double[3];
+                Check(c != null && Math.Abs(ext[0] - dia) < 0.05 && Math.Abs(ext[2] - tall) < 0.05,
+                    $"screw '{cfg}' measures {ext[0]:0.###} x {ext[1]:0.###} x {ext[2]:0.###} mm (want {dia:0.###} across, {tall:0.###} long)");
+            }
+            var screwDoc = (ModelDoc2)_sw.GetOpenDocumentByName(Path.Combine(cots, "frc-screw-metric.SLDPRT"));
+            if (screwDoc != null)
+            {
+                bool Sup(string feature, string cfg)
+                {
+                    object r = ((PartDoc)screwDoc).FeatureByName(feature)?.IsSuppressed2((int)swInConfigurationOpts_e.swSpecifyConfiguration, new[] { cfg });
+                    return r is bool[] b && b.Length > 0 && b[0];
+                }
+                Check(!Sup("CapHead", "M3x10 SHCS") && Sup("FlatHead", "M3x10 SHCS") && Sup("CapHead", "M5x16 FHCS") && !Sup("FlatHead", "M5x16 FHCS"),
+                    "equations switch the head type per configuration");
+                Check(Prop(screwDoc, "M3x10 SHCS", "PartNo") == "M3x10 SHCS", "screw designation stored as part number");
+            }
+            else Check(false, "screw file open");
+
             string bad = Insert(api, "sample-tube", "{\"Length\":\"500\"}");
             Check(bad.StartsWith("ERROR") && bad.Contains("72"), "out-of-range length rejected");
             asmDoc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent, ref e, ref w);

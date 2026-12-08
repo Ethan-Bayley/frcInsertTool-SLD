@@ -63,6 +63,12 @@ namespace FrcInsert.Core
         public string Format;
         public PartMode Mode = PartMode.Variants;
         public string Builtin;       // set for parts the add-in provides itself (e.g. "bearing")
+        /// <summary>"FRC", "FTC"; empty = both (bearings, screws, ...).</summary>
+        public List<string> Programs = new List<string>();
+
+        public bool IsFor(string program) =>
+            string.IsNullOrEmpty(program) || Programs.Count == 0 ||
+            Programs.Any(p => string.Equals(p, program, StringComparison.OrdinalIgnoreCase));
         public string File;          // parametric master
         public string Thumbnail;     // optional part-level thumbnail
         public string Sha256;
@@ -140,6 +146,7 @@ namespace FrcInsert.Core
             part.Mode = string.Equals(Str(d, "mode"), "parametric", StringComparison.OrdinalIgnoreCase)
                 ? PartMode.Parametric : PartMode.Variants;
             part.Tags = AsList(Get(d, "tags")).Select(ValueToString).ToList();
+            part.Programs = AsList(Get(d, "programs")).Select(ValueToString).Where(x => x.Length > 0).ToList();
             if (Get(d, "properties") is Dictionary<string, object> props)
                 foreach (var kv in props) part.Properties[kv.Key] = ValueToString(kv.Value);
 
