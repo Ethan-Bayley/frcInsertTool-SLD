@@ -31557,7 +31557,7 @@ parts:
   - ctre
   - wcp-kit-0002
   cad: https://ctre.download/cad/WCP-0604.zip
-  partNo: ''
+  partNo: WCP-KIT-0002
 - id: ctre-greyt-turret-7
   name: WCP GreyT Turret System
   vendor: CTRE
@@ -31569,7 +31569,7 @@ parts:
   - ctre
   - wcp-kit-0078
   cad: http://ctre.download/cad/WCP-1372.STEP
-  partNo: ''
+  partNo: WCP-KIT-0078
 - id: ctre-auto-resetting-ato-breakers
   name: Breakers for Power Distribution Panel
   vendor: CTRE
@@ -31611,7 +31611,7 @@ parts:
   - ctre
   - 24-827871
   cad: https://github.com/CrossTheRoadElec/Device-CADs/raw/refs/heads/master/CANRANGE_CAD/CANrange%20CAD.zip
-  partNo: ''
+  partNo: 24-827871
 - id: ctre-candi
   name: CANdi
   vendor: CTRE
@@ -31623,7 +31623,7 @@ parts:
   - ctre
   - 24-676873
   cad: https://github.com/CrossTheRoadElec/Device-CADs/raw/refs/heads/master/CANDI_CAD/CAD_FOR_CANDI_DEVICE.zip
-  partNo: ''
+  partNo: 24-676873
 - id: ctre-wcp-throughbore-encoder
   name: WCP ThroughBore Encoder Powered by CANcoder
   vendor: CTRE
@@ -31635,7 +31635,7 @@ parts:
   - ctre
   - wcp-1655
   cad: https://ctre.download/cad/WCP-1655.zip
-  partNo: ''
+  partNo: WCP-1655
 - id: ctre-talon-fxs
   name: Talon FXS Standalone Motor Controller
   vendor: CTRE
@@ -31647,7 +31647,7 @@ parts:
   - ctre
   - 24-708883
   cad: https://github.com/CrossTheRoadElec/Device-CADs/raw/refs/heads/master/Talon_FXS_CAD/Talon%20FXS%20CAD.zip
-  partNo: ''
+  partNo: 24-708883
 - id: ctre-pdp-2
   name: PDP 2.0
   vendor: CTRE
@@ -31659,7 +31659,7 @@ parts:
   - ctre
   - 24-806880
   cad: https://github.com/CrossTheRoadElec/Device-CADs/raw/refs/heads/master/PDP2.0_CAD/PDP%202.0%20CAD.zip
-  partNo: ''
+  partNo: 24-806880
 - id: ctre-minion-brushless-motor
   name: Minion Brushless Motor
   vendor: CTRE
@@ -31671,7 +31671,7 @@ parts:
   - ctre
   - 24-777378
   cad: https://github.com/CrossTheRoadElec/Device-CADs/raw/refs/heads/master/MINION_CAD/Minion%20CAD.zip
-  partNo: ''
+  partNo: 24-777378
 - id: ctre-frc-radio
   name: Vivid-Hosting VH-109 FRC Radio V1.5
   vendor: CTRE
@@ -31683,7 +31683,7 @@ parts:
   - ctre
   - vh-109
   cad: https://ctre.download/cad/VH-109.step
-  partNo: ''
+  partNo: VH-109
 - id: ctre-canivore
   name: CANivore
   vendor: CTRE
@@ -31695,7 +31695,7 @@ parts:
   - ctre
   - 21-678682
   cad: https://github.com/CrossTheRoadElec/Device-CADs/raw/master/CANIVORE_CAD/CANivore.zip
-  partNo: ''
+  partNo: 21-678682
 - id: ctre-pigeon-2
   name: Pigeon 2.0 IMU
   vendor: CTRE
@@ -31707,7 +31707,7 @@ parts:
   - ctre
   - 21-737785
   cad: https://github.com/CrossTheRoadElec/Device-CADs/raw/master/PIGEON_2_CAD/Pigeon%202.zip
-  partNo: ''
+  partNo: 21-737785
 - id: ctre-candle
   name: CANdle
   vendor: CTRE
@@ -31719,7 +31719,7 @@ parts:
   - ctre
   - 20-676876
   cad: https://github.com/CrossTheRoadElec/Device-CADs/raw/master/CANDLE_CAD/CANdle.zip
-  partNo: ''
+  partNo: 20-676876
 - id: ctre-power-distribution-panel
   name: Power Distribution Panel
   vendor: CTRE
@@ -31731,7 +31731,7 @@ parts:
   - ctre
   - 14-806880
   cad: https://ctre.download/cad/PDP_CAD.zip
-  partNo: ''
+  partNo: 14-806880
 - id: ctre-victor-spx
   name: Victor SPX
   vendor: CTRE
@@ -31743,7 +31743,7 @@ parts:
   - ctre
   - 17-868388
   cad: https://ctre.download/cad/VictorSPX_CAD.zip
-  partNo: ''
+  partNo: 17-868388
 - id: ctre-hero-development-board
   name: HERO Development Board
   vendor: CTRE
@@ -31755,7 +31755,7 @@ parts:
   - ctre
   - 16-728279
   cad: https://ctre.download/cad/Hero_CAD_v1.0.zip
-  partNo: ''
+  partNo: 16-728279
 - id: ctre-pneumatic-control-module
   name: Pneumatic Control Module (PCM)
   vendor: CTRE
@@ -31767,7 +31767,7 @@ parts:
   - ctre
   - 14-806777
   cad: https://ctre.download/cad/PCM_CAD.zip
-  partNo: ''
+  partNo: 14-806777
 - id: ctre-cancoder
   name: CANcoder
   vendor: CTRE
@@ -31781,7 +31781,7 @@ parts:
   - 26-676768
   - 19-676768
   cad: https://ctre.download/cad/Cancoder_CAD.zip
-  partNo: ''
+  partNo: 22-676768
 - id: ctre-srx-mag-encoder
   name: SRX Mag Encoder
   vendor: CTRE
@@ -31793,7 +31793,7 @@ parts:
   - ctre
   - 15-697867
   cad: https://ctre.download/cad/15-697867_CAD_files.zip
-  partNo: ''
+  partNo: 15-697867
 - id: ctre-encoder-hardware-kit
   name: Encoder Hardware Kit
   vendor: CTRE
@@ -31805,7 +31805,7 @@ parts:
   - ctre
   - 15-697875
   cad: https://github.com/CrossTheRoadElec/Device-CADs/raw/master/HEX_BORE_MAG_ENC_HOUSING_CAD/Hex%20Bore%20Mag%20Encoder%20Housing.zip
-  partNo: ''
+  partNo: 15-697875
 - id: ctre-gadgeteer-pigeon-imu
   name: Gadgeteer Pigeon IMU
   vendor: CTRE
@@ -31817,7 +31817,7 @@ parts:
   - ctre
   - 16-737785
   cad: https://ctre.download/cad/PIGEON_CAD.zip
-  partNo: ''
+  partNo: 16-737785
 - id: ctre-talon-srx
   name: Talon SRX
   vendor: CTRE
@@ -31829,7 +31829,7 @@ parts:
   - ctre
   - 14-838288
   cad: https://ctre.download/cad/TalonSRX_CAD.zip
-  partNo: ''
+  partNo: 14-838288
 - id: ctre-falcon-500-powered-by-talon-fx
   name: Falcon 500 Powered by Talon FX
   vendor: CTRE
@@ -31841,7 +31841,7 @@ parts:
   - ctre
   - 19-708850
   cad: https://github.com/CrossTheRoadElec/Device-CADs/raw/master/FALCON_500_CAD/Falcon_500_CAD.zip
-  partNo: ''
+  partNo: 19-708850
 - id: sds-45t-bevel-gear
   name: Gear, Bevel, 45T, 4515
   vendor: SDS

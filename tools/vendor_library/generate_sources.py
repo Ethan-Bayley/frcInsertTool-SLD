@@ -253,7 +253,8 @@ def _shopify_simple(path: Path, vendor: str, prefix: str, host_ok, page_root: st
         # prefer STEP over Parasolid when a page offers both of the same model
         steps = [u for u in cads if re.search(r"\.(step|stp)(\?|$)", u, re.I)] or cads
         name = _clean(re.sub(r"\s*[-:]\s.*$", "", x["t"]))              # "CANivore- CAN FD Bus Expansion" -> "CANivore"
-        files = [(_clean(re.sub(r"%20|%2C", " ", Path(u.split("?")[0]).stem)), u, "") for u in steps]
+        sku = next((s[0] for s in x.get("skus", []) if s[0]), "")
+        files = [(_clean(re.sub(r"%20|%2C", " ", Path(u.split("?")[0]).stem)), u, sku if len(steps) == 1 else "") for u in steps]
         entry = {"id": prefix + slug(x["h"]), "name": name, "vendor": vendor, "category": categorize(name + " " + (x.get("pt") or "")),
                  "programs": list(programs), "page": page_root + x["h"], "tags": [vendor.lower()] + [s[0].lower() for s in x.get("skus", []) if s[0]][:10]}
         out += _variants_or_single(entry, files)

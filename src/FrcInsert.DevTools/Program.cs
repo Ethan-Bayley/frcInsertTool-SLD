@@ -86,10 +86,23 @@ namespace FrcInsert.DevTools
             var fails = 0;
             foreach (var item in items)
             {
-                var eqAt = item.IndexOf('=');
-                var id = eqAt < 0 ? item : item.Substring(0, eqAt);
-                var json = eqAt < 0 ? "{}" : item.Substring(eqAt + 1);
-                var before = Components(asm).Count;
+                // "id", "id={json}" or "id|Key=Value|Key=Value" (no quotes to survive PowerShell 5.1 argument passing)
+                string id, json;
+                if (item.Contains("|"))
+                {
+                    var bits = item.Split('|');
+                    id = bits[0];
+                    json = ser.Serialize(bits.Skip(1).Select(b => b.Split(new[] { '=' }, 2))
+                        .ToDictionary(kv => kv[0], kv => kv.Length > 1 ? kv[1] : ""));
+                }
+                else
+                {
+                    var eqAt = item.IndexOf('=');
+                    id = eqAt < 0 ? item : item.Substring(0, eqAt);
+                    json = eqAt < 0 ? "{}" : item.Substring(eqAt + 1);
+                }
+                var beforeNames = new HashSet<string>(Components(asm).Select(x => x.Name2));
+                var before = beforeNames.Count;
                 var sw = System.Diagnostics.Stopwatch.StartNew();
                 api.InsertDeferred(id, json);
                 string r = "pending";
@@ -101,7 +114,7 @@ namespace FrcInsert.DevTools
                     Console.WriteLine($"  FAIL {id} {json}: {r} ({sw.Elapsed.TotalSeconds:0.0}s)");
                     continue;
                 }
-                var c = after.Last();
+                var c = after.FirstOrDefault(x => !beforeNames.Contains(x.Name2)) ?? after.Last();
                 var ext = Extent(c);
                 var model = (ModelDoc2)c.GetModelDoc2();
                 var pn = model == null ? "" : Prop(model, "", "PartNo");
