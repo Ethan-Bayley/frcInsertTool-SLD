@@ -6,7 +6,7 @@
       "id": "sample-tube",
       "name": "Box tube (any length)",
       "vendor": "Redbacks",
-      "category": "Structure/Channel & Tube",
+      "category": "Structure/Channel & Tube/Tube",
       "tags": [
         "tube",
         "box tube",
@@ -86,7 +86,7 @@
       "id": "sample-spacer",
       "name": "Round spacer (any length)",
       "vendor": "Redbacks",
-      "category": "Motion/Shafts & Spacers",
+      "category": "Motion/Shafts & Spacers/Spacers & Standoffs",
       "tags": [
         "spacer",
         "standoff",
@@ -133,7 +133,7 @@
       "id": "sample-bearing",
       "name": "Flanged bearing (exported example)",
       "vendor": "Redbacks",
-      "category": "Motion/Bearings",
+      "category": "Motion/Bearings/Flanged Bearings",
       "tags": [
         "bearing",
         "sample",

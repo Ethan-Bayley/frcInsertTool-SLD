@@ -19,7 +19,17 @@ def test_categories():
         "2903 Series Nylon Ball Linkage": "Motion/Springs, Hinges & Linkages",
     }
     for name, want in cases.items():
-        assert g.categorize(name) == want, (name, g.categorize(name), want)
+        assert g.categorize(name).startswith(want), (name, g.categorize(name), want)
+
+
+def test_subfolders():
+    assert g.categorize("SPARK MAX Motor Controller") == "Electronics/Motor Controllers"
+    assert g.categorize("2m Distance Sensor") == "Electronics/Sensors & Encoders"
+    assert g.categorize("NEO Brushless Motor V1.1") == "Motors/Brushless"
+    assert g.categorize("4 in. HD Mecanum Wheel") == "Wheels/Omni & Mecanum"
+    assert g.categorize("Round-End Steel L-Bracket") == "Structure/Brackets & Plates/Gussets & Brackets"
+    assert g.categorize("Grid-Track (24mm Pitch, 48mm Width)") == "Wheels/Tracks"
+    assert g._main_level("Motion/Gears/Pinions") == "Motion/Gears" and g._main_level("Motors") == "Motors"
 
 
 def test_wcp_titles():
@@ -38,6 +48,6 @@ def test_skip():
 
 
 if __name__ == "__main__":
-    for t in (test_categories, test_wcp_titles, test_skip):
+    for t in (test_categories, test_subfolders, test_wcp_titles, test_skip):
         t()
     print("ok")

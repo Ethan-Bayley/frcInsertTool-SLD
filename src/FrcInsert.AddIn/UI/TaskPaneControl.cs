@@ -312,7 +312,20 @@ namespace FrcInsert.UI
                 var subcats = Filtered.Where(p => p.Category.StartsWith(_category + "/", StringComparison.OrdinalIgnoreCase))
                     .Select(p => string.Join("/", p.Category.Split('/').Take(depth + 1))).Distinct(byName).OrderBy(c => c, byName);
                 rows.AddRange(subcats.Select(c => new BrowserList.Row { Kind = BrowserList.Kind.Category, Category = c, Title = LastSegment(c) }));
-                rows.AddRange(Filtered.Where(p => p.Category.Equals(_category, StringComparison.OrdinalIgnoreCase)).OrderBy(p => p.Name, byName).Select(PartRow));
+                var here = Filtered.Where(p => p.Category.Equals(_category, StringComparison.OrdinalIgnoreCase)).OrderBy(p => p.Name, byName).ToList();
+                var vendors = here.Select(p => string.IsNullOrEmpty(p.Vendor) ? "Other" : p.Vendor).Distinct(byName).ToList();
+                if (here.Count > 6 && vendors.Count > 1)
+                {
+                    // a big folder: one collapsible section per vendor, the add-in's own builders first
+                    foreach (var v in vendors.OrderBy(v => v == "Built in" ? 0 : 1).ThenBy(v => v, byName))
+                    {
+                        var mine = here.Where(p => byName.Equals(string.IsNullOrEmpty(p.Vendor) ? "Other" : p.Vendor, v)).ToList();
+                        var sec = Section("vendor:" + _category + "/" + v, $"{v} ({mine.Count})", Glyphs.Library);
+                        rows.Add(sec);
+                        if (!sec.Collapsed) rows.AddRange(mine.Select(PartRow));
+                    }
+                }
+                else rows.AddRange(here.Select(PartRow));
                 if (rows.Count == 1) rows.Add(Empty("Nothing here" + (_vendor != null ? $" from {_vendor}" : ""), Glyphs.Folder));
             }
             else

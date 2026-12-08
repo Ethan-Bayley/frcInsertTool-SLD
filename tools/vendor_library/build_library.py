@@ -166,6 +166,8 @@ def build(args) -> int:
             pv = prev_vars.get(json.dumps(v["values"], sort_keys=True), {})
             if pv.get("thumbnail") and (out / pv["thumbnail"]).exists():
                 rec["thumbnail"] = pv["thumbnail"]
+                if pv.get("thumbStyle"):
+                    rec["thumbStyle"] = pv["thumbStyle"]
             if pv.get("importError") and pv.get("sha256") == rec["sha256"]:
                 rec["importError"] = pv["importError"]      # same file SOLIDWORKS couldn't import last time
             if v.get("partNo"):

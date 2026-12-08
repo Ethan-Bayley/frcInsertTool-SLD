@@ -33,9 +33,10 @@ RULES = [
     ("Gearboxes", r"planetary|gearbox|cartridge|gear motor|ultraplanetary|maxplanetary|gear reduction"),
     ("Electronics", r"\b(control|expansion|driver|pneumatic|usb|sensor|power distribution) hub\b|^servo hub$|encoder(?!.*(spacer|mount))|sensor|blinkin|radio|power (distribution|module|switch|injector)|battery|fuse|\bled\b|camera|odometry|pinpoint|breakout|limit switch|voltage|breaker|limelight|signal light|\bcan\b|roborio|\bpdh\b|\bpdp\b|canivore|cancoder|pigeon|candle|candi\b|canrange|\bimu\b|\bvrm\b|\bpcm\b|navx|photon|slip ring|meter\b|development board"),
     ("Wheels/Swerve", r"swerve"),
+    ("Wheels/Tracks", r"tank.?track|grid-track|\btracks?\b"),
     ("Drivetrain & Chassis", r"chassis|drive ?base|drivetrain|frame only|am14u|kitbot|drive kit"),
     ("Wheels", r"\bwheel|tread|tire|mecanum|omni"),
-    ("Motion/Gears", r"\bgear\b|gears\b|\bpinion|worm|miter|bevel|\bdp\b|rack"),
+    ("Motion/Gears", r"\bgear\b|gears\b|\bpinion|worm|miter|bevel|\bdp\b|\bracks?\b"),
     ("Motion/Sprockets & Chain", r"sprocket|chain"),
     ("Motion/Pulleys & Belts", r"pulley|belt"),
     ("Motion/Bearings", r"bearing|bushing|pillow block"),
@@ -59,10 +60,83 @@ RULES = [
 ]
 
 
+# second level, so big folders split into sub-folders: {category: [(sub-folder, regex)]}, first match wins;
+# a part that matches none stays in the category itself, next to the sub-folders
+SUBFOLDERS = {
+    "Electronics": [
+        ("Cameras & Vision", r"camera|limelight|photon|vision|pixy"),
+        ("Sensors & Encoders", r"encoder|sensor|limit switch|\bimu\b|pigeon|cancoder|canrange|navx|odometry|pinpoint|potentiometer|"
+                               r"distance|colou?r|touch|magnetic|gyro|lamprey"),
+        ("Lights & LEDs", r"\bled\b|light|blinkin|candle|indicator"),
+        ("Power", r"battery|fuse|breaker|power|voltage|regulator|\bbec\b|\bpdh\b|\bpdp\b|\bvrm\b|xt30|powerpole|distribution|"
+                  r"switch|grounding|meter\b"),
+        ("Control System", r"\bhub\b|roborio|radio|canivore|candi\b|\bpcm\b|\bcan\b|development board|breakout|data port|receiver|dock|"
+                           r"enclosure|slip ring|servo programmer"),
+    ],
+    "Motors": [
+        ("Brushless", r"\bneo\b|kraken|falcon|vortex|minion|brushless"),
+        ("Brushed & Gear Motors", r"\bcim\b|775|550|\bbag\b|neverest|core hex|hd hex|yellow jacket|gear motor|brushed|window|snow ?blower|motor"),
+    ],
+    "Gearboxes": [
+        ("Planetary", r"planetary|cartridge"),
+        ("Spur & Right-Angle", r"toughbox|evo|spur|right angle|90 degree|bevel|gearbox"),
+    ],
+    "Hardware": [
+        ("Screws & Bolts", r"screw|bolt|shcs|bhcs|fhcs"),
+        ("Nuts & Washers", r"\bnuts?\b|washer|nut strip"),
+        ("Rivets, Rings & Pins", r"rivet|retaining ring|snap ?ring|\bpins?\b|clip|grommet|zip tie"),
+    ],
+    "Wheels": [
+        ("Omni & Mecanum", r"omni|mecanum"),
+        ("Compliant & Flex", r"compliant|flex|stealth|sushi|\bstar\b"),
+        ("Traction & Colson", r"colson|traction|grip|tread|tire|pneumatic|rhino|grouser|performa"),
+        ("Hubs, Rims & Parts", r"\bhubs?\b|\brims?\b|roller|cog|insert"),
+    ],
+    "Motion/Gears": [
+        ("Bevel & Miter", r"bevel|miter"),
+        ("Racks & Worms", r"\brack|worm"),
+        ("Pinions", r"pinion"),
+        ("Spur Gears", r"gear|\bdp\b"),
+    ],
+    "Motion/Shafts & Spacers": [
+        ("Shafts", r"shaft|axle|\bstock\b"),
+        ("Spacers & Standoffs", r"spacer|standoff"),
+        ("Collars", r"collar"),
+    ],
+    "Motion/Bearings": [
+        ("Bushings", r"bushing"),
+        ("Bearing Blocks & Mounts", r"block|mount|pillow|plate|retention"),
+        ("Flanged Bearings", r"flange"),
+        ("Ball Bearings", r"bearing"),
+    ],
+    "Structure/Brackets & Plates": [
+        ("Gussets & Brackets", r"gusset|bracket|corner|angle|\bl\b"),
+        ("Mounts & Blocks", r"mount|block|pillow|clamp"),
+        ("Plates", r"plate|pattern"),
+    ],
+    "Structure/Channel & Tube": [
+        ("Channel", r"channel"),
+        ("Extrusion & Rail", r"extrusion|\brail\b|gorail|slide|peanut"),
+        ("Tube", r"tube|tubing"),
+    ],
+}
+
+
+def _main_level(cat: str) -> str:
+    """"Motion/Gears/Pinions" -> "Motion/Gears": the category without its sub-folder."""
+    for parent in SUBFOLDERS:
+        if cat.startswith(parent + "/") and cat.count("/") == parent.count("/") + 1:
+            return parent
+    return cat
+
+
 def categorize(name: str) -> str:
     low = name.lower()
     for cat, rx in RULES:
         if re.search(rx, low):
+            for sub, srx in SUBFOLDERS.get(cat, []):
+                if re.search(srx, low):
+                    return f"{cat}/{sub}"
             return cat
     return "Other"
 
@@ -235,8 +309,10 @@ def wcp_sources(folder: Path) -> list[dict]:
             continue
         # a WCP page can mix things (the Kraken page lists motors, spacers, pulleys and gears): one part per
         # category, unless the page is a mechanism/system where everything belongs together
-        page_cat = categorize(name)
-        row_cats = [page_cat if page_cat in ("Wheels/Swerve", "Drivetrain & Chassis", "Mechanisms") else categorize(o) for o, _, _ in files]
+        page_full = categorize(name)
+        page_cat = _main_level(page_full)
+        row_full = [categorize(o) for o, _, _ in files]
+        row_cats = [page_cat if page_cat in ("Wheels/Swerve", "Drivetrain & Chassis", "Mechanisms") else _main_level(c) for c in row_full]
         counts = {c: row_cats.count(c) for c in row_cats}
         main = page_cat if page_cat != "Other" else max(counts, key=lambda c: (c != "Other", counts[c]))
         by_cat: "OrderedDict[str, list]" = OrderedDict()
@@ -245,12 +321,19 @@ def wcp_sources(folder: Path) -> list[dict]:
             by_cat.setdefault(c if c != "Other" and c != main and counts[c] >= 3 else main, []).append((o, u, pn))
         if len(by_cat) > 1 and len(by_cat.get(main, [])) >= 0.6 * len(files):
             by_cat = OrderedDict([(main, files)])               # mostly one thing: keep the page together
+        sub_of = {}                                             # each group's sub-folder: the page's own, else its rows' most common
+        for (o, u, pn), c, full in zip(files, row_cats, row_full):
+            sub_of.setdefault(c, []).append(full)
         for cat, group in by_cat.items():
             split = len(by_cat) > 1
             leaf = cat.split("/")[-1]
+            fulls = [full for (_, u, _), full in zip(files, row_full) if any(u == g[1] for g in group)]
+            full_cat = page_full if _main_level(page_full) == cat else max(set(fulls), key=fulls.count) if fulls else cat
+            if _main_level(full_cat) != cat:
+                full_cat = cat
             entry = {"id": "wcp-" + slug(f.stem) + ("-" + slug(leaf) if split else ""),
                      "name": f"{name} - {leaf}" if split and leaf.lower() not in name.lower() else name,
-                     "vendor": "WCP", "category": cat, "programs": ["FRC"],
+                     "vendor": "WCP", "category": full_cat, "programs": ["FRC"],
                      "page": "https://wcproducts.com/products/" + f.stem, "tags": ["wcp"] + [pn.lower() for _, _, pn in group][:20]}
             out += _variants_or_single(entry, group)
     return out
@@ -311,7 +394,7 @@ def main():
     # parts, which stay FTC-only like the rest of those systems
     for p in parts:
         if p["vendor"] not in ("goBILDA",) and not p.get("partNo", "").upper().startswith("REV-4") and \
-                (p["category"].startswith("Hardware") or p["category"] == "Motion/Bearings"):
+                (p["category"].startswith("Hardware") or p["category"].startswith("Motion/Bearings")):
             p["programs"] = []
     # unique ids
     seen = {}

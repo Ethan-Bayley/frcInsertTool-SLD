@@ -222,7 +222,7 @@ namespace FrcInsert.DevTools
             return new Dictionary<string, object>
             {
                 ["id"] = "sample-tube", ["name"] = "Box tube (any length)", ["vendor"] = "Redbacks",
-                ["category"] = "Structure/Channel & Tube", ["tags"] = new[] { "tube", "box tube", "2x1", "1x1", "2x2", "1.5x1.5", "aluminum", "aluminium", "rectangular" },
+                ["category"] = "Structure/Channel & Tube/Tube", ["tags"] = new[] { "tube", "box tube", "2x1", "1x1", "2x2", "1.5x1.5", "aluminum", "aluminium", "rectangular" },
                 ["mode"] = "parametric", ["file"] = file, ["sha256"] = Sha(Path.Combine(outDir, file)),
                 ["thumbnail"] = "thumbs/sample-tube.png",
                 ["connectors"] = new[] { "Start" },
@@ -279,7 +279,7 @@ namespace FrcInsert.DevTools
             return new Dictionary<string, object>
             {
                 ["id"] = "sample-spacer", ["name"] = "Round spacer (any length)", ["vendor"] = "Redbacks",
-                ["category"] = "Motion/Shafts & Spacers", ["tags"] = new[] { "spacer", "standoff", "round spacer", "aluminum" },
+                ["category"] = "Motion/Shafts & Spacers/Spacers & Standoffs", ["tags"] = new[] { "spacer", "standoff", "round spacer", "aluminum" },
                 ["mode"] = "parametric", ["file"] = file, ["sha256"] = Sha(Path.Combine(outDir, file)),
                 ["thumbnail"] = "thumbs/sample-spacer.png",
                 ["connectors"] = new[] { "Face" },
@@ -349,7 +349,7 @@ namespace FrcInsert.DevTools
             return new Dictionary<string, object>
             {
                 ["id"] = "sample-bearing", ["name"] = "Flanged bearing (exported example)", ["vendor"] = "Redbacks",
-                ["category"] = "Motion/Bearings", ["tags"] = new[] { "bearing", "sample", "exported" },
+                ["category"] = "Motion/Bearings/Flanged Bearings", ["tags"] = new[] { "bearing", "sample", "exported" },
                 ["format"] = "PARASOLID", ["mode"] = "variants",
                 ["parameters"] = new object[]
                 {
@@ -389,7 +389,8 @@ namespace FrcInsert.DevTools
                 int i = 0;
                 foreach (Dictionary<string, object> v in (object[])(p.TryGetValue("variants", out var vs) ? vs : new object[0]))
                 {
-                    if (!v.ContainsKey("thumbnail") && !v.ContainsKey("importError") && v.TryGetValue("file", out var f) &&
+                    // redo pictures from before colour thumbnails ("thumbStyle" missing) as well as missing ones
+                    if ((!v.ContainsKey("thumbnail") || !v.ContainsKey("thumbStyle")) && !v.ContainsKey("importError") && v.TryGetValue("file", out var f) &&
                         Regex.IsMatch((string)f, "\\.(step|stp|x_t|x_b|igs|iges|sldprt|sldasm)$", RegexOptions.IgnoreCase))
                         todo.Add((p, v, i));
                     i++;
@@ -451,9 +452,10 @@ namespace FrcInsert.DevTools
                             if (doc == null) throw new Exception($"import failed (error {err})");
                         }
                         Directory.CreateDirectory(Path.GetDirectoryName(thumb));
-                        Thumb(doc, thumb);
+                        Thumb(doc, thumb, (string)part["id"]);
                         if (!File.Exists(thumb)) throw new Exception("thumbnail not saved");
                         variant["thumbnail"] = thumbRel;
+                        variant["thumbStyle"] = "color";
                         done++;
                         Console.WriteLine($"  ok   {part["id"]} {rel} ({sw.Elapsed.TotalSeconds:0.0}s)");
                     }
@@ -567,8 +569,47 @@ namespace FrcInsert.DevTools
             return rel;
         }
 
-        static void Thumb(ModelDoc2 doc, string png)
+        // thumbnail colours for bodies the vendor left uncoloured: Redbacks red first, then distinct friendly colours
+        static readonly double[][] Palette =
         {
+            new[] { 0.86, 0.15, 0.15 }, new[] { 0.23, 0.51, 0.96 }, new[] { 0.96, 0.62, 0.04 }, new[] { 0.13, 0.70, 0.37 },
+            new[] { 0.55, 0.36, 0.96 }, new[] { 0.08, 0.66, 0.62 }, new[] { 0.98, 0.45, 0.09 }, new[] { 0.40, 0.45, 0.55 },
+        };
+
+        /// <summary>
+        /// Gives every body that has no colour of its own (on the body or its faces) a palette colour, for the picture
+        /// only (the document is closed without saving). Vendor colours such as goBILDA's yellow are kept.
+        /// </summary>
+        static void Colorize(ModelDoc2 doc, string seed)
+        {
+            if (!(doc is PartDoc part)) return;
+            object bodiesObj = part.GetBodies2((int)swBodyType_e.swSolidBody, true);
+            var bodies = ((object[])bodiesObj ?? new object[0]).OfType<Body2>().ToList();
+            var start = Math.Abs((seed ?? "").GetHashCode()) % Palette.Length;
+            var i = 0;
+            foreach (var body in bodies)
+            {
+                object own = body.MaterialPropertyValues2[(int)swInConfigurationOpts_e.swThisConfiguration, null];
+                if (own is double[] o && o.Length >= 3 && o[0] >= 0) continue;
+                var faceColoured = false;
+                var n = 0;
+                for (var f = (Face2)body.GetFirstFace(); f != null && n < 40; f = (Face2)f.GetNextFace(), n++)
+                {
+                    object fc = f.MaterialPropertyValues;
+                    if (fc is double[] a && a.Length >= 3 && a[0] >= 0) { faceColoured = true; break; }
+                }
+                if (faceColoured) continue;
+                var c = Palette[(start + i++) % Palette.Length];
+                // R, G, B, ambient, diffuse, specular, shininess, transparency, emission
+                body.MaterialPropertyValues2[(int)swInConfigurationOpts_e.swThisConfiguration, null] =
+                    new[] { c[0], c[1], c[2], 0.5, 0.8, 0.45, 0.35, 0.0, 0.0 };
+            }
+            doc.GraphicsRedraw2();
+        }
+
+        static void Thumb(ModelDoc2 doc, string png, string seed = null)
+        {
+            Colorize(doc, seed);
             doc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewDisplayHideAllTypes, 0, true);
             doc.ShowNamedView2("*Isometric", (int)swStandardViews_e.swIsometricView);
             doc.ViewZoomtofit2();
