@@ -576,48 +576,104 @@ namespace FrcInsert.DevTools
             new[] { 0.55, 0.36, 0.96 }, new[] { 0.08, 0.66, 0.62 }, new[] { 0.98, 0.45, 0.09 }, new[] { 0.40, 0.45, 0.55 },
         };
 
+        /// <summary>A real colour (not grey/silver/black/white), e.g. goBILDA yellow or a red plastic part.</summary>
+        static bool Saturated(object v) =>
+            v is double[] a && a.Length >= 3 && a[0] >= 0 && Math.Max(a[0], Math.Max(a[1], a[2])) - Math.Min(a[0], Math.Min(a[1], a[2])) > 0.15;
+
         /// <summary>
-        /// Gives every body that has no colour of its own (on the body or its faces) a palette colour, for the picture
-        /// only (the document is closed without saving). Vendor colours such as goBILDA's yellow are kept.
+        /// Gives every body that is grey (no colour, or the grey/silver most vendor STEP files use) a palette colour,
+        /// removing grey face colours so it shows. For the picture only: the document is closed without saving.
+        /// Bodies with a real colour (goBILDA yellow, coloured plastics) keep it.
         /// </summary>
-        static void Colorize(ModelDoc2 doc, string seed)
+        /// <returns>false when the part is too big to colour body by body quickly (the picture gets tinted instead)</returns>
+        static bool Colorize(ModelDoc2 doc, string seed)
         {
-            if (!(doc is PartDoc part)) return;
+            if (!(doc is PartDoc part)) return false;
             object bodiesObj = part.GetBodies2((int)swBodyType_e.swSolidBody, true);
             var bodies = ((object[])bodiesObj ?? new object[0]).OfType<Body2>().ToList();
+            if (bodies.Count > 40 || bodies.Sum(b => b.GetFaceCount()) > 3000) return false;
             var start = Math.Abs((seed ?? "").GetHashCode()) % Palette.Length;
-            var i = 0;
-            foreach (var body in bodies)
+            var view = doc.ActiveView as ModelView;
+            if (view != null) view.EnableGraphicsUpdate = false;      // one redraw at the end, not one per body
+            try
             {
-                object own = body.MaterialPropertyValues2[(int)swInConfigurationOpts_e.swThisConfiguration, null];
-                if (own is double[] o && o.Length >= 3 && o[0] >= 0) continue;
-                var faceColoured = false;
-                var n = 0;
-                for (var f = (Face2)body.GetFirstFace(); f != null && n < 40; f = (Face2)f.GetNextFace(), n++)
+                var i = 0;
+                foreach (var body in bodies)
                 {
-                    object fc = f.MaterialPropertyValues;
-                    if (fc is double[] a && a.Length >= 3 && a[0] >= 0) { faceColoured = true; break; }
+                    if (Saturated(body.MaterialPropertyValues)) continue;
+                    var faces = new List<Face2>();
+                    object first = body.GetFirstFace();
+                    for (var f = first as Face2; f != null && faces.Count < 2000; )
+                    {
+                        faces.Add(f);
+                        object next = f.GetNextFace();
+                        f = next as Face2;
+                    }
+                    var faceColours = faces.Select(f => (object)f.MaterialPropertyValues).ToList();
+                    if (faceColours.Any(Saturated)) continue;
+                    var c = Palette[(start + i++) % Palette.Length];
+                    // R, G, B, ambient, diffuse, specular, shininess, transparency, emission
+                    body.MaterialPropertyValues = new[] { c[0], c[1], c[2], 0.5, 0.8, 0.45, 0.35, 0.0, 0.0 };
+                    for (var k = 0; k < faces.Count; k++)
+                        if (faceColours[k] is double[] a && a.Length >= 3 && a[0] >= 0)
+                            faces[k].MaterialPropertyValues = new[] { c[0], c[1], c[2], 0.5, 0.8, 0.45, 0.35, 0.0, 0.0 };
                 }
-                if (faceColoured) continue;
-                var c = Palette[(start + i++) % Palette.Length];
-                // R, G, B, ambient, diffuse, specular, shininess, transparency, emission
-                body.MaterialPropertyValues2[(int)swInConfigurationOpts_e.swThisConfiguration, null] =
-                    new[] { c[0], c[1], c[2], 0.5, 0.8, 0.45, 0.35, 0.0, 0.0 };
             }
-            doc.GraphicsRedraw2();
+            finally
+            {
+                if (view != null) view.EnableGraphicsUpdate = true;
+                doc.GraphicsRedraw2();
+            }
+            return true;
         }
+
+        /// <summary>
+        /// Colours a rendered picture: grey pixels of the model take a palette colour at the same brightness (so shading
+        /// and edges stay), while the background and pixels that already have a real colour are left alone.
+        /// </summary>
+        static void Tint(Bitmap img, string seed)
+        {
+            var c = Palette[Math.Abs((seed ?? "").GetHashCode()) % Palette.Length];
+            var bg = img.GetPixel(1, 1);
+            for (var y = 0; y < img.Height; y++)
+                for (var x = 0; x < img.Width; x++)
+                {
+                    var p = img.GetPixel(x, y);
+                    if (Math.Abs(p.R - bg.R) + Math.Abs(p.G - bg.G) + Math.Abs(p.B - bg.B) < 24) continue;
+                    int max = Math.Max(p.R, Math.Max(p.G, p.B)), min = Math.Min(p.R, Math.Min(p.G, p.B));
+                    if (max - min > 40) continue;                                   // already coloured
+                    var l = (p.R * 0.3 + p.G * 0.59 + p.B * 0.11) / 255.0;
+                    var k = 0.35 + 0.95 * l;                                        // keep dark edges dark
+                    // 70% colour, 30% the original grey, so it still reads as shaded metal/plastic
+                    img.SetPixel(x, y, Color.FromArgb(p.A, Clamp(0.7 * c[0] * 255 * k + 0.3 * p.R),
+                        Clamp(0.7 * c[1] * 255 * k + 0.3 * p.G), Clamp(0.7 * c[2] * 255 * k + 0.3 * p.B)));
+                }
+        }
+
+        static int Clamp(double v) => (int)Math.Max(0, Math.Min(255, v));
 
         static void Thumb(ModelDoc2 doc, string png, string seed = null)
         {
-            Colorize(doc, seed);
+            if (doc.ActiveView is ModelView mv) mv.EnableGraphicsUpdate = true;   // could be left off by an interrupted run
+            try { Colorize(doc, seed); }
+            catch (Exception e) { Console.WriteLine("  (colour skipped: " + e.Message + ")"); }
             doc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewDisplayHideAllTypes, 0, true);
+            // imported STEP files often carry a 3D sketch; keep sketches, axes, planes, origins and coordinate systems out of the picture
+            foreach (var t in new[] { swUserPreferenceToggle_e.swDisplaySketches, swUserPreferenceToggle_e.swDisplayAxes,
+                                      swUserPreferenceToggle_e.swDisplayPlanes, swUserPreferenceToggle_e.swDisplayOrigins,
+                                      swUserPreferenceToggle_e.swDisplayCoordSystems,
+                                      swUserPreferenceToggle_e.swDisplayCurves })
+                doc.Extension.SetUserPreferenceToggle((int)t, 0, false);
             doc.ShowNamedView2("*Isometric", (int)swStandardViews_e.swIsometricView);
             doc.ViewZoomtofit2();
             var bmp = Path.ChangeExtension(png, ".bmp");
             if (!doc.SaveBMP(bmp, 768, 768) || !File.Exists(bmp)) { Console.WriteLine("  (thumbnail failed)"); return; }
             using (var img = new Bitmap(bmp))
             using (var square = CropToContent(img, 256))
+            {
+                Tint(square, seed);     // grey that's left (imported colours can override body colours) gets the part's colour
                 square.Save(png, ImageFormat.Png);
+            }
             File.Delete(bmp);
         }
 
@@ -629,6 +685,26 @@ namespace FrcInsert.DevTools
         {
             var bg = src.GetPixel(2, 2);
             bool Differs(Color c) => Math.Abs(c.R - bg.R) + Math.Abs(c.G - bg.G) + Math.Abs(c.B - bg.B) > 40;
+            // SOLIDWORKS draws a thin vertical line beside the model in some renders: erase narrow runs (up to 8 px) of
+            // tall columns with background on both sides, so it neither shows nor throws off the crop
+            var frac = new double[src.Width];
+            for (var x = 0; x < src.Width; x++)
+            {
+                var hits = 0;
+                for (var y = 0; y < src.Height; y += 2) if (Differs(src.GetPixel(x, y))) hits++;
+                frac[x] = hits / (src.Height / 2.0);
+            }
+            for (var x = 0; x < src.Width; x++)
+            {
+                if (frac[x] < 0.25) continue;
+                var end = x;
+                while (end + 1 < src.Width && frac[end + 1] >= 0.25) end++;
+                bool Empty(int sx) => sx < 0 || sx >= src.Width || frac[sx] < 0.15;
+                if (end - x < 8 && Empty(x - 3) && Empty(end + 3))
+                    for (var ex = x; ex <= end; ex++)
+                        for (var y = 0; y < src.Height; y++) src.SetPixel(ex, y, bg);
+                x = end;
+            }
             int minX = src.Width, minY = src.Height, maxX = -1, maxY = -1;
             for (var y = 0; y < src.Height; y += 2)
                 for (var x = 0; x < src.Width; x += 2)
@@ -647,7 +723,13 @@ namespace FrcInsert.DevTools
                 var side = Math.Max(w, h) * 1.12f;                       // 6% margin each side
                 var scale = size / side;
                 var dw = w * scale; var dh = h * scale;
-                g.DrawImage(src, new RectangleF((size - dw) / 2, (size - dh) / 2, dw, dh), new RectangleF(minX, minY, w, h), GraphicsUnit.Pixel);
+                // TileFlipXY: without it GDI+ smears a line along the edge of the drawn region when it resamples
+                using (var wrap = new ImageAttributes())
+                {
+                    wrap.SetWrapMode(System.Drawing.Drawing2D.WrapMode.TileFlipXY);
+                    g.DrawImage(src, new Rectangle((int)((size - dw) / 2), (int)((size - dh) / 2), (int)dw, (int)dh),
+                        minX, minY, w, h, GraphicsUnit.Pixel, wrap);
+                }
             }
             return outBmp;
         }
