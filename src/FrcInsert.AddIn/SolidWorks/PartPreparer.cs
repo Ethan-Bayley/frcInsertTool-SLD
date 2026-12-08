@@ -78,6 +78,12 @@ namespace FrcInsert.SolidWorks
                 selection = new Dictionary<string, string>(selection, StringComparer.OrdinalIgnoreCase)
                     { ["Code"] = VariantResolver.ConfigurationName(part, selection) };
             }
+            if (part.Builtin == "shaft")
+            {
+                source = ShaftMaster.Ensure(_sw);
+                selection = new Dictionary<string, string>(selection, StringComparer.OrdinalIgnoreCase)
+                    { ["Code"] = Shafts.ConfigurationName(selection) };
+            }
             source = source ?? FetchSource(part, selection);
             return part.Mode == PartMode.Parametric
                 ? PrepareParametric(part, selection, source, projectDir)

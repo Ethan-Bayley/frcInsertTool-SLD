@@ -384,8 +384,26 @@ namespace FrcInsert.Tests
             True(Math.Abs(Screws.FlatHeadHeight(Screws.Inch.First(x => x.Name == "1/4-20"), false) - (0.507 - 0.25) / 2 / Math.Tan(41 * Math.PI / 180)) < 1e-12, "82° countersink");
 
             var cat = Builtins.AddTo(new Catalog());
-            Eq(3, cat.Parts.Count, "bearing + 2 screw builders");
+            Eq(4, cat.Parts.Count, "bearing + 2 screw builders + shaft builder");
             True(cat.Parts.All(x => x.Programs.Count == 0 && x.IsFor("FRC") && x.IsFor("FTC")), "builders show on both tabs");
+        }
+
+        static void TestShaftBuilder()
+        {
+            var shaft = Builtins.Shaft();
+            var sel = VariantResolver.DefaultSelection(shaft);
+            Eq("1/2 in. hex", sel["Profile"]); Eq("6", sel["Length"]);
+            Eq("1⁄2 hex x 6 in", VariantResolver.ConfigurationName(shaft, sel), "no '/' in config names");
+            Eq(null, VariantResolver.Validate(shaft, sel));
+            var a = VariantResolver.Plan(shaft, sel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("1", a["Type"]); Eq("0.5in", a["S"]); Eq("6in", a["L"]);
+
+            sel["Profile"] = "8 mm round"; sel["Length"] = "4.25";
+            a = VariantResolver.Plan(shaft, sel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("2", a["Type"]); Eq("8mm", a["S"], "metric stock stays exact"); Eq("4.25in", a["L"]);
+            Eq("8mm round x 4.25 in", Shafts.ConfigurationName(sel), "part number keeps the plain name");
+            sel["Length"] = "200";
+            True(VariantResolver.Validate(shaft, sel).Contains("at most 96"), "length range");
         }
 
         static void TestProgramsTag()

@@ -144,7 +144,7 @@ namespace FrcInsert.SolidWorks
         }
 
         /// <summary>Hexagon (inscribed circle = across flats) at the origin; returns the guide circle's dimension name.</summary>
-        static string Hex(ModelDoc2 doc, double acrossFlats)
+        internal static string Hex(ModelDoc2 doc, double acrossFlats)
         {
             object polyObj = doc.SketchManager.CreatePolygon(0, 0, 0, 0, acrossFlats / 2, 0, 6, true);
             var guide = ((object[])polyObj).OfType<SketchSegment>()

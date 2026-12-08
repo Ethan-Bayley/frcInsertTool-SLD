@@ -64,6 +64,7 @@
     <Compile Include="Core\Catalog.cs" />
     <Compile Include="Core\Library.cs" />
     <Compile Include="Core\Screws.cs" />
+    <Compile Include="Core\Shafts.cs" />
     <Compile Include="Core\Settings.cs" />
     <Compile Include="Core\VariantResolver.cs" />
     <Compile Include="SolidWorks\BearingMaster.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="SolidWorks\InsertService.cs" />
     <Compile Include="SolidWorks\PartPreparer.cs" />
     <Compile Include="SolidWorks\ScrewMaster.cs" />
+    <Compile Include="SolidWorks\ShaftMaster.cs" />
     <Compile Include="SolidWorks\SwAddin.cs" />
     <Compile Include="UI\BearingView.cs">
       <SubType>UserControl</SubType>
@@ -98,6 +100,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="Resources\frc-screw-inch-master-v1.SLDPRT">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\frc-shaft-master-v3.SLDPRT" Condition="Exists('Resources\frc-shaft-master-v3.SLDPRT')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

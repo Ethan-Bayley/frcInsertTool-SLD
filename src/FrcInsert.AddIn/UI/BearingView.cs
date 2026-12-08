@@ -465,6 +465,44 @@ namespace FrcInsert.UI
     }
 
     /// <summary>List icon for the screw builders: a socket head cap screw seen from the side.</summary>
+    /// <summary>List icon for the shaft builder: a hex bar seen at an angle.</summary>
+    public static class ShaftIcon
+    {
+        public static Bitmap Draw(int size)
+        {
+            var bmp = new Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(bmp))
+            {
+                Theme.Prepare(g);
+                g.Clear(Color.Transparent);
+                var light = Color.FromArgb(190, 196, 206);
+                var mid = Color.FromArgb(160, 166, 176);
+                var dark = Color.FromArgb(110, 116, 126);
+                // a long bar from bottom-left to top-right, three visible faces, hex end cap at the top right
+                float s = size, w = s * 0.13f;
+                PointF A(float x, float y) => new PointF(x * s, y * s);
+                var x0 = 0.16f; var y0 = 0.84f; var x1 = 0.74f; var y1 = 0.26f;
+                var dx = w / s * 0.7f; var dy = w / s * 0.7f;
+                using (var edge = new Pen(dark, Math.Max(1f, s / 48f)))
+                {
+                    var top = new[] { A(x0 - dx, y0 - dy), A(x1 - dx, y1 - dy), A(x1, y1 - 2 * dy), A(x0, y0 - 2 * dy) };
+                    var face = new[] { A(x0 - dx, y0 - dy), A(x1 - dx, y1 - dy), A(x1 - dx + dx, y1 + dy - dy * 0), A(x0, y0) };
+                    using (var b = new SolidBrush(mid)) g.FillPolygon(b, face);
+                    using (var b = new SolidBrush(light)) g.FillPolygon(b, top);
+                    g.DrawPolygon(edge, face);
+                    g.DrawPolygon(edge, top);
+                    // hex end
+                    var c = A(x1 + 0.04f, y1 - 0.02f);
+                    var r = w * 1.05f;
+                    var hex = Enumerable.Range(0, 6).Select(i => new PointF(c.X + r * (float)Math.Cos(Math.PI / 3 * i), c.Y + r * (float)Math.Sin(Math.PI / 3 * i))).ToArray();
+                    using (var b = new SolidBrush(light)) g.FillPolygon(b, hex);
+                    g.DrawPolygon(edge, hex);
+                }
+            }
+            return bmp;
+        }
+    }
+
     public static class ScrewIcon
     {
         public static Bitmap Draw(int size)

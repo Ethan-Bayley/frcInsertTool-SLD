@@ -38,6 +38,7 @@ namespace FrcInsert.DevTools
                     case "make-samples": MakeSamples(Path.GetFullPath(args[1])); return 0;
                     case "thumbnails": return Thumbnails(Path.GetFullPath(args[1]), args.Length > 2 ? int.Parse(args[2]) : int.MaxValue);
                     case "smoke-test": return SmokeTest(Path.GetFullPath(args[1]), args.Length > 2 ? Path.GetFullPath(args[2]) : null);
+                    case "inspect": return Inspect(Path.GetFullPath(args[1]));
                     default: Console.WriteLine("unknown command " + args[0]); return 2;
                 }
             }
@@ -55,6 +56,41 @@ namespace FrcInsert.DevTools
             sw.Visible = true; // views must render for thumbnails, and equations can't be edited on hidden docs
             Console.WriteLine("  SOLIDWORKS " + sw.RevisionNumber());
             return sw;
+        }
+
+        // ============================================================ inspect
+        /// <summary>Prints a part's equations and, per configuration, suppressed features, volume and bounding box.</summary>
+        static int Inspect(string file)
+        {
+            int e = 0, w = 0;
+            var doc = _sw.OpenDoc6(file, (int)swDocumentTypes_e.swDocPART, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref e, ref w)
+                      ?? throw new Exception($"can't open {file} (error {e})");
+            var eq = doc.GetEquationMgr();
+            for (var i = 0; i < eq.GetCount(); i++) Console.WriteLine($"  eq  {eq.Equation[i]}");
+            object namesObj = doc.GetConfigurationNames();
+            foreach (var cfg in (string[])namesObj)
+            {
+                doc.ShowConfiguration2(cfg);
+                doc.ForceRebuild3(false);
+                var suppressed = Features(doc).Where(f => f.IsSuppressed()).Select(f => f.Name);
+                var mp = doc.Extension.CreateMassProperty();
+                object boxObj = ((PartDoc)doc).GetPartBox(true);
+                var box = boxObj as double[] ?? new double[6];
+                Console.WriteLine($"  cfg '{cfg}': volume {mp.Volume / (IN * IN * IN):0.####} in³, box {(box[3] - box[0]) / IN:0.####} x {(box[4] - box[1]) / IN:0.####} x {(box[5] - box[2]) / IN:0.####} in, suppressed: {string.Join(", ", suppressed)}");
+                object bodiesObj = ((PartDoc)doc).GetBodies2((int)swBodyType_e.swSolidBody, true);
+                Console.WriteLine($"        bodies: {((object[])bodiesObj)?.Length ?? 0}");
+                for (var i = 0; i < eq.GetCount(); i++)
+                {
+                    var m = Regex.Match(eq.Equation[i] ?? "", "^\\s*\"([^\"]+@[^\"]+)\"");
+                    if (!m.Success) continue;
+                    object found = doc.Parameter(m.Groups[1].Value);
+                    if (!(found is Dimension d)) continue;
+                    object vals = d.GetSystemValue3((int)swInConfigurationOpts_e.swThisConfiguration, null);
+                    var val = vals is double[] v && v.Length > 0 ? v[0] / IN : double.NaN;
+                    Console.WriteLine($"        {m.Groups[1].Value} = {val:0.#####} in");
+                }
+            }
+            return 0;
         }
 
         // ============================================================ sample library
@@ -726,6 +762,20 @@ namespace FrcInsert.DevTools
                 Check(Prop(screwDoc, "M3x10 SHCS", "PartNo") == "M3x10 SHCS", "screw designation stored as part number");
             }
             else Check(false, "screw file open");
+
+            // ---- shaft builder
+            string sh1 = Insert(api, "frc-shaft", "{\"Profile\":\"1/2 in. hex\",\"Length\":\"6\"}");
+            string sh2 = Insert(api, "frc-shaft", "{\"Profile\":\"8 mm round\",\"Length\":\"4.25\"}");
+            Check(sh1 == Path.Combine(cots, "frc-shaft.SLDPRT") && sh2 == sh1, $"shafts: one file ({sh1} | {sh2})");
+            foreach (var (cfg, across, len) in new[] { ("1⁄2 hex x 6 in", 0.5, 6.0), ("8mm round x 4.25 in", 8 / 25.4, 4.25) })
+            {
+                var c = Components(asm).FirstOrDefault(x => x.ReferencedConfiguration == cfg);
+                var ext = c != null ? Extent(c).OrderBy(v => v).ToArray() : new double[3];
+                Check(c != null && Math.Abs(ext[0] - across) < 0.002 && Math.Abs(ext[2] - len) < 0.002,
+                    $"shaft '{cfg}' measures {ext[0]:0.####} x {ext[1]:0.####} x {ext[2]:0.####} in (want {across:0.####} across, {len} long)");
+            }
+            var shaftDoc = (ModelDoc2)_sw.GetOpenDocumentByName(Path.Combine(cots, "frc-shaft.SLDPRT"));
+            Check(shaftDoc != null && Prop(shaftDoc, "1⁄2 hex x 6 in", "PartNo") == "1/2 hex x 6 in", "shaft size stored as part number");
 
             string bad = Insert(api, "sample-tube", "{\"Length\":\"500\"}");
             Check(bad.StartsWith("ERROR") && bad.Contains("72"), "out-of-range length rejected");

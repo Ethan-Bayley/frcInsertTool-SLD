@@ -89,12 +89,47 @@ namespace FrcInsert.Core
             return part;
         }
 
+        public const string ShaftId = "frc-shaft";
+
+        /// <summary>Shaft builder: 1/2" or 3/8" hex, or round stock, cut to any length. Each is a configuration
+        /// of one shipped master, named like "1/2 hex x 6 in", with an "End" coordinate system on its axis.</summary>
+        public static CatalogPart Shaft()
+        {
+            var part = new CatalogPart
+            {
+                Id = ShaftId,
+                Name = "Shaft builder (hex / round, any length)",
+                Vendor = "Built in",
+                Category = "Motion/Shafts & Spacers",
+                Tags = new List<string> { "shaft", "hex shaft", "round shaft", "axle", "1/2 hex", "3/8 hex", "8mm", "dead axle", "stock" },
+                Mode = PartMode.Parametric,
+                File = "builtin:shaft",
+                Builtin = "shaft",
+                Connectors = new List<CatalogConnector> { new CatalogConnector { Name = "End" } },
+            };
+            var profile = new CatalogParameter { Key = "Profile", Label = "Profile", Type = ParamType.Enum, DefaultOption = Shafts.Profiles[0].Name };
+            foreach (var p in Shafts.Profiles)
+            {
+                profile.Options.Add(p.Name);
+                profile.OptionValues[p.Name] = Shafts.Values(p);
+            }
+            part.Parameters.Add(profile);
+            part.Parameters.Add(new CatalogParameter
+            {
+                Key = "Length", Label = "Length", Type = ParamType.Number, Unit = "in", Drives = "L@GlobalVariables",
+                Default = 6, Min = 0.125, Max = 96, Step = 0.25,
+            });
+            part.Properties["Description"] = "Shaft";
+            return part;
+        }
+
         /// <summary>Adds the built-in parts to a catalog (once).</summary>
         public static Catalog AddTo(Catalog catalog)
         {
             if (catalog.Find(BearingId) == null) catalog.Parts.Add(Bearing());
             if (catalog.Find(ScrewMetricId) == null) catalog.Parts.Add(Screw(true));
             if (catalog.Find(ScrewInchId) == null) catalog.Parts.Add(Screw(false));
+            if (catalog.Find(ShaftId) == null) catalog.Parts.Add(Shaft());
             return catalog;
         }
     }

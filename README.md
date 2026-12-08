@@ -17,6 +17,7 @@ It's inspired by the Onshape insert workflow teams already know.
 - BOM-ready **custom properties** (vendor, part number, description, category)
 - **Bearing builder**: type a code (`6205ZZ`, `F608-2RS`, `FR8ZZ-HEX`, `1611-0514-0008`) or enter sizes, and get any ball bearing
 - **Screw builder**: socket head, button head or flat head, metric (M2–M8) or inch (#4-40 to 3/8-16), any length
+- **Shaft builder**: ½″ / ⅜″ hex or round stock (½″, ⅜″, ¼″, 8, 6, 5, 4 mm) cut to any length
 - **FRC / FTC tabs** at the top: goBILDA, REV DUO and other FTC parts only show under FTC, FRC parts under FRC, and
   common parts (bearings, screws) under both
 - **Vendor library**: about 1,250 parts / 4,200 CAD files from REV, goBILDA, AndyMark, WCP, CTRE and SDS, pulled
@@ -165,6 +166,12 @@ every configuration) and list their names: `"connectors": ["Start"]`.
 one shipped, equation-driven master (`COTS/frc-screw-metric.SLDPRT` / `frc-screw-inch.SLDPRT`), named and part-numbered
 like `M3x10 SHCS` or `#10-32 x 0.5 BHCS`. Head sizes follow ISO 4762 / 7380 / 10642 and ASME B18.3. Its **Seat**
 coordinate system sits under the head, so **Mate by** puts the screw into a hole.
+
+## Shaft builder
+
+**Shaft builder (hex / round, any length)** is in Motion › Shafts & Spacers. Pick a profile (½″ or ⅜″ hex, or ½″, ⅜″,
+¼″, 8, 6, 5 or 4 mm round) and a length in inches. Each shaft is a configuration of `COTS/frc-shaft.SLDPRT` named and
+part-numbered like `1/2 hex x 6 in`. The **End** coordinate system is on the axis at one end, Z along the shaft.
 
 ## Vendor parts (REV, goBILDA, AndyMark, WCP, CTRE, SDS)
 
