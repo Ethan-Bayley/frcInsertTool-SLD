@@ -140,7 +140,7 @@ def build(args) -> int:
         # a part is either one file ("cad") or several option combinations ("variants": [{values, cad, partNo}])
         wanted = p.get("variants") or [{"values": {}, "cad": p["cad"], "partNo": p.get("partNo", "")}]
         prev = old.get(pid, {})
-        prev_thumbs = {json.dumps(v.get("values", {}), sort_keys=True): v.get("thumbnail") for v in prev.get("variants", [])}
+        prev_vars = {json.dumps(v.get("values", {}), sort_keys=True): v for v in prev.get("variants", [])}
         records, part_failed = [], False
         for v in wanted:
             stem = "-".join(safe(str(x)) for x in v["values"].values()) or pid
@@ -163,9 +163,11 @@ def build(args) -> int:
                 part_failed = True
                 continue
             rec = {"values": v["values"], "file": cad_file.relative_to(out).as_posix(), "sha256": sha256(cad_file)}
-            thumb = prev_thumbs.get(json.dumps(v["values"], sort_keys=True))
-            if thumb and (out / thumb).exists():
-                rec["thumbnail"] = thumb
+            pv = prev_vars.get(json.dumps(v["values"], sort_keys=True), {})
+            if pv.get("thumbnail") and (out / pv["thumbnail"]).exists():
+                rec["thumbnail"] = pv["thumbnail"]
+            if pv.get("importError") and pv.get("sha256") == rec["sha256"]:
+                rec["importError"] = pv["importError"]      # same file SOLIDWORKS couldn't import last time
             if v.get("partNo"):
                 rec["partNo"] = v["partNo"]
             records.append(rec)
@@ -202,6 +204,16 @@ def build(args) -> int:
 
         with lock:
             entries[pid] = entry
+            counts["parts"] = counts.get("parts", 0) + 1
+            if counts["parts"] % 50 == 0:
+                save_catalog()      # a long run that gets interrupted still leaves a usable library
+
+    def save_catalog():
+        catalog = {"schemaVersion": 1, "name": spec.get("name", "Redbacks Library"),
+                   "parts": sorted(entries.values(), key=lambda e: (e.get("category", ""), e["name"].lower()))}
+        tmp = catalog_path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(catalog, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(tmp, catalog_path)
 
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         for f in [pool.submit(process, i, p) for i, p in enumerate(parts, 1)]:
@@ -219,9 +231,7 @@ def build(args) -> int:
             entries[sp["id"]] = sp
         print(f"included {len(cat['parts'])} sample parts")
 
-    catalog = {"schemaVersion": 1, "name": spec.get("name", "Redbacks Library"),
-               "parts": sorted(entries.values(), key=lambda e: (e.get("category", ""), e["name"].lower()))}
-    catalog_path.write_text(json.dumps(catalog, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    save_catalog()
     print(f"\n{ok} downloaded, {skipped} already there, {len(failed)} failed -> {catalog_path}")
     for pid, err in failed:
         print(f"  failed: {pid}: {err}")
