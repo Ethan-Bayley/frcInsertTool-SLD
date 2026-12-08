@@ -41,7 +41,7 @@ namespace FrcInsert.UI
         readonly Panel _header = new Panel { Dock = DockStyle.Top, Height = 48 };
         readonly Logo _logo = new Logo();
         readonly Label _appName = new Label { Text = "Redbacks Design Lib", AutoSize = true, Font = Theme.UiBold };
-        readonly Label _libName = new Label { Text = "Library", AutoSize = false, AutoEllipsis = true, Font = Theme.UiSmall, TextAlign = ContentAlignment.MiddleLeft };
+        readonly Label _libName = new Label { UseMnemonic = false, Text = "Library", AutoSize = false, AutoEllipsis = true, Font = Theme.UiSmall, TextAlign = ContentAlignment.MiddleLeft };
         readonly GlyphButton _editSel = new GlyphButton(Glyphs.Edit);
         readonly GlyphButton _refresh = new GlyphButton(Glyphs.Refresh);
         readonly GlyphButton _themeBtn = new GlyphButton(Glyphs.Sun);
@@ -57,7 +57,7 @@ namespace FrcInsert.UI
         readonly PartDetailView _detail = new PartDetailView { Dock = DockStyle.Fill, Visible = false };
         readonly BearingView _bearing = new BearingView { Dock = DockStyle.Fill, Visible = false };
         Image _bearingIcon, _screwIcon, _shaftIcon, _nutIcon;
-        readonly Label _status = new Label { Dock = DockStyle.Bottom, Height = 24, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft, Font = Theme.UiSmall, Padding = new Padding(10, 0, 6, 0) };
+        readonly Label _status = new Label { UseMnemonic = false, Dock = DockStyle.Bottom, Height = 24, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft, Font = Theme.UiSmall, Padding = new Padding(10, 0, 6, 0) };
         readonly ToolTip _tips = new ToolTip();
         readonly System.Windows.Forms.Timer _searchTimer = new System.Windows.Forms.Timer { Interval = 200 };
         bool _statusIsError;

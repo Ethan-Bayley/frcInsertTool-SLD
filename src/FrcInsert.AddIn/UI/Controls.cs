@@ -80,7 +80,7 @@ namespace FrcInsert.UI
                 x += 22;
             }
             TextRenderer.DrawText(g, _label, Theme.UiBold, new Rectangle(x, 0, textSize.Width + 2, Height), fg,
-                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.NoPadding);
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
         }
     }
 
@@ -183,7 +183,7 @@ namespace FrcInsert.UI
             if (e.Index >= 0)
                 TextRenderer.DrawText(e.Graphics, GetItemText(Items[e.Index]), Font,
                     new Rectangle(e.Bounds.X + 6, e.Bounds.Y, e.Bounds.Width - 6, e.Bounds.Height), t.Text,
-                    TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
+                    TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
 
         protected override void Dispose(bool disposing)
@@ -246,7 +246,7 @@ namespace FrcInsert.UI
             for (var i = 0; i < _items.Length; i++)
             {
                 var idx = i;
-                var item = new ToolStripMenuItem(_items[i].ToString()) { Checked = i == _index };
+                var item = new ToolStripMenuItem(_items[i].ToString().Replace("&", "&&")) { Checked = i == _index };
                 item.Click += (s, a) => SelectedIndex = idx;
                 menu.Items.Add(item);
             }
@@ -276,7 +276,7 @@ namespace FrcInsert.UI
                 g.DrawPath(pen, path);
             }
             TextRenderer.DrawText(g, SelectedItem ?? "", Theme.Ui, new Rectangle(10, 0, Width - 40, Height), Enabled ? t.Text : t.Muted,
-                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
             var chev = new Rectangle(Width - 28, 0, 20, Height);
             Theme.DrawGlyph(g, Glyphs.ChevronUp, Theme.GlyphFont(6.5f), t.Muted, new Rectangle(chev.X, -5, chev.Width, Height));
             Theme.DrawGlyph(g, Glyphs.ChevronDown, Theme.GlyphFont(6.5f), t.Muted, new Rectangle(chev.X, 5, chev.Width, Height));
@@ -334,7 +334,7 @@ namespace FrcInsert.UI
                 if (i == _hover && i != _index) using (var b = new SolidBrush(t.Hover)) g.FillRectangle(b, r);
                 var active = i == _index;
                 TextRenderer.DrawText(g, _items[i], Theme.UiBold, r, active ? t.Text : t.Muted,
-                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
                 if (active) using (var b = new SolidBrush(t.Accent)) g.FillRectangle(b, r.X + 12, Height - 3, r.Width - 24, 3);
             }
             using (var p = new Pen(t.Border)) g.DrawLine(p, 0, Height - 1, Width, Height - 1);

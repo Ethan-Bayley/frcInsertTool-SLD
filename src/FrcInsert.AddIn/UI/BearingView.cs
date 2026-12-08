@@ -16,7 +16,7 @@ namespace FrcInsert.UI
     public sealed class BearingView : UserControl
     {
         readonly Panel _header = new Panel { Dock = DockStyle.Top, Height = 46 };
-        readonly Label _title = new Label { Text = "Bearing builder", Font = Theme.UiTitle, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
+        readonly Label _title = new Label { UseMnemonic = false, Text = "Bearing builder", Font = Theme.UiTitle, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
         readonly GlyphButton _close = new GlyphButton(Glyphs.Close);
         readonly Panel _body = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
         readonly BearingPreview _preview = new BearingPreview();

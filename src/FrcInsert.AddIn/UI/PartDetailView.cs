@@ -13,12 +13,12 @@ namespace FrcInsert.UI
     /// </summary>
     public sealed class PartDetailView : UserControl
     {
-        readonly Label _title = new Label { AutoEllipsis = true, Font = Theme.UiTitle, TextAlign = ContentAlignment.MiddleLeft };
+        readonly Label _title = new Label { UseMnemonic = false, AutoEllipsis = true, Font = Theme.UiTitle, TextAlign = ContentAlignment.MiddleLeft };
         readonly GlyphButton _close = new GlyphButton(Glyphs.Close);
         readonly Panel _body = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
         readonly PreviewBox _preview = new PreviewBox();
         readonly TableLayoutPanel _params = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
-        readonly Label _meta = new Label { AutoSize = false, Font = Theme.UiSmall };
+        readonly Label _meta = new Label { UseMnemonic = false, AutoSize = false, Font = Theme.UiSmall };
         readonly Panel _header = new Panel { Dock = DockStyle.Top, Height = 46 };
         readonly Panel _footer = new Panel { Dock = DockStyle.Bottom, Height = 58 };
         readonly GlyphButton _fav = new GlyphButton(Glyphs.Heart);
@@ -170,7 +170,7 @@ namespace FrcInsert.UI
                 var prm = Part.Parameters.FirstOrDefault(p => VariantResolver.Same(p.Key, key));
                 var label = new Label
                 {
-                    Text = prm?.Label ?? key, AutoSize = true, Anchor = AnchorStyles.Left,
+                    Text = prm?.Label ?? key, UseMnemonic = false, AutoSize = true, Anchor = AnchorStyles.Left,
                     Margin = new Padding(4, 10, 10, 6), ForeColor = Theme.Current.Text, BackColor = Theme.Current.Bg,
                 };
                 Control input;

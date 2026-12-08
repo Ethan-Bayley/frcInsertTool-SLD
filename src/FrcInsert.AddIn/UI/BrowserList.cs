@@ -152,7 +152,8 @@ namespace FrcInsert.UI
             if (hover && row.Kind != Kind.Empty)
                 using (var b = new SolidBrush(t.Hover)) g.FillRectangle(b, r);
             using (var pen = new Pen(t.Border)) g.DrawLine(pen, r.Left, r.Bottom - 1, r.Right, r.Bottom - 1);
-            const TextFormatFlags left = TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding;
+            // NoPrefix: show "&" in names like "Nuts & Washers" instead of treating it as a keyboard mnemonic
+            const TextFormatFlags left = TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
 
             switch (row.Kind)
             {
@@ -165,7 +166,7 @@ namespace FrcInsert.UI
                 case Kind.Empty:
                     Theme.DrawGlyph(g, row.Glyph, Theme.GlyphLarge, row.GlyphColor?.Invoke() ?? t.Accent, new Rectangle(r.X, r.Y + 18, r.Width, 40));
                     TextRenderer.DrawText(g, row.Title, Theme.UiBold, new Rectangle(r.X, r.Y + 62, r.Width, 26), t.Text,
-                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
                     break;
 
                 case Kind.Back:
