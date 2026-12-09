@@ -204,6 +204,40 @@ namespace FrcInsert.SolidWorks
         /// </summary>
         PreparedPart PrepareParametric(CatalogPart part, IDictionary<string, string> selection, string master, string projectDir)
         {
+            try { return PrepareParametricInto(part, selection, master, projectDir, null); }
+            catch (OutdatedFileException old)
+            {
+                // the project's file was made from an older built-in master (e.g. a shaft from before end options):
+                // leave it and its configurations alone and start "<part>-v4.SLDPRT" from the current master
+                var tag = System.Text.RegularExpressions.Regex.Match(Path.GetFileName(master), "-master-(v\\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                var fresh = Path.Combine(Path.GetDirectoryName(old.Path), SafeName(part.Id) + "-" + (tag.Success ? tag.Groups[1].Value : "new") + Path.GetExtension(old.Path));
+                AppPaths.WriteLog($"{part.Id}: {old.Path} is missing {old.Missing}; using {fresh}");
+                try { return PrepareParametricInto(part, selection, master, projectDir, fresh); }
+                catch (OutdatedFileException again) { throw new UserException($"{part.Name}: {Path.GetFileName(again.Path)} is missing {again.Missing}."); }
+            }
+        }
+
+        sealed class OutdatedFileException : Exception
+        {
+            public readonly string Path, Missing;
+            public OutdatedFileException(string path, string missing) : base(missing) { Path = path; Missing = missing; }
+        }
+
+        /// <summary>Global variables the plan sets that the document doesn't have.</summary>
+        static List<string> MissingVariables(ModelDoc2 doc, VariantResolver.ParametricPlan plan)
+        {
+            var eq = doc.GetEquationMgr();
+            var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            for (var i = 0; i < eq.GetCount(); i++)
+            {
+                var m = Regex.Match(eq.Equation[i] ?? "", "^\\s*\"([^\"@]+)\"\\s*=");
+                if (m.Success) have.Add(m.Groups[1].Value);
+            }
+            return plan.Assignments.Where(a => !a.IsDimension && !have.Contains(a.Target)).Select(a => a.Target).ToList();
+        }
+
+        PreparedPart PrepareParametricInto(CatalogPart part, IDictionary<string, string> selection, string master, string projectDir, string forcedTarget)
+        {
             VariantResolver.ParametricPlan plan;
             try { plan = VariantResolver.Plan(part, selection); }
             catch (FormatException e) { throw new UserException(e.Message); }
@@ -215,8 +249,9 @@ namespace FrcInsert.SolidWorks
             var target = Path.Combine(dir, SafeName(part.Id) + ext);
             // After Pack and Go the part's file may sit next to the assembly (flattened) or have a prefix/suffix:
             // keep adding configurations to that file rather than starting a second one
-            var inProject = projectDir != null ? FindProjectCopy(part, projectDir, ext) : null;
+            var inProject = forcedTarget == null && projectDir != null ? FindProjectCopy(part, projectDir, ext) : null;
             if (inProject != null) target = inProject;
+            if (forcedTarget != null) target = forcedTarget;
             // SOLIDWORKS can't open two files with the same name: if this part's file from another folder
             // (e.g. a project's COTS copy) is already open, add the configuration there instead of the cache.
             var twin = OpenFileWithSameName(target);
@@ -247,6 +282,8 @@ namespace FrcInsert.SolidWorks
                 doc = wasOpen ? (ModelDoc2)already
                               : _sw.OpenDoc6(target, docType, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref e, ref w);
                 if (doc == null) throw new UserException($"Couldn't open {Path.GetFileName(target)} (error {e}).");
+                var missing = part.Builtin != null ? MissingVariables(doc, plan) : new List<string>();
+                if (missing.Count > 0) throw new OutdatedFileException(target, string.Join(", ", missing.Select(m => "\"" + m + "\"")));
 
                 object rawNames = doc.GetConfigurationNames();
                 var names = ((object[])rawNames ?? new object[0]).Cast<string>().ToList();
