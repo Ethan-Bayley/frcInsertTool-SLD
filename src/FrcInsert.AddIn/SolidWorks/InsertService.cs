@@ -21,7 +21,21 @@ namespace FrcInsert.SolidWorks
             _settings = settings;
         }
 
+        /// <summary>Extra information about the last insert (mated, or where the file went), shown after the success text.</summary>
         public string LastNote { get; private set; }
+
+        /// <summary>The last insert had a connector to mate by but no coordinate system was selected in the assembly.</summary>
+        public bool MateSkipped { get; private set; }
+
+        /// <summary>Why the last insert couldn't be mated (it was still inserted), or null.</summary>
+        public string MateProblem { get; private set; }
+
+        /// <summary>What an insert would go into right now. Throws UserException when there is nothing to insert into.</summary>
+        public (bool isAssembly, bool saved, bool copiesIntoProject) CheckTarget()
+        {
+            var doc = ActiveDoc();
+            return (doc.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY, !string.IsNullOrEmpty(doc.GetPathName()), _settings().CopyIntoProject);
+        }
 
         ModelDoc2 ActiveDoc()
         {
@@ -36,12 +50,14 @@ namespace FrcInsert.SolidWorks
         /// selected in the assembly. Ignored when nothing suitable is selected.</param>
         public string Insert(CatalogPart part, IDictionary<string, string> selection, string source = null, string mateBy = null)
         {
-            LastNote = null;
+            LastNote = MateProblem = null;
+            MateSkipped = false;
             var doc = ActiveDoc();
             var isAsm = doc.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY;
             // remember the target before preparing (opening files can clear the selection)
             var target = isAsm && !string.IsNullOrEmpty(mateBy) ? Connectors.SelectedCoordinateSystem(doc) : null;
-            var prepared = _preparer.Prepare(part, selection, source, isAsm ? ParametricProjectDir(doc, part) : null);
+            // a saved part gets its own COTS folder too, so inserted bodies don't link to this PC's cache
+            var prepared = _preparer.Prepare(part, selection, source, ParametricProjectDir(doc, part));
             Reactivate(doc);
 
             if (isAsm)
@@ -56,10 +72,10 @@ namespace FrcInsert.SolidWorks
                 if (target != null)
                 {
                     var problem = Connectors.Mate(doc, target, comp, mateBy);
-                    LastNote = problem ?? $"Mated {part.Name} by '{mateBy}' to {target.Name}.";
+                    if (problem != null) MateProblem = problem;
+                    else LastNote = $"mated by '{mateBy}' to {target.Name}";
                 }
-                else if (!string.IsNullOrEmpty(mateBy) && LastNote == null)
-                    LastNote = $"Tip: select a coordinate system in the assembly first to snap '{mateBy}' onto it.";
+                else MateSkipped = !string.IsNullOrEmpty(mateBy);
                 doc.ClearSelection2(true);
                 comp.Select4(false, null, false);
                 doc.GraphicsRedraw2();
@@ -67,18 +83,20 @@ namespace FrcInsert.SolidWorks
             }
 
             if (prepared.IsAssembly) throw new UserException($"{part.Name} is an assembly; insert it into an assembly instead.");
-            var source2 = part.Mode == PartMode.Variants ? _preparer.OpenFileWithSameName(prepared.Path) ?? prepared.Path : prepared.Path;
+            var placed = PlaceInProject(doc, prepared, part);
+            var source2 = part.Mode == PartMode.Variants ? _preparer.OpenFileWithSameName(placed) ?? placed : placed;
             var feat = ((PartDoc)doc).InsertPart3(source2,
                 (int)swInsertPartOptions_e.swInsertPartImportSolids, prepared.Configuration ?? "");
             if (feat == null) throw new UserException($"SolidWorks couldn't insert {part.Name} into this part.");
             doc.GraphicsRedraw2();
-            return prepared.Path;
+            return placed;
         }
 
         /// <summary>Replace every selected component (or the one owning the selected face/edge) with this selection.</summary>
         public string ReplaceSelected(CatalogPart part, IDictionary<string, string> selection, string source = null)
         {
-            LastNote = null;
+            LastNote = MateProblem = null;
+            MateSkipped = false;
             var doc = ActiveDoc();
             if (doc.GetType() != (int)swDocumentTypes_e.swDocASSEMBLY)
                 throw new UserException("Replace works in assemblies: select the component you want to swap.");
@@ -145,8 +163,8 @@ namespace FrcInsert.SolidWorks
         // ---------------------------------------------------------------- helpers
 
         /// <summary>
-        /// The assembly's COTS folder ("&lt;assembly folder&gt;\COTS\"), so parts travel with the project
-        /// (Git / GrabCAD / OneDrive). Null when copying is off or the assembly hasn't been saved yet.
+        /// The document's COTS folder ("&lt;assembly or part folder&gt;\COTS\"), so parts travel with the project
+        /// (Git / GrabCAD / OneDrive). Null when copying is off or the document hasn't been saved yet.
         /// </summary>
         string CotsDir(ModelDoc2 asm)
         {
@@ -155,7 +173,7 @@ namespace FrcInsert.SolidWorks
             var asmPath = asm.GetPathName();
             if (string.IsNullOrEmpty(asmPath))
             {
-                LastNote = "Tip: save the assembly first so inserted parts go into its COTS folder.";
+                LastNote = "kept in this PC's cache (the document isn't saved yet)";
                 return null;
             }
             var folder = string.IsNullOrWhiteSpace(settings.CotsFolderName) ? "COTS" : settings.CotsFolderName.Trim();

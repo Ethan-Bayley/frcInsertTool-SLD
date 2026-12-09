@@ -93,6 +93,49 @@ namespace FrcInsert.SolidWorks
             return Lib.GetFile(v.File, v.Sha256);
         }
 
+        /// <summary>
+        /// True when preparing this selection needs no STEP import: built-ins, equation-driven parts, SOLIDWORKS files,
+        /// or a vendor file already converted (in the library's converted folder or this user's cache; the same lookup as
+        /// <see cref="PrepareVariant"/>). Never downloads or imports; used to warn before a slow first insert.
+        /// </summary>
+        public bool IsConverted(CatalogPart part, IDictionary<string, string> selection)
+        {
+            try
+            {
+                if (part.Builtin != null || part.Mode == PartMode.Parametric) return true;
+                var v = VariantResolver.FindVariant(part, selection);
+                if (v == null || string.IsNullOrEmpty(v.File)) return true;      // nothing to import; Validate explains
+                var ext = Path.GetExtension(v.File).ToLowerInvariant();
+                if (!Importable.Contains(ext)) return true;                     // .sldprt / .sldasm: just copied
+                var source = Lib.LocalPathFor(v.File);
+                // a source still to be downloaded is newer than any converted copy, so it gets imported again
+                if (!File.Exists(source)) return false;
+                foreach (var dir in new[] { LibraryImportDir(part), OutputDir(part) }.Where(d => d != null))
+                {
+                    var name = Library.ConvertedName(dir, part.Id, source);
+                    if (new[] { ".SLDPRT", ".SLDASM" }.Any(e => UpToDate(Path.Combine(dir, name + e), source))) return true;
+                }
+                return false;
+            }
+            catch (Exception e) { AppPaths.WriteLog($"IsConverted {part.Id}: {e.Message}"); return true; }
+        }
+
+        /// <summary>
+        /// True when the selection can be prepared at once, without a download or a STEP import (so a drag can start
+        /// without freezing the task pane). Built-ins are always ready.
+        /// </summary>
+        public bool IsReady(CatalogPart part, IDictionary<string, string> selection)
+        {
+            if (part.Builtin != null) return true;
+            if (!IsConverted(part, selection)) return false;
+            try
+            {
+                var file = part.Mode == PartMode.Parametric ? part.File : VariantResolver.FindVariant(part, selection)?.File;
+                return string.IsNullOrEmpty(file) || File.Exists(Lib.LocalPathFor(file));
+            }
+            catch (Exception e) { AppPaths.WriteLog($"IsReady {part.Id}: {e.Message}"); return true; }
+        }
+
         /// <summary>Must run on the SolidWorks thread.</summary>
         /// <param name="projectDir">COTS folder of the target assembly, or null to keep the file in the cache.</param>
         public PreparedPart Prepare(CatalogPart part, IDictionary<string, string> selection, string source = null, string projectDir = null)
