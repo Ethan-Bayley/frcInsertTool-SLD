@@ -456,6 +456,7 @@ namespace FrcInsert.DevTools
         static volatile string _watchFile, _watchResults;
         static DateTime _watchDeadline = DateTime.MaxValue;
         static volatile bool _warmingUp;
+        const double MemoryLimitGb = 6;
 
         /// <summary>
         /// Imports one small part known to be good before any real part, so a fresh SOLIDWORKS that hangs on its first
@@ -983,6 +984,18 @@ namespace FrcInsert.DevTools
                         if (!lost) File.Delete(inProgress);
                     }
                     if ((done + failed) % 10 == 0 && results == null) File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
+                    // SOLIDWORKS doesn't give back all the memory of closed documents: past a few GB, end this batch so
+                    // the runner starts a fresh one (through the add-in that costs half a minute, and it never hangs)
+                    if (_ownProcess != null)
+                    {
+                        _ownProcess.Refresh();
+                        var gb = _ownProcess.PrivateMemorySize64 / 1073741824.0;
+                        if (gb > MemoryLimitGb)
+                        {
+                            Console.WriteLine($"  SOLIDWORKS is using {gb:0.0} GB: closing it to free memory (a fresh one carries on)");
+                            break;
+                        }
+                    }
                 }
             }
             finally
