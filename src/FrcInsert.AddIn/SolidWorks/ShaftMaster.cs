@@ -69,11 +69,12 @@ namespace FrcInsert.SolidWorks
             try
             {
                 const double inch = 0.0254, size = 0.5 * inch, len = 6 * inch;
-                var p = Shafts.Profiles[0];                                  // 1/2" hex, 1/4-20 ends
-                var screw = Screws.Inch.First(x => x.Name == p.Thread);
-                var washer = Nuts.Inch.First(x => x.Name == p.Thread);
-                double tapD = p.TapDrill * inch, tapDepth = p.TapDepth * inch, headD = screw.BtnD * inch, headH = screw.BtnH * inch,
-                       washOD = washer.WasherOD * inch, washT = washer.WasherT * inch;
+                var p = Shafts.Profiles[0];                                  // 1/2" hex, metric (M6) ends
+                var screw = Screws.Metric.First(x => x.Name == p.Thread);
+                var washer = Nuts.Metric.First(x => x.Name == p.Thread);
+                const double mm = 0.001;
+                double tapD = p.TapDrill * mm, tapDepth = p.TapDepth * mm, headD = screw.BtnD * mm, headH = screw.BtnH * mm,
+                       washOD = washer.WasherOD * mm, washT = washer.WasherT * mm;
                 var front = Features(doc).First(f => f.GetTypeName2() == "RefPlane");
 
                 // stock: hex and round, each its own body so the "Type" equation can suppress either
@@ -127,7 +128,7 @@ namespace FrcInsert.SolidWorks
                     dims.Add($"\"{hd}@{bs}\" = \"HeadD\""); dims.Add($"\"D1@Head{end}\" = \"HeadH\"");
                 }
 
-                string Q(double v) => v.ToString("0.#####", System.Globalization.CultureInfo.InvariantCulture) + "in";
+                string Q(double v) => v.ToString("0.#####", System.Globalization.CultureInfo.InvariantCulture) + "mm";
                 var equations = new List<string>
                 {
                     "\"Type\" = 1", "\"S\" = 0.5in", "\"L\" = 6in", "\"End1\" = 0", "\"End2\" = 0",

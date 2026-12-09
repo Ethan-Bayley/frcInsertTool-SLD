@@ -481,7 +481,7 @@ namespace FrcInsert.Tests
             e["End1"] = "Tapped hole"; e["End2"] = "Bolt + washer";
             Eq("1⁄2 hex x 6 in T-B", VariantResolver.ConfigurationName(shaft, e));
             var ea = VariantResolver.Plan(shaft, e).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
-            Eq("1", ea["End1"]); Eq("2", ea["End2"]); Eq("0.201in", ea["TapD"], "1/4-20 tap drill"); Eq("0.625in", ea["WasherOD"], "1/4 SAE washer");
+            Eq("1", ea["End1"]); Eq("2", ea["End2"]); Eq("5mm", ea["TapD"], "M6 tap drill"); Eq("12mm", ea["WasherOD"], "M6 washer");
             e["Profile"] = "8 mm round"; e["End2"] = "Plain";
             var em = VariantResolver.Plan(shaft, e).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
             Eq("3.3mm", em["TapD"], "M4 tap drill"); Eq("7.6mm", em["HeadD"], "M4 button head");

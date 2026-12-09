@@ -14,17 +14,17 @@ namespace FrcInsert.Core
             public bool Hex;         // hex (size = across flats) or round (size = diameter)
             public string Size;      // across flats / diameter with its unit, e.g. "0.5 in", "8 mm"
             public string Short;     // for the configuration name / part number, e.g. "1/2 hex"
-            public string Thread;    // the end tap and its retaining bolt: a screw builder size, e.g. "1/4-20", "M4"
-            public double TapDrill, TapDepth;   // in the thread's unit (inches for inch threads, mm for metric)
+            public string Thread;    // the end tap and its retaining bolt: a metric screw builder size, e.g. "M6", "M4"
+            public double TapDrill, TapDepth;   // mm
         }
 
         public static readonly IReadOnlyList<Profile> Profiles = new[]
         {
-            P("1/2 in. hex", true, "0.5 in", "1/2 hex", "1/4-20", 0.201, 0.5),
-            P("3/8 in. hex", true, "0.375 in", "3/8 hex", "#10-32", 0.159, 0.375),
-            P("1/2 in. round", false, "0.5 in", "1/2 round", "1/4-20", 0.201, 0.5),
-            P("3/8 in. round", false, "0.375 in", "3/8 round", "#10-32", 0.159, 0.375),
-            P("1/4 in. round", false, "0.25 in", "1/4 round", "#6-32", 0.1065, 0.25),
+            P("1/2 in. hex", true, "0.5 in", "1/2 hex", "M6", 5.0, 12),
+            P("3/8 in. hex", true, "0.375 in", "3/8 hex", "M5", 4.2, 10),
+            P("1/2 in. round", false, "0.5 in", "1/2 round", "M6", 5.0, 12),
+            P("3/8 in. round", false, "0.375 in", "3/8 round", "M5", 4.2, 10),
+            P("1/4 in. round", false, "0.25 in", "1/4 round", "M3", 2.5, 6),
             P("8 mm round", false, "8 mm", "8mm round", "M4", 3.3, 8),
             P("6 mm round", false, "6 mm", "6mm round", "M3", 2.5, 6),
             P("5 mm round", false, "5 mm", "5mm round", "M2.5", 2.05, 5),
