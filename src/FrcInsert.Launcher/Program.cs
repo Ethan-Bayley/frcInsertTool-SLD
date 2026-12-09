@@ -60,6 +60,8 @@ namespace FrcInsert.Launcher
             if (p.MainWindowHandle == IntPtr.Zero || (DateTime.Now - p.StartTime).TotalSeconds < 6) return false;
 
             if (!File.Exists(AddinDll)) { Log("add-in missing: " + AddinDll); return true; }
+            // a background SOLIDWORKS started by the thumbnail tool: leave it without the add-in
+            if (File.Exists(Path.Combine(Path.GetDirectoryName(LogFile), "no-addin-" + p.Id))) return true;
 
             // this SOLIDWORKS process's own object (each registers "SolidWorks_PID_<pid>"), not just the first one
             var app = SolidWorksFor(p.Id);

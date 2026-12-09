@@ -138,6 +138,9 @@ namespace FrcInsert.SolidWorks
                 AppPaths.WriteLog($"second start via {how} ignored: already running");
                 return true;
             }
+            // a background SOLIDWORKS used by the thumbnail tool asked not to have the task pane
+            var flag = Path.Combine(AppPaths.Local, "no-addin-" + System.Diagnostics.Process.GetCurrentProcess().Id);
+            if (File.Exists(flag)) { AppPaths.WriteLog($"not starting in SOLIDWORKS {System.Diagnostics.Process.GetCurrentProcess().Id}: it's a thumbnail worker"); return true; }
             try
             {
                 _sw = sw;

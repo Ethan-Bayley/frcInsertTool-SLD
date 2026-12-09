@@ -89,6 +89,7 @@ namespace FrcInsert.DevTools
         static bool _ownInstance;
         static int _shard, _shards;     // _shards > 0: this run is one of several working on the same library
         static System.Diagnostics.Process _ownProcess;
+        static string _noAddinFlag;
 
         [DllImport("ole32.dll")] static extern int GetRunningObjectTable(int reserved, out System.Runtime.InteropServices.ComTypes.IRunningObjectTable rot);
         [DllImport("ole32.dll")] static extern int CreateBindCtx(int reserved, out System.Runtime.InteropServices.ComTypes.IBindCtx ctx);
@@ -106,6 +107,11 @@ namespace FrcInsert.DevTools
             {
                 WindowStyle = System.Diagnostics.ProcessWindowStyle.Minimized, UseShellExecute = true,
             });
+            // tell the add-in launcher (and the add-in) to leave this SOLIDWORKS alone: the task pane loading a whole
+            // library inside a thumbnail worker stalls it
+            _noAddinFlag = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "FrcInsert", "no-addin-" + _ownProcess.Id);
+            Directory.CreateDirectory(Path.GetDirectoryName(_noAddinFlag));
+            File.WriteAllText(_noAddinFlag, "thumbnail worker");
             var name = "SolidWorks_PID_" + _ownProcess.Id;
             var deadline = DateTime.Now.AddMinutes(4);
             while (DateTime.Now < deadline)
@@ -139,6 +145,7 @@ namespace FrcInsert.DevTools
         {
             try { _sw?.CloseAllDocuments(true); _sw?.ExitApp(); } catch (Exception) { }
             try { if (!_ownProcess.WaitForExit(20000)) _ownProcess.Kill(); } catch (Exception) { }
+            try { if (_noAddinFlag != null) File.Delete(_noAddinFlag); } catch (Exception) { }
             _ownProcess = null;
         }
 
