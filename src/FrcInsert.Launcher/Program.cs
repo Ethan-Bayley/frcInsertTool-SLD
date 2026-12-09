@@ -12,13 +12,16 @@ namespace FrcInsert.Launcher
 {
     /// <summary>
     /// Runs quietly from login (no window). Whenever SOLIDWORKS starts, however it was opened, it switches on
-    /// Redbacks Design Lib by running the add-in's start macro inside SOLIDWORKS. This is only needed for the
-    /// per-user (no admin) install: SOLIDWORKS only auto-loads add-ins registered for the whole machine.
+    /// Redbacks Design Lib with SOLIDWORKS' own LoadAddIn, so the add-in connects exactly as if it were in the
+    /// Add-In Manager. (It used to run a VBA start macro; SOLIDWORKS then unloaded VBA while the task pane created
+    /// inside the macro still referred to it, and crashed later, mid-sketch.) Only needed for the per-user (no
+    /// admin) install: SOLIDWORKS only auto-loads add-ins registered for the whole machine.
     /// </summary>
     static class Program
     {
         static readonly string Dir = AppDomain.CurrentDomain.BaseDirectory;
-        static readonly string Macro = Path.Combine(Dir, "FrcInsertStart.swb");
+        static readonly string AddinDll = Path.Combine(Dir, "FrcInsert.dll");
+        const string AddinClsid = "{DBE4B5D0-0B87-49F3-86DB-4A91786179F3}";
         static readonly string LogFile = Path.Combine(
             System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "FrcInsert", "launcher.log");
 
@@ -56,22 +59,22 @@ namespace FrcInsert.Launcher
             p.Refresh();
             if (p.MainWindowHandle == IntPtr.Zero || (DateTime.Now - p.StartTime).TotalSeconds < 6) return false;
 
-            if (AddinRunning()) return true;
-            if (!File.Exists(Macro)) { Log("start macro missing: " + Macro); return true; }
+            if (!File.Exists(AddinDll)) { Log("add-in missing: " + AddinDll); return true; }
 
-            object app;
-            try { app = Marshal.GetActiveObject("SldWorks.Application"); }
-            catch (COMException) { return false; } // not registered yet; try again shortly
+            // this SOLIDWORKS process's own object (each registers "SolidWorks_PID_<pid>"), not just the first one
+            var app = SolidWorksFor(p.Id);
+            if (app == null) return false;   // not registered yet; try again shortly
 
             attempts.TryGetValue(p.Id, out var n);
             attempts[p.Id] = ++n;
             try
             {
                 var sw = (ISldWorks)app;
-                var ok = sw.RunMacro2(Macro, "", "main", (int)swRunMacroOption_e.swRunMacroUnloadAfterRun, out var err);
+                if (Loaded(sw)) return true;
+                var result = sw.LoadAddIn(AddinDll);      // 0 = loaded, 2 = already loaded
                 Thread.Sleep(1500);
-                var running = AddinRunning();
-                Log($"SOLIDWORKS {p.Id}: start macro ran={ok} (error {err}), add-in running={running}");
+                var running = Loaded(sw) || AddinRunning();
+                Log($"SOLIDWORKS {p.Id}: LoadAddIn={result}, add-in running={running}");
                 if (running) return true;
             }
             catch (Exception e) { Log($"SOLIDWORKS {p.Id}: {e.Message}"); }
@@ -79,6 +82,37 @@ namespace FrcInsert.Launcher
 
             if (n >= 3) { Log($"SOLIDWORKS {p.Id}: giving up after {n} tries"); return true; }
             return false;
+        }
+
+        /// <summary>Is the add-in loaded in this SOLIDWORKS (through its add-in mechanism)?</summary>
+        static bool Loaded(ISldWorks sw)
+        {
+            try { object o = sw.GetAddInObject(AddinClsid); return o != null; }
+            catch (Exception) { return false; }
+        }
+
+        [DllImport("ole32.dll")] static extern int GetRunningObjectTable(int reserved, out System.Runtime.InteropServices.ComTypes.IRunningObjectTable rot);
+        [DllImport("ole32.dll")] static extern int CreateBindCtx(int reserved, out System.Runtime.InteropServices.ComTypes.IBindCtx ctx);
+
+        /// <summary>The SOLIDWORKS application object of one process, from the Running Object Table.</summary>
+        static object SolidWorksFor(int pid)
+        {
+            try
+            {
+                GetRunningObjectTable(0, out var rot);
+                CreateBindCtx(0, out var ctx);
+                rot.EnumRunning(out var monikers);
+                var one = new System.Runtime.InteropServices.ComTypes.IMoniker[1];
+                while (monikers.Next(1, one, IntPtr.Zero) == 0)
+                {
+                    one[0].GetDisplayName(ctx, null, out var name);
+                    if (name == null || !name.Contains("SolidWorks_PID_" + pid)) continue;
+                    rot.GetObject(one[0], out var obj);
+                    return obj;
+                }
+            }
+            catch (Exception) { }
+            return null;
         }
 
         /// <summary>The add-in registers itself in the Running Object Table when it starts.</summary>

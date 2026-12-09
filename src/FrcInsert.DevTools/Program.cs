@@ -45,6 +45,22 @@ namespace FrcInsert.DevTools
                     case "inspect": return Inspect(Path.GetFullPath(args[1]));
                     case "packandgo-test": return PackAndGoTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
                     case "shaft-test": return ShaftTest(Path.GetFullPath(args[1]));
+                    case "loadaddin-test":
+                    {
+                        // can SOLIDWORKS load the add-in itself (no VBA macro) for a per-user install?
+                        var dll = Path.GetFullPath(args[1]);
+                        foreach (var what in new[] { dll, "{DBE4B5D0-0B87-49F3-86DB-4A91786179F3}", "FrcInsert.SwAddin" })
+                        {
+                            var r = _sw.LoadAddIn(what);
+                            Console.WriteLine($"  LoadAddIn({what}) = {r}");
+                            Thread.Sleep(4000);
+                            object running = null;
+                            try { running = Marshal.GetActiveObject(AddinProgId); } catch (Exception) { }
+                            Console.WriteLine($"  add-in running: {running != null}");
+                            if (r == 0) break;
+                        }
+                        return 0;
+                    }
                     case "try-insert": return TryInsert(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), args.Skip(3).ToArray());
                     default: Console.WriteLine("unknown command " + args[0]); return 2;
                 }

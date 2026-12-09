@@ -115,17 +115,17 @@ foreach ($old in "HKCU:\Software\SolidWorks\AddIns\$AddinGuid", "HKCU:\Software\
 
 $macroDir = Split-Path $DllPath
 $macro = Join-Path $macroDir 'FrcInsertStart.swb'
-@'
+@"
 ' Starts the Redbacks Design Lib task pane (per-user install, no admin needed).
 ' Run from Tools > Macro > Run, or launch SOLIDWORKS with:  SLDWORKS.exe /m "<this file>"
+' It only asks SOLIDWORKS to load the add-in (LoadAddIn), so the add-in isn't created inside VBA:
+' creating it inside the macro made SOLIDWORKS crash later, after it unloaded VBA.
 Dim swApp As Object
 Sub main()
     Set swApp = Application.SldWorks
-    Dim frc As Object
-    Set frc = CreateObject("FrcInsert.SwAddin")
-    frc.Attach swApp
+    swApp.LoadAddIn "$DllPath"
 End Sub
-'@ | Set-Content -Encoding ASCII $macro
+"@ | Set-Content -Encoding ASCII $macro
 
 $swExe = Get-ChildItem 'HKLM:\SOFTWARE\SolidWorks' -ErrorAction SilentlyContinue |
     Where-Object { $_.PSChildName -match '^SOLIDWORKS \d{4}$' } | Sort-Object PSChildName -Descending |
