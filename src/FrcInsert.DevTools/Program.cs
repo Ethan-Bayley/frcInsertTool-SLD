@@ -452,7 +452,39 @@ namespace FrcInsert.DevTools
         // so the runner starts a fresh one after at most 90 s (6 min for big files) instead of waiting forever
         static volatile string _watchFile, _watchResults;
         static DateTime _watchDeadline = DateTime.MaxValue;
-        static bool _firstImport = true;
+        static volatile bool _warmingUp;
+
+        /// <summary>
+        /// Imports one small part known to be good before any real part, so a fresh SOLIDWORKS that hangs on its first
+        /// import is restarted (by the runner) without blaming a real part. Returns false if this SOLIDWORKS hung.
+        /// </summary>
+        static bool WarmUp(string libraryDir)
+        {
+            var known = new[] { "parts/gb-1522-0010-0090/gb-1522-0010-0090.step" }
+                .Select(r => Path.Combine(libraryDir, r.Replace('/', Path.DirectorySeparatorChar))).FirstOrDefault(File.Exists);
+            if (known == null) return true;
+            Console.WriteLine("  ...  warm-up import (" + Path.GetFileName(known) + ")");
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            _warmingUp = true;
+            _watchDeadline = DateTime.Now.AddSeconds(120);
+            try
+            {
+                int err = 0;
+                object importData = _sw.GetImportFileData(known);
+                var doc = (ModelDoc2)_sw.LoadFile4(known, "r", importData, ref err);
+                _watchDeadline = DateTime.MaxValue;
+                if (doc != null) _sw.CloseDoc(doc.GetTitle());
+                Console.WriteLine($"  warm-up ok ({sw.Elapsed.TotalSeconds:0.0}s): SOLIDWORKS is ready");
+                return true;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("  warm-up failed: " + e.Message);
+                StopOwnInstance();
+                return false;
+            }
+            finally { _warmingUp = false; _watchDeadline = DateTime.MaxValue; }
+        }
 
         static void StartWatchdog()
         {
@@ -461,7 +493,16 @@ namespace FrcInsert.DevTools
                 while (true)
                 {
                     Thread.Sleep(2000);
-                    if (DateTime.Now < _watchDeadline || _watchFile == null || _ownProcess == null) continue;
+                    if (DateTime.Now < _watchDeadline || _ownProcess == null) continue;
+                    if (_warmingUp)
+                    {
+                        // a fresh SOLIDWORKS sometimes never finishes its very first import: no part is to blame
+                        Console.WriteLine("  WARM-UP HUNG: closing this SOLIDWORKS; a fresh one will try again");
+                        try { _ownProcess.Kill(); } catch (Exception) { }
+                        _watchDeadline = DateTime.MaxValue;
+                        continue;
+                    }
+                    if (_watchFile == null) continue;
                     var ser = new JavaScriptSerializer();
                     try
                     {
@@ -835,6 +876,7 @@ namespace FrcInsert.DevTools
             if (_shards > 0) todo = todo.Where((t, i) => i % _shards == _shard).ToList();
             if (_ownInstance) _sw.CommandInProgress = true;   // faster, and no UI prompts, in our own SOLIDWORKS only
             if (_ownInstance && results != null) StartWatchdog();
+            if (_ownInstance && results != null && !WarmUp(libraryDir)) return 3;   // the runner restarts SOLIDWORKS and tries again
 
             // With the add-in running, each file is converted by the add-in itself (so later inserts are instant);
             // without it, files are imported directly just for the picture.
@@ -896,8 +938,7 @@ namespace FrcInsert.DevTools
                             {
                                 // waiting for the lock doesn't count; the first import in a fresh SOLIDWORKS loads its STEP
                                 // importer and can take a minute and a half on its own
-                                _watchDeadline = DateTime.Now.AddSeconds(_firstImport ? 300 : bytes < 5_000_000 ? 90 : 360);
-                                _firstImport = false;
+                                _watchDeadline = DateTime.Now.AddSeconds(bytes < 5_000_000 ? 90 : 360);
                                 object importData = _sw.GetImportFileData(file);
                                 doc = _sw.LoadFile4(file, "r", importData, ref err);
                             }

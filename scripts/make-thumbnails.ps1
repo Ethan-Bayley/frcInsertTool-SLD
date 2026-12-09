@@ -1,7 +1,8 @@
 <#
 .SYNOPSIS
   Makes colour thumbnails for every part in a vendor library. Several separate, minimised SOLIDWORKS work at once
-  (-Workers, default 2), each on its own share of the parts and closed after each batch so memory never builds up.
+  (-Workers, default 1), each on its own share of the parts. Each fresh SOLIDWORKS first imports one small known-good
+  part; if that hangs it is closed and another started, so real parts are never blamed for a bad start-up.
   Your own SOLIDWORKS session is never touched.
 
 .DESCRIPTION
@@ -17,8 +18,8 @@
 #>
 param(
     [string]$Library = (Join-Path $env:USERPROFILE "RedbacksDesignLib\vendor-library"),
-    [int]$Workers = 2,
-    [int]$Batch = 100,
+    [int]$Workers = 1,
+    [int]$Batch = 5000,   # a SOLIDWORKS that's running smoothly keeps going; restarts are where it stalls
     [int]$StallMinutes = 6,
     [string]$Log = (Join-Path $env:TEMP "redbacks-thumbnails.log")
 )
@@ -74,7 +75,9 @@ while ($slots.Count -gt 0) {
         $made = ($o | Select-String '^\s+(ok|FAIL) ').Count
         if ($j.Stalled) { Write-Log "worker $k got stuck on $((($o | Select-String '^\s+\.\.\.\s+(.*)$') | Select-Object -Last 1).Matches.Groups[1].Value); it will be skipped" }
         $left = Merge $k
-        $idle[$k] = if ($made -eq 0 -and -not $j.Stalled) { 1 + [int]$idle[$k] } else { 0 }
+        $warmupHung = [bool]($o | Select-String 'WARM-UP HUNG|warm-up failed')
+        if ($warmupHung) { Write-Log "worker $k : fresh SOLIDWORKS hung on its warm-up import; starting another" }
+        $idle[$k] = if ($made -eq 0 -and -not $j.Stalled -and -not $warmupHung) { 1 + [int]$idle[$k] } else { 0 }
         if (($left -ne $null -and [int]$left -le 0) -or $idle[$k] -ge 3) { $slots.Remove($k); continue }
         $slots[$k] = Start-Worker $k
     }
