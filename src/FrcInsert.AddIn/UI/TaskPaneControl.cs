@@ -17,7 +17,7 @@ namespace FrcInsert.UI
     /// The Redbacks Design Lib task pane.
     ///   header:  [logo] Redbacks Design Lib | ▤ Library            ✎ ⟳ ☀ ⚙
     ///   search:  [🔍 Search Library…                    ] [filter]
-    ///   body:    sectioned list (Favorites / Quick Access / Library categories) or the part page
+    ///   body:    sectioned list (Favorites / Library categories) or the part page
     /// </summary>
     [ComVisible(true)]
     [Guid("CA63C73A-AB22-4D57-8431-596A945707C2")]
@@ -26,7 +26,7 @@ namespace FrcInsert.UI
     public sealed class TaskPaneControl : UserControl
     {
         public const string ProgIdName = "FrcInsert.TaskPane";
-        const string SecFavorites = "fav", SecQuick = "quick", SecLibrary = "lib";
+        const string SecFavorites = "fav", SecLibrary = "lib";
 
         AddinContext _ctx;
         Catalog _catalog;
@@ -340,15 +340,6 @@ namespace FrcInsert.UI
                 {
                     rows.AddRange(favs.Select(PartRow));
                     if (favs.Count == 0) rows.Add(Empty("No favourites yet", Glyphs.Heart));
-                }
-
-                // the parts nearly every robot uses (box tube, hex shaft, screws, Krakens, SPARKs, swerve...)
-                var quick = QuickAccess.For(_catalog, _programTabs.Selected).Where(p => _vendor == null || p.Vendor == _vendor || p.Vendor == "Built in").ToList();
-                if (quick.Count > 0)
-                {
-                    var qa = Section(SecQuick, "Quick Access", Glyphs.Bolt);
-                    rows.Add(qa);
-                    if (!qa.Collapsed) rows.AddRange(quick.Select(PartRow));
                 }
 
                 var lib = Section(SecLibrary, _libName.Text, Glyphs.Library);

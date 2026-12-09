@@ -472,9 +472,43 @@ namespace FrcInsert.UI
             Draw(g, new RectangleF(0, 0, Width - 1, Height - 1));
         }
 
+        // the team's 4613 icon, shipped next to the add-in (Resources\team-4613.png); null if missing
+        static Image _team;
+        static bool _teamTried;
+
+        static Image Team
+        {
+            get
+            {
+                if (_teamTried) return _team;
+                _teamTried = true;
+                try
+                {
+                    var dll = typeof(Logo).Assembly.Location;
+                    var png = string.IsNullOrEmpty(dll) ? null : System.IO.Path.Combine(System.IO.Path.GetDirectoryName(dll), "Resources", "team-4613.png");
+                    if (png != null && System.IO.File.Exists(png))
+                        using (var src = Image.FromFile(png)) _team = new Bitmap(src);   // copy, so the file isn't kept locked
+                }
+                catch (Exception e) { FrcInsert.Core.AppPaths.WriteLog("team icon: " + e.Message); }
+                return _team;
+            }
+        }
+
         /// <summary>Draws the logo into any rectangle (also used for the task pane tab icons).</summary>
         public static void Draw(Graphics g, RectangleF r)
         {
+            if (Team != null)
+            {
+                using (var path = Theme.Rounded(r, r.Width * 0.18f))
+                {
+                    var clip = g.Clip;
+                    g.SetClip(path);
+                    g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                    g.DrawImage(Team, r);
+                    g.Clip = clip;
+                }
+                return;
+            }
             using (var path = Theme.Rounded(r, r.Width * 0.2f))
             {
                 using (var b = new SolidBrush(Theme.RedbackBlack)) g.FillPath(b, path);

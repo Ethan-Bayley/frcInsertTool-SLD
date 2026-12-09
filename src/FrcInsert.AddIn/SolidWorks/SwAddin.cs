@@ -312,7 +312,7 @@ namespace FrcInsert.SolidWorks
         {
             return Sizes.Select(size =>
             {
-                var path = Path.Combine(AppPaths.Icons, $"redbacks_{size}.png");
+                var path = Path.Combine(AppPaths.Icons, $"team4613_{size}.png");   // new name, so old cached icons aren't reused
                 if (!File.Exists(path)) Draw(size).Save(path, ImageFormat.Png);
                 return path;
             }).ToArray();

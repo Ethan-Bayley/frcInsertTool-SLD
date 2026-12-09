@@ -6,7 +6,7 @@ It's inspired by the Onshape insert workflow teams already know.
 
 <img src="docs/taskpane.jpg" width="270" alt="Redbacks Design Lib task pane">
 
-- **Favorites, Quick Access (the parts nearly every FRC/FTC robot uses) and a category browser**, plus search, a vendor filter and a ⌂ Home button
+- **Favorites and a category browser**, plus search, a vendor filter and a ⌂ Home button
 - **Part page** with a large preview and one row per option (dropdowns, numbers with units, checkboxes)
 - **Equation-driven configurations**: each size you insert becomes a configuration of one part file, not a new file
 - **Insert** into the active assembly (at the selected point) or part (as a body), or **drag** a row into the assembly
@@ -214,15 +214,12 @@ option names and part numbers: searching `x60` or `WCP-1444` finds the right par
 Inserting a vendor part works like any exported variant: the STEP is imported once (assemblies become one multibody
 part), saved as `.sldprt`, cached, and copied into `COTS/` with its vendor, part number and URL as properties.
 
-## Folders and Quick Access
+## Folders
 
 The library is grouped the way a robot is built: **Structure**, **Fasteners & Hardware**, **Shafts, Bearings &
 Spacers**, **Power Transmission**, **Motors & Gearboxes**, **Wheels & Drivetrain**, **Electronics**, **Mechanisms**,
 **Pneumatics**, **Field & Game Elements**. Each has sub-folders (e.g. Power Transmission › Gears › Pinions), and big
-folders group their parts under collapsible vendor headings. **Quick Access** on the home page lists the parts almost
-every robot uses: box tube, hex shaft, screws, nuts, spacers, bearings, gussets, Kraken/NEO/Vortex, SPARK MAX/Flex,
-pulleys, sprockets, gears, swerve modules, wheels, PDH, CANcoder, Pigeon… (goBILDA channel, Yellow Jackets, servos,
-mecanum, Viper-Slide, Control Hub… on the FTC tab). The list is `Core/QuickAccess.cs`.
+folders group their parts under collapsible vendor headings.
 
 ## Pack and Go
 

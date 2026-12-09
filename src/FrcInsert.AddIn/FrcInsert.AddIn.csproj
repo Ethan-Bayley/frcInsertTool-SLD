@@ -66,7 +66,6 @@
     <Compile Include="Core\Screws.cs" />
     <Compile Include="Core\Shafts.cs" />
     <Compile Include="Core\Nuts.cs" />
-    <Compile Include="Core\QuickAccess.cs" />
     <Compile Include="Core\Settings.cs" />
     <Compile Include="Core\VariantResolver.cs" />
     <Compile Include="SolidWorks\BearingMaster.cs" />
@@ -96,6 +95,9 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Bearing builder master, shipped so it isn't modelled on each computer (built in SOLIDWORKS 2025) -->
+    <None Include="Resources\team-4613.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="Resources\frc-bearing-master-v1.SLDPRT">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
