@@ -485,10 +485,23 @@ namespace FrcInsert.UI
             RefreshList(true);
         }
 
+        Bitmap _builtinPreview;
+
         void UpdatePreview()
         {
             var part = _detail.Part;
             if (part == null) return;
+            if (BuiltinPreview.Handles(part))
+            {
+                // screws, shafts, nuts: a to-scale drawing of exactly what will be inserted (no catalog picture)
+                var drawn = BuiltinPreview.Render(part, _detail.Selection, 480, 270, Theme.Current);
+                if (drawn == null) return;                    // e.g. a length still being typed: keep the last one
+                var old = _builtinPreview;
+                _builtinPreview = drawn;
+                _detail.Preview = drawn;
+                old?.Dispose();
+                return;
+            }
             var thumb = VariantResolver.FindVariant(part, _detail.Selection)?.Thumbnail ?? part.DisplayThumbnail;
             _detail.Preview = thumb != null && _thumbs.TryGetValue(thumb, out var img) ? img : Thumb(part.DisplayThumbnail);
             if (thumb != null) LoadThumb(thumb, i => { if (_detail.Part == part) _detail.Preview = i; });

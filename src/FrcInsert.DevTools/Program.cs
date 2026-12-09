@@ -50,7 +50,9 @@ namespace FrcInsert.DevTools
                 {
                     case "make-samples": MakeSamples(Path.GetFullPath(args[1])); return 0;
                     case "thumbnails": return Thumbnails(Path.GetFullPath(args[1]), args.Length > 2 ? int.Parse(args[2]) : int.MaxValue);
-                    case "thumbnails-merge": return ThumbnailsMerge(Path.GetFullPath(args[1]), args.Length > 2 ? args[2] : null);
+                    case "thumbnails-merge": return args.Length > 2 && args[2] == "--live"
+                            ? ThumbnailsMerge(Path.GetFullPath(args[1]), null, live: true)
+                            : ThumbnailsMerge(Path.GetFullPath(args[1]), args.Length > 2 ? args[2] : null);
                     case "smoke-test": return SmokeTest(Path.GetFullPath(args[1]), args.Length > 2 ? Path.GetFullPath(args[2]) : null);
                     case "inspect": return Inspect(Path.GetFullPath(args[1]));
                     case "packandgo-test": return PackAndGoTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
@@ -792,20 +794,22 @@ namespace FrcInsert.DevTools
         /// thumbnails-merge &lt;library&gt;: folds the sharded runs' results into catalog.json (one writer), marks files a dead
         /// worker was stuck on, and prints how many thumbnails are left.
         /// </summary>
-        static int ThumbnailsMerge(string libraryDir, string onlyShard = null)
+        /// <param name="live">while workers are still running: apply what they've made so far (results are kept, applying
+        /// them again later is harmless) and leave their in-progress markers alone</param>
+        static int ThumbnailsMerge(string libraryDir, string onlyShard = null, bool live = false)
         {
             var catalogPath = Path.Combine(libraryDir, "catalog.json");
             var ser = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
             var catalog = (Dictionary<string, object>)ser.DeserializeObject(File.ReadAllText(catalogPath));
             var parts = ((object[])catalog["parts"]).Cast<Dictionary<string, object>>().ToList();
-            foreach (var stuckFile in Directory.GetFiles(libraryDir, onlyShard == null ? "thumbs-inprogress-*.txt" : $"thumbs-inprogress-{onlyShard}.txt"))
+            foreach (var stuckFile in live ? new string[0] : Directory.GetFiles(libraryDir, onlyShard == null ? "thumbs-inprogress-*.txt" : $"thumbs-inprogress-{onlyShard}.txt"))
             {
                 var shard = Regex.Match(Path.GetFileName(stuckFile), "inprogress-(\\d+)").Groups[1].Value;
                 File.AppendAllText(Path.Combine(libraryDir, $"thumbs-results-{shard}.jsonl"), ser.Serialize(new Dictionary<string, object>
                     { ["file"] = File.ReadAllText(stuckFile).Trim(), ["importError"] = "SOLIDWORKS hung or crashed making its thumbnail" }) + "\n");
                 File.Delete(stuckFile);
             }
-            var merged = ApplyResults(parts, libraryDir, delete: true, onlyShard: onlyShard);
+            var merged = ApplyResults(parts, libraryDir, delete: !live, onlyShard: onlyShard);
             File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
             var vs = parts.SelectMany(p => (object[])(p.TryGetValue("variants", out var x) ? x : new object[0])).Cast<Dictionary<string, object>>().ToList();
             var left = vs.Count(v => (!v.ContainsKey("thumbnail") || !v.ContainsKey("thumbStyle")) && !v.ContainsKey("importError") && v.ContainsKey("file") &&

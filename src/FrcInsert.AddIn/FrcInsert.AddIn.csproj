@@ -80,6 +80,7 @@
     <Compile Include="UI\BearingView.cs">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="UI\BuiltinPreview.cs" />
     <Compile Include="UI\BrowserList.cs" />
     <Compile Include="UI\Controls.cs" />
     <Compile Include="UI\ImageTools.cs" />

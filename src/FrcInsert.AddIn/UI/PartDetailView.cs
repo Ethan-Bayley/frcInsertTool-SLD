@@ -198,6 +198,7 @@ namespace FrcInsert.UI
                         if (raw.Length > 0 && !System.Text.RegularExpressions.Regex.IsMatch(raw, "[A-Za-z\"'′″°]") && !string.IsNullOrEmpty(unit))
                             raw += " " + unit;
                         Selection[key] = raw;
+                        if (!_updating) SelectionChanged?.Invoke();   // the preview follows as you type
                     };
                     box.Box.Leave += (s, e) =>
                     {
