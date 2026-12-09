@@ -435,6 +435,18 @@ namespace FrcInsert.Tests
                 "a library someone chose stays");
         }
 
+        static void TestConvertedNameFitsWindowsPaths()
+        {
+            var dir = @"C:\Users\someone\RedbacksDesignLib\vendor-library\converted\sw33\am-8-in-hd-pneumatic-wheel-hub-assembly-1-125-in-bearing-bore";
+            var id = "am-8-in-hd-pneumatic-wheel-hub-assembly-1-125-in-bearing-bore";
+            var src = @"C:\lib\parts\x\am-8-in-hd-pneumatic-wheel-hub-assembly-1-125-in-bearing-bore.step";
+            var name = Library.ConvertedName(dir, id, src);
+            True(Path.Combine(dir, name + ".SLDPRT").Length <= 240, "long names are shortened to fit");
+            Eq(name, Library.ConvertedName(dir, id, src), "stable, so the converted file is found again");
+            True(name != Library.ConvertedName(dir, id, src.Replace("bore.step", "bore2.step")), "still unique");
+            Eq("gb-1__plate", Library.ConvertedName(@"C:\lib\converted\sw33\gb-1", "gb-1", @"C:\p\plate.step"), "short names unchanged");
+        }
+
         static void TestNutBuilder()
         {
             var metric = Builtins.Nut(true);

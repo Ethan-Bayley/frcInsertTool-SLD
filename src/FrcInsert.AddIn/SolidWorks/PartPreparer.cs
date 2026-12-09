@@ -122,7 +122,7 @@ namespace FrcInsert.SolidWorks
             var variant = VariantResolver.FindVariant(part, selection);
             var ext = Path.GetExtension(source).ToLowerInvariant();
             var outDir = ImportDir(part);
-            var baseName = SafeName(part.Id) + "__" + SafeName(Path.GetFileNameWithoutExtension(source));
+            var baseName = Library.ConvertedName(outDir, part.Id, source);
 
             if (ext == ".sldprt" || ext == ".sldasm")
             {

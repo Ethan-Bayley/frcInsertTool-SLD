@@ -158,6 +158,24 @@ namespace FrcInsert.Core
                 return BitConverter.ToString(sha.ComputeHash(fs)).Replace("-", "").ToLowerInvariant();
         }
 
+        /// <summary>
+        /// "&lt;partId&gt;__&lt;file&gt;", shortened (with a hash, so it stays unique and stable) when the full path would pass
+        /// Windows' 260-character limit: some vendor parts have very long ids and file names, and SOLIDWORKS can't save there.
+        /// </summary>
+        public static string ConvertedName(string outDir, string partId, string source)
+        {
+            const int MaxPath = 240;                       // leaves room for ".SLDPRT" and SOLIDWORKS' temp files
+            var file = Safe(Path.GetFileNameWithoutExtension(source));
+            var full = Safe(partId) + "__" + file;
+            if (outDir.Length + 1 + full.Length + 7 <= MaxPath) return full;
+            var hash = ShortHash(full);
+            var room = MaxPath - outDir.Length - 1 - 7 - hash.Length - 1;   // the folder already names the part
+            var stem = file.Length > room ? file.Substring(0, Math.Max(8, room)).TrimEnd('-', '.') : file;
+            return stem + "-" + hash;
+        }
+
+        static string Safe(string s) => System.Text.RegularExpressions.Regex.Replace(s ?? "", "[^A-Za-z0-9._-]+", "-").Trim('-');
+
         public static string ShortHash(string s)
         {
             using (var sha = SHA256.Create())
