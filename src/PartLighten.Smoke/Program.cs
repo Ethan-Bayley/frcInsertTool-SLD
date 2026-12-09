@@ -38,6 +38,10 @@ namespace PartLighten.Smoke
                 Scenario("B plate: hexagon pattern, leave a floor, floor fillet", () => PatternPocket(api));
                 Scenario("C assembly: two plates with different holes, one rib sketch", () => TwoPlates(api));
                 Scenario("D panel: preview, result text, OK", () => Panel(api));
+                Scenario("E run again on a lightened face: replaces it, reuses its ribs", () => Replace(api));
+                Scenario("F assembly whose parts have no windows of their own", () => ClosedParts(api));
+                Scenario("G truss pattern and tied bosses: one solid body", () => Truss(api));
+                Scenario("H box tube, both walls, different holes on each", () => Tube(api));
             }
             catch (Exception e) { Console.WriteLine("SMOKE ERROR: " + e); _failed++; }
             finally { Stop(); }
@@ -47,9 +51,15 @@ namespace PartLighten.Smoke
 
         static void Scenario(string name, Action run)
         {
+            var only = System.Environment.GetEnvironmentVariable("SMOKE_ONLY");
+            if (!string.IsNullOrEmpty(only) && !name.StartsWith(only)) return;
             Console.WriteLine($"--- {name}");
             try { run(); }
-            catch (Exception e) { Console.WriteLine("  FAIL " + e.Message); Console.WriteLine(e.StackTrace); _failed++; }
+            catch (Exception e)
+            {
+                Console.WriteLine("  FAIL " + e.Message); Console.WriteLine(e.StackTrace); _failed++;
+                if (_proc != null && _proc.HasExited) { KillCrashReporter(); throw new Exception("SOLIDWORKS crashed: stopping"); }
+            }
         }
 
         static void Check(bool ok, string what) { Console.WriteLine($"  {(ok ? "ok  " : "FAIL")} {what}"); if (!ok) _failed++; }
@@ -70,7 +80,8 @@ namespace PartLighten.Smoke
             Console.WriteLine("  result: " + msg.Replace("\n", " | "));
             var after = Mass(doc);
             Check(((PartDoc)doc).FeatureByName("Lighten 1") != null, "feature 'Lighten 1' exists");
-            Check(((PartDoc)doc).FeatureByName("Lighten 1 sketch") != null, "sketch 'Lighten 1 sketch' exists");
+            Check(((PartDoc)doc).FeatureByName("Lighten 1 sketch") != null && ((PartDoc)doc).FeatureByName("Lighten 1 cut") != null, "'Lighten 1 sketch' and 'Lighten 1 cut' exist");
+            Check(Bodies(doc) == 1, "one solid body");
             Check(after < before * 0.75 && after > before * 0.2, $"mass {before * 1000:0} g -> {after * 1000:0} g");
             Check(Faces(doc) > 20, $"{Faces(doc)} faces after the cut");
             Save(doc, "A-plate-ribs");
@@ -151,12 +162,154 @@ namespace PartLighten.Smoke
             Check(text.Contains("pocket") && text.Contains("Saves about"), "panel shows pockets and the weight saved");
             Snap(doc, "D-panel-preview");
             api.ClosePanel(true);
-            Thread.Sleep(3000);
+            Thread.Sleep(8000);
             var after = Mass(doc);
             Check(((PartDoc)doc).FeatureByName("Lighten 1") != null && after < before * 0.9, $"OK cut the pockets: {before * 1000:0} g -> {after * 1000:0} g");
             Check((string)api.PanelResult == "", "panel closed");
             Save(doc, "D-panel-after");
         }
+
+        static void Replace(dynamic api)
+        {
+            var doc = Plate(200, 100, 6, new[] { (10.0, 10.0, 5.0), (190.0, 10.0, 5.0), (190.0, 90.0, 5.0), (10.0, 90.0, 5.0), (100.0, 50.0, 8.0) });
+            Sketch(doc, "Ribs", sm => { sm.CreateLine(0, 0, 0, 0.2, 0.1, 0); sm.CreateLine(0, 0.1, 0, 0.2, 0, 0); });
+            SelectFace(doc, null);
+            var first = (string)api.Lighten("{\"Wall\":0.005,\"Rib\":0.004}", "Ribs", "");
+            var m1 = Mass(doc);
+            SelectFace(doc, null);
+            // no rib sketch this time: the stored ribs are reused; a thicker wall leaves more material
+            var msg = (string)api.Lighten("{\"Wall\":0.012,\"Rib\":0.004}", "", "");
+            Console.WriteLine("  result: " + msg.Replace("\n", " | "));
+            var m2 = Mass(doc);
+            Check(msg.Contains("Replaced"), "says it replaced the earlier Lighten");
+            Check(((PartDoc)doc).FeatureByName("Lighten 1") != null && ((PartDoc)doc).FeatureByName("Lighten 2") == null, "still one Lighten folder");
+            Check(Pockets(msg) >= 4, $"ribs reused ({Pockets(msg)} pockets)");
+            Check(m2 > m1 + 0.005, $"thicker wall is heavier: {m1 * 1000:0} g -> {m2 * 1000:0} g");
+            Check(Bodies(doc) == 1, "one solid body");
+            Save(doc, "E-replaced");
+        }
+
+        static void ClosedParts(dynamic api)
+        {
+            var a = Plate(160, 80, 5, new[] { (8.0, 8.0, 4.0), (152.0, 8.0, 4.0), (152.0, 72.0, 4.0), (8.0, 72.0, 4.0) });
+            var pathA = Save(a, "F-plate-a");
+            var b = Plate(160, 80, 5, new[] { (8.0, 8.0, 4.0), (152.0, 8.0, 4.0), (152.0, 72.0, 4.0), (8.0, 72.0, 4.0), (80.0, 40.0, 10.0) });
+            var pathB = Save(b, "F-plate-b");
+            _sw.CloseDoc(a.GetTitle()); _sw.CloseDoc(b.GetTitle());
+            // load them back without windows (AddComponent needs the part in memory)
+            _sw.DocumentVisible(false, (int)swDocumentTypes_e.swDocPART);
+            int oe = 0, ow = 0;
+            _sw.OpenDoc6(pathA, (int)swDocumentTypes_e.swDocPART, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref oe, ref ow);
+            _sw.OpenDoc6(pathB, (int)swDocumentTypes_e.swDocPART, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref oe, ref ow);
+            _sw.DocumentVisible(true, (int)swDocumentTypes_e.swDocPART);
+            var tmpl = _sw.GetUserPreferenceStringValue((int)swUserPreferenceStringValue_e.swDefaultTemplateAssembly);
+            var asm = (ModelDoc2)_sw.NewDocument(tmpl, 0, 0, 0);
+            var ad = (AssemblyDoc)asm;
+            var ca = ad.AddComponent5(pathA, 0, "", false, "", 0, 0, 0);
+            var cb = ad.AddComponent5(pathB, 0, "", false, "", 0, 0, 0.05);
+            var before = new[] { Mass((ModelDoc2)ca.GetModelDoc2()), Mass((ModelDoc2)cb.GetModelDoc2()) };
+            asm.ClearSelection2(true);
+            ca.Select4(true, null, false); cb.Select4(true, null, false);   // whole parts: each one's biggest flat face
+            var msg = (string)api.Lighten("{\"Pattern\":1,\"PatternSize\":0.04}", "", "");
+            Console.WriteLine("  result: " + msg.Replace("\n", " | "));
+            var pa = (ModelDoc2)ca.GetModelDoc2(); var pb = (ModelDoc2)cb.GetModelDoc2();
+            Check(Mass(pa) < before[0] * 0.8 && Mass(pb) < before[1] * 0.8, $"both parts cut: {before[0] * 1000:0} -> {Mass(pa) * 1000:0} g, {before[1] * 1000:0} -> {Mass(pb) * 1000:0} g");
+            var windows = ((object[])_sw.GetDocuments()).Cast<ModelDoc2>().Count(d => d.Visible);
+            Check(windows == 1, $"no part windows left open ({windows} visible document(s))");
+            Check(((ModelDoc2)_sw.ActiveDoc)?.GetTitle() == asm.GetTitle(), "the assembly is active again");
+            Snap(asm, "F-assembly");
+            int e = 0, w = 0;
+            asm.Extension.SaveAs3(Path.Combine(_out, "F-assembly.SLDASM"), 0, (int)swSaveAsOptions_e.swSaveAsOptions_Silent | (int)swSaveAsOptions_e.swSaveAsOptions_SaveReferenced, null, null, ref e, ref w);
+            _sw.CloseDoc(asm.GetTitle());
+        }
+
+        static void Truss(dynamic api)
+        {
+            var holes = new List<(double, double, double)>();
+            for (var i = 0; i < 5; i++) { holes.Add((20 + i * 40.0, 15, 5)); holes.Add((20 + i * 40.0, 105, 5)); }
+            holes.Add((100, 60, 28.6));   // a 1.125" bearing hole
+            var doc = Plate(200, 120, 6.35, holes.ToArray());
+            SelectFace(doc, null);
+            var msg = (string)api.Lighten("{\"Pattern\":5,\"Wall\":0.0045,\"Boss\":0.0035,\"BossMaxHole\":0.0305,\"Rib\":0.003,\"CornerRadius\":0.003175}", "", "");
+            Console.WriteLine("  result: " + msg.Replace("\n", " | "));
+            Check(Pockets(msg) >= 6, $"{Pockets(msg)} pockets");
+            Check(Bodies(doc) == 1, $"one solid body ({Bodies(doc)})");
+            Save(doc, "G-truss");
+
+            var plain = Plate(150, 100, 5, new[] { (75.0, 50.0, 6.0), (30.0, 30.0, 5.0) });
+            SelectFace(plain, null);
+            msg = (string)api.Lighten("{}", "", "");
+            Console.WriteLine("  holes only: " + msg.Replace("\n", " | "));
+            Check(Bodies(plain) == 1, $"holes with no ribs still leave one body ({Bodies(plain)})");
+            Save(plain, "G-holes-only");
+        }
+
+        static void Tube(dynamic api)
+        {
+            const double inch = 0.0254;
+            var tmpl = _sw.GetUserPreferenceStringValue((int)swUserPreferenceStringValue_e.swDefaultTemplatePart);
+            var doc = (ModelDoc2)_sw.NewDocument(tmpl, 0, 0, 0);
+            doc.Extension.SelectByID2("Front Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
+            var sm = doc.SketchManager;
+            sm.InsertSketch(true); sm.AddToDB = true;
+            sm.CreateCornerRectangle(0, 0, 0, 2 * inch, 1 * inch, 0);
+            sm.CreateCornerRectangle(0.125 * inch, 0.125 * inch, 0, 1.875 * inch, 0.875 * inch, 0);
+            sm.AddToDB = false; sm.InsertSketch(true);
+            doc.ClearSelection2(true);
+            doc.Extension.SelectByID2("Sketch1", "SKETCH", 0, 0, 0, false, 0, null, 0);
+            doc.FeatureManager.FeatureExtrusion3(true, false, false, 6, 0, 0.3, 0, false, false, false, false, 0, 0, false, false, false, false, true, true, true, 0, 0, false);
+            ((PartDoc)doc).SetMaterialPropertyName2("", "solidworks materials.sldmat", "6061 Alloy");
+            // holes through both walls every 2", plus a big one only in the bottom wall
+            HoleCut(doc, Enumerable.Range(0, 7).Select(i => (1 * inch, -0.15 + 0.03 + i * 2 * inch, 0.196 * inch)).ToArray(), through: true);
+            HoleCut(doc, new[] { (1 * inch, 0.05, 0.75 * inch) }, through: false);
+            var before = Mass(doc);
+            doc.ClearSelection2(true);
+            var top = ((object[])((PartDoc)doc).GetBodies2((int)swBodyType_e.swSolidBody, true)).Cast<Body2>().SelectMany(bd => ((object[])bd.GetFaces()).Cast<Face2>())
+                .Where(f => Normal(f)?[1] > 0.999).OrderByDescending(f => f.GetArea()).First();
+            ((Entity)top).Select4(false, null);
+            var msg = (string)api.Lighten("{\"Wall\":0.0045,\"Boss\":0.0035,\"BossMaxHole\":0.0305,\"Rib\":0.003,\"Pattern\":1,\"PatternSize\":0.0381,\"Depth\":4}", "", "");
+            Console.WriteLine("  result: " + msg.Replace("\n", " | "));
+            Check(((PartDoc)doc).FeatureByName("Lighten 1") != null && ((PartDoc)doc).FeatureByName("Lighten 2") != null, "a Lighten on each wall");
+            Check(Mass(doc) < before * 0.85, $"{before * 1000:0} g -> {Mass(doc) * 1000:0} g");
+            Check(Bodies(doc) == 1, $"one solid body ({Bodies(doc)})");
+            doc.ShowNamedView2("*Isometric", (int)swStandardViews_e.swIsometricView);
+            Save(doc, "H-tube");
+        }
+
+        /// <summary>Round holes on the Top plane (x, z, diameter in metres): through both walls, or only the bottom wall.</summary>
+        static void HoleCut(ModelDoc2 doc, (double x, double z, double d)[] holes, bool through)
+        {
+            doc.ClearSelection2(true);
+            doc.Extension.SelectByID2("Top Plane", "PLANE", 0, 0, 0, false, 0, null, 0);
+            var sm = doc.SketchManager;
+            sm.InsertSketch(true); sm.AddToDB = true;
+            var sk = (Sketch)doc.GetActiveSketch2();
+            var toSketch = (MathTransform)sk.ModelToSketchTransform;
+            var math = (MathUtility)_sw.GetMathUtility();
+            foreach (var (x, z, d) in holes)
+            {
+                var pt = (MathPoint)math.CreatePoint(new[] { x, 0.0, z });
+                var q = (double[])((MathPoint)pt.MultiplyTransform(toSketch)).ArrayData;
+                sm.CreateCircleByRadius(q[0], q[1], 0, d / 2);
+            }
+            sm.AddToDB = false; sm.InsertSketch(true);
+            var feat = (Feature)doc.FeatureByPositionReverse(0);
+            doc.ClearSelection2(true);
+            feat.Select2(false, 0);
+            if (through)
+                doc.FeatureManager.FeatureCut4(false, false, false, 1, 1, 0, 0, false, false, false, false, 0, 0, false, false, false, false, false, true, true, true, true, false, 0, 0, false, false);
+            else
+                doc.FeatureManager.FeatureCut4(true, false, false, 6, 0, 0.00635, 0, false, false, false, false, 0, 0, false, false, false, false, false, true, true, true, true, false, 0, 0, false, false);
+            doc.ClearSelection2(true);
+        }
+
+        static int Pockets(string msg)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(msg ?? "", @"Cut (\d+) pocket");
+            return m.Success ? int.Parse(m.Groups[1].Value) : 0;
+        }
+
+        static int Bodies(ModelDoc2 doc) => ((object[])((PartDoc)doc).GetBodies2((int)swBodyType_e.swSolidBody, true) ?? new object[0]).Length;
 
         // ------------------------------------------------------------------ modelling helpers
 
@@ -280,11 +433,26 @@ namespace PartLighten.Smoke
             finally { SwLock.ReleaseMutex(); }
         }
 
+        /// <summary>If our SOLIDWORKS crashed, its "SOLIDWORKS encountered an error" window would sit on the user's screen: close it.</summary>
+        static void KillCrashReporter()
+        {
+            if (_proc == null) return;
+            foreach (var p in System.Diagnostics.Process.GetProcessesByName("SLDEXITAPP"))
+                try
+                {
+                    using (var q = new System.Management.ManagementObjectSearcher($"SELECT CommandLine FROM Win32_Process WHERE ProcessId={p.Id}"))
+                        foreach (System.Management.ManagementObject o in q.Get())
+                            if ((o["CommandLine"] as string ?? "").Contains("/SWPID=" + _proc.Id)) p.Kill();
+                }
+                catch (Exception) { }
+        }
+
         static void Stop()
         {
             try { _sw?.CloseAllDocuments(true); _sw?.ExitApp(); } catch (Exception) { }
             Thread.Sleep(3000);
             try { if (_proc != null && !_proc.HasExited) _proc.Kill(); } catch (Exception) { }
+            KillCrashReporter();
             try { File.Delete(Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "FrcInsert", "no-addin-" + _proc?.Id)); } catch (Exception) { }
         }
     }

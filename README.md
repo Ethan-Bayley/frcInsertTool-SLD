@@ -287,27 +287,32 @@ The lab install (`scripts\install-lab.ps1` and the lab package) includes it auto
 
 Open a part or an assembly and choose the **Part Lighten** tab › **Lighten**:
 
-1. **Faces.** Pick one or more flat faces, a whole body, or (in an assembly) whole components. With nothing
-   picked, each part's largest flat face is used. Every part is planned from its **own** outline and holes,
-   so plates with slightly different holes each get pockets that fit them.
-2. **Rib sketch (optional).** Every line, arc and spline in the sketch becomes a rib. Draw the sketch on any
-   plane; it is projected onto each face. In an assembly, one sketch can lay out ribs across several plates.
-3. **Rib pattern (optional).** Triangles, squares, diamonds or hexagons, with a set size and angle. You can
-   use a pattern together with a rib sketch.
-4. **Keep solid (optional).** Closed shapes in a sketch (rectangles, circles, any closed outline) stay solid.
-   They get no pocket and need no wall round them. Use them for motor mounts, bearing seats and sensor pads.
-5. **Thicknesses.** Set the outer wall, the boss round holes (and the largest hole that gets a boss; bigger
-   cut-outs get the outer wall), the rib, the corner radius (your end-mill radius), and the smallest pocket
-   worth cutting.
-6. **Depth.** Choose through this wall, through all (both walls of a tube), a set depth, or leave a floor of
-   a set thickness, with an optional fillet at the floor.
+1. **Faces.** Pick one or more flat faces, a whole body, or (in an assembly) whole components. In a part with
+   nothing picked, the biggest flat face is used. Every part is planned from its **own** outline and holes, so
+   plates with slightly different holes each get pockets that fit them.
+2. **Rib sketch (optional).** Every line, arc and spline in the sketch becomes a rib. Draw it parallel to the
+   face; it's projected onto each face. In an assembly, one sketch can lay out ribs across several plates.
+3. **Rib pattern (optional).** Triangles, squares, diamonds or hexagons (cell size, angle from the face's
+   longest edge, slide along/across), or **Truss**, which joins the holes to each other and to the corners.
+   Pattern ribs can have their own thickness.
+4. **Keep solid (optional).** Click inside sketch regions, or pick closed shapes in a sketch. They stay solid:
+   no pocket, and no wall needed around them. Use them for motor mounts, bearing seats and sensor pads.
+5. **Sizes.** Outer wall; boss around holes, optionally growing with the hole size; the largest hole that gets
+   a boss (bigger cut-outs get the outer wall); rib thickness; end mill diameter (inside corners get its
+   radius, and pockets too narrow for it stay solid); smallest pocket worth cutting.
+6. **Depth.** Through this wall, both walls of a tube (each planned from its own holes), through everything, a
+   set depth, or leave a floor of a set thickness (with an optional floor fillet). On through cuts, a hole no
+   rib reaches gets a short tie rib to the frame, so no loose rings fall out.
 
-The pockets show in red while you change settings, with an estimate of the weight saved. Presets cover
-FRC aluminium, polycarbonate, FTC 1/8" plate, box-tube sides and 3D-print honeycomb. "Last used" remembers
-your previous settings.
+The pockets show in red while you change settings, with the weight saved (in the document's units). Presets
+cover FRC aluminium, polycarbonate, FTC plate, box-tube sides, 3D-print honeycomb and an FRC truss. "Last used"
+remembers your previous settings.
 
-OK makes an ordinary sketch and cut in each part, in a folder called `Lighten N`. Edit them like any other
-feature, or delete the folder to undo.
+OK makes an ordinary sketch and cut in each part, in a folder called `Lighten N`. Each part's changes are one
+Undo step. The settings, ribs and keep areas are saved in the part (custom property `Lighten N settings
+(Part Lighten)`). **To change a Lighten, run Part Lighten on the same face again.** It starts from the saved
+settings, reuses the ribs and keep areas unless you pick new ones, and replaces the old cut. To remove it,
+delete the folder.
 
 Scripting:
 

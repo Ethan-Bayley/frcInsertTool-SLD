@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
+using PartLighten.Geometry;
 
 namespace PartLighten.SolidWorks
 {
@@ -11,6 +12,8 @@ namespace PartLighten.SolidWorks
     {
         public LightenTarget Target;
         public Component2 Component;   // null in a part
+        /// <summary>Chosen by Part Lighten (nothing was picked), not by the student.</summary>
+        public bool Automatic;
     }
 
     /// <summary>
@@ -51,7 +54,55 @@ namespace PartLighten.SolidWorks
                     Log.Write($"resolve selection {i}: {e}");
                 }
             }
+            if (n == 0 && !isAsm && doc.GetType() == (int)swDocumentTypes_e.swDocPART)
+            {
+                var face = PartBodies(doc).Select(LargestFlatFace).Where(f => f != null).OrderByDescending(f => f.GetArea()).FirstOrDefault();
+                if (face != null)
+                {
+                    targets.Add(new PickedTarget { Target = new LightenTarget { Part = doc, Face = face, Earlier = StoredLighten.OnFace(doc, face) }, Component = null, Automatic = true });
+                    problems.Add("Nothing picked, so the biggest flat face is used. Pick faces to choose others.");
+                }
+            }
             return targets;
+        }
+
+        /// <summary>
+        /// "Both walls of a tube": adds the outside face of the opposite wall for each face, so each wall is planned
+        /// from its own holes.
+        /// </summary>
+        public static List<PickedTarget> Expand(List<PickedTarget> targets, LightenOptions o, List<string> problems)
+        {
+            if (o.Depth != DepthMode.BothWalls) return targets;
+            var all = new List<PickedTarget>(targets);
+            foreach (var t in targets)
+            {
+                var frame = Frame.OfFace(t.Target.Face);
+                var outline = SwRead.Outline(t.Target.Face, frame);
+                Face2 far = null;
+                foreach (var outer in outline.Outer)
+                {
+                    var q = SwRead.InteriorPoint(outer);
+                    if (q == null || outline.Inner.Any(h => Inside(h, q.Value))) continue;
+                    far = SwRead.FarWall(t.Target.Face, frame.ToModel(q.Value));
+                    if (far != null) break;
+                }
+                if (far == null) { problems.Add($"{t.Target.Name}: no opposite wall found behind the face, so only this wall is cut."); continue; }
+                if (all.Any(x => x.Target.Part == t.Target.Part && SameFace(x.Target.Face, far))) continue;
+                all.Add(new PickedTarget
+                {
+                    Target = new LightenTarget { Part = t.Target.Part, Face = far, ContextToPart = t.Target.ContextToPart, Earlier = StoredLighten.OnFace(t.Target.Part, far) },
+                    Component = t.Component,
+                });
+            }
+            return all;
+        }
+
+        static bool Inside(IList<P2> poly, P2 q)
+        {
+            var inside = false;
+            for (int i = 0, j = poly.Count - 1; i < poly.Count; j = i++)
+                if ((poly[i].Y > q.Y) != (poly[j].Y > q.Y) && q.X < (poly[j].X - poly[i].X) * (q.Y - poly[i].Y) / (poly[j].Y - poly[i].Y) + poly[i].X) inside = !inside;
+            return inside;
         }
 
         static bool SameFace(Face2 a, Face2 b) => a == b || (Math.Abs(a.GetArea() - b.GetArea()) < 1e-12 && Frame.PlaneOf(a) is var pa && Frame.PlaneOf(b) is var pb &&
@@ -90,7 +141,8 @@ namespace PartLighten.SolidWorks
                 default:
                     return null;
             }
-            return new PickedTarget { Target = new LightenTarget { Part = part, Face = face, ContextToPart = toPart }, Component = comp };
+            if (part.IsOpenedReadOnly()) problems.Add($"{(comp?.Name2 ?? part.GetTitle())} is open read-only (a library part, open somewhere else, or no permission): it can't be cut. Save a copy first.");
+            return new PickedTarget { Target = new LightenTarget { Part = part, Face = face, ContextToPart = toPart, Earlier = StoredLighten.OnFace(part, face) }, Component = comp };
         }
 
         static IEnumerable<Body2> PartBodies(ModelDoc2 part) =>
@@ -147,6 +199,18 @@ namespace PartLighten.SolidWorks
                         var sketch = (Sketch)((Feature)obj).GetSpecificFeature2();
                         if (sketch != null) curves.AddRange(SwRead.SketchCurves(sketch).Select(c => c.Transformed(toContext)));
                         break;
+                    case swSelectType_e.swSelSKETCHREGION:
+                        foreach (var loop in RegionLoops((SketchRegion)obj))
+                            curves.Add(new Polyline3 { Points = SwRead.LoopPoints(loop), Closed = true }.Transformed(toContext));
+                        break;
+                    case swSelectType_e.swSelSKETCHCONTOUR:
+                        var contour = (SketchContour)obj;
+                        var cs = (Sketch)contour.Sketch;
+                        var parts = ((object[])contour.GetSketchSegments() ?? new object[0]).Cast<SketchSegment>()
+                            .Select(sg => SwRead.SegmentPoints(sg, SwRead.SketchToModel(cs))).Where(c => c != null).ToList();
+                        var loops = SwRead.ClosedLoops(parts);
+                        curves.AddRange((loops.Count > 0 ? loops : parts).Select(c => c.Transformed(toContext)));
+                        break;
                     case swSelectType_e.swSelSKETCHSEGS:
                     case swSelectType_e.swSelEXTSKETCHSEGS:
                         var seg = (SketchSegment)obj;
@@ -156,6 +220,13 @@ namespace PartLighten.SolidWorks
                 }
             }
             return curves;
+        }
+
+        /// <summary>A sketch region's outside loop (its holes don't make it any less solid).</summary>
+        static IEnumerable<Loop2> RegionLoops(SketchRegion region)
+        {
+            for (var loop = region.GetFirstLoop(); loop != null; loop = (Loop2)loop.GetNext())
+                if (loop.IsOuter()) yield return loop;
         }
 
         /// <summary>A short description of what's in a selection box, for the page.</summary>

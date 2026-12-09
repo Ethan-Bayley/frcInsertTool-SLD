@@ -72,6 +72,10 @@ namespace PartLighten.SolidWorks
                 _sw.SetAddinCallbackInfo2(0, this, cookie);
                 _cmdMgr = _sw.GetCommandManager(cookie);
                 AddCommands();
+                // a window on SOLIDWORKS' main thread: scripting calls arrive on a COM worker thread and are run here
+                _ui = new System.Windows.Forms.Control();
+                _ui.CreateControl();
+                var _ = _ui.Handle;
                 Log.Write($"connected to SOLIDWORKS {_sw.RevisionNumber()} (pid {System.Diagnostics.Process.GetCurrentProcess().Id})");
                 return true;
             }
@@ -97,6 +101,7 @@ namespace PartLighten.SolidWorks
                 }
             }
             catch (COMException e) { Log.Write("disconnect: " + e.Message); }
+            _ui?.Dispose(); _ui = null;
             _cmdMgr = null; _sw = null;
             GC.Collect(); GC.WaitForPendingFinalizers();
             return true;
@@ -139,8 +144,10 @@ namespace PartLighten.SolidWorks
                 if (doc == null) { Tell("Open a part or an assembly first."); return; }
                 var type = doc.GetType();
                 if (type != (int)swDocumentTypes_e.swDocPART && type != (int)swDocumentTypes_e.swDocASSEMBLY) { Tell("Part Lighten works in parts and assemblies."); return; }
+                _quiet = false;
                 _page = new LightenPage(_sw, doc, Tell);
                 _page.Show();
+                Log.Write("panel opened");
             }
             catch (Exception e) when (!(e is OutOfMemoryException))
             {
@@ -158,19 +165,29 @@ namespace PartLighten.SolidWorks
             return t == (int)swDocumentTypes_e.swDocPART || t == (int)swDocumentTypes_e.swDocASSEMBLY ? 1 : 0;
         }
 
-        public void OnHelp() => Help.Show();
+        public void OnHelp() => Help.Show(_sw);
 
         // ------------------------------------------------------------------ scripting API
 
         public string Version => typeof(LightenAddin).Assembly.GetName().Version.ToString();
 
-        public void ShowPanel() => OnLighten();
+        System.Windows.Forms.Control _ui;
 
-        public string PanelResult => _page?.ResultText ?? "";
+        /// <summary>Runs on SOLIDWORKS' main thread (scripting calls come in on a COM worker thread).</summary>
+        T OnMain<T>(Func<T> f) => _ui != null && _ui.InvokeRequired ? (T)_ui.Invoke(f) : f();
 
-        public void ClosePanel(bool ok) { _page?.Close(ok); }
+        public void ShowPanel() => OnMain(() => { OnLighten(); return 0; });
 
-        public string Lighten(string optionsJson, string ribSketch, string keepSketch)
+        public string PanelResult => OnMain(() => _page?.ResultText ?? "");
+
+        public void ClosePanel(bool ok) => OnMain(() => { _quiet = true; _page?.Close(ok); return 0; });
+
+        /// <summary>Scripted close: the result goes to the log instead of a message box nobody is there to click.</summary>
+        bool _quiet;
+
+        public string Lighten(string optionsJson, string ribSketch, string keepSketch) => OnMain(() => LightenNow(optionsJson, ribSketch, keepSketch));
+
+        string LightenNow(string optionsJson, string ribSketch, string keepSketch)
         {
             try
             {
@@ -183,7 +200,9 @@ namespace PartLighten.SolidWorks
             catch (Exception e) when (!(e is OutOfMemoryException)) { Log.Write("api lighten: " + e); return "Error: " + e.Message; }
         }
 
-        public string Plan(string optionsJson, string ribSketch, string keepSketch)
+        public string Plan(string optionsJson, string ribSketch, string keepSketch) => OnMain(() => PlanNow(optionsJson, ribSketch, keepSketch));
+
+        string PlanNow(string optionsJson, string ribSketch, string keepSketch)
         {
             try
             {
@@ -216,10 +235,11 @@ namespace PartLighten.SolidWorks
             if (!string.IsNullOrEmpty(ribSketch)) doc.Extension.SelectByID2(ribSketch, "SKETCH", 0, 0, 0, true, Selections.RibMark, null, 0);
             if (!string.IsNullOrEmpty(keepSketch)) doc.Extension.SelectByID2(keepSketch, "SKETCH", 0, 0, 0, true, Selections.KeepMark, null, 0);
             var problems = new List<string>();
-            var targets = Selections.Targets(doc, problems);
+            var options = LightenOptions.FromJson(optionsJson);
+            var targets = Selections.Expand(Selections.Targets(doc, problems), options, problems);
             var inputs = new LightenInputs
             {
-                Options = LightenOptions.FromJson(optionsJson),
+                Options = options,
                 Ribs = Selections.Curves(doc, Selections.RibMark),
                 Keep = SwRead.ClosedLoops(Selections.Curves(doc, Selections.KeepMark)),
             };
@@ -230,6 +250,7 @@ namespace PartLighten.SolidWorks
         {
             if (string.IsNullOrWhiteSpace(msg)) return;
             Log.Write(msg.Replace("\n", " | "));
+            if (_quiet) { _quiet = false; return; }
             _sw.SendMsgToUser2(msg, (int)swMessageBoxIcon_e.swMbInformation, (int)swMessageBoxBtn_e.swMbOk);
         }
 

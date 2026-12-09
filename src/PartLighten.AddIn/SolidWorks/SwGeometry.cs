@@ -189,17 +189,65 @@ namespace PartLighten.SolidWorks
             return ring;
         }
 
-        /// <summary>The face's outline in the plane of the frame: outer loop and holes.</summary>
-        public static FaceOutline Outline(Face2 face, Frame frame, Xform toFrameSpace = null)
+        /// <summary>
+        /// The face's outline in the plane of the frame: outer loop and holes. With <paramref name="cutFaces"/> (the faces
+        /// of earlier Lighten cuts on this face) the face is read as it was before them: their pocket loops are left out,
+        /// and holes inside bosses they left as separate islands are put back.
+        /// </summary>
+        public static FaceOutline Outline(Face2 face, Frame frame, Xform toFrameSpace = null, ICollection<Face2> cutFaces = null)
         {
             var outline = new FaceOutline();
+            bool FromCut(Loop2 loop) => cutFaces != null && cutFaces.Count > 0 &&
+                ((object[])loop.GetEdges() ?? new object[0]).Cast<Edge>().Any(e => ((object[])e.GetTwoAdjacentFaces2() ?? new object[0]).Cast<Face2>().Any(f => cutFaces.Any(c => c.IsSame(f))));
+            List<P2> Points(Loop2 loop) => LoopPoints(loop).Select(p => frame.ToPlane(toFrameSpace?.Point(p) ?? p)).ToList();
             foreach (Loop2 loop in (object[])face.GetLoops() ?? new object[0])
             {
-                var pts = LoopPoints(loop).Select(p => frame.ToPlane(toFrameSpace?.Point(p) ?? p)).ToList();
+                if (!loop.IsOuter() && FromCut(loop)) continue;
+                var pts = Points(loop);
                 if (pts.Count < 3) continue;
                 (loop.IsOuter() ? outline.Outer : outline.Inner).Add(pts);
             }
+            if (cutFaces != null && cutFaces.Count > 0)
+            {
+                // islands: other faces on the same plane whose outside was made by the cut; their holes are real holes
+                var plane = Frame.PlaneOf(face);
+                foreach (Face2 other in (object[])((Body2)face.GetBody()).GetFaces() ?? new object[0])
+                {
+                    if (other.IsSame(face)) continue;
+                    var op = Frame.PlaneOf(other);
+                    if (op == null || op.Normal.Dot(plane.Normal) < 0.999999 || Math.Abs((op.Point - plane.Point).Dot(plane.Normal)) > 1e-8) continue;
+                    var loops = ((object[])other.GetLoops() ?? new object[0]).Cast<Loop2>().ToList();
+                    var outer = loops.FirstOrDefault(l => l.IsOuter());
+                    if (outer == null || !FromCut(outer)) continue;
+                    foreach (var hole in loops.Where(l => !l.IsOuter() && !FromCut(l)))
+                    {
+                        var pts = Points(hole);
+                        if (pts.Count >= 3) outline.Inner.Add(pts);
+                    }
+                }
+            }
             return outline;
+        }
+
+        /// <summary>A point inside a closed polygon (not on its edge), or null for a degenerate one.</summary>
+        public static P2? InteriorPoint(IList<P2> poly)
+        {
+            if (poly.Count < 3) return null;
+            double minY = poly.Min(q => q.Y), maxY = poly.Max(q => q.Y);
+            foreach (var f in new[] { 0.5, 0.37, 0.63, 0.21, 0.79 })
+            {
+                var y = minY + (maxY - minY) * f;
+                var xs = new List<double>();
+                for (var i = 0; i < poly.Count; i++)
+                {
+                    var a = poly[i]; var b = poly[(i + 1) % poly.Count];
+                    if ((a.Y <= y) != (b.Y <= y)) xs.Add(a.X + (y - a.Y) / (b.Y - a.Y) * (b.X - a.X));
+                }
+                xs.Sort();
+                for (var i = 0; i + 1 < xs.Count; i += 2)
+                    if (xs[i + 1] - xs[i] > 1e-6) return new P2((xs[i] + xs[i + 1]) / 2, y);
+            }
+            return null;
         }
 
         // ------------------------------------------------------------------ sketches
@@ -313,23 +361,67 @@ namespace PartLighten.SolidWorks
         // ------------------------------------------------------------------ thickness
 
         /// <summary>
-        /// How thick the material is behind a flat face: the nearest flat face of the same body facing the other way.
-        /// Null if there isn't one (e.g. a curved back).
+        /// How thick the material is behind a flat face, measured straight through at the sample points (model space,
+        /// on the face): the thinnest and thickest spot. Without samples, or if none hit, the nearest flat face of the
+        /// same body facing the other way. Null if there's nothing flat behind it (e.g. a curved back).
         /// </summary>
-        public static double? Thickness(Face2 face)
+        public static (double Min, double Max)? Thickness(Face2 face, IEnumerable<V3> samples = null)
         {
             var plane = Frame.PlaneOf(face);
             if (plane == null) return null;
-            var body = (Body2)face.GetBody();
-            double? best = null;
-            foreach (Face2 f in (object[])body.GetFaces() ?? new object[0])
+            var backs = BackFaces(face, plane);
+            if (backs.Count == 0) return null;
+            double? lo = null, hi = null;
+            foreach (var p in samples ?? Enumerable.Empty<V3>())
+            {
+                // the first back face straight behind this point
+                foreach (var (f, d) in backs)
+                {
+                    var q = p - plane.Normal * d;
+                    var c = (double[])f.GetClosestPointOn(q.X, q.Y, q.Z);
+                    if (c == null || (new V3(c) - q).Length > 1e-7) continue;
+                    lo = lo == null ? d : Math.Min(lo.Value, d);
+                    hi = hi == null ? d : Math.Max(hi.Value, d);
+                    break;
+                }
+            }
+            if (lo != null) return (lo.Value, hi.Value);
+            return (backs[0].Distance, backs[0].Distance);
+        }
+
+        /// <summary>Flat faces of the same body facing the other way, behind the face, nearest first.</summary>
+        static List<(Face2 Face, double Distance)> BackFaces(Face2 face, Frame.PlaneInfo plane)
+        {
+            var list = new List<(Face2, double)>();
+            foreach (Face2 f in (object[])((Body2)face.GetBody()).GetFaces() ?? new object[0])
             {
                 var p = Frame.PlaneOf(f);
                 if (p == null || p.Normal.Dot(plane.Normal) > -0.9999) continue;
                 var d = (plane.Point - p.Point).Dot(plane.Normal);
-                if (d > 1e-6 && (best == null || d < best)) best = d;
+                if (d > 1e-6) list.Add((f, d));
             }
-            return best;
+            return list.OrderBy(x => x.Item2).ToList();
+        }
+
+        /// <summary>
+        /// For a wall of a tube or channel: the outside face of the opposite wall (parallel, facing the other way,
+        /// the farthest one straight behind the sample point). Null if there isn't one.
+        /// </summary>
+        public static Face2 FarWall(Face2 face, V3 sample)
+        {
+            var plane = Frame.PlaneOf(face);
+            if (plane == null) return null;
+            Face2 best = null; double bestD = 0;
+            foreach (var (f, d) in BackFaces(face, plane))
+            {
+                var q = sample - plane.Normal * d;
+                var c = (double[])f.GetClosestPointOn(q.X, q.Y, q.Z);
+                if (c == null || (new V3(c) - q).Length > 1e-7) continue;
+                if (d > bestD) { best = f; bestD = d; }
+            }
+            // the near wall's own back face isn't the far wall
+            var near = Thickness(face, new[] { sample });
+            return best != null && near != null && bestD > near.Value.Max + 1e-6 ? best : null;
         }
     }
 
