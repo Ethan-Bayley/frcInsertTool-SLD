@@ -6,7 +6,7 @@ It's inspired by the Onshape insert workflow teams already know.
 
 <img src="docs/taskpane.jpg" width="270" alt="Redbacks Design Lib task pane">
 
-- **Favorites and a category browser**, plus search, a vendor filter and a ⌂ Home button
+- **Favourites, recently used and a category browser**, plus search, a vendor filter and a ⌂ Home button
 - **Part page** with a large preview and one row per option (dropdowns, numbers with units, checkboxes)
 - **Equation-driven configurations**: each size you insert becomes a configuration of one part file, not a new file
 - **Insert** into the active assembly (at the selected point) or part (as a body), or **drag** a row into the assembly
@@ -76,13 +76,17 @@ PC; parts not yet converted go to each student's own cache if the share is read-
 |---|---|
 | Insert with default options | Hover a part row › **+ Insert** |
 | Choose options | Click a part row › set options › **+ Insert** |
-| Drag into an assembly | Drag a part row onto the graphics area |
+| Drag into an assembly | Drag a part row onto the graphics area (a vendor part's first drag gets it ready; drag again) |
 | Snap onto another part | Select a coordinate system in the assembly › open the part › **Mate by** › **+ Insert** |
 | Favourite | ♥ on the row or part page |
-| Change an inserted part | Select it in the assembly › ✎ in the header › change options › ⋯ › **Replace selected component** |
+| Change an inserted part | Select it in the assembly › ✎ in the header › change options › **Replace** |
+| Pre-filled builder | Search a bearing code (`6205ZZ`) or metric screw (`M5x12`), then open or insert the builder |
 | Point at another library | ⚙ › Library: a URL to `catalog.json` or a folder containing it |
 
-Save the assembly before inserting so parts get copied into its `COTS` folder.
+Save the assembly (or part) before inserting so parts get copied into its `COTS` folder; the first insert into an
+unsaved document asks first. A part page goes back with ← or Esc; Enter in a number box inserts. Right-click a part
+row for its menu. A fresh install with no vendor library uses the repo's sample library
+(`samples/library` on GitHub); choose another in ⚙ › Library.
 
 ## The parts library
 
@@ -153,7 +157,7 @@ every configuration) and list their names: `"connectors": ["Start"]`.
 
 ## Bearing builder
 
-**Bearing builder (any size)** is always in the list (Motion › Bearings), even without a library.
+**Bearing builder (any size)** is always in the list (Shafts, Bearings & Spacers › Bearings), even without a library.
 
 - **Code ↔ sizes, both ways.** Type a code and the bore, OD, width, flange and seal fill in. Change a size and the
   code updates, or shows "Custom size" with the nearest standard bearing.
@@ -181,20 +185,21 @@ every configuration) and list their names: `"connectors": ["Start"]`.
 
 ## Screw builder
 
-**Socket head screw (metric)** and **(inch)** are always in the list (Hardware › Screws). Pick the head
+**Screws: socket, button, countersunk (metric)** and **(inch)** are always in the list (Fasteners & Hardware ›
+Screws & Bolts). Pick the head
 (socket/SHCS, button/BHCS, flat/FHCS), the size and the length. Like the bearing, each screw is a configuration of
 one shipped, equation-driven master (`COTS/frc-screw-metric.SLDPRT` / `frc-screw-inch.SLDPRT`), named and part-numbered
 like `M3x10 SHCS` or `#10-32 x 0.5 BHCS`. Head sizes follow ISO 4762 / 7380 / 10642 and ASME B18.3. Its **Seat**
 coordinate system sits under the head, so **Mate by** puts the screw into a hole.
 
-**Nut & washer builder (metric / inch)**, in Hardware › Nuts & Washers, covers the same sizes: hex nuts
+**Nut & washer builder (metric / inch)**, in Fasteners & Hardware › Nuts & Washers, covers the same sizes: hex nuts
 (ISO 4032 / ASME B18.6.3 and B18.2.2) and flat washers (ISO 7089 / SAE). Configurations are named `M3 hex nut`,
 `#10 flat washer` and so on. Threads aren't modelled.
 
 ## Shaft builder
 
-**Shaft builder (hex / round, any length)** is in Motion › Shafts & Spacers. Pick a profile (½″ or ⅜″ hex, or ½″, ⅜″,
-¼″, 8, 6, 5 or 4 mm round) and a length in inches. Each shaft is a configuration of `COTS/frc-shaft.SLDPRT` named and
+**Shaft builder (hex / round, any length)** is in Shafts, Bearings & Spacers › Shafts. Pick a profile (½″ or ⅜″ hex, or ½″, ⅜″,
+¼″, 8, 6, 5 or 4 mm round) and a length (in any unit; it's named in inches). Each shaft is a configuration of `COTS/frc-shaft.SLDPRT` named and
 part-numbered like `1/2 hex x 6 in`. Each end can be **Plain**, a **Tapped hole**, or **Bolt + washer** (the tapped hole with
 a button-head retaining bolt and flat washer), always metric: M6 on ½″ shafts, M5 on ⅜″, M3 on ¼″, M4/M3/M2.5/M2 on 8/6/5/4 mm.
 Ends show in the name, e.g. `1/2 hex x 6 in T-B` (end 1 tapped, end 2 bolted). The part page draws the shaft to scale
@@ -248,7 +253,8 @@ part), saved as `.sldprt`, cached, and copied into `COTS/` with its vendor, part
 ⚙ › **Default units** sets what length boxes show: **Metric (mm)**, the default, or **Inch**. Any unit can be typed in
 any length box: `25.4`, `25.4mm`, `1in`, `1"`, `1/2in`, `1 1/2"`, `2.5cm`, `0.1m`, `1ft`, even `1in + 5mm`. A bare number
 is in the box's unit, and leaving the box tidies it into that unit (`1in` becomes `25.4 mm`). The value goes into
-SOLIDWORKS exactly as typed, so `152.4 mm` and `6 in` are both exact. Screw lengths stay in the screw's own unit
+SOLIDWORKS exactly as typed, so `152.4 mm` and `6 in` are both exact, and configurations are named in the option's own
+unit, so they are also the same configuration whichever unit the boxes show. Screw lengths stay in the screw's own unit
 (M3x10 in mm, #10-32 x 0.5 in inches), and the bearing builder follows the bearing's code (FR8 is inch, 608 is metric).
 
 ## Folders
