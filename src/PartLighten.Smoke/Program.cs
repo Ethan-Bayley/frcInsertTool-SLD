@@ -42,6 +42,7 @@ namespace PartLighten.Smoke
                 Scenario("F assembly whose parts have no windows of their own", () => ClosedParts(api));
                 Scenario("G truss pattern and tied bosses: one solid body", () => Truss(api));
                 Scenario("H box tube, both walls, different holes on each", () => Tube(api));
+                Scenario("I panel on a lightened face: starts from its settings, OK replaces it", () => PanelEdit(api));
             }
             catch (Exception e) { Console.WriteLine("SMOKE ERROR: " + e); _failed++; }
             finally { Stop(); }
@@ -111,6 +112,7 @@ namespace PartLighten.Smoke
             var b = Plate(200, 100, 6, new[] { (10.0, 10.0, 5.0), (190.0, 10.0, 5.0), (190.0, 90.0, 5.0), (10.0, 90.0, 5.0), (60.0, 50.0, 22.0) });
             var pathB = Save(b, "C-plate-bearing-hole");
             var errors = 0; var warnings = 0;
+            var visibleBefore = ((object[])_sw.GetDocuments()).Cast<ModelDoc2>().Count(d => d.Visible);
             var tmpl = _sw.GetUserPreferenceStringValue((int)swUserPreferenceStringValue_e.swDefaultTemplateAssembly);
             var asm = (ModelDoc2)_sw.NewDocument(tmpl, 0, 0, 0);
             var ad = (AssemblyDoc)asm;
@@ -169,6 +171,26 @@ namespace PartLighten.Smoke
             Save(doc, "D-panel-after");
         }
 
+        static void PanelEdit(dynamic api)
+        {
+            var doc = Plate(180, 90, 5, new[] { (8.0, 8.0, 4.0), (172.0, 8.0, 4.0), (172.0, 82.0, 4.0), (8.0, 82.0, 4.0) });
+            SelectFace(doc, new[] { 0.0, 0, 1 });
+            api.Lighten("{\"Wall\":0.008,\"Pattern\":4,\"PatternSize\":0.03}", "", "");
+            var m1 = Mass(doc);
+            SelectFace(doc, new[] { 0.0, 0, 1 });
+            api.ShowPanel();
+            string text = "";
+            for (var i = 0; i < 40 && !text.Contains("pocket"); i++) { Thread.Sleep(500); text = (string)api.PanelResult; }
+            Console.WriteLine("  panel says: " + text.Replace("\n", " | "));
+            Check(text.Contains("Editing"), "panel starts from the earlier Lighten's settings");
+            api.ClosePanel(true);
+            Thread.Sleep(8000);
+            var m2 = Mass(doc);
+            Check(((PartDoc)doc).FeatureByName("Lighten 1") != null && ((PartDoc)doc).FeatureByName("Lighten 2") == null, "still one Lighten folder");
+            Check(Math.Abs(m2 - m1) < m1 * 0.05, $"same settings, same weight: {m1 * 1000:0} g -> {m2 * 1000:0} g");
+            Save(doc, "I-panel-edit");
+        }
+
         static void Replace(dynamic api)
         {
             var doc = Plate(200, 100, 6, new[] { (10.0, 10.0, 5.0), (190.0, 10.0, 5.0), (190.0, 90.0, 5.0), (10.0, 90.0, 5.0), (100.0, 50.0, 8.0) });
@@ -202,6 +224,7 @@ namespace PartLighten.Smoke
             _sw.OpenDoc6(pathA, (int)swDocumentTypes_e.swDocPART, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref oe, ref ow);
             _sw.OpenDoc6(pathB, (int)swDocumentTypes_e.swDocPART, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref oe, ref ow);
             _sw.DocumentVisible(true, (int)swDocumentTypes_e.swDocPART);
+            var visibleBefore = ((object[])_sw.GetDocuments()).Cast<ModelDoc2>().Count(d => d.Visible);
             var tmpl = _sw.GetUserPreferenceStringValue((int)swUserPreferenceStringValue_e.swDefaultTemplateAssembly);
             var asm = (ModelDoc2)_sw.NewDocument(tmpl, 0, 0, 0);
             var ad = (AssemblyDoc)asm;
@@ -215,7 +238,7 @@ namespace PartLighten.Smoke
             var pa = (ModelDoc2)ca.GetModelDoc2(); var pb = (ModelDoc2)cb.GetModelDoc2();
             Check(Mass(pa) < before[0] * 0.8 && Mass(pb) < before[1] * 0.8, $"both parts cut: {before[0] * 1000:0} -> {Mass(pa) * 1000:0} g, {before[1] * 1000:0} -> {Mass(pb) * 1000:0} g");
             var windows = ((object[])_sw.GetDocuments()).Cast<ModelDoc2>().Count(d => d.Visible);
-            Check(windows == 1, $"no part windows left open ({windows} visible document(s))");
+            Check(windows == visibleBefore + 1, $"no part windows left open ({windows - visibleBefore - 1} new besides the assembly)");
             Check(((ModelDoc2)_sw.ActiveDoc)?.GetTitle() == asm.GetTitle(), "the assembly is active again");
             Snap(asm, "F-assembly");
             int e = 0, w = 0;

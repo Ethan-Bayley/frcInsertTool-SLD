@@ -29,8 +29,8 @@ namespace PartLighten.SolidWorks
         }
 
         static readonly string[] PatternNames = { "None (only the rib sketch)", "Triangles", "Squares", "Diamonds", "Hexagons (honeycomb)", "Truss (join the holes)" };
-        static readonly string[] DepthNames = { "Through this wall", "Through everything", "Pocket: set depth", "Pocket: leave a floor", "Both walls of a tube" };
-        const string Intro = "Pick the flat faces to lighten (or whole parts in an assembly). Optional: a sketch whose lines become ribs, and closed areas to keep solid. Red shows what will be cut.";
+        static readonly string[] DepthNames = { "Through the plate (stops at the next face)", "Through everything", "Pocket: set depth", "Pocket: leave a floor", "Both walls of a tube" };
+        const string Intro = "Pick the flat faces to lighten (or whole parts in an assembly). With nothing picked in a part, its biggest flat face is used. Optional: a sketch whose lines become ribs, and closed areas to keep solid. Red shows what will be cut. To change an earlier Lighten, pick the same face again.";
 
         readonly ISldWorks _sw;
         readonly ModelDoc2 _doc;
@@ -89,8 +89,8 @@ namespace PartLighten.SolidWorks
             _faces = Selection(g, Id.Faces, Id.FacesLabel, "Faces, bodies or parts", "Faces, bodies or parts to lighten. In an assembly, pick several parts: each gets pockets that fit its own holes.",
                 Selections.FaceMark, 4, -1, swSelectType_e.swSelFACES, swSelectType_e.swSelSOLIDBODIES, swSelectType_e.swSelCOMPONENTS);
 
-            g = Group(Id.GPreset, "Start from");
-            _preset = Combo(g, Id.Preset, "Settings for common jobs (then change anything below)", Presets.Names.Concat(new[] { "Last used" }).ToArray());
+            g = Group(Id.GPreset, "Start from a preset");
+            _preset = Combo(g, Id.Preset, "Preset (then change anything below)", "Settings for common jobs (then change anything below)", Presets.Names.Concat(new[] { "Last used" }).ToArray());
             _preset.CurrentSelection = (short)Presets.Names.Length;
 
             g = Group(Id.GWalls, "Walls and ribs");
@@ -103,7 +103,7 @@ namespace PartLighten.SolidWorks
                 Selections.RibMark, 3, 0xD07020, swSelectType_e.swSelSKETCHES, swSelectType_e.swSelSKETCHSEGS, swSelectType_e.swSelEXTSKETCHSEGS);
 
             g = Group(Id.GPattern, "Rib pattern");
-            _pattern = Combo(g, Id.Pattern, "Fill the face with a pattern of ribs (as well as any sketch ribs). Truss joins the holes to each other and to the corners.", PatternNames);
+            _pattern = Combo(g, Id.Pattern, "Pattern", "Fill the face with a pattern of ribs (as well as any sketch ribs). Truss joins the holes to each other and to the corners.", PatternNames);
             _patSize = Length(g, Id.PatternSize, "Pattern cell size (triangle side, square side, hexagon across flats)", 0.001, 1);
             _patRib = Length(g, Id.PatternRib, "Thickness of the pattern's ribs (0 = same as the rib sketch's)", 0, 0.05);
             _patAngle = Number(g, Id.PatternAngle, "Pattern angle, measured from the face's longest straight edge", swNumberboxUnitType_e.swNumberBox_Angle, -Math.PI, Math.PI, Math.PI / 36);
@@ -115,16 +115,15 @@ namespace PartLighten.SolidWorks
                 Selections.KeepMark, 2, 0x30A030, swSelectType_e.swSelSKETCHREGION, swSelectType_e.swSelSKETCHCONTOUR, swSelectType_e.swSelSKETCHES, swSelectType_e.swSelSKETCHSEGS, swSelectType_e.swSelEXTSKETCHSEGS);
             _margin = Length(g, Id.KeepMargin, "Extra solid margin around those areas (0 = exactly as drawn)", 0, 0.05);
 
-            g = Group(Id.GCut, "Cut");
-            _depth = Combo(g, Id.Depth, "How deep the pockets go. 'Both walls of a tube' plans each wall from its own holes.", DepthNames);
+            g = Group(Id.GCut, "Cut depth and end mill");
+            _depth = Combo(g, Id.Depth, "Cut depth", "How deep the pockets go. 'Both walls of a tube' plans each wall from its own holes.", DepthNames);
             _depthVal = Length(g, Id.PocketDepth, "Pocket depth", 0.0001, 0.5);
             _floor = Length(g, Id.Floor, "Floor left at the bottom of each pocket", 0.0001, 0.5);
             _endMill = Length(g, Id.EndMill, "Diameter of the end mill that will cut the pockets: inside corners get its radius, and pockets too narrow for it stay solid", 0, 0.1);
             _floorFillet = Length(g, Id.FloorFillet, "Fillet where pocket walls meet the floor (pockets only; 0 = none)", 0, 0.02);
             _minPocket = Length(g, Id.MinPocket, "Skip pockets smaller than a square this size", 0, 0.2);
             _tie = Check(g, Id.TieIslands, "Tie loose bosses to the frame", "Through cuts: a hole no rib reaches gets a short rib to the frame, so its boss isn't left as a loose ring");
-            _reuse = Check(g, Id.ReuseCurves, "Reuse the earlier ribs and keep areas", "When a face already has a Lighten: use its rib sketch and keep-solid areas again unless you pick new ones");
-            ((PropertyManagerPageControl)_reuse).Visible = false;
+            _reuse = Check(g, Id.ReuseCurves, "Reuse an earlier Lighten's ribs and keep areas", "Only matters when a face already has a Lighten: use its rib sketch and keep-solid areas again unless you pick new ones");
 
             g = Group(Id.GResult, "Preview");
             _previewCheck = Check(g, Id.PreviewCheck, "Show pockets in red", "Preview the pockets on the model");
@@ -211,7 +210,7 @@ namespace PartLighten.SolidWorks
             return box;
         }
 
-        PropertyManagerPageCombobox Combo(PropertyManagerPageGroup g, Id id, string tip, string[] items)
+        PropertyManagerPageCombobox Combo(PropertyManagerPageGroup g, Id id, string caption, string tip, string[] items)
         {
             var c = (PropertyManagerPageCombobox)g.AddControl2((int)id, (short)swPropertyManagerPageControlType_e.swControlType_Combobox, "",
                 (short)swPropertyManagerPageControlLeftAlign_e.swControlAlign_LeftEdge, Opts, tip);
@@ -247,20 +246,20 @@ namespace PartLighten.SolidWorks
             {
                 case Id.Wall: return "Outer wall";
                 case Id.Boss: return "Boss around holes";
-                case Id.BossRatio: return "Boss as a fraction of hole size";
-                case Id.BossMax: return "Holes up to this size get a boss";
+                case Id.BossRatio: return "Boss grows with hole size (0 = off)";
+                case Id.BossMax: return "Largest hole that gets a boss";
                 case Id.Rib: return "Rib thickness (sketch ribs)";
                 case Id.PatternSize: return "Cell size";
-                case Id.PatternRib: return "Pattern rib thickness (0 = same)";
+                case Id.PatternRib: return "Pattern rib thickness (0 = same as sketch ribs)";
                 case Id.PatternAngle: return "Angle (from the longest edge)";
                 case Id.OffsetX: return "Slide along";
                 case Id.OffsetY: return "Slide across";
-                case Id.KeepMargin: return "Margin";
+                case Id.KeepMargin: return "Extra margin around kept areas";
                 case Id.PocketDepth: return "Pocket depth";
                 case Id.Floor: return "Floor thickness";
                 case Id.EndMill: return "End mill diameter";
                 case Id.FloorFillet: return "Floor fillet";
-                case Id.MinPocket: return "Smallest pocket";
+                case Id.MinPocket: return "Smallest pocket (square side)";
                 default: return "";
             }
         }
@@ -350,20 +349,20 @@ namespace PartLighten.SolidWorks
         {
             try
             {
-                _preview.Clear();
+                Log.Write("preview: start"); _preview.Clear();
                 var problem = _o.Validate();
                 if (problem != null) { SetResult(problem); AllowOk(false); _doc.GraphicsRedraw2(); return; }
                 var problems = new List<string>();
-                var targets = Targets(problems);
+                var targets = Targets(problems); Log.Write($"preview: {targets.Count} target(s)");
                 if (targets.Count == 0) { _lastTargets = targets; _lastInputs = Inputs(); _lastProblems = problems.ToList(); SetResult(problems.FirstOrDefault() ?? Intro); AllowOk(false); _doc.GraphicsRedraw2(); return; }
                 LoadEarlier(targets);
-                var inputs = Inputs();
+                Log.Write("preview: earlier loaded"); var inputs = Inputs(); Log.Write("preview: inputs read");
                 _lastTargets = targets; _lastInputs = inputs; _lastProblems = problems.ToList();
                 int pockets = 0; double kg = 0; var noMaterial = false; var unknownDepth = false;
                 var notes = new List<string>(problems);
                 foreach (var pt in targets)
                 {
-                    var plan = _builder.PlanFace(pt.Target, inputs);
+                    var plan = _builder.PlanFace(pt.Target, inputs); Log.Write("preview: planned");
                     if (plan.Problem != null) { notes.Add($"{pt.Target.Name}: {plan.Problem}"); continue; }
                     pockets += plan.Plan.Pockets.Count;
                     var density = LightenBuilder.Density(pt.Target.Part, out var mat);
@@ -372,21 +371,25 @@ namespace PartLighten.SolidWorks
                     if (plan.Depth <= 0) unknownDepth = true;
                     kg += plan.Plan.RemovedArea * plan.Depth * density;
                     if (_showPreview) _preview.Show(pt, plan);
-                    if (plan.Plan.Pockets.Count == 0) notes.Add($"{pt.Target.Name}: no pockets fit");
+                    if (plan.Plan.Pockets.Count == 0) notes.Add($"{pt.Target.Name}: no pockets fit. Try a thinner wall, smaller bosses, a smaller end mill or a smaller 'Smallest pocket'.");
                     notes.AddRange(plan.Plan.Notes.Select(n => $"{pt.Target.Name}: {n}"));
                 }
                 // each part's weight once, however many of its faces are picked
                 var before = targets.Select(t => t.Target.Part).Distinct().Sum(LightenBuilder.PartMass);
                 var faces = targets.Count;
                 var text = $"{pockets} pocket{(pockets == 1 ? "" : "s")} on {faces} face{(faces == 1 ? "" : "s")}";
-                if (kg > 0) text += $"\nSaves about {_units.Mass(kg)}" + (before > 0 ? $", {kg / before:P0} of {_units.Mass(before)}" : "");
+                var editing = targets.Any(t => t.Target.Earlier.Count > 0);   // the part is already lightened: a percentage of it would mislead
+                if (kg > 0 && editing) text += $"\nSaves about {_units.Mass(kg)} compared with the face uncut";
+                else if (kg > 0) text += $"\nSaves about {_units.Mass(kg)}" + (before > 0 ? $": {kg / before:P0} of the {_units.Mass(before)} {(targets.Select(t => t.Target.Part).Distinct().Count() == 1 ? "part" : "parts")}" : "");
                 if (_o.Depth == DepthMode.ThroughAll) text += " (through everything: approximate)";
                 if (unknownDepth) text += "\n(can't tell the thickness behind some faces: their weight isn't counted)";
                 if (noMaterial) text += "\nNo material set: weights assume 1000 kg/m³. Set one (e.g. 6061 Alloy) for real numbers.";
                 if (_loadedFrom != null) text += $"\n{_loadedFrom}";
                 if (notes.Count > 0) text += "\n" + string.Join("\n", notes.Distinct().Take(4)) + (notes.Count > 4 ? $"\n(and {notes.Count - 4} more)" : "");
                 SetResult(text);
-                AllowOk(pockets > 0 && !targets.All(t => t.Target.Part.IsOpenedReadOnly()));
+                var readOnly = targets.All(t => t.Target.Part.IsOpenedReadOnly());
+                if (readOnly) SetResult(text + "\nThis part is read-only, so OK is off: reopen it with write access.");
+                AllowOk(pockets > 0 && !readOnly);
                 _doc.GraphicsRedraw2();
             }
             catch (Exception e) when (!(e is OutOfMemoryException))
@@ -403,7 +406,6 @@ namespace PartLighten.SolidWorks
         void LoadEarlier(List<PickedTarget> targets)
         {
             var with = targets.Where(t => t.Target.Earlier.Count > 0).ToList();
-            ((PropertyManagerPageControl)_reuse).Visible = with.Count > 0;
             if (with.Count == 0) { _loadedFrom = null; return; }
             var earlier = with[0].Target.Earlier.Last();
             var names = string.Join(", ", with.Select(t => $"{t.Target.Earlier.Last().Folder} on {t.Target.Name}").Distinct().Take(3));

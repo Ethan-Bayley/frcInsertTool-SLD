@@ -300,7 +300,7 @@ Open a part or an assembly and choose the **Part Lighten** tab › **Lighten**:
 5. **Sizes.** Outer wall; boss around holes, optionally growing with the hole size; the largest hole that gets
    a boss (bigger cut-outs get the outer wall); rib thickness; end mill diameter (inside corners get its
    radius, and pockets too narrow for it stay solid); smallest pocket worth cutting.
-6. **Depth.** Through this wall, both walls of a tube (each planned from its own holes), through everything, a
+6. **Depth.** Through the plate (stops at the next face), both walls of a tube (each planned from its own holes), through everything, a
    set depth, or leave a floor of a set thickness (with an optional floor fillet). On through cuts, a hole no
    rib reaches gets a short tie rib to the frame, so no loose rings fall out.
 

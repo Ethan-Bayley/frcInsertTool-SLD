@@ -119,10 +119,10 @@ namespace PartLighten.Geometry
             if (Rib < 0) return "Rib thickness can't be negative.";
             if (PatternRib < 0) return "Pattern rib thickness can't be negative.";
             var patRib = PatternRibThickness();
-            if (Pattern != RibPattern.None && patRib < tiny) return "Ribs need a thickness for the pattern.";
-            if (Pattern != RibPattern.None && Pattern != RibPattern.Truss && PatternSize <= patRib * 2) return "Pattern cells must be more than twice the rib thickness.";
-            if (KeepMargin < 0) return "Margin around kept regions can't be negative.";
-            if (CornerRadius < 0) return "Corner radius can't be negative.";
+            if (Pattern != RibPattern.None && patRib < tiny) return "Set a rib thickness above 0 (Rib thickness or Pattern rib thickness).";
+            if (Pattern != RibPattern.None && Pattern != RibPattern.Truss && PatternSize <= patRib * 2) return "Cell size must be more than twice the pattern rib thickness: make the cells bigger or the ribs thinner.";
+            if (KeepMargin < 0) return "Extra margin can't be negative.";
+            if (CornerRadius < 0) return "End mill diameter can't be negative.";
             if (MinPocket < 0) return "Smallest pocket can't be negative.";
             if (Depth == DepthMode.Blind && PocketDepth < tiny) return "Pocket depth must be more than 0.";
             if (Depth == DepthMode.LeaveFloor && Floor < tiny) return "Floor thickness must be more than 0 (or choose a through cut).";

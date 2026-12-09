@@ -97,7 +97,7 @@ namespace PartLighten.SolidWorks
                 if (!r.MaterialSet) lines.Add("No material set on some parts, so the weights assume 1000 kg/m³ (set one, e.g. 6061 Alloy).");
                 lines.Add("To change it, run Part Lighten on the same face again: it starts from these settings and replaces it. To remove it, delete its 'Lighten' folder (or Undo in the part).");
             }
-            else lines.Add("Nothing was cut.");
+            else lines.Add("Nothing was cut. Try a thinner wall, smaller bosses, a smaller end mill or a smaller 'Smallest pocket'.");
             lines.AddRange(r.Messages.Distinct());
             return string.Join("\n", lines);
         }
