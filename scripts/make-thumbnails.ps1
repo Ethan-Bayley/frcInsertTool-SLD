@@ -33,49 +33,50 @@ function Write-Log($msg) {
     Add-Content -Path $Log -Value $line
 }
 
-function Merge {
-    $m = & $devtools thumbnails-merge $Library 2>&1 | ForEach-Object { "$_" }
+function Merge($shard) {
+    $args = @('thumbnails-merge', $Library); if ($shard -ne $null) { $args += "$shard" }
+    $m = & $devtools @args 2>&1 | ForEach-Object { "$_" }
     Write-Log ($m -join ' ')
     return ($m | Select-String '(\d+) thumbnails left' | Select-Object -First 1).Matches.Groups[1].Value
 }
 
+function Start-Worker($k) {
+    $out = Join-Path $env:TEMP "redbacks-thumbnails-worker$k.log"
+    Remove-Item $out -ErrorAction SilentlyContinue
+    $proc = Start-Process -FilePath $devtools -WindowStyle Hidden -PassThru -RedirectStandardOutput $out `
+        -ArgumentList @('thumbnails', "`"$Library`"", $Batch, '--own-instance', '--shard', "$k/$Workers")
+    return [pscustomobject]@{ K = $k; Proc = $proc; Out = $out; Size = -1; Changed = Get-Date; Stalled = $false }
+}
+
 Write-Log "thumbnails for $Library : $Workers background SOLIDWORKS at a time, $Batch each"
-$left = Merge
-$idle = 0
-while ($left -ne $null -and [int]$left -gt 0) {
-    # start one worker per shard
-    $jobs = @()
-    for ($k = 0; $k -lt $Workers; $k++) {
-        $out = Join-Path $env:TEMP "redbacks-thumbnails-worker$k.log"
-        Remove-Item $out -ErrorAction SilentlyContinue
-        $proc = Start-Process -FilePath $devtools -WindowStyle Hidden -PassThru -RedirectStandardOutput $out `
-            -ArgumentList @('thumbnails', "`"$Library`"", $Batch, '--own-instance', '--shard', "$k/$Workers")
-        $jobs += [pscustomobject]@{ K = $k; Proc = $proc; Out = $out; Size = -1; Changed = Get-Date; Stalled = $false }
-        Start-Sleep 20      # stagger start-ups so they don't load at once
-    }
-    # watch them: a worker whose log hasn't grown for StallMinutes is stuck on one file
-    while ($jobs | Where-Object { -not $_.Proc.HasExited }) {
-        Start-Sleep 15
-        foreach ($j in $jobs | Where-Object { -not $_.Proc.HasExited }) {
+$left = Merge $null
+# keep every worker slot busy: as soon as one finishes its batch, merge just its results and start it again
+$slots = @{}
+for ($k = 0; $k -lt $Workers; $k++) { $slots[$k] = Start-Worker $k; Start-Sleep 20 }   # stagger start-ups
+$idle = @{}
+while ($slots.Count -gt 0) {
+    Start-Sleep 15
+    foreach ($k in @($slots.Keys)) {
+        $j = $slots[$k]
+        if (-not $j.Proc.HasExited) {
+            # a worker whose log hasn't grown for StallMinutes is stuck on one file
             $size = if (Test-Path $j.Out) { (Get-Item $j.Out).Length } else { 0 }
-            if ($size -ne $j.Size) { $j.Size = $size; $j.Changed = Get-Date }
-            elseif (((Get-Date) - $j.Changed).TotalMinutes -ge $StallMinutes) {
-                $swPid = (Select-String -Path $j.Out -Pattern '\(process (\d+)\)' | Select-Object -First 1).Matches.Groups[1].Value
-                if ($swPid) { Stop-Process -Id ([int]$swPid) -Force -ErrorAction SilentlyContinue }
-                Stop-Process -Id $j.Proc.Id -Force -ErrorAction SilentlyContinue
-                $j.Stalled = $true
-            }
+            if ($size -ne $j.Size) { $j.Size = $size; $j.Changed = Get-Date; continue }
+            if (((Get-Date) - $j.Changed).TotalMinutes -lt $StallMinutes) { continue }
+            $swPid = (Select-String -Path $j.Out -Pattern '\(process (\d+)\)' | Select-Object -First 1).Matches.Groups[1].Value
+            if ($swPid) { Stop-Process -Id ([int]$swPid) -Force -ErrorAction SilentlyContinue }
+            Stop-Process -Id $j.Proc.Id -Force -ErrorAction SilentlyContinue
+            $j.Stalled = $true
+            Start-Sleep 3
         }
-    }
-    $made = 0
-    foreach ($j in $jobs) {
         $o = if (Test-Path $j.Out) { Get-Content $j.Out } else { @() }
         $o | Add-Content -Path $Log
-        $made += ($o | Select-String '^\s+(ok|FAIL) ').Count
-        if ($j.Stalled) { Write-Log "worker $($j.K) got stuck on $((($o | Select-String '^\s+\.\.\.\s+(.*)$') | Select-Object -Last 1).Matches.Groups[1].Value); it will be skipped" }
+        $made = ($o | Select-String '^\s+(ok|FAIL) ').Count
+        if ($j.Stalled) { Write-Log "worker $k got stuck on $((($o | Select-String '^\s+\.\.\.\s+(.*)$') | Select-Object -Last 1).Matches.Groups[1].Value); it will be skipped" }
+        $left = Merge $k
+        $idle[$k] = if ($made -eq 0 -and -not $j.Stalled) { 1 + [int]$idle[$k] } else { 0 }
+        if (($left -ne $null -and [int]$left -le 0) -or $idle[$k] -ge 3) { $slots.Remove($k); continue }
+        $slots[$k] = Start-Worker $k
     }
-    $left = Merge
-    if ($made -eq 0 -and -not ($jobs | Where-Object Stalled)) { $idle++ } else { $idle = 0 }
-    if ($idle -ge 3) { Write-Log "three rounds in a row made nothing; stopping (see $Log)"; break }
 }
 Write-Log "finished: $left thumbnails left"

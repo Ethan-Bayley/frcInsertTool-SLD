@@ -50,7 +50,7 @@ namespace FrcInsert.DevTools
                 {
                     case "make-samples": MakeSamples(Path.GetFullPath(args[1])); return 0;
                     case "thumbnails": return Thumbnails(Path.GetFullPath(args[1]), args.Length > 2 ? int.Parse(args[2]) : int.MaxValue);
-                    case "thumbnails-merge": return ThumbnailsMerge(Path.GetFullPath(args[1]));
+                    case "thumbnails-merge": return ThumbnailsMerge(Path.GetFullPath(args[1]), args.Length > 2 ? args[2] : null);
                     case "smoke-test": return SmokeTest(Path.GetFullPath(args[1]), args.Length > 2 ? Path.GetFullPath(args[2]) : null);
                     case "inspect": return Inspect(Path.GetFullPath(args[1]));
                     case "packandgo-test": return PackAndGoTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
@@ -671,16 +671,18 @@ namespace FrcInsert.DevTools
         }
 
         /// <summary>Applies sharded runs' result files (thumbs-results-*.jsonl) to the catalog's variants; optionally deletes them.</summary>
-        static int ApplyResults(List<Dictionary<string, object>> parts, string libraryDir, bool delete)
+        static int ApplyResults(List<Dictionary<string, object>> parts, string libraryDir, bool delete, string onlyShard = null)
         {
             var ser = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
             var byFile = parts.SelectMany(p => (object[])(p.TryGetValue("variants", out var vs) ? vs : new object[0]))
                 .Cast<Dictionary<string, object>>().Where(v => v.ContainsKey("file"))
                 .GroupBy(v => (string)v["file"]).ToDictionary(g => g.Key, g => g.ToList());
             var n = 0;
-            foreach (var f in Directory.GetFiles(libraryDir, "thumbs-results-*.jsonl"))
+            foreach (var f in Directory.GetFiles(libraryDir, onlyShard == null ? "thumbs-results-*.jsonl" : $"thumbs-results-{onlyShard}.jsonl"))
             {
-                foreach (var line in File.ReadAllLines(f).Where(l => l.Trim().Length > 0))
+                string[] lines;
+                try { lines = File.ReadAllLines(f); } catch (IOException) { continue; }   // being merged by the runner right now
+                foreach (var line in lines.Where(l => l.Trim().Length > 0))
                 {
                     if (!(ser.DeserializeObject(line) is Dictionary<string, object> r) || !r.TryGetValue("file", out var file)) continue;
                     if (!byFile.TryGetValue((string)file, out var variants)) continue;
@@ -688,7 +690,7 @@ namespace FrcInsert.DevTools
                         foreach (var kv in r.Where(kv => kv.Key != "file")) v[kv.Key] = kv.Value;
                     n++;
                 }
-                if (delete) File.Delete(f);
+                if (delete) { try { File.Delete(f); } catch (IOException) { } }
             }
             return n;
         }
@@ -697,20 +699,20 @@ namespace FrcInsert.DevTools
         /// thumbnails-merge &lt;library&gt;: folds the sharded runs' results into catalog.json (one writer), marks files a dead
         /// worker was stuck on, and prints how many thumbnails are left.
         /// </summary>
-        static int ThumbnailsMerge(string libraryDir)
+        static int ThumbnailsMerge(string libraryDir, string onlyShard = null)
         {
             var catalogPath = Path.Combine(libraryDir, "catalog.json");
             var ser = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
             var catalog = (Dictionary<string, object>)ser.DeserializeObject(File.ReadAllText(catalogPath));
             var parts = ((object[])catalog["parts"]).Cast<Dictionary<string, object>>().ToList();
-            foreach (var stuckFile in Directory.GetFiles(libraryDir, "thumbs-inprogress-*.txt"))
+            foreach (var stuckFile in Directory.GetFiles(libraryDir, onlyShard == null ? "thumbs-inprogress-*.txt" : $"thumbs-inprogress-{onlyShard}.txt"))
             {
                 var shard = Regex.Match(Path.GetFileName(stuckFile), "inprogress-(\\d+)").Groups[1].Value;
                 File.AppendAllText(Path.Combine(libraryDir, $"thumbs-results-{shard}.jsonl"), ser.Serialize(new Dictionary<string, object>
                     { ["file"] = File.ReadAllText(stuckFile).Trim(), ["importError"] = "SOLIDWORKS hung or crashed making its thumbnail" }) + "\n");
                 File.Delete(stuckFile);
             }
-            var merged = ApplyResults(parts, libraryDir, delete: true);
+            var merged = ApplyResults(parts, libraryDir, delete: true, onlyShard: onlyShard);
             File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
             var vs = parts.SelectMany(p => (object[])(p.TryGetValue("variants", out var x) ? x : new object[0])).Cast<Dictionary<string, object>>().ToList();
             var left = vs.Count(v => (!v.ContainsKey("thumbnail") || !v.ContainsKey("thumbStyle")) && !v.ContainsKey("importError") && v.ContainsKey("file") &&
