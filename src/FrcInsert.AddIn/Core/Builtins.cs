@@ -119,6 +119,17 @@ namespace FrcInsert.Core
                 Key = "Length", Label = "Length", Type = ParamType.Number, Unit = "in", Drives = "L@GlobalVariables",
                 Default = 6, Min = 0.125, Max = 96, Step = 0.25,
             });
+            // what's on each end: nothing, a tapped hole, or a tapped hole with a button-head bolt and washer
+            foreach (var (key, label, variable) in new[] { ("End1", "End 1", "End1"), ("End2", "End 2", "End2") })
+            {
+                var end = new CatalogParameter { Key = key, Label = label, Type = ParamType.Enum, DefaultOption = Shafts.Ends[0] };
+                for (var i = 0; i < Shafts.Ends.Length; i++)
+                {
+                    end.Options.Add(Shafts.Ends[i]);
+                    end.OptionValues[Shafts.Ends[i]] = Shafts.EndValues(variable, i);
+                }
+                part.Parameters.Add(end);
+            }
             part.Properties["Description"] = "Shaft";
             return part;
         }

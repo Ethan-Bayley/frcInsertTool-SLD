@@ -176,7 +176,10 @@ coordinate system sits under the head, so **Mate by** puts the screw into a hole
 
 **Shaft builder (hex / round, any length)** is in Motion › Shafts & Spacers. Pick a profile (½″ or ⅜″ hex, or ½″, ⅜″,
 ¼″, 8, 6, 5 or 4 mm round) and a length in inches. Each shaft is a configuration of `COTS/frc-shaft.SLDPRT` named and
-part-numbered like `1/2 hex x 6 in`. The **End** coordinate system is on the axis at one end, Z along the shaft.
+part-numbered like `1/2 hex x 6 in`. Each end can be **Plain**, a **Tapped hole**, or **Bolt + washer** (the tapped hole with
+a button-head retaining bolt and flat washer): 1/4-20 on ½″ shafts, #10-32 on ⅜″, #6-32 on ¼″, M4/M3/M2.5/M2 on 8/6/5/4 mm.
+Ends show in the name, e.g. `1/2 hex x 6 in T-B` (end 1 tapped, end 2 bolted). The **End** coordinate system is on the axis
+at end 1, Z along the shaft.
 
 ## Vendor parts (REV, goBILDA, AndyMark, WCP, CTRE, SDS)
 

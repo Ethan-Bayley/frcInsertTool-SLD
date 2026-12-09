@@ -44,6 +44,7 @@ namespace FrcInsert.DevTools
                     case "smoke-test": return SmokeTest(Path.GetFullPath(args[1]), args.Length > 2 ? Path.GetFullPath(args[2]) : null);
                     case "inspect": return Inspect(Path.GetFullPath(args[1]));
                     case "packandgo-test": return PackAndGoTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
+                    case "shaft-test": return ShaftTest(Path.GetFullPath(args[1]));
                     case "try-insert": return TryInsert(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), args.Skip(3).ToArray());
                     default: Console.WriteLine("unknown command " + args[0]); return 2;
                 }
@@ -121,6 +122,89 @@ namespace FrcInsert.DevTools
             sw.Visible = true; // views must render for thumbnails, and equations can't be edited on hidden docs
             Console.WriteLine("  SOLIDWORKS " + sw.RevisionNumber());
             return sw;
+        }
+
+        // ============================================================ shaft builder
+        /// <summary>
+        /// shaft-test &lt;outDir&gt; [--own-instance]: builds the shaft master with the add-in's own code (loaded from
+        /// build\Release), makes configurations with the add-in's PartPreparer (no task pane needed) and checks each
+        /// one's length, volume and which end features are on.
+        /// </summary>
+        static int ShaftTest(string outDir)
+        {
+            int fails = 0;
+            void Check(bool ok, string what) { Console.WriteLine((ok ? "  ok    " : "  FAIL  ") + what); if (!ok) fails++; }
+            var dll = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "Release", "FrcInsert.dll"));
+            var asm = System.Reflection.Assembly.LoadFrom(dll);
+            Type T(string n) => asm.GetType(n, true);
+            var master = (string)T("FrcInsert.SolidWorks.ShaftMaster").GetMethod("Ensure").Invoke(null, new object[] { _sw });
+            Console.WriteLine("  master: " + master);
+            var part = T("FrcInsert.Core.Builtins").GetMethod("Shaft").Invoke(null, null);
+            var libType = T("FrcInsert.Core.Library");
+            var noLib = System.Linq.Expressions.Expression.Lambda(typeof(Func<>).MakeGenericType(libType),
+                System.Linq.Expressions.Expression.Constant(null, libType)).Compile();
+            var preparer = Activator.CreateInstance(T("FrcInsert.SolidWorks.PartPreparer"), _sw, noLib);
+            var prepare = preparer.GetType().GetMethod("Prepare");
+            if (Directory.Exists(outDir)) Directory.Delete(outDir, true);
+            Directory.CreateDirectory(outDir);
+
+            var values = T("FrcInsert.Core.Shafts").GetMethod("Values");
+            var profiles = (System.Collections.IEnumerable)T("FrcInsert.Core.Shafts").GetField("Profiles").GetValue(null);
+            Dictionary<string, double> SizesIn(string profileName)
+            {
+                var prof = profiles.Cast<object>().First(x => (string)x.GetType().GetField("Name").GetValue(x) == profileName);
+                var d = (Dictionary<string, string>)values.Invoke(null, new[] { prof });
+                return d.Where(kv => kv.Key != "Type").ToDictionary(kv => kv.Key, kv =>
+                {
+                    var m = Regex.Match(kv.Value, "^([0-9.]+)\\s*(mm|in)$");
+                    var v = double.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
+                    return m.Groups[2].Value == "mm" ? v / 25.4 : v;   // everything in inches
+                });
+            }
+            var cases = new[]
+            {
+                ("1/2 in. hex", "6", "Tapped hole", "Bolt + washer"),
+                ("1/2 in. hex", "6", "Plain", "Plain"),
+                ("8 mm round", "100 mm", "Bolt + washer", "Plain"),
+                ("3/8 in. hex", "4", "Tapped hole", "Tapped hole"),
+            };
+            string file = null;
+            var made = new List<(string cfg, string prof, double len, int e1, int e2)>();
+            foreach (var (prof, len, e1, e2) in cases)
+            {
+                var sel = new Dictionary<string, string> { ["Profile"] = prof, ["Length"] = len, ["End1"] = e1, ["End2"] = e2 };
+                var prepared = prepare.Invoke(preparer, new object[] { part, sel, null, outDir });
+                file = (string)prepared.GetType().GetField("Path").GetValue(prepared);
+                var cfg = (string)prepared.GetType().GetField("Configuration").GetValue(prepared);
+                var lenIn = len.EndsWith("mm") ? double.Parse(len.Replace("mm", "").Trim(), System.Globalization.CultureInfo.InvariantCulture) / 25.4 : double.Parse(len, System.Globalization.CultureInfo.InvariantCulture);
+                int Idx(string e) => e == "Plain" ? 0 : e == "Tapped hole" ? 1 : 2;
+                made.Add((cfg, prof, lenIn, Idx(e1), Idx(e2)));
+                Console.WriteLine($"  made [{cfg}]");
+            }
+            int err = 0, warn = 0;
+            var doc = _sw.OpenDoc6(file, (int)swDocumentTypes_e.swDocPART, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref err, ref warn);
+            foreach (var (cfg, prof, lenIn, e1, e2) in made)
+            {
+                doc.ShowConfiguration2(cfg);
+                doc.ForceRebuild3(false);
+                var s = SizesIn(prof);
+                var hex = prof.Contains("hex");
+                var area = hex ? Math.Sqrt(3) / 2 * s["S"] * s["S"] : Math.PI * s["S"] * s["S"] / 4;
+                double Hole() => Math.PI * s["TapD"] * s["TapD"] / 4 * s["TapDepth"];
+                double Bolt() => Math.PI * (s["WasherOD"] * s["WasherOD"] - s["TapD"] * s["TapD"]) / 4 * s["WasherT"] + Math.PI * s["HeadD"] * s["HeadD"] / 4 * s["HeadH"];
+                var want = area * lenIn - (e1 > 0 ? Hole() : 0) - (e2 > 0 ? Hole() : 0) + (e1 == 2 ? Bolt() : 0) + (e2 == 2 ? Bolt() : 0);
+                var wantLen = lenIn + (e1 == 2 ? s["WasherT"] + s["HeadH"] : 0) + (e2 == 2 ? s["WasherT"] + s["HeadH"] : 0);
+                var mp = doc.Extension.CreateMassProperty();
+                var vol = mp.Volume / (IN * IN * IN);
+                object boxObj = ((PartDoc)doc).GetPartBox(true);
+                var b = (double[])boxObj;
+                var zLen = Math.Abs(b[5] - b[2]) / IN;
+                Check(Math.Abs(vol - want) < 1e-4 * Math.Max(1, want) && Math.Abs(zLen - wantLen) < 1e-4,
+                    $"[{cfg}] volume {vol:0.#####} in³ (want {want:0.#####}), length {zLen:0.####} in (want {wantLen:0.####})");
+            }
+            _sw.CloseDoc(doc.GetTitle());
+            Console.WriteLine(fails == 0 ? "\nShaft test passed." : $"\n{fails} shaft check(s) FAILED.");
+            return fails == 0 ? 0 : 1;
         }
 
         // ============================================================ pack and go

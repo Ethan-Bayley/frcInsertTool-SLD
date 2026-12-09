@@ -474,6 +474,18 @@ namespace FrcInsert.Tests
             Eq("8mm round x 4.25 in", Shafts.ConfigurationName(sel), "part number keeps the plain name");
             sel["Length"] = "200";
             True(VariantResolver.Validate(shaft, sel).Contains("at most 96"), "length range");
+
+            // ends: plain / tapped hole / bolt + washer, with the profile's tap and retaining bolt
+            var e = VariantResolver.DefaultSelection(shaft);
+            Eq("Plain", e["End1"]); Eq("Plain", e["End2"]);
+            e["End1"] = "Tapped hole"; e["End2"] = "Bolt + washer";
+            Eq("1⁄2 hex x 6 in T-B", VariantResolver.ConfigurationName(shaft, e));
+            var ea = VariantResolver.Plan(shaft, e).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("1", ea["End1"]); Eq("2", ea["End2"]); Eq("0.201in", ea["TapD"], "1/4-20 tap drill"); Eq("0.625in", ea["WasherOD"], "1/4 SAE washer");
+            e["Profile"] = "8 mm round"; e["End2"] = "Plain";
+            var em = VariantResolver.Plan(shaft, e).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("3.3mm", em["TapD"], "M4 tap drill"); Eq("7.6mm", em["HeadD"], "M4 button head");
+            Eq("8mm round x 6 in T-P", VariantResolver.ConfigurationName(shaft, e));
         }
 
         static void TestProgramsTag()
