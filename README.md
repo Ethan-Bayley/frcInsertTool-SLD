@@ -178,7 +178,9 @@ coordinate system sits under the head, so **Mate by** puts the screw into a hole
 ¼″, 8, 6, 5 or 4 mm round) and a length in inches. Each shaft is a configuration of `COTS/frc-shaft.SLDPRT` named and
 part-numbered like `1/2 hex x 6 in`. Each end can be **Plain**, a **Tapped hole**, or **Bolt + washer** (the tapped hole with
 a button-head retaining bolt and flat washer), always metric: M6 on ½″ shafts, M5 on ⅜″, M3 on ¼″, M4/M3/M2.5/M2 on 8/6/5/4 mm.
-Ends show in the name, e.g. `1/2 hex x 6 in T-B` (end 1 tapped, end 2 bolted). The **End** coordinate system is on the axis
+Ends show in the name, e.g. `1/2 hex x 6 in T-B` (end 1 tapped, end 2 bolted). The part page draws the shaft to scale
+as you type (long shafts with a break), and the screw and nut / washer pages do the same, so you see exactly what will
+be inserted. The **End** coordinate system is on the axis
 at end 1, Z along the shaft.
 
 ## Vendor parts (REV, goBILDA, AndyMark, WCP, CTRE, SDS)
@@ -207,10 +209,15 @@ python build_library.py --include-samples                                   # do
 ```
 
 The add-in uses that folder automatically once it exists, unless ⚙ › Library points somewhere else. For
-colour thumbnails of everything, run `scripts\make-thumbnails.ps1`: it works in batches in its own separate, minimised
-SOLIDWORKS (closed after each batch so memory never runs out) and never touches the SOLIDWORKS you're working in. It converts each file through the add-in into
-the library's `converted\` folder, so later inserts don't wait for a STEP import, and does every part's first option
-first so the grid gets pictures quickly. It can be stopped and resumed. Files SOLIDWORKS can't import get
+colour thumbnails of everything, run `scripts\make-thumbnails.ps1`. It starts its own separate, minimised SOLIDWORKS
+and never touches the one you're working in (leave the minimised one alone while it runs). That SOLIDWORKS loads the
+add-in headless (no task pane) and every file is converted through it, on SOLIDWORKS' own message loop, into the
+library's `converted\` folder, so later inserts don't wait for a STEP import. (A fresh SOLIDWORKS driven from another
+process tends to hang on its first STEP import; going through the add-in avoids that.) It does every part's first option
+first so the grid gets pictures quickly, keeps one SOLIDWORKS going for the whole run (`-Batch`, default 5000), and
+closes and replaces a SOLIDWORKS that hangs on a file, marking only that file. While it runs,
+`FrcInsert.DevTools.exe thumbnails-merge <library> --live` adds the pictures made so far to the library. It can be
+stopped and resumed. Files SOLIDWORKS can't import get
 `"importError"` in `catalog.json`. Big libraries load thumbnails only as you scroll, and search also matches
 option names and part numbers: searching `x60` or `WCP-1444` finds the right part and opens it on that option.
 
