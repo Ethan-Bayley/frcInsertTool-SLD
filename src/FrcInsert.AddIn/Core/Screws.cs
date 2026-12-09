@@ -76,7 +76,9 @@ namespace FrcInsert.Core
             string G(string k) => sel.TryGetValue(k, out var v) ? v.Trim() : "";
             var type = Array.FindIndex(Types, t => VariantResolver.Same(t, G("Type")));
             var abbr = type >= 0 ? Abbr[type] : "SHCS";
-            var len = VariantResolver.TryParseNumber(G("Length"), out var l) ? VariantResolver.FormatNumber(l) : G("Length");
+            // screw lengths are named in the screw's own unit (M3x10, #10-32 x 0.5) whatever unit was typed
+            var native = metric ? "mm" : "in";
+            var len = Units.TryParse(G("Length"), native, out var l, out var lu) ? VariantResolver.FormatNumber(Units.Convert(l, lu, native)) : G("Length");
             return metric ? $"{G("Size")}x{len} {abbr}" : $"{G("Size")} x {len} {abbr}";
         }
     }

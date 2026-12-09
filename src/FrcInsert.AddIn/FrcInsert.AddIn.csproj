@@ -66,6 +66,7 @@
     <Compile Include="Core\Screws.cs" />
     <Compile Include="Core\Shafts.cs" />
     <Compile Include="Core\Nuts.cs" />
+    <Compile Include="Core\Units.cs" />
     <Compile Include="Core\Settings.cs" />
     <Compile Include="Core\VariantResolver.cs" />
     <Compile Include="SolidWorks\BearingMaster.cs" />

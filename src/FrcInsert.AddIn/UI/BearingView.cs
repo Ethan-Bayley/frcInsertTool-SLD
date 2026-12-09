@@ -273,9 +273,9 @@ namespace FrcInsert.UI
         {
             double Read(InputBox b, double fallback)
             {
-                var t = b.Text.Trim().Replace("mm", "").Replace("in", "").Replace("\"", "").Trim();
-                if (!VariantResolver.TryParseNumber(t, out var v)) return fallback;
-                return Inch ? v * 25.4 : v;
+                // any unit can be typed ("1in", "25.4 mm", "1/2\""); a bare number is in the builder's mm/in setting
+                if (!Units.TryParse(b.Text, Inch ? "in" : "mm", out var v, out var u)) return fallback;
+                return Units.Convert(v, u, "mm");
             }
             _spec.Bore = Read(_id, _spec.Bore);
             _spec.OD = Read(_od, _spec.OD);

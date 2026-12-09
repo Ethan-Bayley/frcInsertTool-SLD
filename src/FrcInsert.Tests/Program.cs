@@ -390,6 +390,43 @@ namespace FrcInsert.Tests
             True(cat.Parts.All(x => x.Programs.Count == 0 && x.IsFor("FRC") && x.IsFor("FTC")), "builders show on both tabs");
         }
 
+        static void TestUnitsParsing()
+        {
+            void P(string text, string box, double want, string wantUnit)
+            {
+                True(Units.TryParse(text, box, out var v, out var u), $"parses '{text}'");
+                True(Math.Abs(v - want) < 1e-9 && u == wantUnit, $"'{text}' in a {box} box -> {v} {u} (want {want} {wantUnit})");
+            }
+            P("25.4", "mm", 25.4, "mm");
+            P("1in", "mm", 1, "in");
+            P("1 in", "mm", 1, "in");
+            P("1\"", "mm", 1, "in");
+            P("1/2in", "mm", 0.5, "in");
+            P("1 1/2\"", "mm", 1.5, "in");
+            P("2.5cm", "in", 2.5, "cm");
+            P("6", "in", 6, "in");
+            P("1ft", "in", 1, "ft");
+            P("1in + 5mm", "mm", 30.4, "mm");
+            P("10 - 2mm", "mm", 8, "mm");
+            True(Math.Abs(Units.Convert(1, "in", "mm") - 25.4) < 1e-12, "1 in = 25.4 mm");
+            True(!Units.TryParse("abc", "mm", out _, out _) && !Units.TryParse("", "mm", out _, out _), "rejects junk");
+
+            // a number option can carry its own unit: range checks convert, equations keep what was typed
+            var shaft = Builtins.Shaft();
+            var sel = VariantResolver.DefaultSelection(shaft);
+            sel["Length"] = "152.4 mm";
+            Eq(null, VariantResolver.Validate(shaft, sel), "152.4 mm is in range for an inch parameter");
+            var a = VariantResolver.Plan(shaft, sel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("152.4mm", a["L"], "the equation uses the unit typed");
+            Eq("1⁄2 hex x 152.4 mm", VariantResolver.ConfigurationName(shaft, sel));
+            sel["Length"] = "3 m";
+            True(VariantResolver.Validate(shaft, sel)?.Contains("at most 96 in") == true, "range checked in the parameter's unit");
+            var screw = Builtins.Screw(false);
+            var ss = VariantResolver.DefaultSelection(screw);
+            ss["Length"] = "12.7mm";
+            Eq("#10-32 x 0.5 SHCS", VariantResolver.ConfigurationName(screw, ss), "screws are named in their own unit");
+        }
+
         static void TestPlaceholderLibrarySources()
         {
             True(Settings.IsPlaceholderSource(null) && Settings.IsPlaceholderSource(Settings.DefaultCatalog), "default");

@@ -178,19 +178,41 @@ namespace FrcInsert.UI
                 if (prm != null && prm.IsNumeric)
                 {
                     var box = new InputBox { Margin = new Padding(0, 4, 4, 4), Tag = key };
-                    box.Box.Text = (Selection.TryGetValue(key, out var v) ? v : "") + (string.IsNullOrEmpty(prm.Unit) ? "" : " " + prm.Unit);
-                    var unit = prm.Unit;
+                    // lengths show in the preferred unit (Settings: metric by default), except screw lengths, which
+                    // follow the screw (M3x10 in mm, #10-32 x 0.5 in inches); any unit can be typed: "1in", "25 mm", "1/2\""
+                    var keepUnit = Part.Builtin != null && Part.Builtin.StartsWith("screw");
+                    var unit = Units.IsLength(prm.Unit) && !keepUnit ? Units.Preferred : prm.Unit ?? "";
+                    var current = Selection.TryGetValue(key, out var v) ? v : "";
+                    if (VariantResolver.TryParamNumber(prm, current, out var native, out var shownV, out var shownU) && Units.IsLength(prm.Unit))
+                    {
+                        var inUnit = Units.Convert(shownV, shownU, unit);
+                        current = Units.Format(inUnit, unit);
+                        Selection[key] = current;
+                    }
+                    else if (current.Length > 0 && !string.IsNullOrEmpty(unit)) current += " " + unit;
+                    box.Box.Text = current;
                     box.Box.TextChanged += (s, e) =>
                     {
                         var raw = box.Box.Text.Trim();
-                        if (!string.IsNullOrEmpty(unit) && raw.EndsWith(unit, StringComparison.OrdinalIgnoreCase))
-                            raw = raw.Substring(0, raw.Length - unit.Length).Trim();
+                        // a bare number is in the unit the box shows
+                        if (raw.Length > 0 && !System.Text.RegularExpressions.Regex.IsMatch(raw, "[A-Za-z\"'′″°]") && !string.IsNullOrEmpty(unit))
+                            raw += " " + unit;
                         Selection[key] = raw;
                     };
-                    box.Box.Leave += (s, e) => SelectionChanged?.Invoke();
-                    _tips.SetToolTip(box.Box, prm.Min.HasValue || prm.Max.HasValue
-                        ? $"{VariantResolver.FormatNumber(prm.Min ?? 0)} to {(prm.Max.HasValue ? VariantResolver.FormatNumber(prm.Max.Value) : "∞")} {unit}"
-                        : unit);
+                    box.Box.Leave += (s, e) =>
+                    {
+                        // tidy what was typed into the box's unit: "1in" in a mm box becomes "25.4 mm"
+                        if (Units.IsLength(unit) && Units.TryParse(Selection.TryGetValue(key, out var typed) ? typed : "", unit, out var tv, out var tu))
+                        {
+                            var tidy = Units.Format(Units.Convert(tv, tu, unit), unit);
+                            if (tidy != box.Box.Text.Trim()) { box.Box.Text = tidy; Selection[key] = tidy; }
+                        }
+                        SelectionChanged?.Invoke();
+                    };
+                    string R(double x) => Units.IsLength(prm.Unit) ? Units.Format(Units.Convert(x, prm.Unit, unit), unit) : $"{VariantResolver.FormatNumber(x)} {unit}";
+                    _tips.SetToolTip(box.Box, (prm.Min.HasValue || prm.Max.HasValue
+                        ? $"{R(prm.Min ?? 0)} to {(prm.Max.HasValue ? R(prm.Max.Value) : "∞")}" : unit) +
+                        (Units.IsLength(unit) ? "\nType any unit: 25 mm, 1 in, 1/2\", 2.5 cm" : ""));
                     input = box;
                 }
                 else if (IsBoolean(prm, options))

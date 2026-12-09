@@ -40,6 +40,8 @@ namespace FrcInsert.Core
         public int ThumbnailSize { get; set; } = 72;
         public string Theme { get; set; } = "dark";
         public string Program { get; set; } = "FRC";
+        /// <summary>Unit number boxes show: "mm" (default) or "in". Any unit can still be typed ("1in", "25 mm").</summary>
+        public string Units { get; set; } = "mm";
         public List<string> Favorites { get; set; } = new List<string>();
         public List<string> Recent { get; set; } = new List<string>();
 

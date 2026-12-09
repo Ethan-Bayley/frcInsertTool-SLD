@@ -214,6 +214,14 @@ option names and part numbers: searching `x60` or `WCP-1444` finds the right par
 Inserting a vendor part works like any exported variant: the STEP is imported once (assemblies become one multibody
 part), saved as `.sldprt`, cached, and copied into `COTS/` with its vendor, part number and URL as properties.
 
+## Units
+
+⚙ › **Default units** sets what length boxes show: **Metric (mm)**, the default, or **Inch**. Any unit can be typed in
+any length box: `25.4`, `25.4mm`, `1in`, `1"`, `1/2in`, `1 1/2"`, `2.5cm`, `0.1m`, `1ft`, even `1in + 5mm`. A bare number
+is in the box's unit, and leaving the box tidies it into that unit (`1in` becomes `25.4 mm`). The value goes into
+SOLIDWORKS exactly as typed, so `152.4 mm` and `6 in` are both exact. Screw lengths stay in the screw's own unit
+(M3x10 in mm, #10-32 x 0.5 in inches), and the bearing builder follows the bearing's code (FR8 is inch, 608 is metric).
+
 ## Folders
 
 The library is grouped the way a robot is built: **Structure**, **Fasteners & Hardware**, **Shafts, Bearings &

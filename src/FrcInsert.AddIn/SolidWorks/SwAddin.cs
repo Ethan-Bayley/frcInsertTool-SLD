@@ -28,6 +28,7 @@ namespace FrcInsert.SolidWorks
         {
             Sw = sw;
             Settings = Settings.Load();
+            Units.Preferred = Settings.Units;
             Preparer = new PartPreparer(sw, () => Library);
             Inserter = new InsertService(sw, Preparer, () => Settings);
         }
@@ -36,6 +37,7 @@ namespace FrcInsert.SolidWorks
         public Catalog LoadLibrary()
         {
             Settings = Settings.Load(); // pick up edits made outside SOLIDWORKS too
+            Units.Preferred = Settings.Units;
             var lib = new Library(Settings.CatalogSource);
             lib.Load();
             Library = lib;
