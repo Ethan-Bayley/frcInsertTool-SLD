@@ -33,14 +33,24 @@ namespace FrcInsert.DevTools
             // user's own SOLIDWORKS session is never touched
             _ownInstance = args.Contains("--own-instance");
             args = args.Where(a => a != "--own-instance").ToArray();
+            // --shard k/n: this run does every n-th thumbnail starting at k, writing results to its own file (see
+            // thumbnails-merge), so several background SOLIDWORKS can work on one library at once
+            var shardAt = Array.IndexOf(args, "--shard");
+            if (shardAt >= 0 && shardAt + 1 < args.Length)
+            {
+                var kn = args[shardAt + 1].Split('/');
+                _shard = int.Parse(kn[0]); _shards = int.Parse(kn[1]);
+                args = args.Where((a, i) => i != shardAt && i != shardAt + 1).ToArray();
+            }
             if (args.Length < 2) { Console.WriteLine("usage: FrcInsert.DevTools make-samples|smoke-test <dir> [libraryDir]"); return 2; }
             try
             {
-                _sw = _ownInstance ? StartOwnInstance() : Connect();
+                if (args[0] != "thumbnails-merge") _sw = _ownInstance ? StartOwnInstance() : Connect();   // merging needs no SOLIDWORKS
                 switch (args[0])
                 {
                     case "make-samples": MakeSamples(Path.GetFullPath(args[1])); return 0;
                     case "thumbnails": return Thumbnails(Path.GetFullPath(args[1]), args.Length > 2 ? int.Parse(args[2]) : int.MaxValue);
+                    case "thumbnails-merge": return ThumbnailsMerge(Path.GetFullPath(args[1]));
                     case "smoke-test": return SmokeTest(Path.GetFullPath(args[1]), args.Length > 2 ? Path.GetFullPath(args[2]) : null);
                     case "inspect": return Inspect(Path.GetFullPath(args[1]));
                     case "packandgo-test": return PackAndGoTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
@@ -77,6 +87,7 @@ namespace FrcInsert.DevTools
         }
 
         static bool _ownInstance;
+        static int _shard, _shards;     // _shards > 0: this run is one of several working on the same library
         static System.Diagnostics.Process _ownProcess;
 
         [DllImport("ole32.dll")] static extern int GetRunningObjectTable(int reserved, out System.Runtime.InteropServices.ComTypes.IRunningObjectTable rot);
@@ -659,6 +670,57 @@ namespace FrcInsert.DevTools
             doc.ClearSelection2(true);
         }
 
+        /// <summary>Applies sharded runs' result files (thumbs-results-*.jsonl) to the catalog's variants; optionally deletes them.</summary>
+        static int ApplyResults(List<Dictionary<string, object>> parts, string libraryDir, bool delete)
+        {
+            var ser = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
+            var byFile = parts.SelectMany(p => (object[])(p.TryGetValue("variants", out var vs) ? vs : new object[0]))
+                .Cast<Dictionary<string, object>>().Where(v => v.ContainsKey("file"))
+                .GroupBy(v => (string)v["file"]).ToDictionary(g => g.Key, g => g.ToList());
+            var n = 0;
+            foreach (var f in Directory.GetFiles(libraryDir, "thumbs-results-*.jsonl"))
+            {
+                foreach (var line in File.ReadAllLines(f).Where(l => l.Trim().Length > 0))
+                {
+                    if (!(ser.DeserializeObject(line) is Dictionary<string, object> r) || !r.TryGetValue("file", out var file)) continue;
+                    if (!byFile.TryGetValue((string)file, out var variants)) continue;
+                    foreach (var v in variants)
+                        foreach (var kv in r.Where(kv => kv.Key != "file")) v[kv.Key] = kv.Value;
+                    n++;
+                }
+                if (delete) File.Delete(f);
+            }
+            return n;
+        }
+
+        /// <summary>
+        /// thumbnails-merge &lt;library&gt;: folds the sharded runs' results into catalog.json (one writer), marks files a dead
+        /// worker was stuck on, and prints how many thumbnails are left.
+        /// </summary>
+        static int ThumbnailsMerge(string libraryDir)
+        {
+            var catalogPath = Path.Combine(libraryDir, "catalog.json");
+            var ser = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
+            var catalog = (Dictionary<string, object>)ser.DeserializeObject(File.ReadAllText(catalogPath));
+            var parts = ((object[])catalog["parts"]).Cast<Dictionary<string, object>>().ToList();
+            foreach (var stuckFile in Directory.GetFiles(libraryDir, "thumbs-inprogress-*.txt"))
+            {
+                var shard = Regex.Match(Path.GetFileName(stuckFile), "inprogress-(\\d+)").Groups[1].Value;
+                File.AppendAllText(Path.Combine(libraryDir, $"thumbs-results-{shard}.jsonl"), ser.Serialize(new Dictionary<string, object>
+                    { ["file"] = File.ReadAllText(stuckFile).Trim(), ["importError"] = "SOLIDWORKS hung or crashed making its thumbnail" }) + "\n");
+                File.Delete(stuckFile);
+            }
+            var merged = ApplyResults(parts, libraryDir, delete: true);
+            File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
+            var vs = parts.SelectMany(p => (object[])(p.TryGetValue("variants", out var x) ? x : new object[0])).Cast<Dictionary<string, object>>().ToList();
+            var left = vs.Count(v => (!v.ContainsKey("thumbnail") || !v.ContainsKey("thumbStyle")) && !v.ContainsKey("importError") && v.ContainsKey("file") &&
+                                     Regex.IsMatch((string)v["file"], "\\.(step|stp|x_t|x_b|igs|iges|sldprt|sldasm)$", RegexOptions.IgnoreCase));
+            var firstLeft = parts.Count(p => p.TryGetValue("variants", out var x) && ((object[])x).Length > 0 &&
+                                     ((object[])x)[0] is Dictionary<string, object> v0 && !v0.ContainsKey("thumbStyle") && !v0.ContainsKey("importError"));
+            Console.WriteLine($"merged {merged} results; {left} thumbnails left ({firstLeft} parts still without their main picture)");
+            return 0;
+        }
+
         // ================================================================ thumbnails
         /// <summary>
         /// For every variant in &lt;library&gt;/catalog.json without a thumbnail: import its CAD file the way the
@@ -672,8 +734,18 @@ namespace FrcInsert.DevTools
             var catalog = (Dictionary<string, object>)ser.DeserializeObject(File.ReadAllText(catalogPath));
             var parts = ((object[])catalog["parts"]).Cast<Dictionary<string, object>>().ToList();
             // a file the last run was still working on when it died (SOLIDWORKS hung or crashed on it): skip it from now on
-            var inProgress = Path.Combine(libraryDir, "thumbs-inprogress.txt");
-            if (File.Exists(inProgress))
+            var inProgress = Path.Combine(libraryDir, _shards > 0 ? $"thumbs-inprogress-{_shard}.txt" : "thumbs-inprogress.txt");
+            var results = _shards > 0 ? Path.Combine(libraryDir, $"thumbs-results-{_shard}.jsonl") : null;
+            ApplyResults(parts, libraryDir, delete: false);   // other workers' results not merged yet count as done
+            if (File.Exists(inProgress) && results != null)
+            {
+                File.AppendAllText(results, ser.Serialize(new Dictionary<string, object>
+                    { ["file"] = File.ReadAllText(inProgress).Trim(), ["importError"] = "SOLIDWORKS hung or crashed making its thumbnail" }) + "\n");
+                Console.WriteLine($"  skipping {File.ReadAllText(inProgress).Trim()} from now on: the last run stopped on it");
+                File.Delete(inProgress);
+                ApplyResults(parts, libraryDir, delete: false);
+            }
+            else if (File.Exists(inProgress))
             {
                 var stuck = File.ReadAllText(inProgress).Trim();
                 foreach (var v in parts.SelectMany(p => (object[])(p.TryGetValue("variants", out var vs0) ? vs0 : new object[0])).Cast<Dictionary<string, object>>())
@@ -699,8 +771,15 @@ namespace FrcInsert.DevTools
                     i++;
                 }
             }
-            todo = todo.OrderBy(t => t.index == 0 ? 0 : 1).ToList();
+            // first options first; within each pass, small files first (seconds each) before big assemblies (minutes)
+            long Size(Dictionary<string, object> v)
+            {
+                try { return new FileInfo(Path.Combine(libraryDir, ((string)v["file"]).Replace('/', Path.DirectorySeparatorChar))).Length; }
+                catch (Exception) { return long.MaxValue; }
+            }
+            todo = todo.OrderBy(t => t.index == 0 ? 0 : 1).ThenBy(t => Size(t.variant)).ToList();
             Console.WriteLine($"{todo.Count} thumbnails to make");
+            if (_shards > 0) todo = todo.Where((t, i) => i % _shards == _shard).ToList();
             if (_ownInstance) _sw.CommandInProgress = true;   // faster, and no UI prompts, in our own SOLIDWORKS only
 
             // With the add-in running, each file is converted by the add-in itself (so later inserts are instant);
@@ -764,6 +843,8 @@ namespace FrcInsert.DevTools
                         if (!File.Exists(thumb)) throw new Exception("thumbnail not saved");
                         variant["thumbnail"] = thumbRel;
                         variant["thumbStyle"] = "color";
+                        if (results != null) File.AppendAllText(results, ser.Serialize(new Dictionary<string, object>
+                            { ["file"] = rel, ["thumbnail"] = thumbRel, ["thumbStyle"] = "color" }) + "\n");
                         done++;
                         Console.WriteLine($"  ok   {part["id"]} {rel} ({sw.Elapsed.TotalSeconds:0.0}s)");
                     }
@@ -778,6 +859,8 @@ namespace FrcInsert.DevTools
                     catch (Exception e)
                     {
                         variant["importError"] = e.Message;
+                        if (results != null) File.AppendAllText(results, ser.Serialize(new Dictionary<string, object>
+                            { ["file"] = rel, ["importError"] = e.Message }) + "\n");
                         failed++;
                         Console.WriteLine($"  FAIL {part["id"]} {rel}: {e.Message}");
                     }
@@ -786,12 +869,12 @@ namespace FrcInsert.DevTools
                         try { if (doc != null) _sw.CloseDoc(doc.GetTitle()); } catch (Exception) { }
                         if (!lost) File.Delete(inProgress);
                     }
-                    if ((done + failed) % 10 == 0) File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
+                    if ((done + failed) % 10 == 0 && results == null) File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
                 }
             }
             finally
             {
-                File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));   // first, so progress survives a dead SOLIDWORKS
+                if (results == null) File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));   // first, so progress survives a dead SOLIDWORKS
                 try
                 {
                     _sw.SetUserPreferenceIntegerValue(mapping, prevMapping);
