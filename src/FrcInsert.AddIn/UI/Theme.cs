@@ -11,7 +11,7 @@ namespace FrcInsert.UI
     public sealed class Theme
     {
         public string Name;
-        public Color Bg, Header, Hover, Border, Text, Muted, InputBg, InputBorder, Accent, AccentHover, AccentText, Heart, Error;
+        public Color Bg, Header, Hover, Border, Text, Muted, InputBg, InputBorder, Accent, AccentHover, AccentText, Heart, Error, Success;
 
         // Barker Redbacks: near-black with redback red (the spider's hourglass). Change the brand colours here.
         public static readonly Color RedbackRed = Color.FromArgb(220, 38, 38);       // #DC2626
@@ -34,6 +34,7 @@ namespace FrcInsert.UI
             AccentText = Color.White,
             Heart = Color.FromArgb(251, 113, 133),
             Error = Color.FromArgb(252, 165, 165),
+            Success = Color.FromArgb(74, 222, 128),      // #4ADE80: ✓ messages (the accent is red, which reads as an error)
         };
 
         public static readonly Theme Light = new Theme
@@ -52,6 +53,7 @@ namespace FrcInsert.UI
             AccentText = Color.White,
             Heart = Color.FromArgb(225, 29, 72),
             Error = Color.FromArgb(185, 28, 28),
+            Success = Color.FromArgb(21, 128, 61),       // #15803D: 5:1 on the light background
         };
 
         public static Theme Current { get; private set; } = Dark;

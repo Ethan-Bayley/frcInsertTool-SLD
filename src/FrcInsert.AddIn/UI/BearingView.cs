@@ -17,7 +17,7 @@ namespace FrcInsert.UI
     {
         readonly Panel _header = new Panel { Dock = DockStyle.Top, Height = 46 };
         readonly Label _title = new Label { UseMnemonic = false, Text = "Bearing builder", Font = Theme.UiTitle, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
-        readonly GlyphButton _close = new GlyphButton(Glyphs.Close);
+        readonly GlyphButton _close = new GlyphButton(Glyphs.Back);
         readonly Panel _body = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
         readonly BearingPreview _preview = new BearingPreview();
         readonly TableLayoutPanel _grid = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
@@ -44,7 +44,7 @@ namespace FrcInsert.UI
         const string NoMate = "Don't mate";
 
         BearingSpec _spec = new BearingSpec();
-        bool _updating, _statusError;
+        bool _updating, _statusError, _statusOk, _editMode, _mateChosen;
         readonly Timer _codeTimer = new Timer { Interval = 450 };
 
         public CatalogPart Part { get; private set; }
@@ -55,6 +55,24 @@ namespace FrcInsert.UI
         bool Inch => _units.SelectedItem == "in";
         public string MateBy => _mate.SelectedItem is string s && s != NoMate ? s : null;
 
+        /// <summary>The student picked a connector in Mate by themselves.</summary>
+        public bool MateChosen => _mateChosen && MateBy != null;
+
+        /// <summary>Editing a bearing loaded from the assembly (✎): the main button replaces it; Insert moves into ⋯.</summary>
+        public bool EditMode
+        {
+            get => _editMode;
+            set
+            {
+                _editMode = value;
+                _insert.Glyph = value ? Glyphs.Refresh : Glyphs.Add;
+                _tips.SetToolTip(_insert, value ? "Replace the selected component with this bearing" : "Insert into the active part or assembly");
+                LayoutFooter();
+            }
+        }
+
+        void LayoutFooter() => FooterLayout.Arrange(_footer, new[] { _fav, _reset, _more }, _insert, _editMode ? "Replace" : "Insert");
+
         public BearingView()
         {
             DoubleBuffered = true;
@@ -64,8 +82,8 @@ namespace FrcInsert.UI
             _header.Controls.Add(_close);
             _header.Resize += (s, e) =>
             {
-                _close.Bounds = new Rectangle(_header.Width - 40, 8, 30, 30);
-                _title.Bounds = new Rectangle(10, 0, Math.Max(20, _header.Width - 56), _header.Height);
+                _close.Bounds = new Rectangle(6, 8, 30, 30);
+                _title.Bounds = new Rectangle(40, 0, Math.Max(20, _header.Width - 48), _header.Height);
             };
             _header.Paint += (s, e) => { using (var p = new Pen(Theme.Current.Border)) e.Graphics.DrawLine(p, 0, _header.Height - 1, _header.Width, _header.Height - 1); };
 
@@ -100,11 +118,7 @@ namespace FrcInsert.UI
             _grid.SizeChanged += (s, e) => LayoutBody();
 
             _footer.Controls.AddRange(new Control[] { _fav, _reset, _more, _insert });
-            _footer.Resize += (s, e) =>
-            {
-                _fav.Location = new Point(8, 14); _reset.Location = new Point(42, 14); _more.Location = new Point(76, 14);
-                _insert.Location = new Point(_footer.Width - _insert.Width - 10, 12);
-            };
+            _footer.Resize += (s, e) => LayoutFooter();
             _footer.Paint += (s, e) => { using (var p = new Pen(Theme.Current.Border)) e.Graphics.DrawLine(p, 0, 0, _footer.Width, 0); };
             _fav.GlyphColor = () => Part != null && IsFavorite?.Invoke(Part) == true ? Theme.Current.Heart : Theme.Current.Text;
 
@@ -112,6 +126,7 @@ namespace FrcInsert.UI
             Controls.Add(_footer);
             Controls.Add(_header);
 
+            _tips.SetToolTip(_close, "Back to the list (Esc)");
             _tips.SetToolTip(_pick, "Pick a standard bearing");
             _tips.SetToolTip(_reset, "Back to a 608ZZ");
             _tips.SetToolTip(_insert, "Insert into the active part or assembly");
@@ -127,12 +142,28 @@ namespace FrcInsert.UI
             _codeTimer.Tick += (s, e) => { _codeTimer.Stop(); ApplyCode(_code.Text, quiet: true); };
             _code.Box.TextChanged += (s, e) => { if (_updating) return; _codeTimer.Stop(); _codeTimer.Start(); };
             _code.Box.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { _codeTimer.Stop(); ApplyCode(_code.Text); e.SuppressKeyPress = true; } };
+            _code.Box.Leave += (s, e) =>
+            {
+                if (_codeTimer.Enabled) { _codeTimer.Stop(); ApplyCode(_code.Text); return; }
+                // tidy what was typed ("608zz" -> "608ZZ") without touching sizes edited since
+                var m = Bearings.Parse(_code.Text);
+                if (m != null && m.Code != _code.Text.Trim()) { _updating = true; _code.Text = m.Code; _updating = false; }
+            };
+            _mate.SelectedIndexChanged += (s, e) => { if (!_updating) _mateChosen = true; };
             _units.SelectedIndexChanged += (s, e) => { if (!_updating) ShowSpec(); };
             _bore.SelectedIndexChanged += (s, e) => { if (_updating) return; _spec.Shape = _bore.SelectedItem == "Hex" ? BoreShape.Hex : BoreShape.Round; Rematch(); };
             _seal.SelectedIndexChanged += (s, e) => { if (_updating) return; _spec.Seal = (Seal)Math.Max(0, _seal.SelectedIndex); Rematch(); };
             _flanged.CheckedChanged += (s, e) => { if (!_updating) OnFlangedChanged(); };
             foreach (var box in new[] { _id, _od, _width, _fod, _fw })
+            {
                 box.Box.TextChanged += (s, e) => { if (!_updating) OnDimensionTyped(); };
+                box.Box.KeyDown += (s, e) =>
+                {
+                    if (e.KeyCode != Keys.Enter || e.Modifiers != Keys.None) return;
+                    e.Handled = e.SuppressKeyPress = true;
+                    InsertClicked?.Invoke();
+                };
+            }
 
             Theme.Changed += ApplyTheme;
             ApplyTheme();
@@ -172,8 +203,14 @@ namespace FrcInsert.UI
                 if (c is TableLayoutPanel p) p.BackColor = t.Bg;
             }
             _status.BackColor = t.Bg;
-            _status.ForeColor = _statusError ? t.Error : t.Muted;
+            _status.ForeColor = _statusError ? t.Error : _statusOk ? t.Success : t.Muted;
             Invalidate(true);
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Escape && Visible) { Closed?.Invoke(); return true; }
+            return base.ProcessCmdKey(ref msg, keyData);
         }
 
         void UpdateFav()
@@ -187,8 +224,11 @@ namespace FrcInsert.UI
         public void Show(CatalogPart part, IDictionary<string, string> values)
         {
             Part = part;
+            _updating = true;
             _mate.SetItems(part.ConnectorNames.Concat(new[] { NoMate }));
             _mate.SelectedIndex = 0;
+            _updating = false;
+            _mateChosen = false;
             UpdateFav();
             if (values != null && values.Count > 0)
             {
@@ -210,10 +250,13 @@ namespace FrcInsert.UI
         /// <summary>Validates and returns the selection for inserting, or null (status shows why).</summary>
         public Dictionary<string, string> SelectionForInsert()
         {
+            // a code typed less than a moment ago hasn't filled in the sizes yet (the box waits for a pause in typing)
+            if (_codeTimer.Enabled) { _codeTimer.Stop(); ApplyCode(_code.Text, quiet: true); }
             ReadDimensions();
             var problem = Bearings.Validate(_spec);
             if (problem != null) { SetStatus(problem, true); return null; }
-            return Bearings.ToSelection(_spec, Code);
+            // the code names the configuration and part number: only keep it if it really is these sizes
+            return Bearings.ToSelection(_spec, Bearings.CodeFor(Code, _spec));
         }
 
         public bool InsertEnabled { get => _insert.Enabled; set => _insert.Enabled = value; }
@@ -231,7 +274,9 @@ namespace FrcInsert.UI
             }
             _spec = m.Spec;
             SetUnits(m.Entry?.Inch == true);
-            ShowSpec(m.Code);
+            // while typing, leave the code box alone (rewriting it moved the caret to the start); Enter, leaving the
+            // box or picking a bearing tidies it
+            ShowSpec(quiet ? null : m.Code);
             SetStatus("✓ " + m.Message, false);
         }
 
@@ -317,8 +362,9 @@ namespace FrcInsert.UI
         void SetStatus(string text, bool error)
         {
             _statusError = error;
+            _statusOk = !error && text.StartsWith("✓");
             _status.Text = text;
-            _status.ForeColor = error ? Theme.Current.Error : (text.StartsWith("✓") ? Theme.Current.Accent : Theme.Current.Muted);
+            _status.ForeColor = error ? Theme.Current.Error : _statusOk ? Theme.Current.Success : Theme.Current.Muted;
         }
 
         void ShowStandardMenu()

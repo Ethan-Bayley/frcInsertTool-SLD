@@ -158,6 +158,9 @@ namespace FrcInsert.SolidWorks
                 if (headless) { _invoker = new Control(); _invoker.CreateControl(); }
                 else CreateTaskPane();
                 _active = this;
+                // an exception escaping a click handler would otherwise show .NET's crash dialog, whose Quit button
+                // closes SOLIDWORKS with the student's unsaved work: log it and show it in the status line instead
+                Application.ThreadException += OnThreadException;
                 if (!headless) RegisterRunningObject();   // a worker must never answer for the user's SOLIDWORKS
                 if (headless) how += ", headless for thumbnails";
                 AppPaths.WriteLog($"connected to SolidWorks {_sw.RevisionNumber()} via {how} (add-in {Version})");
@@ -182,8 +185,19 @@ namespace FrcInsert.SolidWorks
             if (RegisterActiveObject(this, ref clsid, 0 /*ACTIVEOBJECT_STRONG*/, out _rotCookie) != 0) _rotCookie = 0;
         }
 
+        void OnThreadException(object sender, System.Threading.ThreadExceptionEventArgs e)
+        {
+            try
+            {
+                AppPaths.WriteLog("unhandled UI error: " + e.Exception);
+                _control?.ReportUnhandled(e.Exception);
+            }
+            catch { /* never let the safety net itself crash SOLIDWORKS */ }
+        }
+
         public bool DisconnectFromSW()
         {
+            Application.ThreadException -= OnThreadException;
             if (_rotCookie != 0) { RevokeActiveObject(_rotCookie, IntPtr.Zero); _rotCookie = 0; }
             if (_active == this) _active = null;
             try

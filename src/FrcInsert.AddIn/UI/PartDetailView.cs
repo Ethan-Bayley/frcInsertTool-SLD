@@ -8,13 +8,14 @@ using FrcInsert.Core;
 namespace FrcInsert.UI
 {
     /// <summary>
-    /// Part page: title + ✕, large preview, one row per option, footer with ♥ ↺ ⋯ and an orange [+ Insert].
+    /// Part page: ← + title, large preview, one row per option, footer with ♥ ↺ ⋯ and a red [+ Insert]
+    /// ([⟳ Replace] in edit mode, after ✎ loaded a selected component). Esc goes back; Enter in a number box inserts.
     /// Owns the user's current selection for the part; raises events for the task pane to act on.
     /// </summary>
     public sealed class PartDetailView : UserControl
     {
         readonly Label _title = new Label { UseMnemonic = false, AutoEllipsis = true, Font = Theme.UiTitle, TextAlign = ContentAlignment.MiddleLeft };
-        readonly GlyphButton _close = new GlyphButton(Glyphs.Close);
+        readonly GlyphButton _close = new GlyphButton(Glyphs.Back);
         readonly Panel _body = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
         readonly PreviewBox _preview = new PreviewBox();
         readonly TableLayoutPanel _params = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
@@ -26,12 +27,33 @@ namespace FrcInsert.UI
         readonly GlyphButton _more = new GlyphButton(Glyphs.More);
         readonly GlyphButton _insert = new GlyphButton(Glyphs.Add, "Insert", ButtonKind.Primary);
         readonly ToolTip _tips = new ToolTip();
-        bool _updating;
+        bool _updating, _editMode, _mateChosen;
         OptionPicker _matePicker;
         const string NoMate = "Don't mate";
 
         /// <summary>Connector to snap onto the assembly's selected coordinate system, or null.</summary>
         public string MateBy => _matePicker?.SelectedItem is string s && s != NoMate ? s : null;
+
+        /// <summary>The student picked a connector in Mate by themselves (so a "select a coordinate system" tip is useful).</summary>
+        public bool MateChosen => _mateChosen && MateBy != null;
+
+        /// <summary>
+        /// Editing a component loaded from the assembly (✎): the main button replaces it instead of adding a copy;
+        /// Insert moves into ⋯.
+        /// </summary>
+        public bool EditMode
+        {
+            get => _editMode;
+            set
+            {
+                _editMode = value;
+                _insert.Glyph = value ? Glyphs.Refresh : Glyphs.Add;
+                _tips.SetToolTip(_insert, value ? "Replace the selected component with these options" : "Insert into the active part or assembly");
+                LayoutFooter();
+            }
+        }
+
+        string MainLabel => _editMode ? "Replace" : "Insert";
 
         public CatalogPart Part { get; private set; }
         public Dictionary<string, string> Selection { get; private set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -73,7 +95,7 @@ namespace FrcInsert.UI
             _fav.Click += (s, e) => { FavoriteClicked?.Invoke(); UpdateFav(); };
             _reset.Click += (s, e) => { if (Part != null) Show(Part, null); SelectionChanged?.Invoke(); };
             _more.Click += (s, e) => MoreClicked?.Invoke(_more.PointToScreen(new Point(0, _more.Height)));
-            _tips.SetToolTip(_close, "Back to the list");
+            _tips.SetToolTip(_close, "Back to the list (Esc)");
             _tips.SetToolTip(_reset, "Reset options to defaults");
             _tips.SetToolTip(_more, "More actions");
             _tips.SetToolTip(_insert, "Insert into the active part or assembly");
@@ -103,16 +125,17 @@ namespace FrcInsert.UI
 
         void LayoutHeader()
         {
-            _close.Bounds = new Rectangle(_header.Width - 40, 8, 30, 30);
-            _title.Bounds = new Rectangle(10, 0, Math.Max(20, _header.Width - 56), _header.Height);
+            // ← on the left, like the folder rows' back row
+            _close.Bounds = new Rectangle(6, 8, 30, 30);
+            _title.Bounds = new Rectangle(40, 0, Math.Max(20, _header.Width - 48), _header.Height);
         }
 
-        void LayoutFooter()
+        void LayoutFooter() => FooterLayout.Arrange(_footer, new[] { _fav, _reset, _more }, _insert, MainLabel);
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            _fav.Location = new Point(8, 14);
-            _reset.Location = new Point(42, 14);
-            _more.Location = new Point(76, 14);
-            _insert.Location = new Point(_footer.Width - _insert.Width - 10, 12);
+            if (keyData == Keys.Escape && Visible) { Closed?.Invoke(); return true; }
+            return base.ProcessCmdKey(ref msg, keyData);
         }
 
         void LayoutBody()
@@ -183,27 +206,36 @@ namespace FrcInsert.UI
                     var keepUnit = Part.Builtin != null && Part.Builtin.StartsWith("screw");
                     var unit = Units.IsLength(prm.Unit) && !keepUnit ? Units.Preferred : prm.Unit ?? "";
                     var current = Selection.TryGetValue(key, out var v) ? v : "";
+                    // only the box shows the converted value: the selection keeps the value as it was, so the
+                    // configuration (named in the parameter's unit) doesn't depend on Settings › Default units
                     if (VariantResolver.TryParamNumber(prm, current, out var native, out var shownV, out var shownU) && Units.IsLength(prm.Unit))
-                    {
-                        var inUnit = Units.Convert(shownV, shownU, unit);
-                        current = Units.Format(inUnit, unit);
-                        Selection[key] = current;
-                    }
+                        current = Units.Format(Units.Convert(shownV, shownU, unit), unit);
                     else if (current.Length > 0 && !string.IsNullOrEmpty(unit)) current += " " + unit;
                     box.Box.Text = current;
                     box.Box.TextChanged += (s, e) =>
                     {
                         var raw = box.Box.Text.Trim();
+                        // one value in one unit ("1in + 5" in a mm box is 30.4 mm), the same reading the preview, the
+                        // insert and the tidy on leaving the box use
+                        var single = Units.Normalise(raw, unit);
+                        if (single != null) raw = single;
                         // a bare number is in the unit the box shows
-                        if (raw.Length > 0 && !System.Text.RegularExpressions.Regex.IsMatch(raw, "[A-Za-z\"'′″°]") && !string.IsNullOrEmpty(unit))
+                        else if (raw.Length > 0 && !System.Text.RegularExpressions.Regex.IsMatch(raw, "[A-Za-z\"'′″°]") && !string.IsNullOrEmpty(unit))
                             raw += " " + unit;
                         Selection[key] = raw;
                         if (!_updating) SelectionChanged?.Invoke();   // the preview follows as you type
                     };
+                    box.Box.KeyDown += (s, e) =>
+                    {
+                        if (e.KeyCode != Keys.Enter || e.Modifiers != Keys.None) return;
+                        e.Handled = e.SuppressKeyPress = true;   // no beep
+                        InsertClicked?.Invoke();
+                    };
                     box.Box.Leave += (s, e) =>
                     {
                         // tidy what was typed into the box's unit: "1in" in a mm box becomes "25.4 mm"
-                        if (Units.IsLength(unit) && Units.TryParse(Selection.TryGetValue(key, out var typed) ? typed : "", unit, out var tv, out var tu))
+                        // (from the box, not the selection: an untouched box shows "152.4 mm" for a selection of "6" inches)
+                        if (Units.IsLength(unit) && Units.TryParse(box.Box.Text, unit, out var tv, out var tu))
                         {
                             var tidy = Units.Format(Units.Convert(tv, tu, unit), unit);
                             if (tidy != box.Box.Text.Trim()) { box.Box.Text = tidy; Selection[key] = tidy; }
@@ -243,6 +275,8 @@ namespace FrcInsert.UI
                 _matePicker = new OptionPicker { Margin = new Padding(0, 4, 4, 4) };
                 _matePicker.SetItems(connectors.Concat(new[] { NoMate }));
                 _matePicker.SelectedIndex = 0;
+                _mateChosen = false;
+                _matePicker.SelectedIndexChanged += (s, e) => _mateChosen = true;
                 _tips.SetToolTip(_matePicker, "Select a coordinate system in the assembly, then Insert: this connector snaps onto it");
                 _params.RowCount++;
                 _params.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -296,6 +330,7 @@ namespace FrcInsert.UI
                     check.Checked = on;
                     // only one boolean value exists for this combination: lock it
                     check.Enabled = options.Count > 1;
+                    _tips.SetToolTip(check, check.Enabled ? null : "Only this value exists for the other options chosen");
                 }
             }
             _updating = false;
