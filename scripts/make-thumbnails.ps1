@@ -55,8 +55,14 @@ $left = Merge $null
 $slots = @{}
 for ($k = 0; $k -lt $Workers; $k++) { $slots[$k] = Start-Worker $k; Start-Sleep 20 }   # stagger start-ups
 $idle = @{}
+$lastLive = Get-Date
 while ($slots.Count -gt 0) {
     Start-Sleep 15
+    # every 15 minutes, add the pictures made so far to the library (the task pane shows them after its next refresh)
+    if (((Get-Date) - $lastLive).TotalMinutes -ge 15) {
+        $lastLive = Get-Date
+        Write-Log ((& $devtools thumbnails-merge $Library --live 2>&1 | ForEach-Object { "$_" }) -join ' ')
+    }
     foreach ($k in @($slots.Keys)) {
         $j = $slots[$k]
         if (-not $j.Proc.HasExited) {
