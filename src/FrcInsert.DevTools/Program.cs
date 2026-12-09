@@ -420,6 +420,7 @@ namespace FrcInsert.DevTools
             _sw.SetUserPreferenceIntegerValue(mapping, (int)swImportNeutralAssemblyStructureMapping_e.swImportNeutralAssemblyStructureMapping_MultibodyPart);
             _sw.SetUserPreferenceToggle(diag, false);
             int done = 0, failed = 0;
+            var lost = false;
             try
             {
                 foreach (var (part, variant, _) in todo.Take(max))
@@ -459,6 +460,14 @@ namespace FrcInsert.DevTools
                         done++;
                         Console.WriteLine($"  ok   {part["id"]} {rel} ({sw.Elapsed.TotalSeconds:0.0}s)");
                     }
+                    catch (Exception e) when (Disconnected(e))
+                    {
+                        // SOLIDWORKS crashed or ran out of memory: not this part's fault, so don't mark it
+                        Console.WriteLine($"  LOST SOLIDWORKS at {part["id"]} {rel}: {e.Message}");
+                        lost = true;
+                        doc = null;
+                        break;
+                    }
                     catch (Exception e)
                     {
                         variant["importError"] = e.Message;
@@ -467,20 +476,36 @@ namespace FrcInsert.DevTools
                     }
                     finally
                     {
-                        if (doc != null) _sw.CloseDoc(doc.GetTitle());
+                        try { if (doc != null) _sw.CloseDoc(doc.GetTitle()); } catch (Exception) { }
                     }
                     if ((done + failed) % 10 == 0) File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
                 }
             }
             finally
             {
-                _sw.SetUserPreferenceIntegerValue(mapping, prevMapping);
-                _sw.SetUserPreferenceToggle(diag, prevDiag);
-                File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
-                if (api != null) api.ReloadCatalog();   // the task pane picks up the new pictures
+                File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));   // first, so progress survives a dead SOLIDWORKS
+                try
+                {
+                    _sw.SetUserPreferenceIntegerValue(mapping, prevMapping);
+                    _sw.SetUserPreferenceToggle(diag, prevDiag);
+                    if (api != null) api.ReloadCatalog();   // the task pane picks up the new pictures
+                }
+                catch (Exception e) when (Disconnected(e)) { lost = true; }
             }
-            Console.WriteLine($"\n{done} thumbnails, {failed} failed imports");
-            return 0;
+            Console.WriteLine($"\n{done} thumbnails, {failed} failed imports" + (lost ? " (SOLIDWORKS stopped)" : ""));
+            return lost ? 3 : 0;
+        }
+
+        /// <summary>SOLIDWORKS has gone away (crash, out of memory, closed): RPC errors rather than a problem with a file.</summary>
+        static bool Disconnected(Exception e)
+        {
+            for (var x = e; x != null; x = x.InnerException)
+            {
+                var hr = (uint)x.HResult;
+                if (hr == 0x800706BE || hr == 0x800706BA || hr == 0x80010108 || hr == 0x800706BF ||
+                    x.Message.IndexOf("remote procedure call", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            }
+            return false;
         }
 
         // ------------------------------------------------------------- modelling helpers
