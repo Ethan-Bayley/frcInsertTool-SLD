@@ -25,9 +25,12 @@ if (Test-Path $dll) {
     $regasm = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\RegAsm.exe'
     & $regasm /unregister /silent $dll | Out-Null
 }
+$lighten = Join-Path $installDir 'PartLighten.dll'
+if (Test-Path $lighten) { & (Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\RegAsm.exe') /unregister /silent $lighten | Out-Null }
 reg delete "HKLM\SOFTWARE\SolidWorks\AddIns\$AddinGuid" /f 2>$null | Out-Null
+reg delete "HKLM\SOFTWARE\SolidWorks\AddIns\{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}" /f 2>$null | Out-Null
 if (Test-Path $installDir) { Remove-Item $installDir -Recurse -Force }
 Remove-Item (Join-Path $machineDir 'lab-settings.json') -ErrorAction SilentlyContinue
 if ($RemoveLibrary -and (Test-Path $machineDir)) { Remove-Item $machineDir -Recurse -Force }
 
-Write-Host "Removed Redbacks Design Lib from $env:COMPUTERNAME$(if (-not $RemoveLibrary) { ' (library kept in ' + $machineDir + ')' })."
+Write-Host "Removed Redbacks Design Lib and Part Lighten from $env:COMPUTERNAME$(if (-not $RemoveLibrary) { ' (library kept in ' + $machineDir + ')' })."

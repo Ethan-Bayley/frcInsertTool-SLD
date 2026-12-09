@@ -20,8 +20,14 @@ namespace FrcInsert.Launcher
     static class Program
     {
         static readonly string Dir = AppDomain.CurrentDomain.BaseDirectory;
-        static readonly string AddinDll = Path.Combine(Dir, "FrcInsert.dll");
-        const string AddinClsid = "{DBE4B5D0-0B87-49F3-86DB-4A91786179F3}";
+        static readonly string Programs = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "Programs");
+
+        /// <summary>Every Redbacks add-in this watcher switches on, when it's installed for this user.</summary>
+        static readonly (string Dll, string Clsid, string Name)[] Addins =
+        {
+            (Path.Combine(Dir, "FrcInsert.dll"), "{DBE4B5D0-0B87-49F3-86DB-4A91786179F3}", "Redbacks Design Lib"),
+            (Path.Combine(Programs, "PartLighten", "PartLighten.dll"), "{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}", "Redbacks Part Lighten"),
+        };
         static readonly string LogFile = Path.Combine(
             System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "FrcInsert", "launcher.log");
 
@@ -59,8 +65,9 @@ namespace FrcInsert.Launcher
             p.Refresh();
             if (p.MainWindowHandle == IntPtr.Zero || (DateTime.Now - p.StartTime).TotalSeconds < 6) return false;
 
-            if (!File.Exists(AddinDll)) { Log("add-in missing: " + AddinDll); return true; }
-            // a background SOLIDWORKS started by the thumbnail tool: leave it without the add-in
+            var installed = Addins.Where(a => File.Exists(a.Dll)).ToList();
+            if (installed.Count == 0) { Log("no add-ins installed next to the launcher"); return true; }
+            // a background SOLIDWORKS started by the thumbnail tool: leave it without the add-ins
             if (File.Exists(Path.Combine(Path.GetDirectoryName(LogFile), "no-addin-" + p.Id))) return true;
 
             // this SOLIDWORKS process's own object (each registers "SolidWorks_PID_<pid>"), not just the first one
@@ -72,12 +79,17 @@ namespace FrcInsert.Launcher
             try
             {
                 var sw = (ISldWorks)app;
-                if (Loaded(sw)) return true;
-                var result = sw.LoadAddIn(AddinDll);      // 0 = loaded, 2 = already loaded
-                Thread.Sleep(1500);
-                var running = Loaded(sw) || AddinRunning();
-                Log($"SOLIDWORKS {p.Id}: LoadAddIn={result}, add-in running={running}");
-                if (running) return true;
+                var all = true;
+                foreach (var addin in installed)
+                {
+                    if (Loaded(sw, addin.Clsid)) continue;
+                    var result = sw.LoadAddIn(addin.Dll);      // 0 = loaded, 2 = already loaded
+                    Thread.Sleep(1500);
+                    var running = Loaded(sw, addin.Clsid) || (addin.Name == "Redbacks Design Lib" && AddinRunning());
+                    Log($"SOLIDWORKS {p.Id}: {addin.Name} LoadAddIn={result}, running={running}");
+                    all &= running;
+                }
+                if (all) return true;
             }
             catch (Exception e) { Log($"SOLIDWORKS {p.Id}: {e.Message}"); }
             finally { Marshal.ReleaseComObject(app); }
@@ -87,9 +99,9 @@ namespace FrcInsert.Launcher
         }
 
         /// <summary>Is the add-in loaded in this SOLIDWORKS (through its add-in mechanism)?</summary>
-        static bool Loaded(ISldWorks sw)
+        static bool Loaded(ISldWorks sw, string clsid)
         {
-            try { object o = sw.GetAddInObject(AddinClsid); return o != null; }
+            try { object o = sw.GetAddInObject(clsid); return o != null; }
             catch (Exception) { return false; }
         }
 

@@ -43,6 +43,10 @@ foreach ($item in 'FrcInsert.dll', 'FrcInsert.pdb', 'Resources') {
     $src = Join-Path $release $item
     if (Test-Path $src) { Copy-Item $src $app -Recurse -Force }
 }
+foreach ($item in 'PartLighten.dll', 'PartLighten.pdb') {
+    $src = Join-Path $root "build\lighten\$item"
+    if (Test-Path $src) { Copy-Item $src $app -Force } else { Write-Warning "Part Lighten not built ($src): the package won't include it" }
+}
 Copy-Item (Join-Path $PSScriptRoot 'install-lab.ps1'), (Join-Path $PSScriptRoot 'uninstall-lab.ps1') $Out -Force
 
 # double-clickable wrappers that ask Windows for admin rights themselves
@@ -76,6 +80,7 @@ On each lab PC (needs an administrator account, once per PC):
 
 What it does:
   - add-in   -> C:\Program Files\Redbacks Design Lib  (registered for all users)
+  - Part Lighten -> same folder (PartLighten.dll): the "Part Lighten" ribbon tab in parts and assemblies
   - library  -> C:\ProgramData\RedbacksDesignLib\vendor-library  (shared, students can add converted parts)
   - defaults -> C:\ProgramData\RedbacksDesignLib\lab-settings.json  (FRC tab, mm)
 

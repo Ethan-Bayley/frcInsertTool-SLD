@@ -272,6 +272,57 @@ and Go's an assembly (flattened), reopens the copy and confirms every component 
 that every configuration of every configurable part rebuilds the same. After a Pack and Go (flattened, or with a
 prefix/suffix), inserting more sizes adds them to the packed part file instead of starting a second one.
 
+## Part Lighten (separate add-in)
+
+**Redbacks Part Lighten** cuts lightening pockets into flat faces. It leaves an outer wall, a boss round each
+small hole, and ribs. It is its own add-in (`PartLighten.dll`), so you can install either one alone.
+
+Install it for yourself (no admin):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-lighten.ps1
+```
+
+The lab install (`scripts\install-lab.ps1` and the lab package) includes it automatically.
+
+Open a part or an assembly and choose the **Part Lighten** tab › **Lighten**:
+
+1. **Faces.** Pick one or more flat faces, a whole body, or (in an assembly) whole components. With nothing
+   picked, each part's largest flat face is used. Every part is planned from its **own** outline and holes,
+   so plates with slightly different holes each get pockets that fit them.
+2. **Rib sketch (optional).** Every line, arc and spline in the sketch becomes a rib. Draw the sketch on any
+   plane; it is projected onto each face. In an assembly, one sketch can lay out ribs across several plates.
+3. **Rib pattern (optional).** Triangles, squares, diamonds or hexagons, with a set size and angle. You can
+   use a pattern together with a rib sketch.
+4. **Keep solid (optional).** Closed shapes in a sketch (rectangles, circles, any closed outline) stay solid.
+   They get no pocket and need no wall round them. Use them for motor mounts, bearing seats and sensor pads.
+5. **Thicknesses.** Set the outer wall, the boss round holes (and the largest hole that gets a boss; bigger
+   cut-outs get the outer wall), the rib, the corner radius (your end-mill radius), and the smallest pocket
+   worth cutting.
+6. **Depth.** Choose through this wall, through all (both walls of a tube), a set depth, or leave a floor of
+   a set thickness, with an optional fillet at the floor.
+
+The pockets show in red while you change settings, with an estimate of the weight saved. Presets cover
+FRC aluminium, polycarbonate, FTC 1/8" plate, box-tube sides and 3D-print honeycomb. "Last used" remembers
+your previous settings.
+
+OK makes an ordinary sketch and cut in each part, in a folder called `Lighten N`. Edit them like any other
+feature, or delete the folder to undo.
+
+Scripting:
+
+```vb
+Set pl = swApp.GetAddInObject("{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}")
+' select faces first; options are JSON in metres (missing fields keep their defaults)
+MsgBox pl.Lighten("{""Wall"":0.005,""Rib"":0.003,""Pattern"":1,""PatternSize"":0.04}", "Ribs", "Keep")
+```
+
+`Plan(...)` takes the same arguments and only reports the pockets, without cutting anything.
+
+The geometry engine (`src/PartLighten.AddIn/Geometry`, using Clipper2) doesn't need SOLIDWORKS and has its own
+tests (`build\lighten-tests\PartLighten.Tests.exe`; `... render out.png` draws a sample). `PartLighten.Smoke.exe
+<dll> <folder>` runs end-to-end checks in a separate background SOLIDWORKS.
+
 ## Building
 
 Requirements: Windows, SOLIDWORKS (for the interop DLLs), and Visual Studio 2022+ or the VS Build Tools.
@@ -311,6 +362,8 @@ src/FrcInsert.Tests/      dependency-free tests for Core (incl. a catalog produc
 src/FrcInsert.DevTools/   sample-library generator + in-SOLIDWORKS smoke test
 tools/onshape_export/     Python: export Onshape configurations -> library
 tools/vendor_library/     Python: crawl vendor sites -> sources.yaml -> downloaded vendor library
+src/PartLighten.AddIn/    Part Lighten: Geometry/ (pocket planner, no SOLIDWORKS), SolidWorks/ (add-in, page, cuts)
+src/PartLighten.Tests/    geometry tests;  src/PartLighten.Smoke/  end-to-end test in a background SOLIDWORKS
 scripts/                  build / install / uninstall
 docs/OUTLINE.md           design notes and roadmap
 ```

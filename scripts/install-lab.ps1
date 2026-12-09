@@ -64,7 +64,7 @@ Get-Process 'RedbacksDesignLib.Launcher' -ErrorAction SilentlyContinue | Stop-Pr
 # ---- add-in files ---------------------------------------------------------------------------
 Say "Installing the add-in to $installDir"
 New-Item -ItemType Directory -Force $installDir | Out-Null
-foreach ($item in 'FrcInsert.dll', 'FrcInsert.pdb', 'Resources') {
+foreach ($item in 'FrcInsert.dll', 'FrcInsert.pdb', 'Resources', 'PartLighten.dll', 'PartLighten.pdb') {
     $src = Join-Path $AppDir $item
     if (Test-Path $src) {
         for ($i = 0; ; $i++) {
@@ -85,6 +85,20 @@ reg add $key /ve /t REG_DWORD /d 1 /f | Out-Null
 reg add $key /v Title /t REG_SZ /d 'Redbacks Design Lib' /f | Out-Null
 reg add $key /v Description /t REG_SZ /d 'FRC/FTC vendor parts and builders for Barker Redbacks' /f | Out-Null
 Say "Registered for all users (SOLIDWORKS > Tools > Add-Ins lists 'Redbacks Design Lib')"
+
+# Part Lighten (separate add-in, in the same folder): registers itself in HKLM AddIns, on at start-up
+$lighten = Join-Path $installDir 'PartLighten.dll'
+if (Test-Path $lighten) {
+    $out = & $regasm /codebase /silent $lighten 2>&1
+    if ($LASTEXITCODE -ne 0) { throw "RegAsm failed for Part Lighten: $out" }
+    $lkey = 'HKLM\SOFTWARE\SolidWorks\AddIns\{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}'
+    reg add $lkey /ve /t REG_DWORD /d 1 /f | Out-Null
+    reg add $lkey /v Title /t REG_SZ /d 'Redbacks Part Lighten' /f | Out-Null
+    Say "Registered Redbacks Part Lighten for all users"
+    foreach ($p in 'HKCU:\Software\Classes\CLSID\{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}', 'HKCU:\Software\Classes\PartLighten.SwAddin') {
+        if (Test-Path $p) { Remove-Item $p -Recurse -Force }
+    }
+}
 
 # an old per-user install for this account would win over the machine one: remove its registration
 foreach ($p in "HKCU:\Software\Classes\CLSID\$AddinGuid", 'HKCU:\Software\Classes\CLSID\{CA63C73A-AB22-4D57-8431-596A945707C2}',

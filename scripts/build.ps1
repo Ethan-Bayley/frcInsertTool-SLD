@@ -30,12 +30,18 @@ if ($SolidWorksDir) { $props += "-p:SolidWorksDir=$SolidWorksDir" }
 if ($LASTEXITCODE -ne 0) { throw "Add-in build failed." }
 & $msbuild "$root\src\FrcInsert.Launcher\FrcInsert.Launcher.csproj" @props
 if ($LASTEXITCODE -ne 0) { throw "Launcher build failed." }
+& $msbuild "$root\src\PartLighten.AddIn\PartLighten.AddIn.csproj" @props
+if ($LASTEXITCODE -ne 0) { throw "Part Lighten build failed." }
 
 if (-not $SkipTests) {
     & $msbuild "$root\src\FrcInsert.Tests\FrcInsert.Tests.csproj" @props
     if ($LASTEXITCODE -ne 0) { throw "Test build failed." }
     & "$root\build\tests\FrcInsert.Tests.exe"
     if ($LASTEXITCODE -ne 0) { throw "Tests failed." }
+    & $msbuild "$root\src\PartLighten.Tests\PartLighten.Tests.csproj" @props
+    if ($LASTEXITCODE -ne 0) { throw "Part Lighten test build failed." }
+    & "$root\build\lighten-tests\PartLighten.Tests.exe"
+    if ($LASTEXITCODE -ne 0) { throw "Part Lighten tests failed." }
 }
 
 $dll = "$root\build\$Configuration\FrcInsert.dll"
