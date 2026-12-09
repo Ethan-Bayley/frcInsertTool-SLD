@@ -452,6 +452,7 @@ namespace FrcInsert.DevTools
         // so the runner starts a fresh one after at most 90 s (6 min for big files) instead of waiting forever
         static volatile string _watchFile, _watchResults;
         static DateTime _watchDeadline = DateTime.MaxValue;
+        static bool _firstImport = true;
 
         static void StartWatchdog()
         {
@@ -893,7 +894,10 @@ namespace FrcInsert.DevTools
                             TakeSwLock();
                             try
                             {
-                                _watchDeadline = DateTime.Now.AddSeconds(bytes < 5_000_000 ? 90 : 360);   // waiting for the lock doesn't count
+                                // waiting for the lock doesn't count; the first import in a fresh SOLIDWORKS loads its STEP
+                                // importer and can take a minute and a half on its own
+                                _watchDeadline = DateTime.Now.AddSeconds(_firstImport ? 300 : bytes < 5_000_000 ? 90 : 360);
+                                _firstImport = false;
                                 object importData = _sw.GetImportFileData(file);
                                 doc = _sw.LoadFile4(file, "r", importData, ref err);
                             }
