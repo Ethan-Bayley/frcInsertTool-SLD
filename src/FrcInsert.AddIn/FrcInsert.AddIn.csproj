@@ -114,7 +114,7 @@
     <None Include="Resources\frc-nut-inch-master-v1.SLDPRT" Condition="Exists('Resources\frc-nut-inch-master-v1.SLDPRT')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Include="Resources\frc-shaft-master-v4.SLDPRT" Condition="Exists('Resources\frc-shaft-master-v4.SLDPRT')">
+    <None Include="Resources\frc-shaft-master-v5.SLDPRT" Condition="Exists('Resources\frc-shaft-master-v5.SLDPRT')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

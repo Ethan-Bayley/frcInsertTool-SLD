@@ -165,6 +165,7 @@ namespace FrcInsert.DevTools
             {
                 ("1/2 in. hex", "6", "Tapped hole", "Bolt + washer"),
                 ("1/2 in. hex", "6", "Plain", "Plain"),
+                ("3/8 in. hex", "100 mm", "Bolt + washer", "Bolt + washer"),
                 ("8 mm round", "100 mm", "Bolt + washer", "Plain"),
                 ("3/8 in. hex", "4", "Tapped hole", "Tapped hole"),
             };
@@ -199,8 +200,9 @@ namespace FrcInsert.DevTools
                 object boxObj = ((PartDoc)doc).GetPartBox(true);
                 var b = (double[])boxObj;
                 var zLen = Math.Abs(b[5] - b[2]) / IN;
-                Check(Math.Abs(vol - want) < 1e-4 * Math.Max(1, want) && Math.Abs(zLen - wantLen) < 1e-4,
-                    $"[{cfg}] volume {vol:0.#####} in³ (want {want:0.#####}), length {zLen:0.####} in (want {wantLen:0.####})");
+                double cx = (b[0] + b[3]) / 2 / IN, cy = (b[1] + b[4]) / 2 / IN;
+                Check(Math.Abs(vol - want) < 1e-4 * Math.Max(1, want) && Math.Abs(zLen - wantLen) < 1e-4 && Math.Abs(cx) < 1e-5 && Math.Abs(cy) < 1e-5,
+                    $"[{cfg}] volume {vol:0.#####} in³ (want {want:0.#####}), length {zLen:0.####} in (want {wantLen:0.####}), centred ({cx:0.#####}, {cy:0.#####})");
             }
             _sw.CloseDoc(doc.GetTitle());
             Console.WriteLine(fails == 0 ? "\nShaft test passed." : $"\n{fails} shaft check(s) FAILED.");

@@ -16,7 +16,8 @@ namespace FrcInsert.SolidWorks
     /// </summary>
     public static class ShaftMaster
     {
-        const string FileName = "frc-shaft-master-v4.SLDPRT";
+        const string FileName = "frc-shaft-master-v5.SLDPRT";
+        public const int Version = 5;
 
         public static string Ensure(ISldWorks sw)
         {
@@ -80,6 +81,7 @@ namespace FrcInsert.SolidWorks
                 // stock: hex and round, each its own body so the "Type" equation can suppress either
                 var sk = StartSketch(doc, front);
                 var hexDim = ScrewMaster.Hex(doc, size);
+                FixCentres(doc);
                 var hexSketch = EndSketch(doc, sk);
                 SeparateExtrude(doc, hexSketch, len, "HexStock");
                 object boxObj = ((PartDoc)doc).GetPartBox(true);
@@ -88,6 +90,7 @@ namespace FrcInsert.SolidWorks
 
                 sk = StartSketch(doc, front);
                 var dDim = DimensionCircle(doc, doc.SketchManager.CreateCircleByRadius(0, 0, 0, size / 2), size / 2);
+                FixCentres(doc);
                 var roundSketch = EndSketch(doc, sk);
                 SeparateExtrude(doc, roundSketch, len, "RoundStock");
 
@@ -105,6 +108,7 @@ namespace FrcInsert.SolidWorks
                     {
                         sk = StartSketch(doc, plane);
                         var hd = DimensionCircle(doc, doc.SketchManager.CreateCircleByRadius(0, 0, 0, tapD / 2), tapD / 2);
+                        FixCentres(doc);
                         var hs = EndSketch(doc, sk);
                         var name = $"Hole{end}{stock}";
                         ScopedCut(doc, hs, tapDepth, name, body);
@@ -117,12 +121,14 @@ namespace FrcInsert.SolidWorks
                     sk = StartSketch(doc, plane);
                     var od = DimensionCircle(doc, doc.SketchManager.CreateCircleByRadius(0, 0, 0, washOD / 2), washOD / 2);
                     var id = DimensionCircle(doc, doc.SketchManager.CreateCircleByRadius(0, 0, 0, tapD / 2), tapD / 2);
+                    FixCentres(doc);
                     var ws = EndSketch(doc, sk);
                     OutwardExtrude(doc, ws, washT, $"Washer{end}", farZ, end == 1 ? 0 : up * len);
                     dims.Add($"\"{od}@{ws}\" = \"WasherOD\""); dims.Add($"\"{id}@{ws}\" = \"TapD\""); dims.Add($"\"D1@Washer{end}\" = \"WasherT\"");
 
                     sk = StartSketch(doc, face);
                     var hd = DimensionCircle(doc, doc.SketchManager.CreateCircleByRadius(0, 0, 0, headD / 2), headD / 2);
+                    FixCentres(doc);
                     var bs = EndSketch(doc, sk);
                     OutwardExtrude(doc, bs, headH, $"Head{end}", farZ, end == 1 ? -up * washT : up * (len + washT));
                     dims.Add($"\"{hd}@{bs}\" = \"HeadD\""); dims.Add($"\"D1@Head{end}\" = \"HeadH\"");
@@ -157,6 +163,8 @@ namespace FrcInsert.SolidWorks
                 var cs = doc.FeatureManager.InsertCoordinateSystem(false, false, false);
                 if (cs != null) cs.Name = "End";
 
+                doc.Extension.CustomPropertyManager[""].Add3(PartPreparer.MasterVersionProperty, (int)swCustomInfoType_e.swCustomInfoText,
+                    Version.ToString(), (int)swCustomPropertyAddOption_e.swCustomPropertyReplaceValue);
                 doc.ForceRebuild3(false);
                 int err = 0, warn = 0;
                 if (!doc.Extension.SaveAs3(path, (int)swSaveAsVersion_e.swSaveAsCurrentVersion,
@@ -169,6 +177,27 @@ namespace FrcInsert.SolidWorks
                 sw.CloseDoc(doc.GetTitle());
                 for (var i = 0; i < toggles.Length; i++) sw.SetUserPreferenceToggle((int)toggles[i], previous[i]);
             }
+        }
+
+        /// <summary>
+        /// Fixes the centre of every circle (including a polygon's construction circle) in the active sketch, so
+        /// resizing it from an equation can't let it drift off the shaft's axis.
+        /// </summary>
+        static void FixCentres(ModelDoc2 doc)
+        {
+            object skObj = doc.SketchManager.ActiveSketch;
+            if (!(skObj is Sketch sketch)) return;
+            object segs = sketch.GetSketchSegments();
+            doc.ClearSelection2(true);
+            var any = false;
+            foreach (var seg in ((object[])segs ?? new object[0]).OfType<SketchSegment>())
+            {
+                if (seg.GetType() != (int)swSketchSegments_e.swSketchARC) continue;
+                object c = ((SketchArc)seg).GetCenterPoint2();
+                if (c is SketchPoint pt) any |= pt.Select4(true, null);
+            }
+            if (any) doc.SketchAddConstraints("sgFIXED");
+            doc.ClearSelection2(true);
         }
 
         /// <summary>Plane offset from <paramref name="from"/> by <paramref name="distance"/>, on whichever side puts it at Z ≈ <paramref name="wantZ"/>.</summary>

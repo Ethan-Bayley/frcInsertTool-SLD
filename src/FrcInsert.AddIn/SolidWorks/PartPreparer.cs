@@ -217,6 +217,22 @@ namespace FrcInsert.SolidWorks
             }
         }
 
+        /// <summary>Custom property a built-in master records its model version in (missing = 1).</summary>
+        public const string MasterVersionProperty = "RedbacksMasterVersion";
+
+        /// <summary>Model version of a master from its file name ("frc-shaft-master-v5.SLDPRT" -> 5), 1 if none.</summary>
+        static int MasterVersion(string master)
+        {
+            var m = Regex.Match(Path.GetFileName(master ?? ""), "-master-v(\\d+)", RegexOptions.IgnoreCase);
+            return m.Success ? int.Parse(m.Groups[1].Value) : 1;
+        }
+
+        static int FileVersion(ModelDoc2 doc)
+        {
+            doc.Extension.CustomPropertyManager[""].Get6(MasterVersionProperty, false, out var val, out var resolved, out _, out _);
+            return int.TryParse(string.IsNullOrEmpty(resolved) ? val : resolved, out var v) ? v : 1;
+        }
+
         sealed class OutdatedFileException : Exception
         {
             public readonly string Path, Missing;
@@ -284,6 +300,9 @@ namespace FrcInsert.SolidWorks
                 if (doc == null) throw new UserException($"Couldn't open {Path.GetFileName(target)} (error {e}).");
                 var missing = part.Builtin != null ? MissingVariables(doc, plan) : new List<string>();
                 if (missing.Count > 0) throw new OutdatedFileException(target, string.Join(", ", missing.Select(m => "\"" + m + "\"")));
+                // made from an older version of the built-in model (e.g. v4 shafts with off-centre holes): start fresh
+                if (part.Builtin != null && FileVersion(doc) < MasterVersion(master))
+                    throw new OutdatedFileException(target, $"the current model (it's v{FileVersion(doc)}, the add-in has v{MasterVersion(master)})");
 
                 object rawNames = doc.GetConfigurationNames();
                 var names = ((object[])rawNames ?? new object[0]).Cast<string>().ToList();
