@@ -208,6 +208,20 @@ namespace FrcInsert.Core
             return Regex.Replace(name, "[@/\\\\:*?\"<>|]", "-");
         }
 
+        /// <summary>
+        /// The code to record for these sizes: the typed code (tidied) when it describes them, else "" (a custom size).
+        /// Guards against a code box that hasn't caught up with the sizes, or sizes edited after picking a code.
+        /// </summary>
+        public static string CodeFor(string code, BearingSpec s)
+        {
+            var m = Parse(code);
+            if (m == null) return "";
+            var p = m.Spec;
+            var same = p.Shape == s.Shape && p.Flanged == s.Flanged && Near(p.Bore, s.Bore) && Near(p.OD, s.OD) && Near(p.Width, s.Width)
+                       && (m.Entry?.FixedCode == true || p.Seal == s.Seal);   // a vendor SKU names one bearing whatever the seal
+            return same ? m.Code : "";
+        }
+
         // ============================================================== selection <-> spec
         public static Dictionary<string, string> ToSelection(BearingSpec s, string code)
         {

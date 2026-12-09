@@ -41,12 +41,18 @@ namespace FrcInsert.Core
     /// <summary>Per-user settings, stored as JSON in %APPDATA%\FrcInsert\settings.json.</summary>
     public sealed class Settings
     {
+        /// <summary>The repo's sample library on GitHub: works on a fresh install with no vendor library built.</summary>
         public const string DefaultCatalog =
+            "https://raw.githubusercontent.com/Ethan-Bayley/frcInsertTool-SLD/main/samples/library/catalog.json";
+
+        /// <summary>The default before 2026-12, which never existed on main; old settings files may still hold it.</summary>
+        public const string LegacyDefaultCatalog =
             "https://raw.githubusercontent.com/Ethan-Bayley/frcInsertTool-SLD/main/library/catalog.json";
 
         public string CatalogSource { get; set; } = DefaultCatalog;
         public bool CopyIntoProject { get; set; } = true;
         public string CotsFolderName { get; set; } = "COTS";
+        /// <summary>No longer used (list pictures have a fixed size); kept so old settings files still load.</summary>
         public int ThumbnailSize { get; set; } = 72;
         public string Theme { get; set; } = "dark";
         public string Program { get; set; } = "FRC";
@@ -78,12 +84,13 @@ namespace FrcInsert.Core
             {
                 var built = InstalledVendorLibrary;
                 if (built != null) s.CatalogSource = built;
+                else if (s.CatalogSource == LegacyDefaultCatalog) s.CatalogSource = DefaultCatalog;   // that address never existed
             }
             return s;
         }
 
         public static bool IsPlaceholderSource(string source) =>
-            string.IsNullOrWhiteSpace(source) || source == DefaultCatalog ||
+            string.IsNullOrWhiteSpace(source) || source == DefaultCatalog || source == LegacyDefaultCatalog ||
             source.TrimEnd('\\', '/').EndsWith(Path.Combine("samples", "library"), StringComparison.OrdinalIgnoreCase);
 
         /// <summary>The vendor library on this PC: the user's own build first, else the lab install's shared copy.</summary>

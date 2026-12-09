@@ -109,6 +109,17 @@ namespace FrcInsert.Core
             return double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out v);
         }
 
+        /// <summary>
+        /// What a length box holds, as one value: "1in" -> "1 in", "25" in a mm box -> "25 mm", a sum like "1in + 5" in a
+        /// mm box -> "30.4 mm". Null when it isn't a length yet (still being typed). Everything that reads the box
+        /// (preview, insert, tidy on leaving) then agrees on what a bare number in a sum means.
+        /// </summary>
+        public static string Normalise(string text, string boxUnit)
+        {
+            if (!IsLength(boxUnit) || !TryParse(text, boxUnit, out var v, out var u)) return null;
+            return v.ToString("0.######", CultureInfo.InvariantCulture) + " " + u;
+        }
+
         /// <summary>"25.4 mm", "1 in": a value for showing in a box.</summary>
         public static string Format(double value, string unit) =>
             value.ToString(Length(unit) == "in" || Length(unit) == "ft" ? "0.####" : "0.###", CultureInfo.InvariantCulture) +

@@ -31,7 +31,8 @@ namespace FrcInsert.Core
                 Builtin = "bearing",
                 Connectors = new List<CatalogConnector> { new CatalogConnector { Name = "Face" } },
             };
-            part.Parameters.Add(new CatalogParameter { Key = "Code", Label = "Code", Type = ParamType.String });
+            // the default matches the default sizes below, so "Insert" from the list gives a named 608ZZ, not "Custom 8x22x7"
+            part.Parameters.Add(new CatalogParameter { Key = "Code", Label = "Code", Type = ParamType.String, DefaultOption = "608ZZ" });
             var bore = new CatalogParameter { Key = "Bore", Label = "Bore", Type = ParamType.Enum, Options = { "Round", "Hex" }, DefaultOption = "Round" };
             bore.OptionValues["Round"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Hex"] = "0" };
             bore.OptionValues["Hex"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Hex"] = "1" };

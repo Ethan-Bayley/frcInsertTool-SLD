@@ -222,7 +222,8 @@ namespace FrcInsert.Core
 
         /// <summary>
         /// Readable, deterministic configuration name, e.g. "Size=2x1 Wall=0.0625in Length=20in".
-        /// Numbers are normalised (20 / 20.0 / "20 in" give the same name) so re-inserting reuses the configuration.
+        /// Numbers are normalised to the parameter's own unit (20 / 20.0 / "20 in" / "508 mm" give the same name), so
+        /// re-inserting reuses the configuration whichever unit the boxes show.
         /// </summary>
         public static string ConfigurationName(CatalogPart part, IDictionary<string, string> selection)
         {
@@ -239,7 +240,7 @@ namespace FrcInsert.Core
                 if (!selection.TryGetValue(key, out var value)) continue;
                 var p = part.Parameters.FirstOrDefault(x => Same(x.Key, key));
                 string shown;
-                if (p != null && p.IsNumeric && TryParamNumber(p, value, out _, out var v, out var u)) shown = FormatNumber(v) + UnitSuffix(u);
+                if (p != null && p.IsNumeric && TryParamNumber(p, value, out var native, out _, out _)) shown = FormatNumber(native) + UnitSuffix(p.Unit);
                 else shown = ParseQuantity(value)?.rhs ?? value.Trim();
                 bits.Add($"{key}={shown}");
             }

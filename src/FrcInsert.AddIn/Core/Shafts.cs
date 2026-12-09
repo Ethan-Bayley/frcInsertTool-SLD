@@ -67,8 +67,9 @@ namespace FrcInsert.Core
         {
             string G(string k) => sel.TryGetValue(k, out var v) ? v.Trim() : "";
             var p = Profiles.FirstOrDefault(x => VariantResolver.Same(x.Name, G("Profile")));
-            // the length in the unit it was typed in: "1/2 hex x 6 in", "8mm round x 150 mm"
-            var len = Units.TryParse(G("Length"), "in", out var l, out var u) ? $"{VariantResolver.FormatNumber(l)} {u}" : G("Length");
+            // always in the length parameter's own unit (inches), so "6 in" and "152.4 mm" are the same configuration
+            // whichever unit the boxes show
+            var len = Units.TryParse(G("Length"), "in", out var l, out var u) ? $"{VariantResolver.FormatNumber(Units.Convert(l, u, "in"))} in" : G("Length");
             int E(string k) { var i = Array.FindIndex(Ends, e => VariantResolver.Same(e, G(k))); return i < 0 ? 0 : i; }
             int e1 = E("End1"), e2 = E("End2");
             var ends = e1 == 0 && e2 == 0 ? "" : $" {(e1 == 0 ? "P" : EndShort[e1])}-{(e2 == 0 ? "P" : EndShort[e2])}";

@@ -418,7 +418,7 @@ namespace FrcInsert.Tests
             Eq(null, VariantResolver.Validate(shaft, sel), "152.4 mm is in range for an inch parameter");
             var a = VariantResolver.Plan(shaft, sel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
             Eq("152.4mm", a["L"], "the equation uses the unit typed");
-            Eq("1⁄2 hex x 152.4 mm", VariantResolver.ConfigurationName(shaft, sel));
+            Eq("1⁄2 hex x 6 in", VariantResolver.ConfigurationName(shaft, sel), "named in the parameter's own unit, whatever was typed");
             sel["Length"] = "3 m";
             True(VariantResolver.Validate(shaft, sel)?.Contains("at most 96 in") == true, "range checked in the parameter's unit");
             var screw = Builtins.Screw(false);
@@ -430,6 +430,9 @@ namespace FrcInsert.Tests
         static void TestPlaceholderLibrarySources()
         {
             True(Settings.IsPlaceholderSource(null) && Settings.IsPlaceholderSource(Settings.DefaultCatalog), "default");
+            True(Settings.IsPlaceholderSource(Settings.LegacyDefaultCatalog), "the old default (which never existed) too");
+            True(Settings.DefaultCatalog.EndsWith("/samples/library/catalog.json"), "default is the repo's sample library");
+            True(File.Exists(Path.Combine(RepoRoot(), "samples", "library", "catalog.json")), "the default library exists in the repo");
             True(Settings.IsPlaceholderSource(@"C:\Repo\frcInsertTool-SLD\samples\library\"), "repo sample library");
             True(!Settings.IsPlaceholderSource(@"\\server\team\library") && !Settings.IsPlaceholderSource("https://example.com/catalog.json"),
                 "a library someone chose stays");
@@ -505,6 +508,83 @@ namespace FrcInsert.Tests
             var cat = Catalog.Parse("{\"parts\":[{\"id\":\"a\",\"file\":\"a.step\",\"programs\":[\"FTC\"]},{\"id\":\"b\",\"file\":\"b.step\"}]}");
             True(cat.Find("a").IsFor("FTC") && !cat.Find("a").IsFor("FRC"), "FTC only");
             True(cat.Find("b").IsFor("FRC") && cat.Find("b").IsFor("FTC"), "untagged = both");
+        }
+
+        static void TestConfigurationNamesIgnoreDisplayUnit()
+        {
+            // the part page may show lengths in mm or inches: the configuration must not depend on that
+            var shaft = Builtins.Shaft();
+            var a = VariantResolver.DefaultSelection(shaft);
+            var b = VariantResolver.DefaultSelection(shaft);
+            a["Length"] = "6"; b["Length"] = "152.4 mm";
+            Eq(VariantResolver.ConfigurationName(shaft, a), VariantResolver.ConfigurationName(shaft, b), "shaft");
+            Eq(Shafts.ConfigurationName(a), Shafts.ConfigurationName(b), "shaft part number");
+            b["Length"] = "150 mm";
+            Eq("1⁄2 hex x 5.9055 in", VariantResolver.ConfigurationName(shaft, b), "4 dp in inches");
+
+            var screw = Builtins.Screw(true);
+            var s1 = VariantResolver.DefaultSelection(screw); s1["Length"] = "12";
+            var s2 = VariantResolver.DefaultSelection(screw); s2["Length"] = "1.2 cm";
+            Eq("M3x12 SHCS", VariantResolver.ConfigurationName(screw, s2));
+            Eq(VariantResolver.ConfigurationName(screw, s1), VariantResolver.ConfigurationName(screw, s2), "screw");
+
+            var tube = Catalog.Parse(Fixture("parametric_catalog.json")).Find("tube-2x1");
+            var t1 = VariantResolver.DefaultSelection(tube); t1["Length"] = "12";
+            var t2 = VariantResolver.DefaultSelection(tube); t2["Length"] = "304.8 mm";
+            Eq(VariantResolver.ConfigurationName(tube, t1), VariantResolver.ConfigurationName(tube, t2), "catalog part");
+            True(VariantResolver.ConfigurationName(tube, t2).Contains("Length=12in"), "in the parameter's unit");
+        }
+
+        static void TestUnitSumsReadOneWay()
+        {
+            // "1in + 5" in a mm box: the 5 is mm everywhere (preview, insert and the tidy on leaving the box)
+            Eq("30.4 mm", Units.Normalise("1in + 5", "mm"));
+            Eq("1 in", Units.Normalise("1in", "mm"), "one unit typed: kept");
+            Eq("25 mm", Units.Normalise("25", "mm"), "bare number: the box's unit");
+            Eq("6 in", Units.Normalise("6", "in"));
+            Eq(null, Units.Normalise("1/", "mm"), "still typing");
+            Eq(null, Units.Normalise("20", ""), "not a length box");
+            var shaft = Builtins.Shaft();
+            var sel = VariantResolver.DefaultSelection(shaft);
+            sel["Length"] = Units.Normalise("1in + 5", "mm");
+            True(VariantResolver.TryParamNumber(shaft.Parameters.First(p => p.Key == "Length"), sel["Length"], out var native, out _, out _), "parses");
+            True(Math.Abs(native - 30.4 / 25.4) < 1e-9, "insert sees 30.4 mm");
+        }
+
+        static void TestBearingBuilderDefaultsAndCodeCheck()
+        {
+            var bearing = Builtins.Bearing();
+            var sel = VariantResolver.DefaultSelection(bearing);
+            Eq("608ZZ", sel["Code"], "list insert gives a named bearing");
+            Eq("608ZZ 8x22x7", VariantResolver.ConfigurationName(bearing, sel));
+            Eq(null, VariantResolver.Validate(bearing, sel));
+
+            var spec = Bearings.Parse("608ZZ").Spec;
+            Eq("608ZZ", Bearings.CodeFor("608zz", spec), "matching code kept (tidied)");
+            Eq("", Bearings.CodeFor("6205ZZ", spec), "stale code dropped");
+            Eq("", Bearings.CodeFor("608-2RS", spec), "different seal");
+            Eq("", Bearings.CodeFor("not a code", spec));
+            var wider = spec.Clone(); wider.Width = 8;
+            Eq("", Bearings.CodeFor("608ZZ", wider), "sizes edited after the code");
+            var gb = Bearings.Parse("1611-0514-0008").Spec;
+            gb.Seal = Seal.TwoRS;
+            Eq("1611-0514-0008", Bearings.CodeFor("1611-0514-0008", gb), "vendor SKU whatever the seal");
+        }
+
+        static void TestMissingAndUnreachableLibraries()
+        {
+            using (var server = new MiniHttpServer(new Dictionary<string, byte[]>()))
+            {
+                var lib = new Library($"http://127.0.0.1:{server.Port}/nothing/catalog.json", TempDir());
+                Throws<LibraryException>(() => lib.Load(), "No library at this address");
+            }
+        }
+
+        static string RepoRoot()
+        {
+            var d = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
+            while (d != null && !Directory.Exists(Path.Combine(d.FullName, "samples"))) d = d.Parent;
+            return d?.FullName ?? "";
         }
 
         static string Sha(string s)
