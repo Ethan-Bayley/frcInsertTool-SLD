@@ -32,14 +32,16 @@ namespace FrcInsert.UI
                 {
                     Theme.Prepare(g);
                     g.Clear(Color.Transparent);
-                    var area = new RectangleF(16, 14, width - 32, height - 46);
+                    var area = new RectangleF(16, 14, width - 32, height - 62);
                     string label;
                     if (part.Builtin.StartsWith("screw")) label = Screw(g, area, sel, part.Builtin.EndsWith("metric"));
                     else if (part.Builtin == "shaft") label = Shaft(g, area, sel, t);
                     else label = Nut(g, area, sel, part.Builtin.EndsWith("metric"));
                     if (label == null) { bmp.Dispose(); return null; }
-                    TextRenderer.DrawText(g, label, Theme.UiSmall, new Rectangle(8, height - 26, width - 16, 20), t.Muted,
-                        TextFormatFlags.HorizontalCenter | TextFormatFlags.EndEllipsis);
+                    // the picture is shrunk to fit the task pane, so the caption is drawn large enough to survive that
+                    using (var font = new Font(Theme.UiSmall.FontFamily, Theme.UiSmall.Size * 1.9f, FontStyle.Bold))
+                        TextRenderer.DrawText(g, label, font, new Rectangle(8, height - 40, width - 16, 34), t.Text,
+                            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
                 }
                 return bmp;
             }
