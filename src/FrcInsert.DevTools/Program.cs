@@ -103,6 +103,22 @@ namespace FrcInsert.DevTools
             var exe = Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\SolidWorks\SOLIDWORKS 2025\Setup", "SolidWorks Folder", null) as string;
             exe = exe != null ? Path.Combine(exe, "SLDWORKS.exe") : @"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe";
             Console.WriteLine("Starting a separate SOLIDWORKS for this run...");
+            // another SOLIDWORKS starting up makes an import running in a worker hang: start-ups and imports take turns
+            TakeSwLock();
+            try { return LaunchOwnInstance(exe); }
+            finally { SwLock.ReleaseMutex(); }
+        }
+
+        static readonly Mutex SwLock = new Mutex(false, @"Local\RedbacksThumbnailSolidWorks");
+
+        static void TakeSwLock()
+        {
+            try { SwLock.WaitOne(TimeSpan.FromMinutes(10)); }
+            catch (AbandonedMutexException) { /* a worker was killed while holding it: it's ours now */ }
+        }
+
+        static ISldWorks LaunchOwnInstance(string exe)
+        {
             _ownProcess = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe)
             {
                 WindowStyle = System.Diagnostics.ProcessWindowStyle.Minimized, UseShellExecute = true,
@@ -129,7 +145,7 @@ namespace FrcInsert.DevTools
                     rot.GetObject(one[0], out var obj);
                     if (obj is ISldWorks sw)
                     {
-                        Thread.Sleep(5000);                         // let it finish starting up
+                        Thread.Sleep(10000);                        // let it finish starting up before others import
                         sw.Visible = true;                          // views must render for SaveBMP
                         sw.FrameState = (int)swWindowState_e.swWindowMinimized;
                         Console.WriteLine($"  SOLIDWORKS {sw.RevisionNumber()} (process {_ownProcess.Id})");
@@ -874,8 +890,14 @@ namespace FrcInsert.DevTools
                         }
                         else
                         {
-                            object importData = _sw.GetImportFileData(file);
-                            doc = _sw.LoadFile4(file, "r", importData, ref err);
+                            TakeSwLock();
+                            try
+                            {
+                                _watchDeadline = DateTime.Now.AddSeconds(bytes < 5_000_000 ? 90 : 360);   // waiting for the lock doesn't count
+                                object importData = _sw.GetImportFileData(file);
+                                doc = _sw.LoadFile4(file, "r", importData, ref err);
+                            }
+                            finally { SwLock.ReleaseMutex(); }
                             if (doc == null) throw new Exception($"import failed (error {err})");
                         }
                         Directory.CreateDirectory(Path.GetDirectoryName(thumb));
