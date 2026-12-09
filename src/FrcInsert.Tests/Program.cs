@@ -220,7 +220,7 @@ namespace FrcInsert.Tests
             back.ToggleFavorite("a");
             True(!back.IsFavorite("a"), "unfavourite");
             // no settings file: the default catalog, or the vendor library when one has been built on this computer
-            var expected = File.Exists(Path.Combine(AppPaths.VendorLibrary, "catalog.json")) ? AppPaths.VendorLibrary : Settings.DefaultCatalog;
+            var expected = Settings.InstalledVendorLibrary ?? Settings.DefaultCatalog;
             Eq(expected, Settings.Load(Path.Combine(TempDir(), "none.json")).CatalogSource, "defaults");
         }
 

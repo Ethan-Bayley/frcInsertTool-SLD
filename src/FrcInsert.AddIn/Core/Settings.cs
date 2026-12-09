@@ -19,6 +19,16 @@ namespace FrcInsert.Core
         public static string VendorLibrary =>
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "RedbacksDesignLib", "vendor-library");
 
+        /// <summary>Machine-wide folder of a lab install (scripts\install-lab.ps1): shared by every account on the PC.</summary>
+        public static string Machine =>
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "RedbacksDesignLib");
+
+        /// <summary>The vendor library a lab install copies onto the PC for everyone.</summary>
+        public static string SharedVendorLibrary => Path.Combine(Machine, "vendor-library");
+
+        /// <summary>Defaults a lab install sets for every account (same format as settings.json); a student's own settings win.</summary>
+        public static string LabSettings => Path.Combine(Machine, "lab-settings.json");
+
         public static string Ensure(string dir) { Directory.CreateDirectory(dir); return dir; }
 
         public static void WriteLog(string msg)
@@ -49,19 +59,26 @@ namespace FrcInsert.Core
 
         public static Settings Load(string path = null)
         {
+            var own = path != null;
             path = path ?? FilePath;
             Settings s = null;
             try
             {
                 if (File.Exists(path))
                     s = new JavaScriptSerializer().Deserialize<Settings>(File.ReadAllText(path));
+                // first run on a lab PC: start from the defaults the lab install set for everyone
+                else if (!own && File.Exists(AppPaths.LabSettings))
+                    s = new JavaScriptSerializer().Deserialize<Settings>(File.ReadAllText(AppPaths.LabSettings));
             }
             catch (Exception e) { AppPaths.WriteLog("settings load failed: " + e.Message); }
             s = s ?? new Settings();
             // never pointed anywhere on purpose (the default, or the repo's sample library, which the vendor library
-            // includes): use the vendor library if one has been built on this computer
-            if (IsPlaceholderSource(s.CatalogSource) && VendorLibraryBuilt)
-                s.CatalogSource = AppPaths.VendorLibrary;
+            // includes): use the vendor library if one has been built on this computer, or the lab's shared copy
+            if (IsPlaceholderSource(s.CatalogSource))
+            {
+                var built = InstalledVendorLibrary;
+                if (built != null) s.CatalogSource = built;
+            }
             return s;
         }
 
@@ -69,7 +86,10 @@ namespace FrcInsert.Core
             string.IsNullOrWhiteSpace(source) || source == DefaultCatalog ||
             source.TrimEnd('\\', '/').EndsWith(Path.Combine("samples", "library"), StringComparison.OrdinalIgnoreCase);
 
-        static bool VendorLibraryBuilt => File.Exists(Path.Combine(AppPaths.VendorLibrary, "catalog.json"));
+        /// <summary>The vendor library on this PC: the user's own build first, else the lab install's shared copy.</summary>
+        public static string InstalledVendorLibrary =>
+            new[] { AppPaths.VendorLibrary, AppPaths.SharedVendorLibrary }
+                .FirstOrDefault(d => File.Exists(Path.Combine(d, "catalog.json")));
 
         public void Save(string path = null)
         {

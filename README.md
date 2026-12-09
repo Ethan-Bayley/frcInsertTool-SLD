@@ -51,6 +51,25 @@ SOLIDWORKS is older than the version it was saved in (2025), it builds its own c
 
 Remove everything with `uninstall.ps1` (add `-Purge` to also delete settings and cache).
 
+## Installing on lab PCs (every student account, once per PC)
+
+For the robotics lab, install once per PC as an administrator and every student who signs in gets the
+task pane, with the full parts library, pictures and pre-converted parts (instant inserts):
+
+1. On your own PC (with the library built): `powershell -ExecutionPolicy Bypass -File scripts\make-lab-package.ps1`
+   makes `dist\RedbacksDesignLib-Lab\` (add `-Zip` for a zip, `-NoLibrary` to leave the library out).
+2. Copy that folder to a USB stick or network share.
+3. On each lab PC: close SOLIDWORKS, double-click **Install on this PC.cmd**, say Yes to the admin prompt.
+
+It installs the add-in to `C:\Program Files\Redbacks Design Lib` (registered for all users, loads at
+start-up), the library to `C:\ProgramData\RedbacksDesignLib\vendor-library` (shared; parts a student
+converts are saved there for the next student), and default settings to
+`C:\ProgramData\RedbacksDesignLib\lab-settings.json`. Re-running it updates only what changed.
+Options: `-LibraryShare \server\share\vendor-library` (one library on the network instead of a copy per
+PC; parts not yet converted go to each student's own cache if the share is read-only), `-Program FTC`,
+`-Units in`. `README-LAB.txt` in the package explains installing on many PCs at once with
+`Invoke-Command`. Remove with **Uninstall from this PC.cmd**.
+
 ## Using it
 
 | Action | How |

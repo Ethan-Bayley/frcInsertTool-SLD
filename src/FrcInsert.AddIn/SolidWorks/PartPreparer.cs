@@ -56,23 +56,32 @@ namespace FrcInsert.SolidWorks
         }
 
         /// <summary>
-        /// Where imported vendor files are saved as .sldprt: inside a local library's own "converted" folder when
-        /// it's writable (so a library pre-converted by the thumbnail tool, or shared on a network drive, gives instant
-        /// inserts to everyone), otherwise the per-user cache.
+        /// Where imported vendor files are kept as .sldprt: a local library's own "converted" folder (so a library
+        /// pre-converted by the thumbnail tool, or shared on a lab PC or network drive, gives instant inserts to everyone),
+        /// then the per-user cache. Null for a remote library or one without that folder that can't be written.
         /// </summary>
-        string ImportDir(CatalogPart part)
+        string LibraryImportDir(CatalogPart part)
         {
-            if (!Lib.IsRemote)
+            if (Lib.IsRemote) return null;
+            try
             {
-                try
-                {
-                    var rev = (_sw.RevisionNumber() ?? "0").Split('.')[0];
-                    var root = Path.GetDirectoryName(Lib.CatalogUri.LocalPath);
-                    return AppPaths.Ensure(Path.Combine(root, "converted", "sw" + rev, SafeName(part.Id)));
-                }
-                catch (Exception e) when (e is UnauthorizedAccessException || e is IOException) { /* read-only library */ }
+                var rev = (_sw.RevisionNumber() ?? "0").Split('.')[0];
+                var root = Path.GetDirectoryName(Lib.CatalogUri.LocalPath);
+                return AppPaths.Ensure(Path.Combine(root, "converted", "sw" + rev, SafeName(part.Id)));
             }
-            return OutputDir(part);
+            catch (Exception e) when (e is UnauthorizedAccessException || e is IOException) { return null; }
+        }
+
+        static bool Writable(string dir)
+        {
+            try
+            {
+                var probe = Path.Combine(dir, ".write-test-" + Guid.NewGuid().ToString("N"));
+                File.WriteAllText(probe, "");
+                File.Delete(probe);
+                return true;
+            }
+            catch (Exception e) when (e is UnauthorizedAccessException || e is IOException) { return false; }
         }
 
         /// <summary>Downloads the source file for a selection. Safe to call off the SolidWorks thread.</summary>
@@ -121,7 +130,17 @@ namespace FrcInsert.SolidWorks
         {
             var variant = VariantResolver.FindVariant(part, selection);
             var ext = Path.GetExtension(source).ToLowerInvariant();
-            var outDir = ImportDir(part);
+            var libDir = LibraryImportDir(part);
+            // already converted, in the library (maybe read-only for this student) or this user's cache
+            if (ext != ".sldprt" && ext != ".sldasm")
+                foreach (var dir in new[] { libDir, OutputDir(part) }.Where(d => d != null))
+                {
+                    var name = Library.ConvertedName(dir, part.Id, source);
+                    foreach (var existing in new[] { ".SLDPRT", ".SLDASM" }.Select(e => Path.Combine(dir, name + e)))
+                        if (UpToDate(existing, source))
+                            return new PreparedPart { Path = existing, IsAssembly = existing.EndsWith(".SLDASM") };
+                }
+            var outDir = libDir != null && Writable(libDir) ? libDir : OutputDir(part);
             var baseName = Library.ConvertedName(outDir, part.Id, source);
 
             if (ext == ".sldprt" || ext == ".sldasm")
@@ -137,10 +156,6 @@ namespace FrcInsert.SolidWorks
 
             if (!Importable.Contains(ext))
                 throw new UserException($"Don't know how to insert '{ext}' files ({Path.GetFileName(source)}).");
-
-            foreach (var existing in new[] { ".SLDPRT", ".SLDASM" }.Select(e => Path.Combine(outDir, baseName + e)))
-                if (UpToDate(existing, source))
-                    return new PreparedPart { Path = existing, IsAssembly = existing.EndsWith(".SLDASM") };
 
             return Import(part, selection, source, outDir, baseName);
         }
