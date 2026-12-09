@@ -432,6 +432,33 @@ namespace FrcInsert.DevTools
             return fails == 0 ? 0 : 1;
         }
 
+        // ---- per-file watchdog for background workers: a file that hangs SOLIDWORKS is marked and its SOLIDWORKS closed,
+        // so the runner starts a fresh one after at most 90 s (6 min for big files) instead of waiting forever
+        static volatile string _watchFile, _watchResults;
+        static DateTime _watchDeadline = DateTime.MaxValue;
+
+        static void StartWatchdog()
+        {
+            new Thread(() =>
+            {
+                while (true)
+                {
+                    Thread.Sleep(2000);
+                    if (DateTime.Now < _watchDeadline || _watchFile == null || _ownProcess == null) continue;
+                    var ser = new JavaScriptSerializer();
+                    try
+                    {
+                        File.AppendAllText(_watchResults, ser.Serialize(new Dictionary<string, object>
+                            { ["file"] = _watchFile, ["importError"] = "SOLIDWORKS hung making its thumbnail" }) + System.Environment.NewLine);
+                    }
+                    catch (Exception) { }
+                    Console.WriteLine($"  HUNG on {_watchFile}: closing this SOLIDWORKS (the file will be skipped)");
+                    try { _ownProcess.Kill(); } catch (Exception) { }
+                    _watchDeadline = DateTime.MaxValue;
+                }
+            }) { IsBackground = true }.Start();
+        }
+
         // ============================================================ inspect
         /// <summary>Prints a part's equations and, per configuration, suppressed features, volume and bounding box.</summary>
         static int Inspect(string file)
@@ -790,6 +817,7 @@ namespace FrcInsert.DevTools
             Console.WriteLine($"{todo.Count} thumbnails to make");
             if (_shards > 0) todo = todo.Where((t, i) => i % _shards == _shard).ToList();
             if (_ownInstance) _sw.CommandInProgress = true;   // faster, and no UI prompts, in our own SOLIDWORKS only
+            if (_ownInstance && results != null) StartWatchdog();
 
             // With the add-in running, each file is converted by the add-in itself (so later inserts are instant);
             // without it, files are imported directly just for the picture.
@@ -825,6 +853,9 @@ namespace FrcInsert.DevTools
                     var sw = System.Diagnostics.Stopwatch.StartNew();
                     ModelDoc2 doc = null;
                     File.WriteAllText(inProgress, rel);          // cleared below; left behind if SOLIDWORKS hangs or dies here
+                    long bytes = 0; try { bytes = new FileInfo(file).Length; } catch (Exception) { }
+                    _watchFile = rel; _watchResults = results;
+                    _watchDeadline = DateTime.Now.AddSeconds(bytes < 5_000_000 ? 90 : 360);   // small parts take seconds
                     Console.WriteLine($"  ...  {part["id"]} {rel}");
                     try
                     {
@@ -848,6 +879,7 @@ namespace FrcInsert.DevTools
                             if (doc == null) throw new Exception($"import failed (error {err})");
                         }
                         Directory.CreateDirectory(Path.GetDirectoryName(thumb));
+                        Console.WriteLine("       imported, taking the picture");
                         Thumb(doc, thumb, (string)part["id"]);
                         if (!File.Exists(thumb)) throw new Exception("thumbnail not saved");
                         variant["thumbnail"] = thumbRel;
@@ -1080,8 +1112,7 @@ namespace FrcInsert.DevTools
         static void Thumb(ModelDoc2 doc, string png, string seed = null)
         {
             if (doc.ActiveView is ModelView mv) mv.EnableGraphicsUpdate = true;   // could be left off by an interrupted run
-            try { Colorize(doc, seed); }
-            catch (Exception e) { Console.WriteLine("  (colour skipped: " + e.Message + ")"); }
+            // (per-body colouring made thousands of small SOLIDWORKS calls and was where workers hung; Tint colours the picture)
             doc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewDisplayHideAllTypes, 0, true);
             // imported STEP files often carry a 3D sketch; keep sketches, axes, planes, origins and coordinate systems out of the picture
             foreach (var t in new[] { swUserPreferenceToggle_e.swDisplaySketches, swUserPreferenceToggle_e.swDisplayAxes,
