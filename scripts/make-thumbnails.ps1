@@ -34,8 +34,8 @@ function Write-Log($msg) {
 }
 
 function Merge($shard) {
-    $args = @('thumbnails-merge', $Library); if ($shard -ne $null) { $args += "$shard" }
-    $m = & $devtools @args 2>&1 | ForEach-Object { "$_" }
+    $margs = @('thumbnails-merge', $Library); if ($shard -ne $null) { $margs += "$shard" }
+    $m = & $devtools @margs 2>&1 | ForEach-Object { "$_" }
     Write-Log ($m -join ' ')
     return ($m | Select-String '(\d+) thumbnails left' | Select-Object -First 1).Matches.Groups[1].Value
 }
