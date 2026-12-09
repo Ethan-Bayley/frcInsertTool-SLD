@@ -126,6 +126,7 @@ namespace FrcInsert.UI
     /// <summary>Segoe Fluent Icons / MDL2 code points.</summary>
     public static class Glyphs
     {
+        public const string Home = "", Bolt = "";   // Segoe MDL2: Home, Lightning (Quick Access)
         public const string Search = "", Filter = "", Settings = "", Sun = "", Moon = "",
             Heart = "", HeartFill = "", History = "", ChevronUp = "", ChevronDown = "",
             Forward = "", Back = "", Add = "", More = "", Close = "", Library = "",

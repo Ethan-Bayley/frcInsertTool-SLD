@@ -17,7 +17,7 @@ namespace FrcInsert.UI
     /// The Redbacks Design Lib task pane.
     ///   header:  [logo] Redbacks Design Lib | ▤ Library            ✎ ⟳ ☀ ⚙
     ///   search:  [🔍 Search Library…                    ] [filter]
-    ///   body:    sectioned list (Favorites / Recently Used / Library categories) or the part page
+    ///   body:    sectioned list (Favorites / Quick Access / Library categories) or the part page
     /// </summary>
     [ComVisible(true)]
     [Guid("CA63C73A-AB22-4D57-8431-596A945707C2")]
@@ -26,7 +26,7 @@ namespace FrcInsert.UI
     public sealed class TaskPaneControl : UserControl
     {
         public const string ProgIdName = "FrcInsert.TaskPane";
-        const string SecFavorites = "fav", SecRecent = "recent", SecLibrary = "lib";
+        const string SecFavorites = "fav", SecQuick = "quick", SecLibrary = "lib";
 
         AddinContext _ctx;
         Catalog _catalog;
@@ -42,6 +42,7 @@ namespace FrcInsert.UI
         readonly Logo _logo = new Logo();
         readonly Label _appName = new Label { Text = "Redbacks Design Lib", AutoSize = true, Font = Theme.UiBold };
         readonly Label _libName = new Label { UseMnemonic = false, Text = "Library", AutoSize = false, AutoEllipsis = true, Font = Theme.UiSmall, TextAlign = ContentAlignment.MiddleLeft };
+        readonly GlyphButton _home = new GlyphButton(Glyphs.Home);
         readonly GlyphButton _editSel = new GlyphButton(Glyphs.Edit);
         readonly GlyphButton _refresh = new GlyphButton(Glyphs.Refresh);
         readonly GlyphButton _themeBtn = new GlyphButton(Glyphs.Sun);
@@ -75,7 +76,7 @@ namespace FrcInsert.UI
         void BuildLayout()
         {
             SuspendLayout();
-            _header.Controls.AddRange(new Control[] { _logo, _appName, _libName, _editSel, _refresh, _themeBtn, _settingsBtn });
+            _header.Controls.AddRange(new Control[] { _logo, _appName, _libName, _home, _editSel, _refresh, _themeBtn, _settingsBtn });
             _header.Resize += (s, e) => LayoutHeader();
             _header.Paint += (s, e) =>
             {
@@ -112,6 +113,7 @@ namespace FrcInsert.UI
                 SetStatus($"{Filtered.Count()} {_programTabs.Selected} parts");
             };
 
+            _tips.SetToolTip(_home, "Home");
             _tips.SetToolTip(_editSel, "Edit the selected component's options");
             _tips.SetToolTip(_refresh, "Reload library");
             _tips.SetToolTip(_settingsBtn, "Settings");
@@ -120,6 +122,7 @@ namespace FrcInsert.UI
             _searchTimer.Tick += (s, e) => { _searchTimer.Stop(); RefreshList(); };
             _search.Box.TextChanged += (s, e) => { _searchTimer.Stop(); _searchTimer.Start(); };
             _search.Box.KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) { _search.Text = ""; e.Handled = true; } };
+            _home.Click += (s, e) => GoHome();
             _refresh.Click += (s, e) => ReloadCatalog();
             _settingsBtn.Click += (s, e) => OpenSettings();
             _themeBtn.Click += (s, e) => ToggleTheme();
@@ -176,14 +179,14 @@ namespace FrcInsert.UI
         {
             _logo.Location = new Point(10, (_header.Height - _logo.Height) / 2);
             var x = _header.Width - 8;
-            foreach (var b in new[] { _settingsBtn, _themeBtn, _refresh, _editSel })
+            foreach (var b in new[] { _settingsBtn, _themeBtn, _refresh, _editSel, _home })
             {
                 x -= b.Width + 2;
                 b.Location = new Point(x, (_header.Height - b.Height) / 2);
             }
             // two lines next to the logo: "Redbacks Design Lib" and, smaller, the library in use
             var left = _logo.Right + 9;
-            var width = Math.Max(16, _editSel.Left - left - 4);
+            var width = Math.Max(16, _home.Left - left - 4);
             var nameH = TextRenderer.MeasureText("Ag", Theme.UiBold).Height;
             var libH = TextRenderer.MeasureText("Ag", Theme.UiSmall).Height;
             var top = (_header.Height - nameH - libH) / 2;
@@ -339,20 +342,22 @@ namespace FrcInsert.UI
                     if (favs.Count == 0) rows.Add(Empty("No favourites yet", Glyphs.Heart));
                 }
 
-                var recent = _ctx.Settings.Recent.Select(id => _catalog.Find(id)).Where(p => p != null && p.IsFor(_programTabs.Selected) && (_vendor == null || p.Vendor == _vendor)).Take(8).ToList();
-                var rec = Section(SecRecent, "Recently Used", Glyphs.History);
-                rows.Add(rec);
-                if (!rec.Collapsed)
+                // the parts nearly every robot uses (box tube, hex shaft, screws, Krakens, SPARKs, swerve...)
+                var quick = QuickAccess.For(_catalog, _programTabs.Selected).Where(p => _vendor == null || p.Vendor == _vendor || p.Vendor == "Built in").ToList();
+                if (quick.Count > 0)
                 {
-                    rows.AddRange(recent.Select(PartRow));
-                    if (recent.Count == 0) rows.Add(Empty("Nothing inserted yet", Glyphs.History));
+                    var qa = Section(SecQuick, "Quick Access", Glyphs.Bolt);
+                    rows.Add(qa);
+                    if (!qa.Collapsed) rows.AddRange(quick.Select(PartRow));
                 }
 
                 var lib = Section(SecLibrary, _libName.Text, Glyphs.Library);
                 rows.Add(lib);
                 if (!lib.Collapsed)
                 {
-                    var tops = Filtered.Select(p => p.Category.Split('/')[0]).Distinct(byName).OrderBy(c => c, byName);
+                    var tops = Filtered.Select(p => p.Category.Split('/')[0]).Distinct(byName)
+                        .OrderBy(c => { var i = Array.FindIndex(TopOrder, t => byName.Equals(t, c)); return i < 0 ? TopOrder.Length : i; })
+                        .ThenBy(c => c, byName);
                     rows.AddRange(tops.Select(c => new BrowserList.Row { Kind = BrowserList.Kind.Category, Category = c, Title = c }));
                 }
             }
@@ -460,6 +465,25 @@ namespace FrcInsert.UI
             _bearing.Visible = false;
             _list.Visible = false;
             UpdatePreview();
+        }
+
+        /// <summary>Top-level folders in the order you build a robot; anything else follows alphabetically.</summary>
+        static readonly string[] TopOrder =
+        {
+            "Structure", "Fasteners & Hardware", "Shafts, Bearings & Spacers", "Power Transmission", "Motors & Gearboxes",
+            "Wheels & Drivetrain", "Electronics", "Mechanisms", "Pneumatics", "Field & Game Elements", "Other",
+        };
+
+        /// <summary>Back to the home page from anywhere: closes a part page, leaves folders and clears the search.</summary>
+        void GoHome()
+        {
+            _category = null;
+            _searchTimer.Stop();
+            if (_search.Text.Length > 0) _search.Text = "";
+            _detail.Visible = false;
+            _bearing.Visible = false;
+            _list.Visible = true;
+            RefreshList();                     // not keepScroll: home starts at the top
         }
 
         void CloseDetail()

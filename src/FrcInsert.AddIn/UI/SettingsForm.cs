@@ -21,6 +21,8 @@ namespace FrcInsert.UI
         public SettingsForm(AddinContext ctx)
         {
             _ctx = ctx;
+            TextKeys.Attach(_source);
+            TextKeys.Attach(_cots);
             Text = "Redbacks Design Lib Settings";
             Font = SystemFonts.MessageBoxFont;
             FormBorderStyle = FormBorderStyle.FixedDialog;

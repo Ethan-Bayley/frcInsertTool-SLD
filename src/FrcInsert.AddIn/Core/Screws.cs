@@ -21,7 +21,7 @@ namespace FrcInsert.Core
     /// </summary>
     public static class Screws
     {
-        public static readonly string[] Types = { "Socket head (SHCS)", "Button head (BHCS)", "Flat head (FHCS)" };
+        public static readonly string[] Types = { "Socket head (SHCS)", "Button head (BHCS)", "Countersunk (FHCS)" };
         static readonly string[] Abbr = { "SHCS", "BHCS", "FHCS" };
 
         public static readonly IReadOnlyList<ScrewSize> Metric = new[]

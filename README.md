@@ -6,7 +6,7 @@ It's inspired by the Onshape insert workflow teams already know.
 
 <img src="docs/taskpane.jpg" width="270" alt="Redbacks Design Lib task pane">
 
-- **Favorites, Recently Used, and a category browser**, plus search and a vendor filter
+- **Favorites, Quick Access (the parts nearly every FRC/FTC robot uses) and a category browser**, plus search, a vendor filter and a ⌂ Home button
 - **Part page** with a large preview and one row per option (dropdowns, numbers with units, checkboxes)
 - **Equation-driven configurations**: each size you insert becomes a configuration of one part file, not a new file
 - **Insert** into the active assembly (at the selected point) or part (as a body), or **drag** a row into the assembly
@@ -16,7 +16,7 @@ It's inspired by the Onshape insert workflow teams already know.
 - Inserted parts are copied into a **`COTS/` folder next to the assembly**, so teammates never get missing references
 - BOM-ready **custom properties** (vendor, part number, description, category)
 - **Bearing builder**: type a code (`6205ZZ`, `F608-2RS`, `FR8ZZ-HEX`, `1611-0514-0008`) or enter sizes, and get any ball bearing
-- **Screw builder**: socket head, button head or flat head, metric (M2–M8) or inch (#4-40 to 3/8-16), any length
+- **Screw builder**: socket head, button head or countersunk (flat head), metric (M2–M8) or inch (#4-40 to 3/8-16), any length
 - **Shaft builder**: ½″ / ⅜″ hex or round stock (½″, ⅜″, ¼″, 8, 6, 5, 4 mm) cut to any length
 - **Nut & washer builder**: hex nuts and flat washers in the screw builder's sizes
 - **FRC / FTC tabs** at the top: goBILDA, REV DUO and other FTC parts only show under FTC, FRC parts under FRC, and
@@ -203,8 +203,9 @@ python build_library.py --include-samples                                   # do
 ..\..\build\devtools\FrcInsert.DevTools.exe thumbnails "$env:USERPROFILE\RedbacksDesignLib\vendor-library"
 ```
 
-The add-in uses that folder automatically once it exists, unless ⚙ › Library points somewhere else. The thumbnail
-step needs SOLIDWORKS open with the add-in (start it with the shortcut). It converts each file through the add-in into
+The add-in uses that folder automatically once it exists, unless ⚙ › Library points somewhere else. For
+colour thumbnails of everything, run `scripts\make-thumbnails.ps1`: it works in batches in its own separate, minimised
+SOLIDWORKS (closed after each batch so memory never runs out) and never touches the SOLIDWORKS you're working in. It converts each file through the add-in into
 the library's `converted\` folder, so later inserts don't wait for a STEP import, and does every part's first option
 first so the grid gets pictures quickly. It can be stopped and resumed. Files SOLIDWORKS can't import get
 `"importError"` in `catalog.json`. Big libraries load thumbnails only as you scroll, and search also matches
@@ -212,6 +213,24 @@ option names and part numbers: searching `x60` or `WCP-1444` finds the right par
 
 Inserting a vendor part works like any exported variant: the STEP is imported once (assemblies become one multibody
 part), saved as `.sldprt`, cached, and copied into `COTS/` with its vendor, part number and URL as properties.
+
+## Folders and Quick Access
+
+The library is grouped the way a robot is built: **Structure**, **Fasteners & Hardware**, **Shafts, Bearings &
+Spacers**, **Power Transmission**, **Motors & Gearboxes**, **Wheels & Drivetrain**, **Electronics**, **Mechanisms**,
+**Pneumatics**, **Field & Game Elements**. Each has sub-folders (e.g. Power Transmission › Gears › Pinions), and big
+folders group their parts under collapsible vendor headings. **Quick Access** on the home page lists the parts almost
+every robot uses: box tube, hex shaft, screws, nuts, spacers, bearings, gussets, Kraken/NEO/Vortex, SPARK MAX/Flex,
+pulleys, sprockets, gears, swerve modules, wheels, PDH, CANcoder, Pigeon… (goBILDA channel, Yellow Jackets, servos,
+mecanum, Viper-Slide, Control Hub… on the FTC tab). The list is `Core/QuickAccess.cs`.
+
+## Pack and Go
+
+Configurable parts (box tube, bearings, screws, shafts, nuts) keep every configuration in one file, so Pack and Go
+copies them like any part. `FrcInsert.DevTools packandgo-test <assembly> <outDir> --own-instance` checks it: it Pack
+and Go's an assembly (flattened), reopens the copy and confirms every component keeps its configuration and size, and
+that every configuration of every configurable part rebuilds the same. After a Pack and Go (flattened, or with a
+prefix/suffix), inserting more sizes adds them to the packed part file instead of starting a second one.
 
 ## Building
 

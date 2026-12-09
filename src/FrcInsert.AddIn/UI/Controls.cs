@@ -84,6 +84,49 @@ namespace FrcInsert.UI
         }
     }
 
+    /// <summary>
+    /// Editing keys a plain WinForms TextBox lacks: Ctrl+Backspace / Ctrl+Delete delete a word (instead of typing a
+    /// box character), Ctrl+A selects everything.
+    /// </summary>
+    public static class TextKeys
+    {
+        public static void Attach(TextBox box)
+        {
+            box.KeyDown += (s, e) =>
+            {
+                if (!e.Control || e.Alt) return;
+                if (e.KeyCode == Keys.A) { box.SelectAll(); e.SuppressKeyPress = true; }
+                else if (e.KeyCode == Keys.Back) { DeleteWord(box, back: true); e.SuppressKeyPress = true; }
+                else if (e.KeyCode == Keys.Delete) { DeleteWord(box, back: false); e.SuppressKeyPress = true; }
+            };
+            box.KeyPress += (s, e) => { if (e.KeyChar == '\x7f') e.Handled = true; };   // the character Ctrl+Backspace types
+        }
+
+        static void DeleteWord(TextBox box, bool back)
+        {
+            if (box.ReadOnly) return;
+            if (box.SelectionLength > 0) { box.SelectedText = ""; return; }
+            var t = box.Text;
+            var at = box.SelectionStart;
+            int from = at, to = at;
+            if (back)
+            {
+                while (from > 0 && char.IsWhiteSpace(t[from - 1])) from--;
+                var word = from > 0 && char.IsLetterOrDigit(t[from - 1]);
+                while (from > 0 && !char.IsWhiteSpace(t[from - 1]) && char.IsLetterOrDigit(t[from - 1]) == word) from--;
+            }
+            else
+            {
+                while (to < t.Length && char.IsWhiteSpace(t[to])) to++;
+                var word = to < t.Length && char.IsLetterOrDigit(t[to]);
+                while (to < t.Length && !char.IsWhiteSpace(t[to]) && char.IsLetterOrDigit(t[to]) == word) to++;
+            }
+            if (from == to) return;
+            box.Text = t.Remove(from, to - from);
+            box.SelectionStart = from;
+        }
+    }
+
     /// <summary>A borderless TextBox inside a rounded, themed frame, with an optional leading glyph.</summary>
     public sealed class InputBox : Control
     {
@@ -97,6 +140,7 @@ namespace FrcInsert.UI
             _glyph = glyph;
             Height = 32;
             Controls.Add(Box);
+            TextKeys.Attach(Box);
             Box.GotFocus += (s, e) => Invalidate();
             Box.LostFocus += (s, e) => Invalidate();
             Box.HandleCreated += (s, e) => ApplyCue();

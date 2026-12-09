@@ -122,6 +122,39 @@ SUBFOLDERS = {
 }
 
 
+# Final folder layout, grouped the way a robot is built (the RULES above only decide what a part is).
+# Longest prefix wins: "Motion/Gears/Pinions" -> "Power Transmission/Gears/Pinions".
+LAYOUT = [
+    ("Hardware", "Fasteners & Hardware"),
+    ("Motion/Shafts & Spacers", "Shafts, Bearings & Spacers"),
+    ("Motion/Bearings", "Shafts, Bearings & Spacers/Bearings"),
+    ("Motion/Hubs & Couplers", "Shafts, Bearings & Spacers/Hubs & Couplers"),
+    ("Motion/Gears", "Power Transmission/Gears"),
+    ("Motion/Sprockets & Chain", "Power Transmission/Sprockets & Chain"),
+    ("Motion/Pulleys & Belts", "Power Transmission/Pulleys & Belts"),
+    ("Motion/Springs, Hinges & Linkages", "Mechanisms/Springs, Hinges & Linkages"),
+    ("Motors/Brushless", "Motors & Gearboxes/Brushless Motors"),
+    ("Motors/Brushed & Gear Motors", "Motors & Gearboxes/Brushed & Gear Motors"),
+    ("Motors/Servos", "Motors & Gearboxes/Servos"),
+    ("Motors", "Motors & Gearboxes/Brushless Motors"),
+    ("Gearboxes/Planetary", "Motors & Gearboxes/Planetary Gearboxes"),
+    ("Gearboxes/Spur & Right-Angle", "Motors & Gearboxes/Spur & Right-Angle Gearboxes"),
+    ("Gearboxes", "Motors & Gearboxes/Spur & Right-Angle Gearboxes"),
+    ("Wheels", "Wheels & Drivetrain"),
+    ("Drivetrain & Chassis", "Wheels & Drivetrain/Chassis & Kits"),
+    ("Linear Motion", "Mechanisms/Linear Motion"),
+    ("Mechanisms", "Mechanisms/Shooters, Intakes & Arms"),
+]
+
+
+def layout(cat: str) -> str:
+    """Moves a category into the final folder layout."""
+    for old, new in sorted(LAYOUT, key=lambda x: -len(x[0])):
+        if cat == old or cat.startswith(old + "/"):
+            return new + cat[len(old):]
+    return cat
+
+
 def _main_level(cat: str) -> str:
     """"Motion/Gears/Pinions" -> "Motion/Gears": the category without its sub-folder."""
     for parent in SUBFOLDERS:
@@ -396,6 +429,8 @@ def main():
         if p["vendor"] not in ("goBILDA",) and not p.get("partNo", "").upper().startswith("REV-4") and \
                 (p["category"].startswith("Hardware") or p["category"].startswith("Motion/Bearings")):
             p["programs"] = []
+    for p in parts:
+        p["category"] = layout(p["category"])
     # unique ids
     seen = {}
     for p in parts:

@@ -29,16 +29,21 @@ namespace FrcInsert.DevTools
         [STAThread]
         static int Main(string[] args)
         {
+            // --own-instance: start a separate, minimised SOLIDWORKS for this run and close it at the end, so the
+            // user's own SOLIDWORKS session is never touched
+            _ownInstance = args.Contains("--own-instance");
+            args = args.Where(a => a != "--own-instance").ToArray();
             if (args.Length < 2) { Console.WriteLine("usage: FrcInsert.DevTools make-samples|smoke-test <dir> [libraryDir]"); return 2; }
             try
             {
-                _sw = Connect();
+                _sw = _ownInstance ? StartOwnInstance() : Connect();
                 switch (args[0])
                 {
                     case "make-samples": MakeSamples(Path.GetFullPath(args[1])); return 0;
                     case "thumbnails": return Thumbnails(Path.GetFullPath(args[1]), args.Length > 2 ? int.Parse(args[2]) : int.MaxValue);
                     case "smoke-test": return SmokeTest(Path.GetFullPath(args[1]), args.Length > 2 ? Path.GetFullPath(args[2]) : null);
                     case "inspect": return Inspect(Path.GetFullPath(args[1]));
+                    case "packandgo-test": return PackAndGoTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
                     case "try-insert": return TryInsert(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]), args.Skip(3).ToArray());
                     default: Console.WriteLine("unknown command " + args[0]); return 2;
                 }
@@ -48,6 +53,65 @@ namespace FrcInsert.DevTools
                 Console.WriteLine("ERROR: " + e);
                 return 1;
             }
+            finally
+            {
+                if (_ownProcess != null) StopOwnInstance();
+            }
+        }
+
+        static bool _ownInstance;
+        static System.Diagnostics.Process _ownProcess;
+
+        [DllImport("ole32.dll")] static extern int GetRunningObjectTable(int reserved, out System.Runtime.InteropServices.ComTypes.IRunningObjectTable rot);
+        [DllImport("ole32.dll")] static extern int CreateBindCtx(int reserved, out System.Runtime.InteropServices.ComTypes.IBindCtx ctx);
+
+        /// <summary>
+        /// Starts a new SOLIDWORKS process (minimised) and finds it in the Running Object Table by the
+        /// "SolidWorks_PID_&lt;pid&gt;" entry each SOLIDWORKS registers, rather than attaching to the user's session.
+        /// </summary>
+        static ISldWorks StartOwnInstance()
+        {
+            var exe = Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\SolidWorks\SOLIDWORKS 2025\Setup", "SolidWorks Folder", null) as string;
+            exe = exe != null ? Path.Combine(exe, "SLDWORKS.exe") : @"C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\SLDWORKS.exe";
+            Console.WriteLine("Starting a separate SOLIDWORKS for this run...");
+            _ownProcess = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe)
+            {
+                WindowStyle = System.Diagnostics.ProcessWindowStyle.Minimized, UseShellExecute = true,
+            });
+            var name = "SolidWorks_PID_" + _ownProcess.Id;
+            var deadline = DateTime.Now.AddMinutes(4);
+            while (DateTime.Now < deadline)
+            {
+                Thread.Sleep(2000);
+                if (_ownProcess.HasExited) throw new Exception("the separate SOLIDWORKS closed while starting");
+                GetRunningObjectTable(0, out var rot);
+                CreateBindCtx(0, out var ctx);
+                rot.EnumRunning(out var monikers);
+                var one = new System.Runtime.InteropServices.ComTypes.IMoniker[1];
+                while (monikers.Next(1, one, IntPtr.Zero) == 0)
+                {
+                    one[0].GetDisplayName(ctx, null, out var display);
+                    if (display == null || !display.Contains(name)) continue;
+                    rot.GetObject(one[0], out var obj);
+                    if (obj is ISldWorks sw)
+                    {
+                        Thread.Sleep(5000);                         // let it finish starting up
+                        sw.Visible = true;                          // views must render for SaveBMP
+                        sw.FrameState = (int)swWindowState_e.swWindowMinimized;
+                        Console.WriteLine($"  SOLIDWORKS {sw.RevisionNumber()} (process {_ownProcess.Id})");
+                        return sw;
+                    }
+                }
+            }
+            StopOwnInstance();
+            throw new Exception("the separate SOLIDWORKS didn't start within 4 minutes");
+        }
+
+        static void StopOwnInstance()
+        {
+            try { _sw?.CloseAllDocuments(true); _sw?.ExitApp(); } catch (Exception) { }
+            try { if (!_ownProcess.WaitForExit(20000)) _ownProcess.Kill(); } catch (Exception) { }
+            _ownProcess = null;
         }
 
         static ISldWorks Connect()
@@ -57,6 +121,129 @@ namespace FrcInsert.DevTools
             sw.Visible = true; // views must render for thumbnails, and equations can't be edited on hidden docs
             Console.WriteLine("  SOLIDWORKS " + sw.RevisionNumber());
             return sw;
+        }
+
+        // ============================================================ pack and go
+        /// <summary>
+        /// packandgo-test &lt;assembly&gt; &lt;outDir&gt;: Pack and Go (flattened) the assembly, reopen the copy and check every
+        /// component still points at a file in the copy, uses the same configuration and has the same size; then rebuild
+        /// every configuration of every multi-configuration part in the copy and compare its size with the original.
+        /// </summary>
+        static int PackAndGoTest(string asmPath, string outDir)
+        {
+            int e = 0, w = 0, fails = 0;
+            void Check(bool ok, string what) { Console.WriteLine((ok ? "  ok    " : "  FAIL  ") + what); if (!ok) fails++; }
+            double[] Box(Component2 c) { object b = c.GetBox(false, false); var a = (double[])b; return new[] { a[3] - a[0], a[4] - a[1], a[5] - a[2] }; }
+            bool Same(double[] a, double[] b) => a.Zip(b, (x, y) => Math.Abs(x - y) < 1e-6).All(t => t);
+
+            _sw.CloseAllDocuments(true);
+            if (Directory.Exists(outDir)) Directory.Delete(outDir, true);
+            Directory.CreateDirectory(outDir);
+            var doc = _sw.OpenDoc6(asmPath, (int)swDocumentTypes_e.swDocASSEMBLY, 0, "", ref e, ref w)
+                      ?? throw new Exception($"can't open {asmPath} (error {e})");
+            var before = Components((AssemblyDoc)doc).Select(c => new
+            {
+                Name = c.Name2, File = Path.GetFileName(c.GetPathName()), Config = c.ReferencedConfiguration, Size = Box(c),
+            }).ToList();
+            _sw.ActivateDoc3(doc.GetTitle(), false, (int)swRebuildOnActivation_e.swDontRebuildActiveDoc, ref e);
+            ((AssemblyDoc)doc).ResolveAllLightWeightComponents(false);
+            doc.ForceRebuild3(false);
+            var pg = (PackAndGo)doc.Extension.GetPackAndGo();
+            pg.GetDocumentNames(out object pgNames);           // has to be read before SavePackAndGo does anything
+            Console.WriteLine($"  Pack and Go lists {((object[])pgNames)?.Length ?? 0} files (count {pg.GetDocumentNamesCount()}, doc type {doc.GetType()}, path {doc.GetPathName()}, active {(_sw.ActiveDoc as ModelDoc2)?.GetTitle()})");
+            pg.IncludeDrawings = false;
+            pg.IncludeSimulationResults = false;
+            pg.IncludeToolboxComponents = true;
+            pg.FlattenToSingleFolder = true;
+            pg.SetSaveToName(true, outDir);
+            object statusObj = doc.Extension.SavePackAndGo(pg);
+            var statuses = statusObj as int[] ?? new int[0];
+            string hidden = null;
+            var srcDir = Path.GetDirectoryName(asmPath);
+            if (statuses.Length == 0)
+            {
+                // SOLIDWORKS' Pack and Go API won't run from outside here: do what a flattened Pack and Go does - every
+                // referenced file into one folder, same names - and hide the originals so the copy can't find them
+                Console.WriteLine("  (Pack and Go API unavailable from outside; copying the files the way a flattened Pack and Go does)");
+                var files = new[] { asmPath }.Concat(Components((AssemblyDoc)doc).Select(c => c.GetPathName())).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                _sw.CloseAllDocuments(true);
+                foreach (var f in files) File.Copy(f, Path.Combine(outDir, Path.GetFileName(f)), true);
+                Check(true, $"copied {files.Count} files into {outDir}");
+                if (srcDir.IndexOf("packandgo-src", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    hidden = srcDir + "-hidden";
+                    if (Directory.Exists(hidden)) Directory.Delete(hidden, true);
+                    Directory.Move(srcDir, hidden);
+                }
+                else Console.WriteLine("  (originals left in place: pass a copy in a folder named packandgo-src to hide them)");
+            }
+            else
+                Check(statuses.All(s => s == (int)swPackAndGoSaveStatus_e.swPackAndGoSaveStatus_Succeed), $"Pack and Go saved {statuses.Length} files to {outDir}");
+            _sw.CloseAllDocuments(true);
+            // every configuration of every multi-configuration part, measured in the original
+            var partSizes = new Dictionary<string, Dictionary<string, double[]>>(StringComparer.OrdinalIgnoreCase);
+            foreach (var file in before.Select(b => b.File).Distinct())
+            {
+                var origDir = hidden ?? srcDir;                    // the originals, wherever they are now
+                var sizes = ConfigSizes(Path.Combine(origDir, "COTS", file)) ?? ConfigSizes(FindFile(Path.Combine(origDir, Path.GetFileName(asmPath)), file));
+                if (sizes != null && sizes.Count > 1) partSizes[file] = sizes;
+            }
+            Console.WriteLine($"  {before.Count} components, {partSizes.Count} multi-configuration parts ({partSizes.Sum(p => p.Value.Count)} configurations)");
+
+
+            var packed = Path.Combine(outDir, Path.GetFileName(asmPath));
+            doc = _sw.OpenDoc6(packed, (int)swDocumentTypes_e.swDocASSEMBLY, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref e, ref w);
+            Check(doc != null, $"packed assembly opens (error {e}, warnings {w})");
+            if (doc == null) return 1;
+            doc.ForceRebuild3(false);
+            var after = Components((AssemblyDoc)doc).ToDictionary(c => c.Name2, c => c);
+            Check(after.Count == before.Count, $"same number of components ({after.Count} / {before.Count})");
+            foreach (var b in before)
+            {
+                if (!after.TryGetValue(b.Name, out var c)) { Check(false, $"{b.Name} missing"); continue; }
+                var inCopy = c.GetPathName().StartsWith(outDir, StringComparison.OrdinalIgnoreCase);
+                Check(inCopy && c.ReferencedConfiguration == b.Config && Same(Box(c), b.Size),
+                    $"{b.Name}: {Path.GetFileName(c.GetPathName())} [{c.ReferencedConfiguration}]" +
+                    (inCopy ? "" : " NOT IN THE COPY: " + c.GetPathName()) + (c.ReferencedConfiguration == b.Config ? "" : $" (was [{b.Config}])") +
+                    (Same(Box(c), b.Size) ? "" : " SIZE CHANGED"));
+            }
+            _sw.CloseAllDocuments(true);
+            foreach (var kv in partSizes)
+            {
+                var sizes = ConfigSizes(Path.Combine(outDir, kv.Key));
+                var bad = kv.Value.Where(c => sizes == null || !sizes.TryGetValue(c.Key, out var s) || !Same(s, c.Value)).Select(c => c.Key).ToList();
+                Check(bad.Count == 0, $"{kv.Key}: all {kv.Value.Count} configurations rebuild to the same size" + (bad.Count > 0 ? ": " + string.Join(", ", bad) : ""));
+            }
+            if (hidden != null) { _sw.CloseAllDocuments(true); Directory.Move(hidden, srcDir); }   // put the originals back
+            Console.WriteLine(fails == 0 ? "\nPack and Go test passed." : $"\n{fails} Pack and Go check(s) FAILED.");
+            return fails == 0 ? 0 : 1;
+        }
+
+        static string FindFile(string asmPath, string file) =>
+            Directory.EnumerateFiles(Path.GetDirectoryName(asmPath), file, SearchOption.AllDirectories).FirstOrDefault();
+
+        /// <summary>Bounding-box size of a part in each of its configurations (null if it can't be opened).</summary>
+        static Dictionary<string, double[]> ConfigSizes(string path)
+        {
+            if (path == null || !File.Exists(path) || !path.EndsWith(".SLDPRT", StringComparison.OrdinalIgnoreCase)) return null;
+            int e = 0, w = 0;
+            var doc = _sw.OpenDoc6(path, (int)swDocumentTypes_e.swDocPART, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref e, ref w);
+            if (doc == null) return null;
+            try
+            {
+                var result = new Dictionary<string, double[]>(StringComparer.OrdinalIgnoreCase);
+                object names = doc.GetConfigurationNames();
+                foreach (var cfg in (string[])names)
+                {
+                    doc.ShowConfiguration2(cfg);
+                    doc.ForceRebuild3(false);
+                    object b = ((PartDoc)doc).GetPartBox(true);
+                    var a = b as double[] ?? new double[6];
+                    result[cfg] = new[] { a[3] - a[0], a[4] - a[1], a[5] - a[2] };
+                }
+                return result;
+            }
+            finally { _sw.CloseDoc(doc.GetTitle()); }
         }
 
         // ============================================================ try-insert
@@ -279,7 +466,7 @@ namespace FrcInsert.DevTools
             return new Dictionary<string, object>
             {
                 ["id"] = "sample-spacer", ["name"] = "Round spacer (any length)", ["vendor"] = "Redbacks",
-                ["category"] = "Motion/Shafts & Spacers/Spacers & Standoffs", ["tags"] = new[] { "spacer", "standoff", "round spacer", "aluminum" },
+                ["category"] = "Shafts, Bearings & Spacers/Spacers & Standoffs", ["tags"] = new[] { "spacer", "standoff", "round spacer", "aluminum" },
                 ["mode"] = "parametric", ["file"] = file, ["sha256"] = Sha(Path.Combine(outDir, file)),
                 ["thumbnail"] = "thumbs/sample-spacer.png",
                 ["connectors"] = new[] { "Face" },
@@ -349,7 +536,7 @@ namespace FrcInsert.DevTools
             return new Dictionary<string, object>
             {
                 ["id"] = "sample-bearing", ["name"] = "Flanged bearing (exported example)", ["vendor"] = "Redbacks",
-                ["category"] = "Motion/Bearings/Flanged Bearings", ["tags"] = new[] { "bearing", "sample", "exported" },
+                ["category"] = "Shafts, Bearings & Spacers/Bearings/Flanged Bearings", ["tags"] = new[] { "bearing", "sample", "exported" },
                 ["format"] = "PARASOLID", ["mode"] = "variants",
                 ["parameters"] = new object[]
                 {
@@ -398,10 +585,12 @@ namespace FrcInsert.DevTools
             }
             todo = todo.OrderBy(t => t.index == 0 ? 0 : 1).ToList();
             Console.WriteLine($"{todo.Count} thumbnails to make");
+            if (_ownInstance) _sw.CommandInProgress = true;   // faster, and no UI prompts, in our own SOLIDWORKS only
 
             // With the add-in running, each file is converted by the add-in itself (so later inserts are instant);
             // without it, files are imported directly just for the picture.
-            dynamic api = RunningAddin();
+            // (never with --own-instance: the add-in that answers would be the one in the user's SOLIDWORKS)
+            dynamic api = _ownInstance ? null : RunningAddin();
             if (api != null)
             {
                 var settingsPath = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData), "FrcInsert", "settings.json");
@@ -598,7 +787,7 @@ namespace FrcInsert.DevTools
         static readonly double[][] Palette =
         {
             new[] { 0.86, 0.15, 0.15 }, new[] { 0.23, 0.51, 0.96 }, new[] { 0.96, 0.62, 0.04 }, new[] { 0.13, 0.70, 0.37 },
-            new[] { 0.55, 0.36, 0.96 }, new[] { 0.08, 0.66, 0.62 }, new[] { 0.98, 0.45, 0.09 }, new[] { 0.40, 0.45, 0.55 },
+            new[] { 0.55, 0.36, 0.96 }, new[] { 0.08, 0.66, 0.62 }, new[] { 0.98, 0.45, 0.09 }, new[] { 0.93, 0.29, 0.60 },
         };
 
         /// <summary>A real colour (not grey/silver/black/white), e.g. goBILDA yellow or a red plastic part.</summary>
@@ -984,7 +1173,7 @@ namespace FrcInsert.DevTools
 
             // ---- screw builders (metric + inch)
             string sc1 = Insert(api, "frc-screw-metric", "{\"Type\":\"Socket head (SHCS)\",\"Size\":\"M3\",\"Length\":\"10\"}");
-            string sc2 = Insert(api, "frc-screw-metric", "{\"Type\":\"Flat head (FHCS)\",\"Size\":\"M5\",\"Length\":\"16\"}");
+            string sc2 = Insert(api, "frc-screw-metric", "{\"Type\":\"Countersunk (FHCS)\",\"Size\":\"M5\",\"Length\":\"16\"}");
             string sc3 = Insert(api, "frc-screw-inch", "{\"Type\":\"Button head (BHCS)\",\"Size\":\"#10-32\",\"Length\":\"0.5\"}");
             Check(sc1 == Path.Combine(cots, "frc-screw-metric.SLDPRT") && sc2 == sc1 && sc3 == Path.Combine(cots, "frc-screw-inch.SLDPRT"),
                 $"screws: one file per unit system ({sc1} | {sc2} | {sc3})");

@@ -213,14 +213,19 @@ namespace FrcInsert.SolidWorks
             var docType = (int)(isAsm ? swDocumentTypes_e.swDocASSEMBLY : swDocumentTypes_e.swDocPART);
             var dir = projectDir ?? OutputDir(part);
             var target = Path.Combine(dir, SafeName(part.Id) + ext);
+            // After Pack and Go the part's file may sit next to the assembly (flattened) or have a prefix/suffix:
+            // keep adding configurations to that file rather than starting a second one
+            var inProject = projectDir != null ? FindProjectCopy(part, projectDir, ext) : null;
+            if (inProject != null) target = inProject;
             // SOLIDWORKS can't open two files with the same name: if this part's file from another folder
             // (e.g. a project's COTS copy) is already open, add the configuration there instead of the cache.
             var twin = OpenFileWithSameName(target);
             if (twin != null)
             {
-                if (projectDir != null)
+                var root = projectDir != null ? Path.GetDirectoryName(Path.GetFullPath(projectDir)) : null;
+                if (root != null && !Path.GetFullPath(twin).StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
                     throw new UserException($"Close {twin} first: SOLIDWORKS can't open two files named {Path.GetFileName(target)}.");
-                target = twin;
+                target = twin;                                   // the same project's copy, e.g. moved by Pack and Go
             }
             if (!File.Exists(target))
             {
@@ -286,6 +291,29 @@ namespace FrcInsert.SolidWorks
                     else if (madeVisible) doc.Visible = false;
                 }
             }
+        }
+
+        /// <summary>
+        /// This part's existing file in the project (the assembly's folder, its COTS folder, or below): an open document
+        /// whose part-id property matches (so Pack and Go prefixes/suffixes don't matter), else a file with the usual
+        /// name in the assembly's folder (where a flattened Pack and Go puts it). Null when there is none.
+        /// </summary>
+        string FindProjectCopy(CatalogPart part, string projectDir, string ext)
+        {
+            var root = Path.GetDirectoryName(Path.GetFullPath(projectDir));
+            if (string.IsNullOrEmpty(root)) return null;
+            object docs = _sw.GetDocuments();
+            foreach (var o in (object[])docs ?? new object[0])
+            {
+                if (!(o is ModelDoc2 d)) continue;
+                var path = d.GetPathName();
+                if (string.IsNullOrEmpty(path) || !path.EndsWith(ext, StringComparison.OrdinalIgnoreCase) ||
+                    !Path.GetFullPath(path).StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) continue;
+                d.Extension.CustomPropertyManager[""].Get6(PropId, false, out var val, out var resolved, out _, out _);
+                if (string.Equals(string.IsNullOrEmpty(resolved) ? val : resolved, part.Id, StringComparison.OrdinalIgnoreCase)) return path;
+            }
+            var flat = Path.Combine(root, SafeName(part.Id) + ext);
+            return File.Exists(flat) ? flat : null;
         }
 
         /// <summary>Path of an open document with the same file name as <paramref name="path"/> but in another folder.</summary>

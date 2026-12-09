@@ -86,7 +86,7 @@
       "id": "sample-spacer",
       "name": "Round spacer (any length)",
       "vendor": "Redbacks",
-      "category": "Motion/Shafts & Spacers/Spacers & Standoffs",
+      "category": "Shafts, Bearings & Spacers/Spacers & Standoffs",
       "tags": [
         "spacer",
         "standoff",
@@ -133,7 +133,7 @@
       "id": "sample-bearing",
       "name": "Flanged bearing (exported example)",
       "vendor": "Redbacks",
-      "category": "Motion/Bearings/Flanged Bearings",
+      "category": "Shafts, Bearings & Spacers/Bearings/Flanged Bearings",
       "tags": [
         "bearing",
         "sample",
