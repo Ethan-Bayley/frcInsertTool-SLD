@@ -569,6 +569,20 @@ namespace FrcInsert.DevTools
             var ser = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
             var catalog = (Dictionary<string, object>)ser.DeserializeObject(File.ReadAllText(catalogPath));
             var parts = ((object[])catalog["parts"]).Cast<Dictionary<string, object>>().ToList();
+            // a file the last run was still working on when it died (SOLIDWORKS hung or crashed on it): skip it from now on
+            var inProgress = Path.Combine(libraryDir, "thumbs-inprogress.txt");
+            if (File.Exists(inProgress))
+            {
+                var stuck = File.ReadAllText(inProgress).Trim();
+                foreach (var v in parts.SelectMany(p => (object[])(p.TryGetValue("variants", out var vs0) ? vs0 : new object[0])).Cast<Dictionary<string, object>>())
+                    if (v.TryGetValue("file", out var vf) && (string)vf == stuck && !v.ContainsKey("thumbnail"))
+                    {
+                        v["importError"] = "SOLIDWORKS hung or crashed making its thumbnail";
+                        Console.WriteLine($"  skipping {stuck} from now on: the last run stopped on it");
+                    }
+                File.Delete(inProgress);
+                File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
+            }
             // every part's first variant first (that's the picture in the parts grid), then the other options
             var todo = new List<(Dictionary<string, object> part, Dictionary<string, object> variant, int index)>();
             foreach (var p in parts)
@@ -620,6 +634,8 @@ namespace FrcInsert.DevTools
                     var thumb = Path.Combine(libraryDir, thumbRel.Replace('/', Path.DirectorySeparatorChar));
                     var sw = System.Diagnostics.Stopwatch.StartNew();
                     ModelDoc2 doc = null;
+                    File.WriteAllText(inProgress, rel);          // cleared below; left behind if SOLIDWORKS hangs or dies here
+                    Console.WriteLine($"  ...  {part["id"]} {rel}");
                     try
                     {
                         if (!File.Exists(file)) throw new Exception("file missing");
@@ -666,6 +682,7 @@ namespace FrcInsert.DevTools
                     finally
                     {
                         try { if (doc != null) _sw.CloseDoc(doc.GetTitle()); } catch (Exception) { }
+                        if (!lost) File.Delete(inProgress);
                     }
                     if ((done + failed) % 10 == 0) File.WriteAllText(catalogPath, PrettyJson(ser.Serialize(catalog)));
                 }
