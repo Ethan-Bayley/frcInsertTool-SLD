@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Web.Script.Serialization;
+using System.Windows.Forms;
 using FrcInsert.Core;
 using FrcInsert.UI;
 using Microsoft.Win32;
@@ -116,6 +117,7 @@ namespace FrcInsert.SolidWorks
         ISldWorks _sw;
         TaskpaneView _taskPane;
         TaskPaneControl _control;
+        Control _invoker;                 // runs deferred work on SOLIDWORKS' UI thread (the task pane, or a hidden control)
         AddinContext _ctx;
         int _rotCookie;
 
@@ -139,16 +141,25 @@ namespace FrcInsert.SolidWorks
                 return true;
             }
             // a background SOLIDWORKS used by the thumbnail tool asked not to have the task pane
+            // (headless: no task pane, but imports still run here on SOLIDWORKS' own message loop, which is the only
+            // place a fresh SOLIDWORKS reliably finishes its first STEP import)
             var flag = Path.Combine(AppPaths.Local, "no-addin-" + System.Diagnostics.Process.GetCurrentProcess().Id);
-            if (File.Exists(flag)) { AppPaths.WriteLog($"not starting in SOLIDWORKS {System.Diagnostics.Process.GetCurrentProcess().Id}: it's a thumbnail worker"); return true; }
+            var headless = false;
+            if (File.Exists(flag))
+            {
+                headless = File.ReadAllText(flag).StartsWith("headless");
+                if (!headless) { AppPaths.WriteLog($"not starting in SOLIDWORKS {System.Diagnostics.Process.GetCurrentProcess().Id}: it's a thumbnail worker"); return true; }
+            }
             try
             {
                 _sw = sw;
                 if (cookie >= 0) _sw.SetAddinCallbackInfo2(0, this, cookie);
                 _ctx = new AddinContext(_sw);
-                CreateTaskPane();
+                if (headless) { _invoker = new Control(); _invoker.CreateControl(); }
+                else CreateTaskPane();
                 _active = this;
-                RegisterRunningObject();
+                if (!headless) RegisterRunningObject();   // a worker must never answer for the user's SOLIDWORKS
+                if (headless) how += ", headless for thumbnails";
                 AppPaths.WriteLog($"connected to SolidWorks {_sw.RevisionNumber()} via {how} (add-in {Version})");
                 return true;
             }
@@ -204,6 +215,7 @@ namespace FrcInsert.SolidWorks
                 _taskPane.DisplayWindowFromHandlex64(_control.Handle.ToInt64());
             }
             _control.Initialize(_ctx);
+            _invoker = _control;
         }
 
         // --------------------------------------------------------- automation API
@@ -250,9 +262,9 @@ namespace FrcInsert.SolidWorks
 
         string Deferred(Func<string> work)
         {
-            if (_control == null || !_control.IsHandleCreated) throw new InvalidOperationException("Task pane not ready.");
+            if (_invoker == null || !_invoker.IsHandleCreated) throw new InvalidOperationException("Task pane not ready.");
             LastResult = "pending";
-            _control.BeginInvoke((Action)(() =>
+            _invoker.BeginInvoke((Action)(() =>
             {
                 try { LastResult = work(); }
                 catch (Exception e) { LastResult = "ERROR: " + e.Message; }

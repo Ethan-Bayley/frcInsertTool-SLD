@@ -121,13 +121,13 @@ namespace FrcInsert.DevTools
         {
             _ownProcess = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe)
             {
-                WindowStyle = System.Diagnostics.ProcessWindowStyle.Minimized, UseShellExecute = true,
+                WindowStyle = System.Environment.GetEnvironmentVariable("FRC_THUMB_SHOW") == "1" ? System.Diagnostics.ProcessWindowStyle.Normal : System.Diagnostics.ProcessWindowStyle.Minimized, UseShellExecute = true,
             });
             // tell the add-in launcher (and the add-in) to leave this SOLIDWORKS alone: the task pane loading a whole
             // library inside a thumbnail worker stalls it
             _noAddinFlag = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "FrcInsert", "no-addin-" + _ownProcess.Id);
             Directory.CreateDirectory(Path.GetDirectoryName(_noAddinFlag));
-            File.WriteAllText(_noAddinFlag, "thumbnail worker");
+            File.WriteAllText(_noAddinFlag, "headless thumbnail worker");
             var name = "SolidWorks_PID_" + _ownProcess.Id;
             var deadline = DateTime.Now.AddMinutes(4);
             while (DateTime.Now < deadline)
@@ -147,7 +147,8 @@ namespace FrcInsert.DevTools
                     {
                         Thread.Sleep(10000);                        // let it finish starting up before others import
                         sw.Visible = true;                          // views must render for SaveBMP
-                        sw.FrameState = (int)swWindowState_e.swWindowMinimized;
+                        if (System.Environment.GetEnvironmentVariable("FRC_THUMB_SHOW") != "1")
+                            sw.FrameState = (int)swWindowState_e.swWindowMinimized;
                         Console.WriteLine($"  SOLIDWORKS {sw.RevisionNumber()} (process {_ownProcess.Id})");
                         return sw;
                     }
@@ -874,14 +875,14 @@ namespace FrcInsert.DevTools
             todo = todo.OrderBy(t => t.index == 0 ? 0 : 1).ThenBy(t => Size(t.variant)).ToList();
             Console.WriteLine($"{todo.Count} thumbnails to make");
             if (_shards > 0) todo = todo.Where((t, i) => i % _shards == _shard).ToList();
-            if (_ownInstance) _sw.CommandInProgress = true;   // faster, and no UI prompts, in our own SOLIDWORKS only
+            if (_ownInstance && System.Environment.GetEnvironmentVariable("FRC_NO_CIP") != "1") _sw.CommandInProgress = true;   // faster, and no UI prompts, in our own SOLIDWORKS only
             if (_ownInstance && results != null) StartWatchdog();
-            if (_ownInstance && results != null && !WarmUp(libraryDir)) return 3;   // the runner restarts SOLIDWORKS and tries again
-
-            // With the add-in running, each file is converted by the add-in itself (so later inserts are instant);
+            // With the add-in running, each file is converted by the add-in itself, on SOLIDWORKS' own message loop
+            // (so later inserts are instant, and a fresh SOLIDWORKS doesn't hang importing from outside);
             // without it, files are imported directly just for the picture.
-            // (never with --own-instance: the add-in that answers would be the one in the user's SOLIDWORKS)
-            dynamic api = _ownInstance ? null : RunningAddin();
+            // (a worker asks its own SOLIDWORKS for its headless add-in, never the ROT, which is the user's)
+            dynamic api = _ownInstance ? OwnAddin() : RunningAddin();
+            if (_ownInstance && api == null && results != null && !WarmUp(libraryDir)) return 3;   // the runner restarts SOLIDWORKS
             if (api != null)
             {
                 var settingsPath = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData), "FrcInsert", "settings.json");
@@ -1292,6 +1293,25 @@ namespace FrcInsert.DevTools
         {
             Console.WriteLine($"  {(ok ? "ok  " : "FAIL")}  {what}");
             if (!ok) _fails++;
+        }
+
+        static object OwnAddin()
+        {
+            // the per-user add-in doesn't load at start-up by itself (the launcher normally does this)
+            var dll = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "Programs", "FrcInsert", "FrcInsert.dll");
+            if (File.Exists(dll))
+            {
+                try { Console.WriteLine($"  loading the add-in (headless): LoadAddIn={_sw.LoadAddIn(dll)}"); }
+                catch (Exception e) { Console.WriteLine("  LoadAddIn failed: " + e.Message); }
+            }
+            for (var i = 0; i < 15; i++)
+            {
+                try { object o = _sw.GetAddInObject("{DBE4B5D0-0B87-49F3-86DB-4A91786179F3}"); if (o != null) return o; }
+                catch (Exception) { }
+                Thread.Sleep(2000);
+            }
+            Console.WriteLine("  (the add-in didn't load in this SOLIDWORKS)");
+            return null;
         }
 
         static object RunningAddin()
