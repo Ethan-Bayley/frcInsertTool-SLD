@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
@@ -18,7 +19,7 @@ namespace FrcInsert.UI
     /// The Redbacks Design Lib task pane.
     ///   header:  [logo] Redbacks Design Lib | ▤ Library            ⌂ ✎ ⟳ ☀ ⚙
     ///   search:  [🔍 Search Library…                    ] [filter]
-    ///   body:    sectioned list (Favourites / Recently used / Library categories) or the part page
+    ///   body:    sectioned list (Favourites, folded by default / Library categories) or the part page
     /// </summary>
     [ComVisible(true)]
     [Guid("CA63C73A-AB22-4D57-8431-596A945707C2")]
@@ -27,7 +28,7 @@ namespace FrcInsert.UI
     public sealed class TaskPaneControl : UserControl
     {
         public const string ProgIdName = "FrcInsert.TaskPane";
-        const string SecFavorites = "fav", SecRecent = "recent", SecLibrary = "lib";
+        const string SecFavorites = "fav", SecLibrary = "lib";
         // list pictures are drawn at 36 px: decode at 2x for high-DPI screens, and only keep the most recent few hundred
         const int ListThumbSize = 72, ThumbCacheSize = 300, PreviewSize = 320;
 
@@ -35,7 +36,7 @@ namespace FrcInsert.UI
         Catalog _catalog;
         string _category;                      // current drill-down path, null = home
         string _vendor;                        // vendor filter, null = all
-        readonly HashSet<string> _collapsed = new HashSet<string>();
+        readonly HashSet<string> _collapsed = new HashSet<string> { SecFavorites };   // favourites start folded away
         readonly ThumbCache _thumbs = new ThumbCache(ThumbCacheSize);
         readonly HashSet<string> _thumbLoading = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         readonly HashSet<string> _thumbFailed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -66,6 +67,8 @@ namespace FrcInsert.UI
         readonly Label _status = new Label { UseMnemonic = false, Dock = DockStyle.Bottom, Height = 24, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft, Font = Theme.UiSmall, Padding = new Padding(10, 0, 6, 0) };
         readonly ToolTip _tips = new ToolTip();
         readonly System.Windows.Forms.Timer _searchTimer = new System.Windows.Forms.Timer { Interval = 200 };
+        // a lab PC's first library download: look for its catalog.json every so often and show the parts once it lands
+        readonly System.Windows.Forms.Timer _waitForLibrary = new System.Windows.Forms.Timer { Interval = 60_000 };
         enum StatusKind { Info, Error, Success }
         StatusKind _statusKind;
         bool _busy, _askedUnsaved;
@@ -136,6 +139,7 @@ namespace FrcInsert.UI
                 RefreshList();
             });
             _search.Box.TextChanged += (s, e) => { _searchTimer.Stop(); _searchTimer.Start(); };
+            _waitForLibrary.Tick += (s, e) => Guard(() => { if (!LabLibraryStillDownloading()) { _waitForLibrary.Stop(); ReloadCatalog(); } });
             _search.Box.KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) { _search.Text = ""; e.Handled = e.SuppressKeyPress = true; } };
             _home.Click += (s, e) => Guard(GoHome);
             _refresh.Click += (s, e) => Guard(ReloadCatalog);
@@ -259,9 +263,32 @@ namespace FrcInsert.UI
                     _refresh.Enabled = true;
                     // the built-in parts (bearing builder) still work without a library
                     if (_catalog == null) ShowCatalog(Builtins.AddTo(new Catalog { Name = "Built-in parts" }));
+                    if (LabLibraryStillDownloading())
+                    {
+                        SetStatus("Vendor parts are still downloading to this PC (first time only): they appear here by themselves when done.");
+                        _tips.SetToolTip(_status, "Progress: " + Path.Combine(AppPaths.Machine, "updater.log") + "\nThe built-in parts work now.");
+                        _waitForLibrary.Start();
+                        return;
+                    }
                     SetStatus(Unwrap(err).Message.Split('\n')[0], true);
                     _tips.SetToolTip(_status, Unwrap(err).Message);
                 });
+        }
+
+        /// <summary>
+        /// True on a lab PC whose first library download hasn't finished: the updater (scripts\lab-updater.ps1) writes
+        /// catalog.json last, so until then the library folder has no catalog.
+        /// </summary>
+        bool LabLibraryStillDownloading()
+        {
+            var source = _ctx?.Settings.CatalogSource;
+            if (string.IsNullOrWhiteSpace(source) || source.Contains("://")) return false;
+            try
+            {
+                var catalog = source.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ? source : Path.Combine(source, "catalog.json");
+                return !File.Exists(catalog) && File.Exists(Path.Combine(AppPaths.Machine, "updater.json"));
+            }
+            catch (ArgumentException) { return false; }   // not a usable path
         }
 
         public void ShowCatalog(Catalog cat)
@@ -429,14 +456,6 @@ namespace FrcInsert.UI
                 {
                     rows.AddRange(favs.Select(PartRow));
                     if (favs.Count == 0) rows.Add(Empty("No favourites yet", Glyphs.Heart));
-                }
-
-                var recent = _ctx.Settings.Recent.Select(id => _catalog.Find(id)).Where(p => p != null).Take(5).ToList();
-                if (recent.Count > 0)
-                {
-                    var rec = Section(SecRecent, "Recently used", Glyphs.History);
-                    rows.Add(rec);
-                    if (!rec.Collapsed) rows.AddRange(recent.Select(PartRow));
                 }
 
                 var lib = Section(SecLibrary, _libName.Text, Glyphs.Library);
@@ -1018,6 +1037,7 @@ namespace FrcInsert.UI
                 _previewImage?.Dispose();
                 _builtinPreview?.Dispose();
                 _searchTimer.Dispose();
+                _waitForLibrary.Dispose();
                 _tips.Dispose();
             }
             base.Dispose(disposing);

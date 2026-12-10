@@ -117,7 +117,9 @@ function Sync-Pack($pack, [string]$root, [bool]$isLibrary) {
     try {
         foreach ($e in $need) {
             $dest = Get-LocalPath $root $e['p']
-            $part = "$dest.download"
+            # a short name next to the file (same folder = same permissions, and the move is instant): "<name>.download"
+            # pushed the longest library paths over Windows' 260-character limit
+            $part = Join-Path (Split-Path $dest) '~rdl.part'
             try {
                 $entry = $zip.GetEntry($e['p'])
                 if (-not $entry) { throw "not in the zip" }

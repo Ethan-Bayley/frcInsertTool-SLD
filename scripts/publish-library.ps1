@@ -209,8 +209,22 @@ if ($LocalFeed) {
     $base = "https://github.com/$Repo/releases/download/"
     $token = $env:GITHUB_TOKEN
     if (-not $token) {
-        $cred = "protocol=https`nhost=github.com`n`n" | git credential fill 2>$null
-        $token = ($cred | Where-Object { $_ -like 'password=*' } | Select-Object -First 1) -replace '^password=', ''
+        # Talk to git directly (PowerShell's pipe to a program can mangle the input). Some Git versions
+        # refuse 'credential fill' with Git Credential Manager, so ask the manager itself as a fallback.
+        foreach ($gitArgs in 'credential fill', 'credential-manager get') {
+            $psi = New-Object System.Diagnostics.ProcessStartInfo 'git', $gitArgs
+            $psi.UseShellExecute = $false; $psi.RedirectStandardInput = $true
+            $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true
+            $psi.EnvironmentVariables['GIT_TERMINAL_PROMPT'] = '0'
+            try { $git = [Diagnostics.Process]::Start($psi) } catch { continue }
+            $inBytes = [Text.Encoding]::ASCII.GetBytes("protocol=https`nhost=github.com`n`n")
+            $git.StandardInput.BaseStream.Write($inBytes, 0, $inBytes.Length); $git.StandardInput.Close()
+            $errTask = $git.StandardError.ReadToEndAsync()
+            $cred = $git.StandardOutput.ReadToEnd() -split "`r?`n"
+            $git.WaitForExit(); $null = $errTask.Result
+            $token = ($cred | Where-Object { $_ -like 'password=*' } | Select-Object -First 1) -replace '^password=', ''
+            if ($token) { break }
+        }
     }
     if (-not $token) { throw "No GitHub login: set GITHUB_TOKEN, or sign in to GitHub with git once (git push does it)." }
 }
@@ -258,7 +272,11 @@ function Get-Release([string]$tag, [bool]$pre) {
             for ($page = 1; ; $page++) {
                 $list = Invoke-Api GET "https://api.github.com/repos/$Repo/releases/$($r.id)/assets?per_page=100&page=$page"
                 if (-not $list -or $list.Count -eq 0) { break }
-                foreach ($a in $list) { $r.assets[$a['name']] = $a['id'] }
+                foreach ($a in $list) {
+                    # an upload that was cut off leaves a half-made asset: delete it so it gets sent again
+                    if ($a['state'] -ne 'uploaded') { Invoke-Api DELETE "https://api.github.com/repos/$Repo/releases/assets/$($a['id'])" $null | Out-Null; continue }
+                    $r.assets[$a['name']] = $a['id']
+                }
                 if ($list.Count -lt 100) { break }
             }
         }

@@ -90,6 +90,14 @@ def safe(s: str) -> str:
     return s
 
 
+def removed_ids() -> set[str]:
+    """Ids listed in removed_parts.txt: parts we chose to leave out of the library."""
+    f = HERE / "removed_parts.txt"
+    if not f.exists():
+        return set()
+    return {line.split("#", 1)[0].strip() for line in f.read_text(encoding="utf-8").splitlines()} - {""}
+
+
 def build(args) -> int:
     spec = yaml.safe_load((HERE / args.sources).read_text(encoding="utf-8"))
     out_dir = args.out or os.path.expandvars(spec.get("output_dir", "../../vendor-library"))
@@ -100,10 +108,11 @@ def build(args) -> int:
     if catalog_path.exists():
         old = {p["id"]: p for p in json.loads(catalog_path.read_text(encoding="utf-8")).get("parts", [])}
 
-    parts = spec.get("parts") or []
+    removed = removed_ids()
+    parts = [p for p in spec.get("parts") or [] if p["id"] not in removed]
     if args.only:
         parts = [p for p in parts if p["id"] in args.only]
-        entries = dict(old)
+        entries = {k: v for k, v in old.items() if k not in removed}
     else:   # a full build drops parts that are no longer in sources.yaml
         wanted_ids = {p["id"] for p in parts}
         entries = {k: v for k, v in old.items() if k in wanted_ids}
@@ -124,6 +133,8 @@ def build(args) -> int:
         ext = Path(url.split("?")[0]).suffix.lower()
         if ext not in CAD_EXT and data[:200].lstrip().upper().startswith(b"ISO-10303"):
             ext = ".step"
+        elif ext not in CAD_EXT and b"PARASOLID" in data[:300].upper():   # e.g. Google Drive links, which have no file name
+            ext = ".x_t"
         if ext not in CAD_EXT:
             raise ValueError("not a CAD file")
         f = dest_dir / (safe(stem) + ext)

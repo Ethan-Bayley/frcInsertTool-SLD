@@ -8,7 +8,7 @@
     - installs the add-in (and Part Lighten) for every account
     - adds the "Redbacks Design Lib updater" scheduled task, which from then on downloads new and changed parts
       and new versions of the add-in by itself
-    - starts the first library download straight away (about 25 GB, in the background)
+    - starts the first library download straight away (several GB, in the background)
   publish-library.ps1 fills in the feed address below when it uploads this file.
 
 .PARAMETER Program  Which tab students see first: FRC (default) or FTC.
@@ -46,8 +46,25 @@ $web = New-Object Net.WebClient
 $web.Encoding = [Text.Encoding]::UTF8
 if ($Proxy) { $web.Proxy = New-Object Net.WebProxy($Proxy, $true); $web.Proxy.UseDefaultCredentials = $true }
 
+$versions = @(Get-ChildItem 'HKLM:\SOFTWARE\SolidWorks' -ErrorAction SilentlyContinue |
+    ForEach-Object { if ($_.PSChildName -match '^SOLIDWORKS (\d{4})$') { [int]$Matches[1] } })
+$newest = ($versions | Measure-Object -Maximum).Maximum
+if (-not $versions) { Write-Warning "SOLIDWORKS doesn't seem to be installed on this PC: install it first, or the add-in has nothing to load into." }
+elseif ($newest -lt 2025) { Write-Warning "This PC has SOLIDWORKS $newest; the add-in is made for SOLIDWORKS 2025 or newer, so some parts may not open." }
+
+# the updater runs as SYSTEM, which doesn't get this account's proxy settings: hand it the proxy this account uses
+if (-not $Proxy) {
+    try {
+        $via = [Net.WebRequest]::GetSystemWebProxy().GetProxy([Uri]$Feed)
+        if ($via -and $via.Host -ne ([Uri]$Feed).Host) { $Proxy = $via.GetLeftPart([UriPartial]::Authority); Write-Host "Updates will go through this PC's web proxy, $Proxy" }
+    } catch { }
+}
+
 Write-Host "Reading $Feed"
 $m = $json.DeserializeObject($web.DownloadString($Feed))
+$libraryBytes = [long]0
+foreach ($p in $m['packs']) { foreach ($e in $p['files']) { $libraryBytes += [long]$e['s'] } }
+$librarySize = "{0:N1} GB" -f ($libraryBytes / 1GB)
 $pack = $m['app']['pack']
 $stage = Join-Path $env:TEMP "RedbacksDesignLib-install-$PID"
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
@@ -74,5 +91,6 @@ try {
     Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
 }
 Write-Host ""
-Write-Host "Done. The parts library is downloading in the background (about 25 GB the first time); the vendor parts"
-Write-Host "appear in the Redbacks Design Lib tab once it finishes. Progress: $env:ProgramData\RedbacksDesignLib\updater.log"
+Write-Host "Done. The parts library ($librarySize) is downloading in the background, the first time only; the vendor"
+Write-Host "parts appear in the Redbacks Design Lib tab by themselves once it finishes (built-in parts work straight away)."
+Write-Host "Progress: $env:ProgramData\RedbacksDesignLib\updater.log"

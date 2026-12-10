@@ -9,7 +9,7 @@ namespace FrcInsert.UI
 {
     /// <summary>
     /// Owner-drawn, scrollable list of sections, categories and parts:
-    ///   ♥ Favourites ˄ / part rows      ⟲ Recently used ˄ / part rows      ▤ Library ˄ / category rows →
+    ///   ♥ Favourites ˄ / part rows      ▤ Library ˄ / category rows →
     /// Part rows show [+ Insert] ♥ ⋯ on hover (and a tooltip; right-click = ⋯); dragging a part row starts a drag into
     /// SOLIDWORKS. Hint rows (and empty rows with a Click) are links: "4 matches in FTC – click to switch".
     /// </summary>

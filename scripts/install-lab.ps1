@@ -140,7 +140,7 @@ if ($LibraryShare) {
         Say "Keeping the library already on this PC ($sharedLib)"
     } elseif ($Feed) {
         New-Item -ItemType Directory -Force $sharedLib | Out-Null
-        Say "The library downloads in the background (about 25 GB the first time; log: $machineDir\updater.log)"
+        Say "The library downloads in the background (several GB the first time; log: $machineDir\updater.log)"
     } else {
         Write-Warning "No library given and none on this PC yet: students will see the built-in builders only. Re-run with -Library <folder> or -LibraryShare <\\server\share>."
     }
@@ -180,8 +180,29 @@ if ($Feed) {
         -Description "Keeps Redbacks Design Lib and its parts library up to date from $Feed" -Force | Out-Null
     Say "Automatic updates on: checks $Feed at start-up, about 3 am and about 12:30"
     if (-not $Unattended) {
+        $updaterLog = Join-Path $machineDir 'updater.log'
+        $seen = if (Test-Path $updaterLog) { @(Get-Content $updaterLog).Count } else { 0 }
         Start-ScheduledTask -TaskName $taskName
-        Say "Started the first update now (it runs in the background; progress in $machineDir\updater.log)"
+        Say "Started the first update now (it runs in the background; progress in $updaterLog)"
+        # watch its first minute or so, so whoever is installing sees whether this PC can reach GitHub
+        Write-Host "Checking the background download gets going..."
+        $verdict = $null
+        for ($t = 0; $t -lt 60 -and -not $verdict; $t++) {
+            Start-Sleep 2
+            if (-not (Test-Path $updaterLog)) { continue }
+            $new = @(Get-Content $updaterLog | Select-Object -Skip $seen)
+            $seen += $new.Count
+            foreach ($line in $new) {
+                Write-Host "  $line"
+                if ($line -match 'Update failed|Not enough disk') { $verdict = 'failed' }
+                elseif ($line -match ': \d+ file\(s\)$|Library (up to date|partly)') { $verdict = 'ok' }
+            }
+        }
+        if ($verdict -eq 'ok') { Say "The download is working; it carries on in the background (and after a restart)." }
+        elseif ($verdict -eq 'failed') {
+            Write-Warning ("The background download couldn't start (see the line above). If the school network needs a proxy, " +
+                "run the install again with -Proxy http://<proxy>:<port>. It also retries by itself at start-up, about 3 am and 12:30.")
+        } else { Write-Warning "The background download hasn't reported anything yet: check $updaterLog in a few minutes." }
     }
 }
 
