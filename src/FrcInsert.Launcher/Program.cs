@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
+using Microsoft.Win32;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
 
@@ -26,8 +27,25 @@ namespace FrcInsert.Launcher
         static readonly (string Dll, string Clsid, string Name)[] Addins =
         {
             (Path.Combine(Dir, "FrcInsert.dll"), "{DBE4B5D0-0B87-49F3-86DB-4A91786179F3}", "Redbacks Design Lib"),
-            (Path.Combine(Programs, "PartLighten", "PartLighten.dll"), "{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}", "Redbacks Part Lighten"),
+            (PartLightenDll(), "{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}", "Redbacks Part Lighten"),
         };
+
+        /// <summary>
+        /// Part Lighten's installed copy, or else wherever it's registered for this user (install-lighten.ps1 -Dev
+        /// registers the build folder's DLL in place, and that one should load too).
+        /// </summary>
+        static string PartLightenDll()
+        {
+            var installed = Path.Combine(Programs, "PartLighten", "PartLighten.dll");
+            if (File.Exists(installed)) return installed;
+            try
+            {
+                using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Classes\CLSID\{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}\InprocServer32"))
+                    if (k?.GetValue("CodeBase") is string cb && Uri.TryCreate(cb, UriKind.Absolute, out var u) && u.IsFile) return u.LocalPath;
+            }
+            catch (Exception) { }
+            return installed;
+        }
         static readonly string LogFile = Path.Combine(
             System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "FrcInsert", "launcher.log");
 
