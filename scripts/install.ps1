@@ -16,7 +16,8 @@
 param(
     [string]$DllPath,
     [switch]$AllUsers,
-    [switch]$Dev
+    [switch]$Dev,
+    [switch]$NoLauncher   # don't start the add-in automatically with SOLIDWORKS (use the shortcut instead)
 )
 $ErrorActionPreference = 'Stop'
 
@@ -37,12 +38,30 @@ if (Get-Process SLDWORKS -ErrorAction SilentlyContinue) {
     Write-Warning "SOLIDWORKS is running. Close it before installing, or the new version won't load until you restart it."
 }
 
+$LauncherName = 'RedbacksDesignLib.Launcher'
+# the launcher (from a previous install) keeps its exe locked; stop it so it can be replaced
+Get-Process $LauncherName -ErrorAction SilentlyContinue | Stop-Process -Force
+
+function Copy-Retry([string]$from, [string]$to) {
+    # SOLIDWORKS can take a few seconds to release the DLL after it closes
+    for ($i = 0; ; $i++) {
+        try { Copy-Item $from $to -Force -Recurse; return }
+        catch { if ($i -ge 10) { throw "Couldn't copy $from (is SOLIDWORKS still open?): $($_.Exception.Message)" }; Start-Sleep 2 }
+    }
+}
+
+$sourceDir = Split-Path $DllPath
 if (-not $Dev) {
     $target = Join-Path $env:LOCALAPPDATA 'Programs\FrcInsert'
     New-Item -ItemType Directory -Force $target | Out-Null
-    Copy-Item $DllPath $target -Force
+    Copy-Retry $DllPath $target
     $pdb = [IO.Path]::ChangeExtension($DllPath, '.pdb')
-    if (Test-Path $pdb) { Copy-Item $pdb $target -Force }
+    if (Test-Path $pdb) { Copy-Retry $pdb $target }
+    # shipped models (e.g. the bearing builder master) live in Resources next to the DLL
+    $resources = Join-Path $sourceDir 'Resources'
+    if (Test-Path $resources) { Copy-Retry $resources $target }
+    $launcherExe = Join-Path $sourceDir "$LauncherName.exe"
+    if (Test-Path $launcherExe) { Copy-Retry $launcherExe $target }
     $DllPath = Join-Path $target 'FrcInsert.dll'
 }
 
@@ -96,17 +115,17 @@ foreach ($old in "HKCU:\Software\SolidWorks\AddIns\$AddinGuid", "HKCU:\Software\
 
 $macroDir = Split-Path $DllPath
 $macro = Join-Path $macroDir 'FrcInsertStart.swb'
-@'
+@"
 ' Starts the Redbacks Design Lib task pane (per-user install, no admin needed).
 ' Run from Tools > Macro > Run, or launch SOLIDWORKS with:  SLDWORKS.exe /m "<this file>"
+' It only asks SOLIDWORKS to load the add-in (LoadAddIn), so the add-in isn't created inside VBA:
+' creating it inside the macro made SOLIDWORKS crash later, after it unloaded VBA.
 Dim swApp As Object
 Sub main()
     Set swApp = Application.SldWorks
-    Dim frc As Object
-    Set frc = CreateObject("FrcInsert.SwAddin")
-    frc.Attach swApp
+    swApp.LoadAddIn "$DllPath"
 End Sub
-'@ | Set-Content -Encoding ASCII $macro
+"@ | Set-Content -Encoding ASCII $macro
 
 $swExe = Get-ChildItem 'HKLM:\SOFTWARE\SolidWorks' -ErrorAction SilentlyContinue |
     Where-Object { $_.PSChildName -match '^SOLIDWORKS \d{4}$' } | Sort-Object PSChildName -Descending |
@@ -133,10 +152,25 @@ foreach ($lnkPath in $shortcuts) {
     $lnk.Save()
 }
 
+# Launcher: starts at login and switches the add-in on whenever SOLIDWORKS opens, however it's opened.
+$runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$launcher = Join-Path (Split-Path $DllPath) "$LauncherName.exe"
+if ($NoLauncher) {
+    if (Get-ItemProperty $runKey -Name 'RedbacksDesignLib' -ErrorAction SilentlyContinue) { Remove-ItemProperty $runKey -Name 'RedbacksDesignLib' }
+} elseif (Test-Path $launcher) {
+    New-ItemProperty -Path $runKey -Name 'RedbacksDesignLib' -Value "`"$launcher`"" -PropertyType String -Force | Out-Null
+    Start-Process $launcher   # start watching now, not just from next login
+}
+
 Write-Host "Installed Redbacks Design Lib $($asmName.Version) for $env:USERNAME"
 Write-Host "  DLL:   $DllPath"
 Write-Host "  Macro: $macro"
-Write-Host "Start SOLIDWORKS with the new 'SOLIDWORKS + Redbacks Design Lib' shortcut (Desktop / Start menu)."
+if (-not $NoLauncher -and (Test-Path $launcher)) {
+    Write-Host "Open SOLIDWORKS however you like (Start menu, taskbar, a part file): Redbacks Design Lib switches on by itself."
+    Write-Host "  (a small background helper, $LauncherName, starts at login to do this; no admin needed)"
+} else {
+    Write-Host "Start SOLIDWORKS with the 'SOLIDWORKS + Redbacks Design Lib' shortcut (Desktop / Start menu)."
+}
 Write-Host "Already running? Tools > Macro > Run > $macro"
 Write-Host "The Redbacks Design Lib tab appears in the Task Pane on the right."
 Write-Host "(With admin rights, 'install.ps1 -AllUsers' registers a normal add-in that loads automatically.)"

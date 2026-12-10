@@ -16,8 +16,8 @@ namespace FrcInsert.UI
     public sealed class BearingView : UserControl
     {
         readonly Panel _header = new Panel { Dock = DockStyle.Top, Height = 46 };
-        readonly Label _title = new Label { Text = "Bearing builder", Font = Theme.UiTitle, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
-        readonly GlyphButton _close = new GlyphButton(Glyphs.Close);
+        readonly Label _title = new Label { UseMnemonic = false, Text = "Bearing builder", Font = Theme.UiTitle, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft };
+        readonly GlyphButton _close = new GlyphButton(Glyphs.Back);
         readonly Panel _body = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
         readonly BearingPreview _preview = new BearingPreview();
         readonly TableLayoutPanel _grid = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink };
@@ -44,7 +44,7 @@ namespace FrcInsert.UI
         const string NoMate = "Don't mate";
 
         BearingSpec _spec = new BearingSpec();
-        bool _updating, _statusError;
+        bool _updating, _statusError, _statusOk, _editMode, _mateChosen;
         readonly Timer _codeTimer = new Timer { Interval = 450 };
 
         public CatalogPart Part { get; private set; }
@@ -55,6 +55,24 @@ namespace FrcInsert.UI
         bool Inch => _units.SelectedItem == "in";
         public string MateBy => _mate.SelectedItem is string s && s != NoMate ? s : null;
 
+        /// <summary>The student picked a connector in Mate by themselves.</summary>
+        public bool MateChosen => _mateChosen && MateBy != null;
+
+        /// <summary>Editing a bearing loaded from the assembly (✎): the main button replaces it; Insert moves into ⋯.</summary>
+        public bool EditMode
+        {
+            get => _editMode;
+            set
+            {
+                _editMode = value;
+                _insert.Glyph = value ? Glyphs.Refresh : Glyphs.Add;
+                _tips.SetToolTip(_insert, value ? "Replace the selected component with this bearing" : "Insert into the active part or assembly");
+                LayoutFooter();
+            }
+        }
+
+        void LayoutFooter() => FooterLayout.Arrange(_footer, new[] { _fav, _reset, _more }, _insert, _editMode ? "Replace" : "Insert");
+
         public BearingView()
         {
             DoubleBuffered = true;
@@ -64,8 +82,8 @@ namespace FrcInsert.UI
             _header.Controls.Add(_close);
             _header.Resize += (s, e) =>
             {
-                _close.Bounds = new Rectangle(_header.Width - 40, 8, 30, 30);
-                _title.Bounds = new Rectangle(10, 0, Math.Max(20, _header.Width - 56), _header.Height);
+                _close.Bounds = new Rectangle(6, 8, 30, 30);
+                _title.Bounds = new Rectangle(40, 0, Math.Max(20, _header.Width - 48), _header.Height);
             };
             _header.Paint += (s, e) => { using (var p = new Pen(Theme.Current.Border)) e.Graphics.DrawLine(p, 0, _header.Height - 1, _header.Width, _header.Height - 1); };
 
@@ -100,11 +118,7 @@ namespace FrcInsert.UI
             _grid.SizeChanged += (s, e) => LayoutBody();
 
             _footer.Controls.AddRange(new Control[] { _fav, _reset, _more, _insert });
-            _footer.Resize += (s, e) =>
-            {
-                _fav.Location = new Point(8, 14); _reset.Location = new Point(42, 14); _more.Location = new Point(76, 14);
-                _insert.Location = new Point(_footer.Width - _insert.Width - 10, 12);
-            };
+            _footer.Resize += (s, e) => LayoutFooter();
             _footer.Paint += (s, e) => { using (var p = new Pen(Theme.Current.Border)) e.Graphics.DrawLine(p, 0, 0, _footer.Width, 0); };
             _fav.GlyphColor = () => Part != null && IsFavorite?.Invoke(Part) == true ? Theme.Current.Heart : Theme.Current.Text;
 
@@ -112,6 +126,7 @@ namespace FrcInsert.UI
             Controls.Add(_footer);
             Controls.Add(_header);
 
+            _tips.SetToolTip(_close, "Back to the list (Esc)");
             _tips.SetToolTip(_pick, "Pick a standard bearing");
             _tips.SetToolTip(_reset, "Back to a 608ZZ");
             _tips.SetToolTip(_insert, "Insert into the active part or assembly");
@@ -127,12 +142,28 @@ namespace FrcInsert.UI
             _codeTimer.Tick += (s, e) => { _codeTimer.Stop(); ApplyCode(_code.Text, quiet: true); };
             _code.Box.TextChanged += (s, e) => { if (_updating) return; _codeTimer.Stop(); _codeTimer.Start(); };
             _code.Box.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { _codeTimer.Stop(); ApplyCode(_code.Text); e.SuppressKeyPress = true; } };
+            _code.Box.Leave += (s, e) =>
+            {
+                if (_codeTimer.Enabled) { _codeTimer.Stop(); ApplyCode(_code.Text); return; }
+                // tidy what was typed ("608zz" -> "608ZZ") without touching sizes edited since
+                var m = Bearings.Parse(_code.Text);
+                if (m != null && m.Code != _code.Text.Trim()) { _updating = true; _code.Text = m.Code; _updating = false; }
+            };
+            _mate.SelectedIndexChanged += (s, e) => { if (!_updating) _mateChosen = true; };
             _units.SelectedIndexChanged += (s, e) => { if (!_updating) ShowSpec(); };
             _bore.SelectedIndexChanged += (s, e) => { if (_updating) return; _spec.Shape = _bore.SelectedItem == "Hex" ? BoreShape.Hex : BoreShape.Round; Rematch(); };
             _seal.SelectedIndexChanged += (s, e) => { if (_updating) return; _spec.Seal = (Seal)Math.Max(0, _seal.SelectedIndex); Rematch(); };
             _flanged.CheckedChanged += (s, e) => { if (!_updating) OnFlangedChanged(); };
             foreach (var box in new[] { _id, _od, _width, _fod, _fw })
+            {
                 box.Box.TextChanged += (s, e) => { if (!_updating) OnDimensionTyped(); };
+                box.Box.KeyDown += (s, e) =>
+                {
+                    if (e.KeyCode != Keys.Enter || e.Modifiers != Keys.None) return;
+                    e.Handled = e.SuppressKeyPress = true;
+                    InsertClicked?.Invoke();
+                };
+            }
 
             Theme.Changed += ApplyTheme;
             ApplyTheme();
@@ -172,8 +203,14 @@ namespace FrcInsert.UI
                 if (c is TableLayoutPanel p) p.BackColor = t.Bg;
             }
             _status.BackColor = t.Bg;
-            _status.ForeColor = _statusError ? t.Error : t.Muted;
+            _status.ForeColor = _statusError ? t.Error : _statusOk ? t.Success : t.Muted;
             Invalidate(true);
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Escape && Visible) { Closed?.Invoke(); return true; }
+            return base.ProcessCmdKey(ref msg, keyData);
         }
 
         void UpdateFav()
@@ -187,8 +224,11 @@ namespace FrcInsert.UI
         public void Show(CatalogPart part, IDictionary<string, string> values)
         {
             Part = part;
+            _updating = true;
             _mate.SetItems(part.ConnectorNames.Concat(new[] { NoMate }));
             _mate.SelectedIndex = 0;
+            _updating = false;
+            _mateChosen = false;
             UpdateFav();
             if (values != null && values.Count > 0)
             {
@@ -210,10 +250,13 @@ namespace FrcInsert.UI
         /// <summary>Validates and returns the selection for inserting, or null (status shows why).</summary>
         public Dictionary<string, string> SelectionForInsert()
         {
+            // a code typed less than a moment ago hasn't filled in the sizes yet (the box waits for a pause in typing)
+            if (_codeTimer.Enabled) { _codeTimer.Stop(); ApplyCode(_code.Text, quiet: true); }
             ReadDimensions();
             var problem = Bearings.Validate(_spec);
             if (problem != null) { SetStatus(problem, true); return null; }
-            return Bearings.ToSelection(_spec, Code);
+            // the code names the configuration and part number: only keep it if it really is these sizes
+            return Bearings.ToSelection(_spec, Bearings.CodeFor(Code, _spec));
         }
 
         public bool InsertEnabled { get => _insert.Enabled; set => _insert.Enabled = value; }
@@ -231,7 +274,9 @@ namespace FrcInsert.UI
             }
             _spec = m.Spec;
             SetUnits(m.Entry?.Inch == true);
-            ShowSpec(m.Code);
+            // while typing, leave the code box alone (rewriting it moved the caret to the start); Enter, leaving the
+            // box or picking a bearing tidies it
+            ShowSpec(quiet ? null : m.Code);
             SetStatus("✓ " + m.Message, false);
         }
 
@@ -273,9 +318,9 @@ namespace FrcInsert.UI
         {
             double Read(InputBox b, double fallback)
             {
-                var t = b.Text.Trim().Replace("mm", "").Replace("in", "").Replace("\"", "").Trim();
-                if (!VariantResolver.TryParseNumber(t, out var v)) return fallback;
-                return Inch ? v * 25.4 : v;
+                // any unit can be typed ("1in", "25.4 mm", "1/2\""); a bare number is in the builder's mm/in setting
+                if (!Units.TryParse(b.Text, Inch ? "in" : "mm", out var v, out var u)) return fallback;
+                return Units.Convert(v, u, "mm");
             }
             _spec.Bore = Read(_id, _spec.Bore);
             _spec.OD = Read(_od, _spec.OD);
@@ -317,8 +362,9 @@ namespace FrcInsert.UI
         void SetStatus(string text, bool error)
         {
             _statusError = error;
+            _statusOk = !error && text.StartsWith("✓");
             _status.Text = text;
-            _status.ForeColor = error ? Theme.Current.Error : (text.StartsWith("✓") ? Theme.Current.Accent : Theme.Current.Muted);
+            _status.ForeColor = error ? Theme.Current.Error : _statusOk ? Theme.Current.Success : Theme.Current.Muted;
         }
 
         void ShowStandardMenu()
@@ -459,6 +505,104 @@ namespace FrcInsert.UI
                 var spec = new BearingSpec { Bore = 8, OD = 22, Width = 7, Flanged = true, FlangeOD = 25, FlangeWidth = 1.5, Shape = BoreShape.Hex };
                 var t = new Theme { Header = Color.Transparent, Muted = Color.Gray, Border = Color.Gray };
                 Draw(g, new Rectangle(0, 0, (int)(size / 0.55), size), spec, t, labels: false, inch: false);
+            }
+            return bmp;
+        }
+    }
+
+    /// <summary>List icon for the screw builders: a socket head cap screw seen from the side.</summary>
+    /// <summary>List icon for the shaft builder: a hex bar seen at an angle.</summary>
+    public static class ShaftIcon
+    {
+        public static Bitmap Draw(int size)
+        {
+            var bmp = new Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(bmp))
+            {
+                Theme.Prepare(g);
+                g.Clear(Color.Transparent);
+                var dark = Color.FromArgb(105, 111, 121);
+                // a hex prism lying diagonally (bottom-left to top-right), seen slightly from its top-right end.
+                // Cross-section vertex k = r (cos t * across + sin t * toward), where "toward" (out of the screen)
+                // projects onto the axis, foreshortened, so the near end cap shows as a squashed hexagon.
+                float s = size, r = s * 0.15f;
+                var axis = new PointF(0.7071f, -0.7071f);          // screen direction of the shaft (up-right)
+                var across = new PointF(0.7071f, 0.7071f);         // screen direction across the shaft
+                const float fore = 0.55f;                           // how much "toward the viewer" shows along the axis
+                var c0 = new PointF(s * 0.22f, s * 0.78f);          // far end
+                var c1 = new PointF(s * 0.70f, s * 0.30f);          // near end (cap visible)
+                PointF V(PointF c, double t) => new PointF(
+                    c.X + r * ((float)Math.Cos(t) * across.X + (float)Math.Sin(t) * fore * axis.X),
+                    c.Y + r * ((float)Math.Cos(t) * across.Y + (float)Math.Sin(t) * fore * axis.Y));
+                using (var edge = new Pen(dark, Math.Max(1f, s / 56f)))
+                {
+                    for (var k = 0; k < 6; k++)
+                    {
+                        double t0 = Math.PI / 6 + k * Math.PI / 3, t1 = t0 + Math.PI / 3, mid = (t0 + t1) / 2;
+                        if (Math.Sin(mid) > -0.01) continue;   // faces whose normal points away from the viewer are hidden
+                        var shade = (int)(150 + 50 * Math.Cos(mid + 0.6));
+                        var quad = new[] { V(c0, t0), V(c0, t1), V(c1, t1), V(c1, t0) };
+                        using (var b = new SolidBrush(Color.FromArgb(shade, shade + 6, shade + 16))) g.FillPolygon(b, quad);
+                        g.DrawPolygon(edge, quad);
+                    }
+                    var cap = Enumerable.Range(0, 6).Select(k => V(c1, Math.PI / 6 + k * Math.PI / 3)).ToArray();
+                    using (var b = new SolidBrush(Color.FromArgb(205, 211, 221))) g.FillPolygon(b, cap);
+                    g.DrawPolygon(edge, cap);
+                }
+            }
+            return bmp;
+        }
+    }
+
+    /// <summary>List icon for the nut & washer builders: a hex nut face-on with its hole.</summary>
+    public static class NutIcon
+    {
+        public static Bitmap Draw(int size)
+        {
+            var bmp = new Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(bmp))
+            {
+                Theme.Prepare(g);
+                g.Clear(Color.Transparent);
+                float c = size / 2f, r = size * 0.40f, hole = size * 0.17f;
+                var hex = Enumerable.Range(0, 6).Select(k => new PointF(c + r * (float)Math.Cos(Math.PI / 3 * k), c + r * (float)Math.Sin(Math.PI / 3 * k))).ToArray();
+                using (var path = new System.Drawing.Drawing2D.GraphicsPath())
+                {
+                    path.AddPolygon(hex);
+                    path.AddEllipse(c - hole, c - hole, hole * 2, hole * 2);   // even-odd fill leaves the hole open
+                    using (var b = new SolidBrush(Color.FromArgb(175, 181, 191))) g.FillPath(b, path);
+                    using (var edge = new Pen(Color.FromArgb(105, 111, 121), Math.Max(1f, size / 48f))) g.DrawPath(edge, path);
+                }
+                using (var chamfer = new Pen(Color.FromArgb(140, 146, 156), Math.Max(1f, size / 64f)))
+                    g.DrawEllipse(chamfer, c - r * 0.86f, c - r * 0.86f, r * 1.72f, r * 1.72f);
+            }
+            return bmp;
+        }
+    }
+
+    public static class ScrewIcon
+    {
+        public static Bitmap Draw(int size)
+        {
+            var bmp = new Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(bmp))
+            {
+                Theme.Prepare(g);
+                g.Clear(Color.Transparent);
+                var metal = Color.FromArgb(170, 176, 186);
+                var dark = Color.FromArgb(110, 116, 126);
+                float cx = size / 2f, headW = size * 0.42f, headH = size * 0.24f, shankW = size * 0.24f, top = size * 0.08f;
+                using (var fill = new SolidBrush(metal))
+                using (var edge = new Pen(dark, Math.Max(1f, size / 40f)))
+                {
+                    var head = new RectangleF(cx - headW / 2, top, headW, headH);
+                    var shank = new RectangleF(cx - shankW / 2, top + headH, shankW, size * 0.62f);
+                    using (var path = Theme.Rounded(head, size * 0.04f)) { g.FillPath(fill, path); g.DrawPath(edge, path); }
+                    g.FillRectangle(fill, shank);
+                    g.DrawRectangle(edge, shank.X, shank.Y, shank.Width, shank.Height);
+                    for (var y = shank.Y + size * 0.08f; y < shank.Bottom - 2; y += size * 0.07f)   // threads
+                        g.DrawLine(edge, shank.X, y, shank.Right, y - size * 0.03f);
+                }
             }
             return bmp;
         }

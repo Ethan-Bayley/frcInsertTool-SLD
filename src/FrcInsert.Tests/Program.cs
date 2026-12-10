@@ -219,7 +219,9 @@ namespace FrcInsert.Tests
             Eq("p5", back.Recent[0], "most recent first");
             back.ToggleFavorite("a");
             True(!back.IsFavorite("a"), "unfavourite");
-            Eq(Settings.DefaultCatalog, Settings.Load(Path.Combine(TempDir(), "none.json")).CatalogSource, "defaults");
+            // no settings file: the default catalog, or the vendor library when one has been built on this computer
+            var expected = Settings.InstalledVendorLibrary ?? Settings.DefaultCatalog;
+            Eq(expected, Settings.Load(Path.Combine(TempDir(), "none.json")).CatalogSource, "defaults");
         }
 
         static void TestEquationPlanForConfigurations()
@@ -355,6 +357,256 @@ namespace FrcInsert.Tests
             Eq(2, Bearings.AddFromJson("[{\"code\":\"TEAM-1\",\"bore\":0.5,\"od\":1,\"width\":0.25,\"inch\":true,\"sku\":true}," +
                                       "{\"code\":\"X9\",\"bore\":10,\"od\":20,\"width\":5}]"), "team entries");
             Eq(12.7, Math.Round(Bearings.Parse("TEAM-1").Spec.Bore, 3));
+        }
+
+        static void TestScrewBuilder()
+        {
+            var metric = Builtins.Screw(true);
+            var sel = VariantResolver.DefaultSelection(metric);
+            Eq("M3", sel["Size"]); Eq("10", sel["Length"]); Eq(Screws.Types[0], sel["Type"]);
+            Eq("M3x10 SHCS", VariantResolver.ConfigurationName(metric, sel));
+            Eq(null, VariantResolver.Validate(metric, sel));
+            var plan = VariantResolver.Plan(metric, sel);
+            var a = plan.Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("1", a["Type"]); Eq("3mm", a["D"]); Eq("5.5mm", a["CapD"]); Eq("10mm", a["L"]);
+            Eq("1.86mm", a["FlatH"], "flat head height from 90° countersink");
+
+            sel["Type"] = Screws.Types[2]; sel["Size"] = "M5"; sel["Length"] = "16";
+            Eq("M5x16 FHCS", VariantResolver.ConfigurationName(metric, sel));
+            sel["Length"] = "500";
+            True(VariantResolver.Validate(metric, sel).Contains("at most 200"), "length range");
+
+            var inch = Builtins.Screw(false);
+            var isel = VariantResolver.DefaultSelection(inch);
+            Eq("#10-32 x 0.5 SHCS", VariantResolver.ConfigurationName(inch, isel));
+            isel["Size"] = "1/4-20"; isel["Type"] = Screws.Types[1]; isel["Length"] = "0.75";
+            Eq("1⁄20 x 0.75 BHCS".Replace("1⁄20", "1⁄4-20"), VariantResolver.ConfigurationName(inch, isel), "no '/' in config names");
+            var ia = VariantResolver.Plan(inch, isel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("0.25in", ia["D"]); Eq("0.75in", ia["L"]); Eq("2", ia["Type"]);
+            True(Math.Abs(Screws.FlatHeadHeight(Screws.Inch.First(x => x.Name == "1/4-20"), false) - (0.507 - 0.25) / 2 / Math.Tan(41 * Math.PI / 180)) < 1e-12, "82° countersink");
+
+            var cat = Builtins.AddTo(new Catalog());
+            Eq(6, cat.Parts.Count, "bearing + 2 screw + shaft + 2 nut builders");
+            True(cat.Parts.All(x => x.Programs.Count == 0 && x.IsFor("FRC") && x.IsFor("FTC")), "builders show on both tabs");
+        }
+
+        static void TestUnitsParsing()
+        {
+            void P(string text, string box, double want, string wantUnit)
+            {
+                True(Units.TryParse(text, box, out var v, out var u), $"parses '{text}'");
+                True(Math.Abs(v - want) < 1e-9 && u == wantUnit, $"'{text}' in a {box} box -> {v} {u} (want {want} {wantUnit})");
+            }
+            P("25.4", "mm", 25.4, "mm");
+            P("1in", "mm", 1, "in");
+            P("1 in", "mm", 1, "in");
+            P("1\"", "mm", 1, "in");
+            P("1/2in", "mm", 0.5, "in");
+            P("1 1/2\"", "mm", 1.5, "in");
+            P("2.5cm", "in", 2.5, "cm");
+            P("6", "in", 6, "in");
+            P("1ft", "in", 1, "ft");
+            P("1in + 5mm", "mm", 30.4, "mm");
+            P("10 - 2mm", "mm", 8, "mm");
+            True(Math.Abs(Units.Convert(1, "in", "mm") - 25.4) < 1e-12, "1 in = 25.4 mm");
+            True(!Units.TryParse("abc", "mm", out _, out _) && !Units.TryParse("", "mm", out _, out _), "rejects junk");
+
+            // a number option can carry its own unit: range checks convert, equations keep what was typed
+            var shaft = Builtins.Shaft();
+            var sel = VariantResolver.DefaultSelection(shaft);
+            sel["Length"] = "152.4 mm";
+            Eq(null, VariantResolver.Validate(shaft, sel), "152.4 mm is in range for an inch parameter");
+            var a = VariantResolver.Plan(shaft, sel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("152.4mm", a["L"], "the equation uses the unit typed");
+            Eq("1⁄2 hex x 6 in", VariantResolver.ConfigurationName(shaft, sel), "named in the parameter's own unit, whatever was typed");
+            sel["Length"] = "3 m";
+            True(VariantResolver.Validate(shaft, sel)?.Contains("at most 96 in") == true, "range checked in the parameter's unit");
+            var screw = Builtins.Screw(false);
+            var ss = VariantResolver.DefaultSelection(screw);
+            ss["Length"] = "12.7mm";
+            Eq("#10-32 x 0.5 SHCS", VariantResolver.ConfigurationName(screw, ss), "screws are named in their own unit");
+        }
+
+        static void TestPlaceholderLibrarySources()
+        {
+            True(Settings.IsPlaceholderSource(null) && Settings.IsPlaceholderSource(Settings.DefaultCatalog), "default");
+            True(Settings.IsPlaceholderSource(Settings.LegacyDefaultCatalog), "the old default (which never existed) too");
+            True(Settings.DefaultCatalog.EndsWith("/samples/library/catalog.json"), "default is the repo's sample library");
+            True(File.Exists(Path.Combine(RepoRoot(), "samples", "library", "catalog.json")), "the default library exists in the repo");
+            True(Settings.IsPlaceholderSource(@"C:\Repo\frcInsertTool-SLD\samples\library\"), "repo sample library");
+            True(!Settings.IsPlaceholderSource(@"\\server\team\library") && !Settings.IsPlaceholderSource("https://example.com/catalog.json"),
+                "a library someone chose stays");
+        }
+
+        static void TestConvertedNameFitsWindowsPaths()
+        {
+            var dir = @"C:\Users\someone\RedbacksDesignLib\vendor-library\converted\sw33\am-8-in-hd-pneumatic-wheel-hub-assembly-1-125-in-bearing-bore";
+            var id = "am-8-in-hd-pneumatic-wheel-hub-assembly-1-125-in-bearing-bore";
+            var src = @"C:\lib\parts\x\am-8-in-hd-pneumatic-wheel-hub-assembly-1-125-in-bearing-bore.step";
+            var name = Library.ConvertedName(dir, id, src);
+            True(Path.Combine(dir, name + ".SLDPRT").Length <= 240, "long names are shortened to fit");
+            Eq(name, Library.ConvertedName(dir, id, src), "stable, so the converted file is found again");
+            True(name != Library.ConvertedName(dir, id, src.Replace("bore.step", "bore2.step")), "still unique");
+            Eq("gb-1__plate", Library.ConvertedName(@"C:\lib\converted\sw33\gb-1", "gb-1", @"C:\p\plate.step"), "short names unchanged");
+        }
+
+        static void TestFindConvertedFromAnotherPc()
+        {
+            var id = "am-8-in-hd-pneumatic-wheel-hub-assembly-1-125-in-bearing-bore-with-a-much-longer-id-than-usual";
+            var src = @"C:\lib\parts\x\am-8-in-hd-pneumatic-wheel-hub-assembly-1-125-in-bearing-bore-long-file-name.step";
+            var root = Path.Combine(Path.GetTempPath(), "frc-find-" + Guid.NewGuid().ToString("N").Substring(0, 6));
+            var here = Path.Combine(root, "converted", "sw33", id);
+            Directory.CreateDirectory(here);
+            try
+            {
+                Eq(null, Library.FindConverted(here, id, src), "nothing converted yet");
+                // named on a PC whose library sat at a longer path: shortened differently, same hash at the end
+                var elsewhere = Path.Combine(@"C:\Users\a-much-longer-user-name\RedbacksDesignLib\vendor-library\converted\sw33", id);
+                var name = Library.ConvertedName(elsewhere, id, src);
+                True(name != Library.ConvertedName(here, id, src), "the two PCs name it differently");
+                File.WriteAllText(Path.Combine(here, name + ".SLDPRT"), "part");
+                Eq(Path.Combine(here, name + ".SLDPRT"), Library.FindConverted(here, id, src), "found by its hash");
+                Eq(null, Library.FindConverted(here, id, src.Replace("name.step", "other.step")), "not another file's");
+                Eq(null, Library.FindConverted(Path.Combine(root, "nope"), id, src), "missing folder");
+            }
+            finally { Directory.Delete(root, true); }
+        }
+
+        static void TestNutBuilder()
+        {
+            var metric = Builtins.Nut(true);
+            var sel = VariantResolver.DefaultSelection(metric);
+            Eq("Hex nut", sel["Type"]); Eq("M3", sel["Size"]);
+            Eq("M3 hex nut", VariantResolver.ConfigurationName(metric, sel));
+            var a = VariantResolver.Plan(metric, sel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("1", a["Type"]); Eq("5.5mm", a["NutAF"]); Eq("2.4mm", a["NutH"]); Eq("7mm", a["WOD"]);
+            sel["Type"] = "Flat washer";
+            Eq("M3 flat washer", VariantResolver.ConfigurationName(metric, sel));
+
+            var inch = Builtins.Nut(false);
+            var isel = VariantResolver.DefaultSelection(inch);
+            Eq("#10-32 hex nut", VariantResolver.ConfigurationName(inch, isel));
+            isel["Type"] = "Flat washer";
+            Eq("#10 flat washer", VariantResolver.ConfigurationName(inch, isel), "washers don't carry the thread");
+            isel["Size"] = "1/4-20";
+            Eq("1⁄4 flat washer", VariantResolver.ConfigurationName(inch, isel));
+            True(Nuts.Inch.Select(s => s.Name).SequenceEqual(Screws.Inch.Select(s => s.Name)) &&
+                 Nuts.Metric.Select(s => s.Name).SequenceEqual(Screws.Metric.Select(s => s.Name)), "same sizes as the screw builder");
+            True(Nuts.Metric.Concat(Nuts.Inch).All(s => s.NutAF > s.D && s.WasherOD > s.WasherID && s.WasherID > s.D), "sane sizes");
+        }
+
+        static void TestShaftBuilder()
+        {
+            var shaft = Builtins.Shaft();
+            var sel = VariantResolver.DefaultSelection(shaft);
+            Eq("1/2 in. hex", sel["Profile"]); Eq("6", sel["Length"]);
+            Eq("1⁄2 hex x 6 in", VariantResolver.ConfigurationName(shaft, sel), "no '/' in config names");
+            Eq(null, VariantResolver.Validate(shaft, sel));
+            var a = VariantResolver.Plan(shaft, sel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("1", a["Type"]); Eq("0.5in", a["S"]); Eq("6in", a["L"]);
+
+            sel["Profile"] = "8 mm round"; sel["Length"] = "4.25";
+            a = VariantResolver.Plan(shaft, sel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("2", a["Type"]); Eq("8mm", a["S"], "metric stock stays exact"); Eq("4.25in", a["L"]);
+            Eq("8mm round x 4.25 in", Shafts.ConfigurationName(sel), "part number keeps the plain name");
+            sel["Length"] = "200";
+            True(VariantResolver.Validate(shaft, sel).Contains("at most 96"), "length range");
+
+            // ends: plain / tapped hole / bolt + washer, with the profile's tap and retaining bolt
+            var e = VariantResolver.DefaultSelection(shaft);
+            Eq("Plain", e["End1"]); Eq("Plain", e["End2"]);
+            e["End1"] = "Tapped hole"; e["End2"] = "Bolt + washer";
+            Eq("1⁄2 hex x 6 in T-B", VariantResolver.ConfigurationName(shaft, e));
+            var ea = VariantResolver.Plan(shaft, e).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("1", ea["End1"]); Eq("2", ea["End2"]); Eq("5mm", ea["TapD"], "M6 tap drill"); Eq("12mm", ea["WasherOD"], "M6 washer");
+            e["Profile"] = "8 mm round"; e["End2"] = "Plain";
+            var em = VariantResolver.Plan(shaft, e).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("3.3mm", em["TapD"], "M4 tap drill"); Eq("7.6mm", em["HeadD"], "M4 button head");
+            Eq("8mm round x 6 in T-P", VariantResolver.ConfigurationName(shaft, e));
+        }
+
+        static void TestProgramsTag()
+        {
+            var cat = Catalog.Parse("{\"parts\":[{\"id\":\"a\",\"file\":\"a.step\",\"programs\":[\"FTC\"]},{\"id\":\"b\",\"file\":\"b.step\"}]}");
+            True(cat.Find("a").IsFor("FTC") && !cat.Find("a").IsFor("FRC"), "FTC only");
+            True(cat.Find("b").IsFor("FRC") && cat.Find("b").IsFor("FTC"), "untagged = both");
+        }
+
+        static void TestConfigurationNamesIgnoreDisplayUnit()
+        {
+            // the part page may show lengths in mm or inches: the configuration must not depend on that
+            var shaft = Builtins.Shaft();
+            var a = VariantResolver.DefaultSelection(shaft);
+            var b = VariantResolver.DefaultSelection(shaft);
+            a["Length"] = "6"; b["Length"] = "152.4 mm";
+            Eq(VariantResolver.ConfigurationName(shaft, a), VariantResolver.ConfigurationName(shaft, b), "shaft");
+            Eq(Shafts.ConfigurationName(a), Shafts.ConfigurationName(b), "shaft part number");
+            b["Length"] = "150 mm";
+            Eq("1⁄2 hex x 5.9055 in", VariantResolver.ConfigurationName(shaft, b), "4 dp in inches");
+
+            var screw = Builtins.Screw(true);
+            var s1 = VariantResolver.DefaultSelection(screw); s1["Length"] = "12";
+            var s2 = VariantResolver.DefaultSelection(screw); s2["Length"] = "1.2 cm";
+            Eq("M3x12 SHCS", VariantResolver.ConfigurationName(screw, s2));
+            Eq(VariantResolver.ConfigurationName(screw, s1), VariantResolver.ConfigurationName(screw, s2), "screw");
+
+            var tube = Catalog.Parse(Fixture("parametric_catalog.json")).Find("tube-2x1");
+            var t1 = VariantResolver.DefaultSelection(tube); t1["Length"] = "12";
+            var t2 = VariantResolver.DefaultSelection(tube); t2["Length"] = "304.8 mm";
+            Eq(VariantResolver.ConfigurationName(tube, t1), VariantResolver.ConfigurationName(tube, t2), "catalog part");
+            True(VariantResolver.ConfigurationName(tube, t2).Contains("Length=12in"), "in the parameter's unit");
+        }
+
+        static void TestUnitSumsReadOneWay()
+        {
+            // "1in + 5" in a mm box: the 5 is mm everywhere (preview, insert and the tidy on leaving the box)
+            Eq("30.4 mm", Units.Normalise("1in + 5", "mm"));
+            Eq("1 in", Units.Normalise("1in", "mm"), "one unit typed: kept");
+            Eq("25 mm", Units.Normalise("25", "mm"), "bare number: the box's unit");
+            Eq("6 in", Units.Normalise("6", "in"));
+            Eq(null, Units.Normalise("1/", "mm"), "still typing");
+            Eq(null, Units.Normalise("20", ""), "not a length box");
+            var shaft = Builtins.Shaft();
+            var sel = VariantResolver.DefaultSelection(shaft);
+            sel["Length"] = Units.Normalise("1in + 5", "mm");
+            True(VariantResolver.TryParamNumber(shaft.Parameters.First(p => p.Key == "Length"), sel["Length"], out var native, out _, out _), "parses");
+            True(Math.Abs(native - 30.4 / 25.4) < 1e-9, "insert sees 30.4 mm");
+        }
+
+        static void TestBearingBuilderDefaultsAndCodeCheck()
+        {
+            var bearing = Builtins.Bearing();
+            var sel = VariantResolver.DefaultSelection(bearing);
+            Eq("608ZZ", sel["Code"], "list insert gives a named bearing");
+            Eq("608ZZ 8x22x7", VariantResolver.ConfigurationName(bearing, sel));
+            Eq(null, VariantResolver.Validate(bearing, sel));
+
+            var spec = Bearings.Parse("608ZZ").Spec;
+            Eq("608ZZ", Bearings.CodeFor("608zz", spec), "matching code kept (tidied)");
+            Eq("", Bearings.CodeFor("6205ZZ", spec), "stale code dropped");
+            Eq("", Bearings.CodeFor("608-2RS", spec), "different seal");
+            Eq("", Bearings.CodeFor("not a code", spec));
+            var wider = spec.Clone(); wider.Width = 8;
+            Eq("", Bearings.CodeFor("608ZZ", wider), "sizes edited after the code");
+            var gb = Bearings.Parse("1611-0514-0008").Spec;
+            gb.Seal = Seal.TwoRS;
+            Eq("1611-0514-0008", Bearings.CodeFor("1611-0514-0008", gb), "vendor SKU whatever the seal");
+        }
+
+        static void TestMissingAndUnreachableLibraries()
+        {
+            using (var server = new MiniHttpServer(new Dictionary<string, byte[]>()))
+            {
+                var lib = new Library($"http://127.0.0.1:{server.Port}/nothing/catalog.json", TempDir());
+                Throws<LibraryException>(() => lib.Load(), "No library at this address");
+            }
+        }
+
+        static string RepoRoot()
+        {
+            var d = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
+            while (d != null && !Directory.Exists(Path.Combine(d.FullName, "samples"))) d = d.Parent;
+            return d?.FullName ?? "";
         }
 
         static string Sha(string s)

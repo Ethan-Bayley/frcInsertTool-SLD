@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Web.Script.Serialization;
+using System.Windows.Forms;
 using FrcInsert.Core;
 using FrcInsert.UI;
 using Microsoft.Win32;
@@ -28,6 +29,7 @@ namespace FrcInsert.SolidWorks
         {
             Sw = sw;
             Settings = Settings.Load();
+            Units.Preferred = Settings.Units;
             Preparer = new PartPreparer(sw, () => Library);
             Inserter = new InsertService(sw, Preparer, () => Settings);
         }
@@ -36,6 +38,7 @@ namespace FrcInsert.SolidWorks
         public Catalog LoadLibrary()
         {
             Settings = Settings.Load(); // pick up edits made outside SOLIDWORKS too
+            Units.Preferred = Settings.Units;
             var lib = new Library(Settings.CatalogSource);
             lib.Load();
             Library = lib;
@@ -91,6 +94,9 @@ namespace FrcInsert.SolidWorks
         /// </summary>
         string InsertDeferred(string partId, string valuesJson);
         string LastResult { get; }
+        /// <summary>Like <see cref="Prepare"/> but queued like <see cref="InsertDeferred"/>; poll LastResult for the file path.
+        /// Used to pre-convert a vendor library (STEP -> SLDPRT) so later inserts are instant.</summary>
+        string PrepareDeferred(string partId, string valuesJson);
     }
 
     [ComVisible(true)]
@@ -111,6 +117,7 @@ namespace FrcInsert.SolidWorks
         ISldWorks _sw;
         TaskpaneView _taskPane;
         TaskPaneControl _control;
+        Control _invoker;                 // runs deferred work on SOLIDWORKS' UI thread (the task pane, or a hidden control)
         AddinContext _ctx;
         int _rotCookie;
 
@@ -133,14 +140,29 @@ namespace FrcInsert.SolidWorks
                 AppPaths.WriteLog($"second start via {how} ignored: already running");
                 return true;
             }
+            // a background SOLIDWORKS used by the thumbnail tool asked not to have the task pane
+            // (headless: no task pane, but imports still run here on SOLIDWORKS' own message loop, which is the only
+            // place a fresh SOLIDWORKS reliably finishes its first STEP import)
+            var flag = Path.Combine(AppPaths.Local, "no-addin-" + System.Diagnostics.Process.GetCurrentProcess().Id);
+            var headless = false;
+            if (File.Exists(flag))
+            {
+                headless = File.ReadAllText(flag).StartsWith("headless");
+                if (!headless) { AppPaths.WriteLog($"not starting in SOLIDWORKS {System.Diagnostics.Process.GetCurrentProcess().Id}: it's a thumbnail worker"); return true; }
+            }
             try
             {
                 _sw = sw;
                 if (cookie >= 0) _sw.SetAddinCallbackInfo2(0, this, cookie);
                 _ctx = new AddinContext(_sw);
-                CreateTaskPane();
+                if (headless) { _invoker = new Control(); _invoker.CreateControl(); }
+                else CreateTaskPane();
                 _active = this;
-                RegisterRunningObject();
+                // an exception escaping a click handler would otherwise show .NET's crash dialog, whose Quit button
+                // closes SOLIDWORKS with the student's unsaved work: log it and show it in the status line instead
+                Application.ThreadException += OnThreadException;
+                if (!headless) RegisterRunningObject();   // a worker must never answer for the user's SOLIDWORKS
+                if (headless) how += ", headless for thumbnails";
                 AppPaths.WriteLog($"connected to SolidWorks {_sw.RevisionNumber()} via {how} (add-in {Version})");
                 return true;
             }
@@ -163,8 +185,19 @@ namespace FrcInsert.SolidWorks
             if (RegisterActiveObject(this, ref clsid, 0 /*ACTIVEOBJECT_STRONG*/, out _rotCookie) != 0) _rotCookie = 0;
         }
 
+        void OnThreadException(object sender, System.Threading.ThreadExceptionEventArgs e)
+        {
+            try
+            {
+                AppPaths.WriteLog("unhandled UI error: " + e.Exception);
+                _control?.ReportUnhandled(e.Exception);
+            }
+            catch { /* never let the safety net itself crash SOLIDWORKS */ }
+        }
+
         public bool DisconnectFromSW()
         {
+            Application.ThreadException -= OnThreadException;
             if (_rotCookie != 0) { RevokeActiveObject(_rotCookie, IntPtr.Zero); _rotCookie = 0; }
             if (_active == this) _active = null;
             try
@@ -196,6 +229,7 @@ namespace FrcInsert.SolidWorks
                 _taskPane.DisplayWindowFromHandlex64(_control.Handle.ToInt64());
             }
             _control.Initialize(_ctx);
+            _invoker = _control;
         }
 
         // --------------------------------------------------------- automation API
@@ -236,13 +270,17 @@ namespace FrcInsert.SolidWorks
 
         public string LastResult { get; private set; } = "";
 
-        public string InsertDeferred(string partId, string valuesJson)
+        public string InsertDeferred(string partId, string valuesJson) => Deferred(() => Insert(partId, valuesJson));
+
+        public string PrepareDeferred(string partId, string valuesJson) => Deferred(() => Prepare(partId, valuesJson));
+
+        string Deferred(Func<string> work)
         {
-            if (_control == null || !_control.IsHandleCreated) throw new InvalidOperationException("Task pane not ready.");
+            if (_invoker == null || !_invoker.IsHandleCreated) throw new InvalidOperationException("Task pane not ready.");
             LastResult = "pending";
-            _control.BeginInvoke((Action)(() =>
+            _invoker.BeginInvoke((Action)(() =>
             {
-                try { LastResult = Insert(partId, valuesJson); }
+                try { LastResult = work(); }
                 catch (Exception e) { LastResult = "ERROR: " + e.Message; }
             }));
             return LastResult;
@@ -305,7 +343,7 @@ namespace FrcInsert.SolidWorks
         {
             return Sizes.Select(size =>
             {
-                var path = Path.Combine(AppPaths.Icons, $"redbacks_{size}.png");
+                var path = Path.Combine(AppPaths.Icons, $"team4613_{size}.png");   // new name, so old cached icons aren't reused
                 if (!File.Exists(path)) Draw(size).Save(path, ImageFormat.Png);
                 return path;
             }).ToArray();

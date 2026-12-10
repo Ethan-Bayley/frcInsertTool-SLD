@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace FrcInsert.Core
 {
@@ -61,7 +62,14 @@ namespace FrcInsert.Core
             {
                 try
                 {
-                    json = Http.GetStringAsync(CatalogUri).GetAwaiter().GetResult();
+                    using (var resp = Http.GetAsync(CatalogUri).GetAwaiter().GetResult())
+                    {
+                        // a 404 isn't a connection problem: nothing is published at that address
+                        if (resp.StatusCode == HttpStatusCode.NotFound)
+                            throw new LibraryException($"No library at this address – ⚙ › Library to choose one.\n{CatalogUri}");
+                        resp.EnsureSuccessStatusCode();
+                        json = resp.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+                    }
                     Catalog.Parse(json); // validate before overwriting the good cached copy
                     File.WriteAllText(cachedCatalog, json, Encoding.UTF8);
                 }
@@ -70,6 +78,10 @@ namespace FrcInsert.Core
                     AppPaths.WriteLog($"catalog download failed ({e.Message}); using cached copy");
                     json = File.ReadAllText(cachedCatalog);
                     LoadedFromCache = true;
+                }
+                catch (Exception e) when (IsTimeout(e))
+                {
+                    throw new LibraryException(TimeoutMessage("the catalog"), e);
                 }
                 catch (HttpRequestException e)
                 {
@@ -99,7 +111,7 @@ namespace FrcInsert.Core
                 return uri.LocalPath;
             }
 
-            var local = Path.Combine(CacheDir, "files", SafeRelative(relativePath));
+            var local = LocalPathFor(relativePath);
             if (File.Exists(local) && (expectedSha256 == null || Sha256(local) == expectedSha256.ToLowerInvariant()))
                 return local;
 
@@ -107,7 +119,8 @@ namespace FrcInsert.Core
             var tmp = local + ".download";
             try
             {
-                using (var resp = Http.GetAsync(uri).GetAwaiter().GetResult())
+                // headers only: the body streams to disk, so a big STEP file isn't cut off by the request timeout
+                using (var resp = Http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead).GetAwaiter().GetResult())
                 {
                     if (!resp.IsSuccessStatusCode)
                         throw new LibraryException($"Download failed ({(int)resp.StatusCode}) for {uri}");
@@ -120,6 +133,10 @@ namespace FrcInsert.Core
                 File.Move(tmp, local);
                 return local;
             }
+            catch (Exception e) when (IsTimeout(e))
+            {
+                throw new LibraryException(TimeoutMessage(Path.GetFileName(relativePath)), e);
+            }
             catch (HttpRequestException e)
             {
                 throw new LibraryException($"Couldn't download {uri}: {e.Message}", e);
@@ -129,6 +146,17 @@ namespace FrcInsert.Core
                 if (File.Exists(tmp)) File.Delete(tmp);
             }
         }
+
+        /// <summary>Where a library file is (local library) or would be once downloaded (remote): never downloads.</summary>
+        public string LocalPathFor(string relativePath) =>
+            IsRemote ? Path.Combine(CacheDir, "files", SafeRelative(relativePath)) : new Uri(CatalogUri, relativePath).LocalPath;
+
+        // HttpClient reports its timeout as a cancelled task ("A task was canceled."), which means nothing to a student
+        static bool IsTimeout(Exception e) => e is TaskCanceledException || e is WebException;
+
+        static string TimeoutMessage(string what) =>
+            $"Timed out downloading {what}. Check the connection or school proxy, then try again (⟳), " +
+            "or point ⚙ › Library at a local library folder.";
 
         /// <summary>Like GetFile but never throws (for thumbnails).</summary>
         public string TryGetFile(string relativePath)
@@ -157,6 +185,43 @@ namespace FrcInsert.Core
             using (var fs = File.OpenRead(path))
                 return BitConverter.ToString(sha.ComputeHash(fs)).Replace("-", "").ToLowerInvariant();
         }
+
+        /// <summary>
+        /// "&lt;partId&gt;__&lt;file&gt;", shortened (with a hash, so it stays unique and stable) when the full path would pass
+        /// Windows' 260-character limit: some vendor parts have very long ids and file names, and SOLIDWORKS can't save there.
+        /// </summary>
+        public static string ConvertedName(string outDir, string partId, string source)
+        {
+            const int MaxPath = 240;                       // leaves room for ".SLDPRT" and SOLIDWORKS' temp files
+            var file = Safe(Path.GetFileNameWithoutExtension(source));
+            var full = Safe(partId) + "__" + file;
+            if (outDir.Length + 1 + full.Length + 7 <= MaxPath) return full;
+            var hash = ShortHash(full);
+            var room = MaxPath - outDir.Length - 1 - 7 - hash.Length - 1;   // the folder already names the part
+            var stem = file.Length > room ? file.Substring(0, Math.Max(8, room)).TrimEnd('-', '.') : file;
+            return stem + "-" + hash;
+        }
+
+        /// <summary>
+        /// The converted .SLDPRT/.SLDASM of a source file in <paramref name="dir"/>, or null. Also finds one named for a
+        /// different folder: a library converted on another PC and copied to a longer or shorter path (a lab PC's
+        /// C:\ProgramData) has its long names shortened differently, but the hash at the end is the same.
+        /// </summary>
+        public static string FindConverted(string dir, string partId, string source)
+        {
+            if (dir == null || !Directory.Exists(dir)) return null;
+            var full = Safe(partId) + "__" + Safe(Path.GetFileNameWithoutExtension(source));
+            foreach (var ext in new[] { ".SLDPRT", ".SLDASM" })
+            {
+                foreach (var name in new[] { ConvertedName(dir, partId, source), full })
+                    if (File.Exists(Path.Combine(dir, name + ext))) return Path.Combine(dir, name + ext);
+                var other = Directory.GetFiles(dir, "*-" + ShortHash(full) + ext).FirstOrDefault();
+                if (other != null) return other;
+            }
+            return null;
+        }
+
+        static string Safe(string s) => System.Text.RegularExpressions.Regex.Replace(s ?? "", "[^A-Za-z0-9._-]+", "-").Trim('-');
 
         public static string ShortHash(string s)
         {

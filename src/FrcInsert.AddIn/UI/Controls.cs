@@ -11,7 +11,7 @@ namespace FrcInsert.UI
     /// <summary>Flat icon(+text) button drawn with the theme: ghost, outlined accent, or filled accent.</summary>
     public class GlyphButton : Control
     {
-        bool _hover, _down;
+        bool _hover, _down, _keyboardFocus;
         string _glyph = "", _label = "";
         public ButtonKind Kind { get; set; } = ButtonKind.Ghost;
         public Func<Color> GlyphColor { get; set; }
@@ -24,7 +24,9 @@ namespace FrcInsert.UI
         {
             SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                      ControlStyles.ResizeRedraw | ControlStyles.SupportsTransparentBackColor, true);
-            SetStyle(ControlStyles.Selectable, false);
+            // reachable with Tab, Enter/Space click it; the focus ring shows only when focus came from the keyboard
+            SetStyle(ControlStyles.Selectable, true);
+            TabStop = true;
             _glyph = glyph; _label = label; Kind = kind;
             Cursor = Cursors.Hand;
             Size = string.IsNullOrEmpty(label) ? new Size(30, 30) : new Size(TextRenderer.MeasureText(label, Theme.UiBold).Width + 46, 32);
@@ -36,6 +38,20 @@ namespace FrcInsert.UI
         protected override void OnMouseDown(MouseEventArgs e) { _down = true; Invalidate(); base.OnMouseDown(e); }
         protected override void OnMouseUp(MouseEventArgs e) { _down = false; Invalidate(); base.OnMouseUp(e); }
         protected override void OnEnabledChanged(EventArgs e) { Invalidate(); base.OnEnabledChanged(e); }
+        protected override void OnEnter(EventArgs e) { _keyboardFocus = MouseButtons == MouseButtons.None; Invalidate(); base.OnEnter(e); }
+        protected override void OnLeave(EventArgs e) { _keyboardFocus = false; Invalidate(); base.OnLeave(e); }
+        protected override bool IsInputKey(Keys keyData) => keyData == Keys.Enter || keyData == Keys.Space || base.IsInputKey(keyData);
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            if ((e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space) && e.Modifiers == Keys.None && Enabled)
+            {
+                e.Handled = e.SuppressKeyPress = true;
+                OnClick(EventArgs.Empty);
+                return;
+            }
+            base.OnKeyDown(e);
+        }
 
         protected override void OnPaint(PaintEventArgs e)
         {
@@ -51,7 +67,7 @@ namespace FrcInsert.UI
                 {
                     case ButtonKind.Primary:
                         using (var b = new SolidBrush(!Enabled ? t.Border : _hover ? t.AccentHover : t.Accent)) g.FillPath(b, path);
-                        fg = t.AccentText;
+                        fg = Enabled ? t.AccentText : t.Muted;   // white on the light theme's pale grey was unreadable
                         break;
                     case ButtonKind.Outline:
                         if (_hover) using (var b = new SolidBrush(Color.FromArgb(40, t.Accent))) g.FillPath(b, path);
@@ -64,7 +80,11 @@ namespace FrcInsert.UI
                         break;
                 }
             }
-            var glyphColor = GlyphColor?.Invoke() ?? fg;
+            if (Focused && _keyboardFocus)
+                using (var path = Theme.Rounded(new RectangleF(1.5f, 1.5f, Width - 3.5f, Height - 3.5f), 4))
+                using (var p = new Pen(Kind == ButtonKind.Primary ? t.AccentText : t.Accent, 1.5f) { DashStyle = DashStyle.Dot })
+                    g.DrawPath(p, path);
+            var glyphColor = Enabled ? GlyphColor?.Invoke() ?? fg : fg;
             var gf = GlyphFontOverride ?? Theme.Glyph;
             if (string.IsNullOrEmpty(_label))
             {
@@ -80,7 +100,50 @@ namespace FrcInsert.UI
                 x += 22;
             }
             TextRenderer.DrawText(g, _label, Theme.UiBold, new Rectangle(x, 0, textSize.Width + 2, Height), fg,
-                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.NoPadding);
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
+        }
+    }
+
+    /// <summary>
+    /// Editing keys a plain WinForms TextBox lacks: Ctrl+Backspace / Ctrl+Delete delete a word (instead of typing a
+    /// box character), Ctrl+A selects everything.
+    /// </summary>
+    public static class TextKeys
+    {
+        public static void Attach(TextBox box)
+        {
+            box.KeyDown += (s, e) =>
+            {
+                if (!e.Control || e.Alt) return;
+                if (e.KeyCode == Keys.A) { box.SelectAll(); e.SuppressKeyPress = true; }
+                else if (e.KeyCode == Keys.Back) { DeleteWord(box, back: true); e.SuppressKeyPress = true; }
+                else if (e.KeyCode == Keys.Delete) { DeleteWord(box, back: false); e.SuppressKeyPress = true; }
+            };
+            box.KeyPress += (s, e) => { if (e.KeyChar == '\x7f') e.Handled = true; };   // the character Ctrl+Backspace types
+        }
+
+        static void DeleteWord(TextBox box, bool back)
+        {
+            if (box.ReadOnly) return;
+            if (box.SelectionLength > 0) { box.SelectedText = ""; return; }
+            var t = box.Text;
+            var at = box.SelectionStart;
+            int from = at, to = at;
+            if (back)
+            {
+                while (from > 0 && char.IsWhiteSpace(t[from - 1])) from--;
+                var word = from > 0 && char.IsLetterOrDigit(t[from - 1]);
+                while (from > 0 && !char.IsWhiteSpace(t[from - 1]) && char.IsLetterOrDigit(t[from - 1]) == word) from--;
+            }
+            else
+            {
+                while (to < t.Length && char.IsWhiteSpace(t[to])) to++;
+                var word = to < t.Length && char.IsLetterOrDigit(t[to]);
+                while (to < t.Length && !char.IsWhiteSpace(t[to]) && char.IsLetterOrDigit(t[to]) == word) to++;
+            }
+            if (from == to) return;
+            box.Text = t.Remove(from, to - from);
+            box.SelectionStart = from;
         }
     }
 
@@ -97,6 +160,7 @@ namespace FrcInsert.UI
             _glyph = glyph;
             Height = 32;
             Controls.Add(Box);
+            TextKeys.Attach(Box);
             Box.GotFocus += (s, e) => Invalidate();
             Box.LostFocus += (s, e) => Invalidate();
             Box.HandleCreated += (s, e) => ApplyCue();
@@ -183,7 +247,7 @@ namespace FrcInsert.UI
             if (e.Index >= 0)
                 TextRenderer.DrawText(e.Graphics, GetItemText(Items[e.Index]), Font,
                     new Rectangle(e.Bounds.X + 6, e.Bounds.Y, e.Bounds.Width - 6, e.Bounds.Height), t.Text,
-                    TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
+                    TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
 
         protected override void Dispose(bool disposing)
@@ -238,27 +302,55 @@ namespace FrcInsert.UI
         protected override void OnMouseEnter(EventArgs e) { _hover = true; Invalidate(); base.OnMouseEnter(e); }
         protected override void OnMouseLeave(EventArgs e) { _hover = false; Invalidate(); base.OnMouseLeave(e); }
 
+        /// <summary>Above this many options the drop-down gets a filter box (type to find), not a long menu.</summary>
+        const int FilterAbove = 15;
+
         protected override void OnClick(EventArgs e)
         {
             base.OnClick(e);
-            if (_items.Length == 0) return;
+            OpenList();
+        }
+
+        void OpenList()
+        {
+            if (_items.Length == 0 || !Enabled) return;
+            if (_items.Length > FilterAbove)
+            {
+                FilterPopup.Show(this, _items.Select(i => i.ToString()).ToArray(), _index, i => SelectedIndex = i);
+                return;
+            }
             var menu = MenuRenderer.NewMenu();
             for (var i = 0; i < _items.Length; i++)
             {
                 var idx = i;
-                var item = new ToolStripMenuItem(_items[i].ToString()) { Checked = i == _index };
+                var item = new ToolStripMenuItem(_items[i].ToString().Replace("&", "&&")) { Checked = i == _index };
                 item.Click += (s, a) => SelectedIndex = idx;
                 menu.Items.Add(item);
             }
             menu.MinimumSize = new Size(Width, 0);
-            menu.Closed += (s, a) => BeginInvoke((Action)menu.Dispose);
             menu.Show(this, new Point(0, Height));
+        }
+
+        // arrows step through the options; Enter, Space or Alt+Down open the list (like a Windows combo box)
+        protected override bool IsInputKey(Keys keyData)
+        {
+            switch (keyData & Keys.KeyCode)
+            {
+                case Keys.Up: case Keys.Down: case Keys.Enter: case Keys.Space: return true;
+                default: return base.IsInputKey(keyData);
+            }
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Down && _index < _items.Length - 1) SelectedIndex = _index + 1;
-            else if (e.KeyCode == Keys.Up && _index > 0) SelectedIndex = _index - 1;
+            if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space || (e.KeyCode == Keys.Down && e.Alt))
+            {
+                e.Handled = e.SuppressKeyPress = true;
+                OpenList();
+                return;
+            }
+            if (e.KeyCode == Keys.Down && _index < _items.Length - 1) { SelectedIndex = _index + 1; e.Handled = true; }
+            else if (e.KeyCode == Keys.Up && _index > 0) { SelectedIndex = _index - 1; e.Handled = true; }
             base.OnKeyDown(e);
         }
 
@@ -276,7 +368,7 @@ namespace FrcInsert.UI
                 g.DrawPath(pen, path);
             }
             TextRenderer.DrawText(g, SelectedItem ?? "", Theme.Ui, new Rectangle(10, 0, Width - 40, Height), Enabled ? t.Text : t.Muted,
-                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
             var chev = new Rectangle(Width - 28, 0, 20, Height);
             Theme.DrawGlyph(g, Glyphs.ChevronUp, Theme.GlyphFont(6.5f), t.Muted, new Rectangle(chev.X, -5, chev.Width, Height));
             Theme.DrawGlyph(g, Glyphs.ChevronDown, Theme.GlyphFont(6.5f), t.Muted, new Rectangle(chev.X, 5, chev.Width, Height));
@@ -284,6 +376,159 @@ namespace FrcInsert.UI
 
         protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); }
         protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
+    }
+
+    /// <summary>
+    /// Drop-down for long option lists (a pulley table, a vendor's 40 sizes): a filter box over the list. Type to narrow
+    /// it, arrows move, Enter or a click picks, Esc closes.
+    /// </summary>
+    static class FilterPopup
+    {
+        public static void Show(Control owner, string[] items, int selected, Action<int> picked)
+        {
+            var t = Theme.Current;
+            var width = Math.Max(owner.Width, 220);
+            var height = Math.Min(320, 6 + 32 + 6 + items.Length * 24 + 6);
+            var panel = new Panel { BackColor = t.Header, Padding = new Padding(6), Size = new Size(width, height) };
+            var filter = new InputBox(Glyphs.Search, "Type to filter…") { Dock = DockStyle.Top };
+            var gap = new Panel { Dock = DockStyle.Top, Height = 6, BackColor = t.Header };
+            var list = new ListBox
+            {
+                Dock = DockStyle.Fill, BorderStyle = BorderStyle.None, DrawMode = DrawMode.OwnerDrawFixed, ItemHeight = 24,
+                IntegralHeight = false, BackColor = t.Header, ForeColor = t.Text, Font = Theme.Ui,
+            };
+            panel.Controls.Add(list);
+            panel.Controls.Add(gap);
+            panel.Controls.Add(filter);
+            var host = new ToolStripControlHost(panel) { Margin = Padding.Empty, Padding = Padding.Empty, AutoSize = false, Size = panel.Size };
+            var drop = new ToolStripDropDown { Padding = Padding.Empty, Renderer = new MenuRenderer() };
+            drop.Items.Add(host);
+            drop.Closed += (s, e) => { if (drop.IsHandleCreated && !drop.IsDisposed) drop.BeginInvoke((Action)drop.Dispose); };
+
+            var shown = new System.Collections.Generic.List<int>();   // list row -> index into items
+            void Fill()
+            {
+                var words = filter.Text.ToLowerInvariant().Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                list.BeginUpdate();
+                list.Items.Clear();
+                shown.Clear();
+                for (var i = 0; i < items.Length; i++)
+                    if (words.All(w => items[i].ToLowerInvariant().Contains(w))) { shown.Add(i); list.Items.Add(items[i]); }
+                var at = shown.IndexOf(selected);
+                list.SelectedIndex = at >= 0 ? at : (shown.Count > 0 ? 0 : -1);
+                list.EndUpdate();
+            }
+            void Pick()
+            {
+                if (list.SelectedIndex < 0) return;
+                var i = shown[list.SelectedIndex];
+                drop.Close();
+                picked(i);
+            }
+            filter.Box.TextChanged += (s, e) => Fill();
+            filter.Box.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Down) { if (list.SelectedIndex < list.Items.Count - 1) list.SelectedIndex++; e.SuppressKeyPress = true; }
+                else if (e.KeyCode == Keys.Up) { if (list.SelectedIndex > 0) list.SelectedIndex--; e.SuppressKeyPress = true; }
+                else if (e.KeyCode == Keys.Enter) { Pick(); e.SuppressKeyPress = true; }
+                else if (e.KeyCode == Keys.Escape) { drop.Close(); e.SuppressKeyPress = true; }
+            };
+            list.MouseClick += (s, e) => { if (list.IndexFromPoint(e.Location) >= 0) Pick(); };
+            list.DrawItem += (s, e) =>
+            {
+                if (e.Index < 0) return;
+                var th = Theme.Current;
+                var sel = (e.State & DrawItemState.Selected) != 0;
+                using (var b = new SolidBrush(sel ? th.Hover : th.Header)) e.Graphics.FillRectangle(b, e.Bounds);
+                if (shown[e.Index] == selected)
+                    using (var b = new SolidBrush(th.Accent)) e.Graphics.FillRectangle(b, e.Bounds.X, e.Bounds.Y + 5, 3, e.Bounds.Height - 10);
+                TextRenderer.DrawText(e.Graphics, list.Items[e.Index].ToString(), Theme.Ui,
+                    new Rectangle(e.Bounds.X + 10, e.Bounds.Y, e.Bounds.Width - 12, e.Bounds.Height), th.Text,
+                    TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+            };
+            Fill();
+            drop.Show(owner, new Point(0, owner.Height));
+            filter.Box.Focus();
+        }
+    }
+
+    /// <summary>
+    /// Part-page footer: small buttons on the left, the main action on the right. In a narrow task pane the main
+    /// button drops its text (its tooltip still says what it does) instead of sliding over the small ones.
+    /// </summary>
+    public static class FooterLayout
+    {
+        public static void Arrange(Control footer, GlyphButton[] left, GlyphButton main, string label)
+        {
+            var x = 8;
+            foreach (var b in left) { b.Location = new Point(x, 14); x += 34; }
+            var room = footer.Width - 10 - (x + 4);
+            var full = TextRenderer.MeasureText(label, Theme.UiBold).Width + 46;
+            if (room >= full) { main.Label = label; main.Width = Math.Min(Math.Max(full, 118), room); }
+            else { main.Label = ""; main.Width = 40; }
+            main.Location = new Point(footer.Width - main.Width - 10, 12);
+        }
+    }
+
+    /// <summary>Segmented tabs (e.g. FRC | FTC): equal-width segments, the active one underlined in the accent colour.</summary>
+    public sealed class SegmentTabs : Control
+    {
+        readonly string[] _items;
+        int _index, _hover = -1;
+        public event EventHandler SelectedChanged;
+
+        public SegmentTabs(params string[] items)
+        {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+            _items = items;
+            Height = 36;
+            Cursor = Cursors.Hand;
+            Theme.Changed += Invalidate;
+        }
+
+        public string Selected
+        {
+            get => _items[_index];
+            set
+            {
+                var i = Array.FindIndex(_items, x => string.Equals(x, value, StringComparison.OrdinalIgnoreCase));
+                if (i < 0 || i == _index) return;
+                _index = i;
+                Invalidate();
+                SelectedChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+
+        int IndexAt(int x) => Math.Max(0, Math.Min(_items.Length - 1, x * _items.Length / Math.Max(1, Width)));
+
+        protected override void OnMouseMove(MouseEventArgs e) { var i = IndexAt(e.X); if (i != _hover) { _hover = i; Invalidate(); } base.OnMouseMove(e); }
+        protected override void OnMouseLeave(EventArgs e) { _hover = -1; Invalidate(); base.OnMouseLeave(e); }
+        protected override void OnMouseClick(MouseEventArgs e) { Selected = _items[IndexAt(e.X)]; base.OnMouseClick(e); }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var t = Theme.Current;
+            var g = e.Graphics;
+            Theme.Prepare(g);
+            g.Clear(t.Header);
+            var w = (float)Width / _items.Length;
+            for (var i = 0; i < _items.Length; i++)
+            {
+                var r = new Rectangle((int)(i * w), 0, (int)w, Height);
+                if (i == _hover && i != _index) using (var b = new SolidBrush(t.Hover)) g.FillRectangle(b, r);
+                var active = i == _index;
+                TextRenderer.DrawText(g, _items[i], Theme.UiBold, r, active ? t.Text : t.Muted,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+                if (active) using (var b = new SolidBrush(t.Accent)) g.FillRectangle(b, r.X + 12, Height - 3, r.Width - 24, 3);
+            }
+            using (var p = new Pen(t.Border)) g.DrawLine(p, 0, Height - 1, Width, Height - 1);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) Theme.Changed -= Invalidate;
+            base.Dispose(disposing);
+        }
     }
 
     /// <summary>Square themed checkbox (accent fill + tick when checked).</summary>
@@ -301,6 +546,7 @@ namespace FrcInsert.UI
         }
 
         protected override void OnClick(EventArgs e) { Checked = !Checked; base.OnClick(e); }
+        protected override void OnEnabledChanged(EventArgs e) { Cursor = Enabled ? Cursors.Hand : Cursors.Default; Invalidate(); base.OnEnabledChanged(e); }
 
         protected override void OnPaint(PaintEventArgs e)
         {
@@ -309,13 +555,15 @@ namespace FrcInsert.UI
             Theme.Prepare(g);
             g.Clear(Parent?.BackColor ?? t.Bg);
             var r = new RectangleF(1.5f, 1.5f, 18, 18);
+            // locked (only one value exists for the other picks): faded, so it doesn't look clickable
+            var a = Enabled ? 255 : 90;
             using (var path = Theme.Rounded(r, 3))
             {
-                using (var b = new SolidBrush(_checked ? t.Accent : t.InputBg)) g.FillPath(b, path);
-                using (var p = new Pen(_checked ? t.Accent : t.InputBorder)) g.DrawPath(p, path);
+                using (var b = new SolidBrush(Color.FromArgb(a, _checked ? t.Accent : t.InputBg))) g.FillPath(b, path);
+                using (var p = new Pen(Color.FromArgb(a, _checked ? t.Accent : t.InputBorder))) g.DrawPath(p, path);
             }
             if (_checked)
-                using (var p = new Pen(t.AccentText, 2f))
+                using (var p = new Pen(Color.FromArgb(a, t.AccentText), 2f))
                     g.DrawLines(p, new[] { new PointF(5.5f, 10.5f), new PointF(9f, 14f), new PointF(15.5f, 7f) });
         }
     }
@@ -367,9 +615,43 @@ namespace FrcInsert.UI
             Draw(g, new RectangleF(0, 0, Width - 1, Height - 1));
         }
 
+        // the team's 4613 icon, shipped next to the add-in (Resources\team-4613.png); null if missing
+        static Image _team;
+        static bool _teamTried;
+
+        static Image Team
+        {
+            get
+            {
+                if (_teamTried) return _team;
+                _teamTried = true;
+                try
+                {
+                    var dll = typeof(Logo).Assembly.Location;
+                    var png = string.IsNullOrEmpty(dll) ? null : System.IO.Path.Combine(System.IO.Path.GetDirectoryName(dll), "Resources", "team-4613.png");
+                    if (png != null && System.IO.File.Exists(png))
+                        using (var src = Image.FromFile(png)) _team = new Bitmap(src);   // copy, so the file isn't kept locked
+                }
+                catch (Exception e) { FrcInsert.Core.AppPaths.WriteLog("team icon: " + e.Message); }
+                return _team;
+            }
+        }
+
         /// <summary>Draws the logo into any rectangle (also used for the task pane tab icons).</summary>
         public static void Draw(Graphics g, RectangleF r)
         {
+            if (Team != null)
+            {
+                using (var path = Theme.Rounded(r, r.Width * 0.18f))
+                {
+                    var clip = g.Clip;
+                    g.SetClip(path);
+                    g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                    g.DrawImage(Team, r);
+                    g.Clip = clip;
+                }
+                return;
+            }
             using (var path = Theme.Rounded(r, r.Width * 0.2f))
             {
                 using (var b = new SolidBrush(Theme.RedbackBlack)) g.FillPath(b, path);
@@ -420,9 +702,12 @@ namespace FrcInsert.UI
             public override Color CheckPressedBackground => T.Hover;
         }
 
+        /// <summary>A themed menu that disposes itself once closed (after its item's Click has run).</summary>
         public static ContextMenuStrip NewMenu()
         {
-            return new ContextMenuStrip { Renderer = new MenuRenderer(), Font = Theme.Ui, ShowImageMargin = true };
+            var m = new ContextMenuStrip { Renderer = new MenuRenderer(), Font = Theme.Ui, ShowImageMargin = true };
+            m.Closed += (s, e) => { if (m.IsHandleCreated && !m.IsDisposed) m.BeginInvoke((Action)m.Dispose); };
+            return m;
         }
     }
 }

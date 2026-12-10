@@ -96,10 +96,10 @@ namespace FrcInsert.Core
             {
                 if (p.IsNumeric)
                 {
-                    if (!selection.TryGetValue(p.Key, out var s) || !TryParseNumber(s, out var v))
-                        return $"{p.Label}: enter a number.";
-                    if (p.Min.HasValue && v < p.Min - 1e-9) return $"{p.Label} must be at least {FormatNumber(p.Min.Value)} {p.Unit}";
-                    if (p.Max.HasValue && v > p.Max + 1e-9) return $"{p.Label} must be at most {FormatNumber(p.Max.Value)} {p.Unit}";
+                    if (!selection.TryGetValue(p.Key, out var s) || !TryParamNumber(p, s, out var v, out _, out _))
+                        return $"{p.Label}: enter a number" + (Units.IsLength(p.Unit) ? " (e.g. 25 mm or 1 in)." : ".");
+                    if (p.Min.HasValue && v < p.Min - 1e-9) return $"{p.Label} must be at least {RangeText(p, p.Min.Value)}";
+                    if (p.Max.HasValue && v > p.Max + 1e-9) return $"{p.Label} must be at most {RangeText(p, p.Max.Value)}";
                 }
                 else if (p.Options.Count > 0 && (!selection.TryGetValue(p.Key, out var o) || !p.Options.Any(x => OptionMatches(x, o))))
                     return $"{p.Label}: choose one of {string.Join(", ", p.Options)}.";
@@ -163,9 +163,10 @@ namespace FrcInsert.Core
 
                 if (p.IsNumeric)
                 {
-                    if (!TryParseNumber(value, out var v)) throw new FormatException($"{p.Label}: '{value}' isn't a number.");
+                    if (!TryParamNumber(p, value, out _, out var shown, out var unit)) throw new FormatException($"{p.Label}: '{value}' isn't a number.");
                     if (target == null) continue;
-                    plan.Assignments.Add(Make(target, FormatNumber(v) + UnitSuffix(p.Unit), ToSystemUnits(v, p.Unit)));
+                    // the value in the unit it was typed in: SOLIDWORKS equations understand "25.4mm" and "1in" alike
+                    plan.Assignments.Add(Make(target, FormatNumber(shown) + UnitSuffix(unit), ToSystemUnits(shown, unit)));
                     continue;
                 }
 
@@ -221,11 +222,17 @@ namespace FrcInsert.Core
 
         /// <summary>
         /// Readable, deterministic configuration name, e.g. "Size=2x1 Wall=0.0625in Length=20in".
-        /// Numbers are normalised (20 / 20.0 / "20 in" give the same name) so re-inserting reuses the configuration.
+        /// Numbers are normalised to the parameter's own unit (20 / 20.0 / "20 in" / "508 mm" give the same name), so
+        /// re-inserting reuses the configuration whichever unit the boxes show.
         /// </summary>
         public static string ConfigurationName(CatalogPart part, IDictionary<string, string> selection)
         {
             if (part.Builtin == "bearing") return Bearings.ConfigurationName(selection);
+            if (part.Builtin == "screw-metric" || part.Builtin == "screw-inch")
+                // "/" isn't allowed in configuration names; the fraction slash keeps "1⁄4-20" readable
+                return Screws.ConfigurationName(selection, part.Builtin == "screw-metric").Replace("/", "⁄");
+            if (part.Builtin == "shaft") return Shafts.ConfigurationName(selection).Replace("/", "⁄");
+            if (part.Builtin == "nut-metric" || part.Builtin == "nut-inch") return Nuts.ConfigurationName(selection).Replace("/", "⁄");
             var bits = new List<string>();
             var keys = part.Parameters.Count > 0 ? part.Parameters.Select(p => p.Key) : selection.Keys;
             foreach (var key in keys)
@@ -233,7 +240,7 @@ namespace FrcInsert.Core
                 if (!selection.TryGetValue(key, out var value)) continue;
                 var p = part.Parameters.FirstOrDefault(x => Same(x.Key, key));
                 string shown;
-                if (p != null && p.IsNumeric && TryParseNumber(value, out var v)) shown = FormatNumber(v) + UnitSuffix(p.Unit);
+                if (p != null && p.IsNumeric && TryParamNumber(p, value, out var native, out _, out _)) shown = FormatNumber(native) + UnitSuffix(p.Unit);
                 else shown = ParseQuantity(value)?.rhs ?? value.Trim();
                 bits.Add($"{key}={shown}");
             }
@@ -243,6 +250,30 @@ namespace FrcInsert.Core
 
         public static string Summary(IDictionary<string, string> values) =>
             values == null || values.Count == 0 ? "" : string.Join(", ", values.Select(kv => $"{kv.Key}={kv.Value}"));
+
+        /// <summary>
+        /// A number box's value, which may carry its own unit ("25mm" in an inch box): <paramref name="native"/> in the
+        /// parameter's unit (for range checks), <paramref name="shown"/> in <paramref name="unit"/>, the unit it was typed in.
+        /// </summary>
+        public static bool TryParamNumber(CatalogParameter p, string value, out double native, out double shown, out string unit)
+        {
+            native = shown = 0;
+            unit = p.Unit ?? "";
+            if (!Units.TryParse(value, p.Unit, out shown, out var u)) return false;
+            unit = u ?? "";
+            if (Units.IsLength(unit) && !Units.IsLength(p.Unit) && !string.IsNullOrEmpty(p.Unit)) return false;   // "5mm" in a degrees box
+            native = Units.IsLength(p.Unit) && Units.IsLength(unit) ? Units.Convert(shown, unit, p.Unit) : shown;
+            return true;
+        }
+
+        /// <summary>"96 in (2438.4 mm)": a limit in the parameter's unit, plus the preferred unit when that differs.</summary>
+        static string RangeText(CatalogParameter p, double v)
+        {
+            var own = FormatNumber(v) + (string.IsNullOrEmpty(p.Unit) ? "" : " " + p.Unit);
+            var pref = Units.Preferred;
+            if (!Units.IsLength(p.Unit) || Units.Length(p.Unit) == Units.Length(pref)) return own;
+            return $"{own} ({Units.Format(Units.Convert(v, p.Unit, pref), pref)})";
+        }
 
         public static bool TryParseNumber(string s, out double v) =>
             double.TryParse((s ?? "").Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out v);

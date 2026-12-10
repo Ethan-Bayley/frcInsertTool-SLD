@@ -43,16 +43,50 @@ namespace FrcInsert.SolidWorks
         {
             _sw = sw;
             _library = library;
+            try { _rev = Revision(); } catch { /* asked again when first needed */ }
         }
+
+        string _rev;
+        // SOLIDWORKS' major version ("33" = 2025), read once on the SOLIDWORKS thread: FetchSource runs off it
+        string Revision() => _rev ?? (_rev = (_sw.RevisionNumber() ?? "0").Split('.')[0]);
 
         Library Lib => _library() ?? throw new UserException("The parts library hasn't loaded yet.");
 
         string OutputDir(CatalogPart part)
         {
-            var rev = (_sw.RevisionNumber() ?? "0").Split('.')[0];
+            var rev = Revision();
             if (part.Builtin != null)
                 return AppPaths.Ensure(Path.Combine(AppPaths.Converted, "builtin", "sw" + rev, SafeName(part.Id)));
             return AppPaths.Ensure(Path.Combine(AppPaths.Converted, Library.ShortHash(Lib.CatalogUri.AbsoluteUri), "sw" + rev, SafeName(part.Id)));
+        }
+
+        /// <summary>
+        /// Where imported vendor files are kept as .sldprt: a local library's own "converted" folder (so a library
+        /// pre-converted by the thumbnail tool, or shared on a lab PC or network drive, gives instant inserts to everyone),
+        /// then the per-user cache. Null for a remote library or one without that folder that can't be written.
+        /// </summary>
+        string LibraryImportDir(CatalogPart part)
+        {
+            if (Lib.IsRemote) return null;
+            try
+            {
+                var rev = Revision();
+                var root = Path.GetDirectoryName(Lib.CatalogUri.LocalPath);
+                return AppPaths.Ensure(Path.Combine(root, "converted", "sw" + rev, SafeName(part.Id)));
+            }
+            catch (Exception e) when (e is UnauthorizedAccessException || e is IOException) { return null; }
+        }
+
+        static bool Writable(string dir)
+        {
+            try
+            {
+                var probe = Path.Combine(dir, ".write-test-" + Guid.NewGuid().ToString("N"));
+                File.WriteAllText(probe, "");
+                File.Delete(probe);
+                return true;
+            }
+            catch (Exception e) when (e is UnauthorizedAccessException || e is IOException) { return false; }
         }
 
         /// <summary>Downloads the source file for a selection. Safe to call off the SolidWorks thread.</summary>
@@ -61,7 +95,65 @@ namespace FrcInsert.SolidWorks
             if (part.Builtin != null) return null; // built on the SOLIDWORKS thread in Prepare
             if (part.Mode == PartMode.Parametric) return Lib.GetFile(part.File, part.Sha256);
             var v = VariantResolver.FindVariant(part, selection) ?? throw new UserException("That combination isn't in the library.");
+            // a lab PC's library may hold only the converted part, not the STEP file it was made from
+            var local = Lib.LocalPathFor(v.File);
+            if (!Lib.IsRemote && !File.Exists(local) && ExistingConverted(part, local) != null) return local;
             return Lib.GetFile(v.File, v.Sha256);
+        }
+
+        /// <summary>
+        /// The converted copy of a vendor file already on this PC (the library's converted folder, then this user's
+        /// cache): one newer than its source, or any copy when the source isn't here (lab PCs get converted parts only).
+        /// </summary>
+        string ExistingConverted(CatalogPart part, string source)
+        {
+            var haveSource = File.Exists(source);
+            foreach (var dir in new[] { LibraryImportDir(part), OutputDir(part) }.Where(d => d != null))
+            {
+                var found = Library.FindConverted(dir, part.Id, source);
+                if (found != null && (!haveSource || UpToDate(found, source))) return found;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// True when preparing this selection needs no STEP import: built-ins, equation-driven parts, SOLIDWORKS files,
+        /// or a vendor file already converted (in the library's converted folder or this user's cache; the same lookup as
+        /// <see cref="PrepareVariant"/>). Never downloads or imports; used to warn before a slow first insert.
+        /// </summary>
+        public bool IsConverted(CatalogPart part, IDictionary<string, string> selection)
+        {
+            try
+            {
+                if (part.Builtin != null || part.Mode == PartMode.Parametric) return true;
+                var v = VariantResolver.FindVariant(part, selection);
+                if (v == null || string.IsNullOrEmpty(v.File)) return true;      // nothing to import; Validate explains
+                var ext = Path.GetExtension(v.File).ToLowerInvariant();
+                if (!Importable.Contains(ext)) return true;                     // .sldprt / .sldasm: just copied
+                var source = Lib.LocalPathFor(v.File);
+                // a source still to be downloaded is newer than any converted copy, so it gets imported again
+                if (Lib.IsRemote && !File.Exists(source)) return false;
+                return ExistingConverted(part, source) != null;
+            }
+            catch (Exception e) { AppPaths.WriteLog($"IsConverted {part.Id}: {e.Message}"); return true; }
+        }
+
+        /// <summary>
+        /// True when the selection can be prepared at once, without a download or a STEP import (so a drag can start
+        /// without freezing the task pane). Built-ins are always ready.
+        /// </summary>
+        public bool IsReady(CatalogPart part, IDictionary<string, string> selection)
+        {
+            if (part.Builtin != null) return true;
+            if (!IsConverted(part, selection)) return false;
+            try
+            {
+                var file = part.Mode == PartMode.Parametric ? part.File : VariantResolver.FindVariant(part, selection)?.File;
+                if (string.IsNullOrEmpty(file)) return true;
+                var path = Lib.LocalPathFor(file);
+                return File.Exists(path) || (part.Mode != PartMode.Parametric && !Lib.IsRemote && ExistingConverted(part, path) != null);
+            }
+            catch (Exception e) { AppPaths.WriteLog($"IsReady {part.Id}: {e.Message}"); return true; }
         }
 
         /// <summary>Must run on the SolidWorks thread.</summary>
@@ -71,6 +163,25 @@ namespace FrcInsert.SolidWorks
             var problem = VariantResolver.Validate(part, selection);
             if (problem != null) throw new UserException(problem);
             if (part.Builtin == "bearing") source = BearingMaster.Ensure(_sw);
+            if (part.Builtin == "screw-metric" || part.Builtin == "screw-inch")
+            {
+                source = ScrewMaster.Ensure(_sw, part.Builtin == "screw-metric");
+                // the designation ("M3x10 SHCS") becomes the configuration's part number
+                selection = new Dictionary<string, string>(selection, StringComparer.OrdinalIgnoreCase)
+                    { ["Code"] = VariantResolver.ConfigurationName(part, selection) };
+            }
+            if (part.Builtin == "nut-metric" || part.Builtin == "nut-inch")
+            {
+                source = NutMaster.Ensure(_sw, part.Builtin == "nut-metric");
+                selection = new Dictionary<string, string>(selection, StringComparer.OrdinalIgnoreCase)
+                    { ["Code"] = Nuts.ConfigurationName(selection) };
+            }
+            if (part.Builtin == "shaft")
+            {
+                source = ShaftMaster.Ensure(_sw);
+                selection = new Dictionary<string, string>(selection, StringComparer.OrdinalIgnoreCase)
+                    { ["Code"] = Shafts.ConfigurationName(selection) };
+            }
             source = source ?? FetchSource(part, selection);
             return part.Mode == PartMode.Parametric
                 ? PrepareParametric(part, selection, source, projectDir)
@@ -82,8 +193,16 @@ namespace FrcInsert.SolidWorks
         {
             var variant = VariantResolver.FindVariant(part, selection);
             var ext = Path.GetExtension(source).ToLowerInvariant();
-            var outDir = OutputDir(part);
-            var baseName = SafeName(part.Id) + "__" + SafeName(Path.GetFileNameWithoutExtension(source));
+            var libDir = LibraryImportDir(part);
+            // already converted, in the library (maybe read-only for this student) or this user's cache
+            if (ext != ".sldprt" && ext != ".sldasm")
+            {
+                var existing = ExistingConverted(part, source);
+                if (existing != null)
+                    return new PreparedPart { Path = existing, IsAssembly = existing.EndsWith(".SLDASM", StringComparison.OrdinalIgnoreCase) };
+            }
+            var outDir = libDir != null && Writable(libDir) ? libDir : OutputDir(part);
+            var baseName = Library.ConvertedName(outDir, part.Id, source);
 
             if (ext == ".sldprt" || ext == ".sldasm")
             {
@@ -99,10 +218,6 @@ namespace FrcInsert.SolidWorks
             if (!Importable.Contains(ext))
                 throw new UserException($"Don't know how to insert '{ext}' files ({Path.GetFileName(source)}).");
 
-            foreach (var existing in new[] { ".SLDPRT", ".SLDASM" }.Select(e => Path.Combine(outDir, baseName + e)))
-                if (UpToDate(existing, source))
-                    return new PreparedPart { Path = existing, IsAssembly = existing.EndsWith(".SLDASM") };
-
             return Import(part, selection, source, outDir, baseName);
         }
 
@@ -111,6 +226,11 @@ namespace FrcInsert.SolidWorks
             var diagToggle = (int)swUserPreferenceToggle_e.swImportAutoRunImportDiagnostics;
             var prevDiag = _sw.GetUserPreferenceToggle(diagToggle);
             _sw.SetUserPreferenceToggle(diagToggle, false);
+            // vendor STEP files are usually assemblies (a motor is dozens of bodies): bring them in as ONE
+            // multibody part, so a COTS item is one file in the COTS folder and one line in the BOM
+            var mapping = (int)swUserPreferenceIntegerValue_e.swImportNeutralAssemblyStructureMapping;
+            var prevMapping = _sw.GetUserPreferenceIntegerValue(mapping);
+            _sw.SetUserPreferenceIntegerValue(mapping, (int)swImportNeutralAssemblyStructureMapping_e.swImportNeutralAssemblyStructureMapping_MultibodyPart);
             _sw.DocumentVisible(false, (int)swDocumentTypes_e.swDocPART);
             _sw.DocumentVisible(false, (int)swDocumentTypes_e.swDocASSEMBLY);
             ModelDoc2 doc = null;
@@ -148,6 +268,7 @@ namespace FrcInsert.SolidWorks
                 _sw.DocumentVisible(true, (int)swDocumentTypes_e.swDocPART);
                 _sw.DocumentVisible(true, (int)swDocumentTypes_e.swDocASSEMBLY);
                 _sw.SetUserPreferenceToggle(diagToggle, prevDiag);
+                _sw.SetUserPreferenceIntegerValue(mapping, prevMapping);
             }
         }
 
@@ -159,6 +280,56 @@ namespace FrcInsert.SolidWorks
         /// </summary>
         PreparedPart PrepareParametric(CatalogPart part, IDictionary<string, string> selection, string master, string projectDir)
         {
+            try { return PrepareParametricInto(part, selection, master, projectDir, null); }
+            catch (OutdatedFileException old)
+            {
+                // the project's file was made from an older built-in master (e.g. a shaft from before end options):
+                // leave it and its configurations alone and start "<part>-v4.SLDPRT" from the current master
+                var tag = System.Text.RegularExpressions.Regex.Match(Path.GetFileName(master), "-master-(v\\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                var fresh = Path.Combine(Path.GetDirectoryName(old.Path), SafeName(part.Id) + "-" + (tag.Success ? tag.Groups[1].Value : "new") + Path.GetExtension(old.Path));
+                AppPaths.WriteLog($"{part.Id}: {old.Path} is missing {old.Missing}; using {fresh}");
+                try { return PrepareParametricInto(part, selection, master, projectDir, fresh); }
+                catch (OutdatedFileException again) { throw new UserException($"{part.Name}: {Path.GetFileName(again.Path)} is missing {again.Missing}."); }
+            }
+        }
+
+        /// <summary>Custom property a built-in master records its model version in (missing = 1).</summary>
+        public const string MasterVersionProperty = "RedbacksMasterVersion";
+
+        /// <summary>Model version of a master from its file name ("frc-shaft-master-v5.SLDPRT" -> 5), 1 if none.</summary>
+        static int MasterVersion(string master)
+        {
+            var m = Regex.Match(Path.GetFileName(master ?? ""), "-master-v(\\d+)", RegexOptions.IgnoreCase);
+            return m.Success ? int.Parse(m.Groups[1].Value) : 1;
+        }
+
+        static int FileVersion(ModelDoc2 doc)
+        {
+            doc.Extension.CustomPropertyManager[""].Get6(MasterVersionProperty, false, out var val, out var resolved, out _, out _);
+            return int.TryParse(string.IsNullOrEmpty(resolved) ? val : resolved, out var v) ? v : 1;
+        }
+
+        sealed class OutdatedFileException : Exception
+        {
+            public readonly string Path, Missing;
+            public OutdatedFileException(string path, string missing) : base(missing) { Path = path; Missing = missing; }
+        }
+
+        /// <summary>Global variables the plan sets that the document doesn't have.</summary>
+        static List<string> MissingVariables(ModelDoc2 doc, VariantResolver.ParametricPlan plan)
+        {
+            var eq = doc.GetEquationMgr();
+            var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            for (var i = 0; i < eq.GetCount(); i++)
+            {
+                var m = Regex.Match(eq.Equation[i] ?? "", "^\\s*\"([^\"@]+)\"\\s*=");
+                if (m.Success) have.Add(m.Groups[1].Value);
+            }
+            return plan.Assignments.Where(a => !a.IsDimension && !have.Contains(a.Target)).Select(a => a.Target).ToList();
+        }
+
+        PreparedPart PrepareParametricInto(CatalogPart part, IDictionary<string, string> selection, string master, string projectDir, string forcedTarget)
+        {
             VariantResolver.ParametricPlan plan;
             try { plan = VariantResolver.Plan(part, selection); }
             catch (FormatException e) { throw new UserException(e.Message); }
@@ -168,14 +339,20 @@ namespace FrcInsert.SolidWorks
             var docType = (int)(isAsm ? swDocumentTypes_e.swDocASSEMBLY : swDocumentTypes_e.swDocPART);
             var dir = projectDir ?? OutputDir(part);
             var target = Path.Combine(dir, SafeName(part.Id) + ext);
+            // After Pack and Go the part's file may sit next to the assembly (flattened) or have a prefix/suffix:
+            // keep adding configurations to that file rather than starting a second one
+            var inProject = forcedTarget == null && projectDir != null ? FindProjectCopy(part, projectDir, ext) : null;
+            if (inProject != null) target = inProject;
+            if (forcedTarget != null) target = forcedTarget;
             // SOLIDWORKS can't open two files with the same name: if this part's file from another folder
             // (e.g. a project's COTS copy) is already open, add the configuration there instead of the cache.
             var twin = OpenFileWithSameName(target);
             if (twin != null)
             {
-                if (projectDir != null)
+                var root = projectDir != null ? Path.GetDirectoryName(Path.GetFullPath(projectDir)) : null;
+                if (root != null && !Path.GetFullPath(twin).StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
                     throw new UserException($"Close {twin} first: SOLIDWORKS can't open two files named {Path.GetFileName(target)}.");
-                target = twin;
+                target = twin;                                   // the same project's copy, e.g. moved by Pack and Go
             }
             if (!File.Exists(target))
             {
@@ -197,6 +374,11 @@ namespace FrcInsert.SolidWorks
                 doc = wasOpen ? (ModelDoc2)already
                               : _sw.OpenDoc6(target, docType, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref e, ref w);
                 if (doc == null) throw new UserException($"Couldn't open {Path.GetFileName(target)} (error {e}).");
+                var missing = part.Builtin != null ? MissingVariables(doc, plan) : new List<string>();
+                if (missing.Count > 0) throw new OutdatedFileException(target, string.Join(", ", missing.Select(m => "\"" + m + "\"")));
+                // made from an older version of the built-in model (e.g. v4 shafts with off-centre holes): start fresh
+                if (part.Builtin != null && FileVersion(doc) < MasterVersion(master))
+                    throw new OutdatedFileException(target, $"the current model (it's v{FileVersion(doc)}, the add-in has v{MasterVersion(master)})");
 
                 object rawNames = doc.GetConfigurationNames();
                 var names = ((object[])rawNames ?? new object[0]).Cast<string>().ToList();
@@ -241,6 +423,29 @@ namespace FrcInsert.SolidWorks
                     else if (madeVisible) doc.Visible = false;
                 }
             }
+        }
+
+        /// <summary>
+        /// This part's existing file in the project (the assembly's folder, its COTS folder, or below): an open document
+        /// whose part-id property matches (so Pack and Go prefixes/suffixes don't matter), else a file with the usual
+        /// name in the assembly's folder (where a flattened Pack and Go puts it). Null when there is none.
+        /// </summary>
+        string FindProjectCopy(CatalogPart part, string projectDir, string ext)
+        {
+            var root = Path.GetDirectoryName(Path.GetFullPath(projectDir));
+            if (string.IsNullOrEmpty(root)) return null;
+            object docs = _sw.GetDocuments();
+            foreach (var o in (object[])docs ?? new object[0])
+            {
+                if (!(o is ModelDoc2 d)) continue;
+                var path = d.GetPathName();
+                if (string.IsNullOrEmpty(path) || !path.EndsWith(ext, StringComparison.OrdinalIgnoreCase) ||
+                    !Path.GetFullPath(path).StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) continue;
+                d.Extension.CustomPropertyManager[""].Get6(PropId, false, out var val, out var resolved, out _, out _);
+                if (string.Equals(string.IsNullOrEmpty(resolved) ? val : resolved, part.Id, StringComparison.OrdinalIgnoreCase)) return path;
+            }
+            var flat = Path.Combine(root, SafeName(part.Id) + ext);
+            return File.Exists(flat) ? flat : null;
         }
 
         /// <summary>Path of an open document with the same file name as <paramref name="path"/> but in another folder.</summary>
@@ -336,6 +541,8 @@ namespace FrcInsert.SolidWorks
             foreach (var kv in part.Properties) Set(file, kv.Key, kv.Value);
             Set(config, PropValues, new JavaScriptSerializer().Serialize(selection));
             if (selection.TryGetValue("Code", out var code) && !string.IsNullOrWhiteSpace(code)) Set(config, "PartNo", code.Trim());
+            else if (part.Mode == PartMode.Variants && VariantResolver.FindVariant(part, selection)?.PartNo is string pn && pn != "")
+                Set(file, "PartNo", pn);   // each vendor option is its own file, so its part number is file-level
             Set(config, "Description", string.IsNullOrEmpty(summary) ? part.Name : $"{part.Name} ({summary})");
         }
 

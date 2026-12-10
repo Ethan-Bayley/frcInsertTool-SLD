@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3F7A9C21-5D84-4B6E-9E12-8C4B2A6D1F53}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>PartLighten.Tests</RootNamespace>
+    <AssemblyName>PartLighten.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>latest</LangVersion>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\build\lighten-tests\</OutputPath>
+    <DebugType>portable</DebugType>
+    <NoWarn>CS8632</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition="!Exists('$(MSBuildProgramFiles32)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll')">
+    <FrameworkPathOverride>$(WINDIR)\Microsoft.NET\Framework64\v4.0.30319</FrameworkPathOverride>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+  <!-- The geometry has no SolidWorks dependency, so it's compiled straight into the tests. -->
+  <ItemGroup>
+    <Compile Include="..\PartLighten.AddIn\Geometry\*.cs" Link="Geometry\%(Filename)%(Extension)" />
+    <Compile Include="..\PartLighten.AddIn\ThirdParty\Clipper2\*.cs" Link="Clipper2\%(Filename)%(Extension)" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

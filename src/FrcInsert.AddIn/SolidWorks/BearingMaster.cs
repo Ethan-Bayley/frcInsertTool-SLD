@@ -18,13 +18,64 @@ namespace FrcInsert.SolidWorks
         const int Version = 1; // bump when the model changes so a new master gets built
         const double MM = 0.001;
 
+        static string FileName => $"frc-bearing-master-v{Version}.SLDPRT";
+
+        /// <summary>The master shipped next to the add-in DLL (Resources folder), if installed.</summary>
+        static string ShippedPath
+        {
+            get
+            {
+                var dll = typeof(BearingMaster).Assembly.Location;
+                return string.IsNullOrEmpty(dll) ? null : Path.Combine(Path.GetDirectoryName(dll), "Resources", FileName);
+            }
+        }
+
+        /// <summary>
+        /// Path of a bearing master this SOLIDWORKS can use. Prefers the copy shipped with the add-in; builds one
+        /// only if there isn't one or this SOLIDWORKS can't open it (e.g. an older version than it was saved in).
+        /// </summary>
         public static string Ensure(ISldWorks sw)
         {
             var rev = (sw.RevisionNumber() ?? "0").Split('.')[0];
             var dir = AppPaths.Ensure(Path.Combine(AppPaths.Local, "builtin", "sw" + rev));
-            var path = Path.Combine(dir, $"frc-bearing-master-v{Version}.SLDPRT");
-            if (!File.Exists(path)) Build(sw, path);
+            var path = Path.Combine(dir, FileName);
+            if (File.Exists(path)) return path;
+
+            var shipped = ShippedPath;
+            if (shipped != null && File.Exists(shipped))
+            {
+                File.Copy(shipped, path, true);
+                File.SetAttributes(path, FileAttributes.Normal);
+                if (CanOpen(sw, path, out var error))
+                {
+                    AppPaths.WriteLog("using shipped bearing master " + shipped);
+                    return path;
+                }
+                AppPaths.WriteLog($"shipped bearing master won't open here (error {error}); building one");
+                File.Delete(path);
+            }
+            Build(sw, path);
             return path;
+        }
+
+        /// <summary>Opens the file hidden and read-only to check this SOLIDWORKS version can load it.</summary>
+        internal static bool CanOpen(ISldWorks sw, string path, out int error)
+        {
+            int warn = 0;
+            error = 0;
+            sw.DocumentVisible(false, (int)swDocumentTypes_e.swDocPART);
+            try
+            {
+                var doc = sw.OpenDoc6(path, (int)swDocumentTypes_e.swDocPART,
+                    (int)(swOpenDocOptions_e.swOpenDocOptions_Silent | swOpenDocOptions_e.swOpenDocOptions_ReadOnly), "", ref error, ref warn);
+                if (doc == null) return false;
+                sw.CloseDoc(doc.GetTitle());
+                return true;
+            }
+            finally
+            {
+                sw.DocumentVisible(true, (int)swDocumentTypes_e.swDocPART);
+            }
         }
 
         static void Build(ISldWorks sw, string path)
@@ -142,12 +193,12 @@ namespace FrcInsert.SolidWorks
         }
 
         // ------------------------------------------------------------------ helpers
-        static IEnumerable<Feature> Features(ModelDoc2 doc)
+        internal static IEnumerable<Feature> Features(ModelDoc2 doc)
         {
             for (var f = ((object)doc.FirstFeature()) as Feature; f != null; f = ((object)f.GetNextFeature()) as Feature) yield return f;
         }
 
-        static Feature StartSketch(ModelDoc2 doc, Feature plane)
+        internal static Feature StartSketch(ModelDoc2 doc, Feature plane)
         {
             doc.ClearSelection2(true);
             plane.Select2(false, 0);
@@ -155,7 +206,7 @@ namespace FrcInsert.SolidWorks
             return (Feature)doc.SketchManager.ActiveSketch;
         }
 
-        static string EndSketch(ModelDoc2 doc, Feature sketch)
+        internal static string EndSketch(ModelDoc2 doc, Feature sketch)
         {
             var name = sketch.Name;
             doc.SketchManager.InsertSketch(true);
@@ -163,7 +214,7 @@ namespace FrcInsert.SolidWorks
             return name;
         }
 
-        static string DimensionCircle(ModelDoc2 doc, SketchSegment circle, double radius)
+        internal static string DimensionCircle(ModelDoc2 doc, SketchSegment circle, double radius)
         {
             doc.ClearSelection2(true);
             circle.Select4(false, null);
@@ -172,7 +223,7 @@ namespace FrcInsert.SolidWorks
             return dd.GetDimension2(0).Name;
         }
 
-        static Feature SelectSketch(ModelDoc2 doc, string sketchName)
+        internal static Feature SelectSketch(ModelDoc2 doc, string sketchName)
         {
             doc.ClearSelection2(true);
             var f = Features(doc).Last(x => x.Name == sketchName);
@@ -180,7 +231,7 @@ namespace FrcInsert.SolidWorks
             return f;
         }
 
-        static string Extrude(ModelDoc2 doc, string sketchName, double depth, string name)
+        internal static string Extrude(ModelDoc2 doc, string sketchName, double depth, string name)
         {
             SelectSketch(doc, sketchName);
             var feat = doc.FeatureManager.FeatureExtrusion2(true, false, false, 0, 0, depth, 0, false, false, false, false,
@@ -190,7 +241,7 @@ namespace FrcInsert.SolidWorks
             return name;
         }
 
-        static void CutThrough(ModelDoc2 doc, string sketchName, string name)
+        internal static void CutThrough(ModelDoc2 doc, string sketchName, string name)
         {
             SelectSketch(doc, sketchName);
             var feat = doc.FeatureManager.FeatureCut4(false, false, false,
@@ -201,7 +252,7 @@ namespace FrcInsert.SolidWorks
         }
 
         /// <summary>Blind cut into the material; tries both directions.</summary>
-        static Feature CutBlind(ModelDoc2 doc, string sketchName, double depth, string name)
+        internal static Feature CutBlind(ModelDoc2 doc, string sketchName, double depth, string name)
         {
             foreach (var reverse in new[] { false, true })
             {
@@ -218,7 +269,7 @@ namespace FrcInsert.SolidWorks
             return null;
         }
 
-        static double PlaneZ(ModelDoc2 doc, string planeName)
+        internal static double PlaneZ(ModelDoc2 doc, string planeName)
         {
             var plane = Features(doc).First(f => f.Name == planeName);
             object spec = plane.GetSpecificFeature2();

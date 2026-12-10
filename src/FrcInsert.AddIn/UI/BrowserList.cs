@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using FrcInsert.Core;
 
@@ -8,12 +9,13 @@ namespace FrcInsert.UI
 {
     /// <summary>
     /// Owner-drawn, scrollable list of sections, categories and parts:
-    ///   ♥ Favorites ˄ / part rows      ⟲ Recently Used ˄ / part rows      ▤ Library ˄ / category rows →
-    /// Part rows show [+ Insert] ♥ ⋯ on hover; dragging a part row starts a drag into SOLIDWORKS.
+    ///   ♥ Favourites ˄ / part rows      ▤ Library ˄ / category rows →
+    /// Part rows show [+ Insert] ♥ ⋯ on hover (and a tooltip; right-click = ⋯); dragging a part row starts a drag into
+    /// SOLIDWORKS. Hint rows (and empty rows with a Click) are links: "4 matches in FTC – click to switch".
     /// </summary>
     public sealed class BrowserList : Control
     {
-        public enum Kind { Section, Part, Category, Empty, Back }
+        public enum Kind { Section, Part, Category, Empty, Back, Hint }
 
         public sealed class Row
         {
@@ -25,6 +27,9 @@ namespace FrcInsert.UI
             public string Category;   // full category path for Category/Back rows
             public string Key;        // section key
             public bool Collapsed;
+            public bool Collapsible = true;   // sections: false = no chevron (e.g. search results)
+            public string Subtitle;   // empty rows: a second, link-coloured line
+            public Action Click;      // hint rows, and empty rows that lead somewhere
         }
 
         enum Zone { None, Row, Insert, Heart, More, Chevron }
@@ -36,6 +41,7 @@ namespace FrcInsert.UI
         int _downIndex = -1;
         bool _dragStarted, _thumbDrag;
         int _thumbDragOffset;
+        readonly ToolTip _tip = new ToolTip();
 
         public Func<CatalogPart, Image> ThumbFor;
         public Func<string, Image> CategoryThumb;
@@ -70,6 +76,7 @@ namespace FrcInsert.UI
                 case Kind.Section: return 46;
                 case Kind.Empty: return 116;
                 case Kind.Back: return 44;
+                case Kind.Hint: return 40;
                 default: return 52;
             }
         }
@@ -112,7 +119,7 @@ namespace FrcInsert.UI
                 if (HeartRect(rect).Contains(p)) return Zone.Heart;
                 if (InsertRect(rect).Contains(p) && rect.Width > 230) return Zone.Insert;
             }
-            if (row.Kind == Kind.Section) return Zone.Chevron;
+            if (row.Kind == Kind.Section && row.Collapsible) return Zone.Chevron;
             return Zone.Row;
         }
 
@@ -152,20 +159,30 @@ namespace FrcInsert.UI
             if (hover && row.Kind != Kind.Empty)
                 using (var b = new SolidBrush(t.Hover)) g.FillRectangle(b, r);
             using (var pen = new Pen(t.Border)) g.DrawLine(pen, r.Left, r.Bottom - 1, r.Right, r.Bottom - 1);
-            const TextFormatFlags left = TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding;
+            // NoPrefix: show "&" in names like "Nuts & Washers" instead of treating it as a keyboard mnemonic
+            const TextFormatFlags left = TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix;
 
             switch (row.Kind)
             {
                 case Kind.Section:
                     Theme.DrawGlyph(g, row.Glyph, Theme.GlyphFont(11f), row.GlyphColor?.Invoke() ?? t.Accent, new Rectangle(r.X + 12, r.Y, 22, r.Height));
                     TextRenderer.DrawText(g, row.Title, Theme.UiTitle, new Rectangle(r.X + 42, r.Y, r.Width - 90, r.Height), t.Text, left);
-                    Theme.DrawGlyph(g, row.Collapsed ? Glyphs.ChevronDown : Glyphs.ChevronUp, Theme.GlyphFont(9f), t.Muted, new Rectangle(r.Right - 36, r.Y, 24, r.Height));
+                    if (row.Collapsible)
+                        Theme.DrawGlyph(g, row.Collapsed ? Glyphs.ChevronDown : Glyphs.ChevronUp, Theme.GlyphFont(9f), t.Muted, new Rectangle(r.Right - 36, r.Y, 24, r.Height));
                     break;
 
                 case Kind.Empty:
-                    Theme.DrawGlyph(g, row.Glyph, Theme.GlyphLarge, row.GlyphColor?.Invoke() ?? t.Accent, new Rectangle(r.X, r.Y + 18, r.Width, 40));
-                    TextRenderer.DrawText(g, row.Title, Theme.UiBold, new Rectangle(r.X, r.Y + 62, r.Width, 26), t.Text,
-                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                    const TextFormatFlags centred = TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis;
+                    Theme.DrawGlyph(g, row.Glyph, Theme.GlyphLarge, row.GlyphColor?.Invoke() ?? t.Accent, new Rectangle(r.X, r.Y + 14, r.Width, 40));
+                    TextRenderer.DrawText(g, row.Title, Theme.UiBold, new Rectangle(r.X + 8, r.Y + 56, r.Width - 16, 26), t.Text, centred);
+                    if (row.Subtitle != null)
+                        TextRenderer.DrawText(g, row.Subtitle, hover && row.Click != null ? Theme.UiBold : Theme.Ui,
+                            new Rectangle(r.X + 8, r.Y + 82, r.Width - 16, 24), row.Click != null ? t.Accent : t.Muted, centred);
+                    break;
+
+                case Kind.Hint:
+                    Theme.DrawGlyph(g, row.Glyph ?? Glyphs.Filter, Theme.Glyph, t.Accent, new Rectangle(r.X + 12, r.Y, 22, r.Height));
+                    TextRenderer.DrawText(g, row.Title, hover ? Theme.UiBold : Theme.Ui, new Rectangle(r.X + 42, r.Y, r.Width - 54, r.Height), t.Accent, left);
                     break;
 
                 case Kind.Back:
@@ -232,8 +249,14 @@ namespace FrcInsert.UI
             }
             var (i, rect) = RowAt(e.Location);
             var zone = i >= 0 ? ZoneAt(_rows[i], rect, e.Location) : Zone.None;
+            if (i != _hover)
+            {
+                // full name, vendor and part number: long names are cut off in a narrow pane
+                _tip.Hide(this);
+                _tip.SetToolTip(this, i >= 0 && _rows[i].Kind == Kind.Part ? Describe(_rows[i].Part) : null);
+            }
             if (i != _hover || zone != _hoverZone) { _hover = i; _hoverZone = zone; Invalidate(); }
-            Cursor = i >= 0 && _rows[i].Kind != Kind.Empty ? Cursors.Hand : Cursors.Default;
+            Cursor = i >= 0 && (_rows[i].Kind != Kind.Empty || _rows[i].Click != null) ? Cursors.Hand : Cursors.Default;
 
             if (e.Button == MouseButtons.Left && !_dragStarted && _downIndex >= 0 && _rows[_downIndex].Kind == Kind.Part &&
                 (Math.Abs(e.X - _downAt.X) > 6 || Math.Abs(e.Y - _downAt.Y) > 6))
@@ -242,6 +265,14 @@ namespace FrcInsert.UI
                 DragPart?.Invoke(_rows[_downIndex].Part);
             }
             base.OnMouseMove(e);
+        }
+
+        static string Describe(CatalogPart p)
+        {
+            var pn = p.Properties.TryGetValue("PartNo", out var n) ? n : p.Variants.Count == 1 ? p.Variants[0].PartNo : null;
+            var line2 = string.Join("  ·  ", new[] { p.Vendor, pn, p.Variants.Count > 1 ? $"{p.Variants.Count} options" : null }
+                .Where(x => !string.IsNullOrEmpty(x)));
+            return line2.Length == 0 ? p.Name : p.Name + "\n" + line2;
         }
 
         protected override void OnMouseLeave(EventArgs e)
@@ -260,6 +291,8 @@ namespace FrcInsert.UI
                 else { _scroll += (e.Y < thumb.Y ? -1 : 1) * Height; ClampScroll(); Invalidate(); }
                 return;
             }
+            // a double-click's second press must not act again (insert twice, toggle the heart back)
+            if (e.Clicks > 1) { _downIndex = -1; return; }
             _downAt = e.Location;
             _downIndex = RowAt(e.Location).index;
             _dragStarted = false;
@@ -272,11 +305,18 @@ namespace FrcInsert.UI
             var (i, rect) = RowAt(e.Location);
             var wasDrag = _dragStarted;
             _dragStarted = false;
+            if (!wasDrag && i >= 0 && i == _downIndex && e.Button == MouseButtons.Right && _rows[i].Kind == Kind.Part)
+            {
+                PartMenu?.Invoke(_rows[i].Part, PointToScreen(e.Location));
+                base.OnMouseUp(e);
+                return;
+            }
             if (wasDrag || i < 0 || i != _downIndex || e.Button != MouseButtons.Left) { base.OnMouseUp(e); return; }
             var row = _rows[i];
             switch (row.Kind)
             {
-                case Kind.Section: ToggleSection?.Invoke(row); break;
+                case Kind.Section: if (row.Collapsible) ToggleSection?.Invoke(row); break;
+                case Kind.Hint: case Kind.Empty: row.Click?.Invoke(); break;
                 case Kind.Back: Back?.Invoke(); break;
                 case Kind.Category: OpenCategory?.Invoke(row.Category); break;
                 case Kind.Part:
@@ -294,7 +334,7 @@ namespace FrcInsert.UI
 
         protected override void OnMouseWheel(MouseEventArgs e)
         {
-            _scroll -= e.Delta / 120 * 3 * 26;
+            _scroll -= e.Delta * 78 / 120;   // 3 lines of 26 px per notch; touchpads send smaller deltas, which must count too
             ClampScroll();
             Invalidate();
             base.OnMouseWheel(e);
@@ -308,7 +348,7 @@ namespace FrcInsert.UI
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) Theme.Changed -= Invalidate;
+            if (disposing) { Theme.Changed -= Invalidate; _tip.Dispose(); }
             base.Dispose(disposing);
         }
     }

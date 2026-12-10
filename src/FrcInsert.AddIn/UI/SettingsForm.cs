@@ -14,13 +14,15 @@ namespace FrcInsert.UI
         readonly TextBox _source = new TextBox { Dock = DockStyle.Fill };
         readonly CheckBox _copy = new CheckBox { Text = "Copy inserted parts into a folder next to the assembly", AutoSize = true };
         readonly TextBox _cots = new TextBox { Width = 120 };
-        readonly NumericUpDown _thumb = new NumericUpDown { Minimum = 32, Maximum = 128, Increment = 8, Width = 60 };
+        readonly ComboBox _units = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 160 };
 
         public bool CacheCleared { get; private set; }
 
         public SettingsForm(AddinContext ctx)
         {
             _ctx = ctx;
+            TextKeys.Attach(_source);
+            TextKeys.Attach(_cots);
             Text = "Redbacks Design Lib Settings";
             Font = SystemFonts.MessageBoxFont;
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -47,12 +49,17 @@ namespace FrcInsert.UI
             }, reset);
             AddRow(grid, "", _copy, null);
             AddRow(grid, "Folder name", _cots, null);
-            AddRow(grid, "Thumbnail size", _thumb, null);
+            _units.Items.AddRange(new object[] { "Metric (mm)", "Inch (in)" });
+            AddRow(grid, "Default units", _units, null);
 
             var clear = new Button { Text = "Clear cache", AutoSize = true };
             var openLog = new Button { Text = "Open log folder", AutoSize = true };
             clear.Click += (s, e) => ClearCache();
-            openLog.Click += (s, e) => Process.Start("explorer.exe", AppPaths.Local);
+            openLog.Click += (s, e) =>
+            {
+                try { Process.Start("explorer.exe", AppPaths.Local); }
+                catch (Exception ex) { MessageBox.Show(this, $"Couldn't open {AppPaths.Local}:\n{ex.Message}", "Redbacks Design Lib"); }
+            };
             var tools = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill };
             tools.Controls.AddRange(new Control[] { clear, openLog });
             AddRow(grid, "", tools, null);
@@ -71,7 +78,7 @@ namespace FrcInsert.UI
             _source.Text = st.CatalogSource;
             _copy.Checked = st.CopyIntoProject;
             _cots.Text = st.CotsFolderName;
-            _thumb.Value = Math.Max(_thumb.Minimum, Math.Min(_thumb.Maximum, st.ThumbnailSize));
+            _units.SelectedIndex = string.Equals(st.Units, "in", StringComparison.OrdinalIgnoreCase) ? 1 : 0;
             _copy.CheckedChanged += (s, e) => _cots.Enabled = _copy.Checked;
             _cots.Enabled = _copy.Checked;
             FormClosing += OnClosing;
@@ -130,7 +137,8 @@ namespace FrcInsert.UI
             st.CatalogSource = src;
             st.CopyIntoProject = _copy.Checked;
             st.CotsFolderName = string.IsNullOrWhiteSpace(_cots.Text) ? "COTS" : _cots.Text.Trim();
-            st.ThumbnailSize = (int)_thumb.Value;
+            st.Units = _units.SelectedIndex == 1 ? "in" : "mm";
+            FrcInsert.Core.Units.Preferred = st.Units;
         }
     }
 }

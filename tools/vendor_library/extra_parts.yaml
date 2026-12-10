@@ -1,0 +1,35 @@
+# Parts added by hand: generate_sources.py copies these into sources.yaml after the crawled ones (same format).
+# For parts whose CAD the crawlers can't find, e.g. SDS, which links its current modules' CAD on Google Drive.
+parts:
+- id: sds-mk5i-swerve-module
+  name: MK5i Swerve Module
+  vendor: SDS
+  category: Wheels & Drivetrain/Swerve
+  programs:
+  - FRC
+  page: https://www.swervedrivespecialties.com/products/mk5i-swerve-module
+  tags:
+  - sds
+  - mk5i
+  - mk5
+  - swerve
+  cad: https://drive.google.com/uc?export=download&id=1WCN-hDwU_AilFH5X-7swBz2U0_n4Wpnf
+- id: sds-mk5n-swerve-module
+  name: MK5n Swerve Module
+  vendor: SDS
+  category: Wheels & Drivetrain/Swerve
+  programs:
+  - FRC
+  page: https://www.swervedrivespecialties.com/products/mk5n-swerve-module
+  tags:
+  - sds
+  - mk5n
+  - mk5
+  - swerve
+  variants:
+  - values:
+      Layout: A
+    cad: https://drive.google.com/uc?export=download&id=19i-jhrW783fDGQcSUCmea8I9wH0cC7Ez
+  - values:
+      Layout: B
+    cad: https://drive.google.com/uc?export=download&id=1xV08Z-Ivc6TTzaK6jhvPTcSsEvnKmbeV
