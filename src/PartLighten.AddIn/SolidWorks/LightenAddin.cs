@@ -69,6 +69,16 @@ namespace PartLighten.SolidWorks
                 var flag = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "FrcInsert",
                     "no-addin-" + System.Diagnostics.Process.GetCurrentProcess().Id);
                 if (File.Exists(flag) && File.ReadAllText(flag).Contains("thumbnail")) return true;
+                AppDomain.CurrentDomain.UnhandledException += (s, e) => Log.Write("UNHANDLED: " + e.ExceptionObject);
+                if (File.Exists(flag) && File.ReadAllText(flag).Contains("smoke"))
+                {
+                    // test runs only: every exception, caught or not, so a crash can be traced
+                    var traced = 0;
+                    AppDomain.CurrentDomain.FirstChanceException += (s, e) =>
+                    {
+                        if (traced++ < 200) Log.Write($"first chance on thread {System.Threading.Thread.CurrentThread.ManagedThreadId}: {e.Exception.GetType().Name}: {e.Exception.Message}\n{System.Environment.StackTrace}");
+                    };
+                }
                 _sw.SetAddinCallbackInfo2(0, this, cookie);
                 _cmdMgr = _sw.GetCommandManager(cookie);
                 AddCommands();
