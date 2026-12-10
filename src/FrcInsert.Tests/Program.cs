@@ -450,6 +450,28 @@ namespace FrcInsert.Tests
             Eq("gb-1__plate", Library.ConvertedName(@"C:\lib\converted\sw33\gb-1", "gb-1", @"C:\p\plate.step"), "short names unchanged");
         }
 
+        static void TestFindConvertedFromAnotherPc()
+        {
+            var id = "am-8-in-hd-pneumatic-wheel-hub-assembly-1-125-in-bearing-bore-with-a-much-longer-id-than-usual";
+            var src = @"C:\lib\parts\x\am-8-in-hd-pneumatic-wheel-hub-assembly-1-125-in-bearing-bore-long-file-name.step";
+            var root = Path.Combine(Path.GetTempPath(), "frc-find-" + Guid.NewGuid().ToString("N").Substring(0, 6));
+            var here = Path.Combine(root, "converted", "sw33", id);
+            Directory.CreateDirectory(here);
+            try
+            {
+                Eq(null, Library.FindConverted(here, id, src), "nothing converted yet");
+                // named on a PC whose library sat at a longer path: shortened differently, same hash at the end
+                var elsewhere = Path.Combine(@"C:\Users\a-much-longer-user-name\RedbacksDesignLib\vendor-library\converted\sw33", id);
+                var name = Library.ConvertedName(elsewhere, id, src);
+                True(name != Library.ConvertedName(here, id, src), "the two PCs name it differently");
+                File.WriteAllText(Path.Combine(here, name + ".SLDPRT"), "part");
+                Eq(Path.Combine(here, name + ".SLDPRT"), Library.FindConverted(here, id, src), "found by its hash");
+                Eq(null, Library.FindConverted(here, id, src.Replace("name.step", "other.step")), "not another file's");
+                Eq(null, Library.FindConverted(Path.Combine(root, "nope"), id, src), "missing folder");
+            }
+            finally { Directory.Delete(root, true); }
+        }
+
         static void TestNutBuilder()
         {
             var metric = Builtins.Nut(true);

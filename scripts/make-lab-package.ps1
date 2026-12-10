@@ -47,7 +47,7 @@ foreach ($item in 'PartLighten.dll', 'PartLighten.pdb') {
     $src = Join-Path $root "build\lighten\$item"
     if (Test-Path $src) { Copy-Item $src $app -Force } else { Write-Warning "Part Lighten not built ($src): the package won't include it" }
 }
-Copy-Item (Join-Path $PSScriptRoot 'install-lab.ps1'), (Join-Path $PSScriptRoot 'uninstall-lab.ps1') $Out -Force
+Copy-Item (Join-Path $PSScriptRoot 'install-lab.ps1'), (Join-Path $PSScriptRoot 'uninstall-lab.ps1'), (Join-Path $PSScriptRoot 'lab-updater.ps1') $Out -Force
 
 # double-clickable wrappers that ask Windows for admin rights themselves
 $cmdTemplate = @'

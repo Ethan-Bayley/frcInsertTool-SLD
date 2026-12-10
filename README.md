@@ -51,7 +51,41 @@ SOLIDWORKS is older than the version it was saved in (2025), it builds its own c
 
 Remove everything with `uninstall.ps1` (add `-Purge` to also delete settings and cache).
 
-## Installing on lab PCs (every student account, once per PC)
+## Installing on school PCs, with automatic updates
+
+Every PC downloads the add-in and the parts library from GitHub, then keeps both up to date by itself:
+you publish, and every PC catches up at its next check (a few minutes after start-up, about 3 am and about
+12:30).
+
+**Publishing** (on your PC, from the library you build there):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\publish-library.ps1 -Repo <owner>/<files-repo>
+```
+
+It builds the add-in, then uploads only what changed since last time, as one zip per part, to releases of a
+**public** GitHub repo (the code repo can stay private; `-CreateRepo` makes the repo). Lab PCs get each part's
+converted SOLIDWORKS files, not the STEP files they were made from; a part that isn't converted yet goes up as
+its STEP file. The first upload is about 25 GB; after that, adding or fixing a part is a small upload. It
+logs in to GitHub the way git does (or with `$env:GITHUB_TOKEN`). `-DryRun` shows what it would upload;
+`-Prune` deletes zips no longer used.
+
+**Installing on each PC** (an administrator PowerShell, once per PC; `publish-library.ps1` prints this line
+with your repo in it):
+
+```powershell
+[Net.ServicePointManager]::SecurityProtocol='Tls12'; iwr 'https://github.com/<owner>/<files-repo>/releases/download/lab-latest/lab-bootstrap.ps1' -OutFile $env:TEMP\rdl.ps1 -UseBasicParsing; powershell -NoProfile -ExecutionPolicy Bypass -File $env:TEMP\rdl.ps1
+```
+
+That installs the add-in for every account (as below) and the **Redbacks Design Lib updater** scheduled task,
+which runs as SYSTEM and starts the first library download straight away (about 25 GB, in the background).
+From then on it downloads new and changed parts, puts `catalog.json` in place last (so nobody sees a part
+whose files haven't arrived), removes parts you deleted (never ones students converted themselves), and
+installs new versions of the add-in while SOLIDWORKS is closed. Options: `-Program FTC`, `-Units in`,
+`-Proxy http://proxy:port` if the school network needs one. Log: `C:\ProgramData\RedbacksDesignLib\updater.log`.
+PCs need SOLIDWORKS 2025 or newer (the parts are saved in 2025 format).
+
+## Installing on lab PCs from a USB stick or share (no automatic updates)
 
 For the robotics lab, install once per PC as an administrator and every student who signs in gets the
 task pane, with the full parts library, pictures and pre-converted parts (instant inserts):

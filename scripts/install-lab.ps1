@@ -20,6 +20,14 @@
   Which tab students see first: FRC (default) or FTC.
 .PARAMETER Units
   mm (default) or in.
+.PARAMETER Feed
+  Keep this PC up to date from GitHub: the manifest.json URL scripts\publish-library.ps1 prints. Installs a
+  scheduled task (as SYSTEM: a few minutes after start-up, about 3 am and about 12:30) that runs lab-updater.ps1,
+  which downloads new and changed parts and new versions of the add-in. Usually set by lab-bootstrap.ps1.
+.PARAMETER Version
+  The published add-in version being installed (written to app-version.txt for the updater).
+.PARAMETER Unattended
+  No questions: fail instead of waiting when SOLIDWORKS is open (the updater uses this).
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File install-lab.ps1
@@ -31,7 +39,11 @@ param(
     [string]$LibraryShare,
     [ValidateSet('FRC', 'FTC')][string]$Program = 'FRC',
     [ValidateSet('mm', 'in')][string]$Units = 'mm',
-    [string]$AppDir   # folder holding FrcInsert.dll; default: "app" next to this script, else build\Release
+    [string]$AppDir,  # folder holding FrcInsert.dll; default: "app" next to this script, else build\Release
+    [string]$Feed,
+    [string]$Version,
+    [string]$Proxy,   # web proxy for the updater, if the school network needs one
+    [switch]$Unattended
 )
 $ErrorActionPreference = 'Stop'
 
@@ -56,6 +68,7 @@ if (-not $AppDir) {
 $AppDir = (Resolve-Path $AppDir).Path
 
 while (Get-Process SLDWORKS -ErrorAction SilentlyContinue) {
+    if ($Unattended) { throw "SOLIDWORKS is open on this PC" }
     Write-Warning "SOLIDWORKS is open on this PC (maybe in another account). Close it, then press Enter (or Ctrl+C to stop)."
     [void](Read-Host)
 }
@@ -74,6 +87,9 @@ foreach ($item in 'FrcInsert.dll', 'FrcInsert.pdb', 'Resources', 'PartLighten.dl
     }
 }
 $dll = Join-Path $installDir 'FrcInsert.dll'
+foreach ($script in 'lab-updater.ps1', 'uninstall-lab.ps1') {
+    if (Test-Path "$PSScriptRoot\$script") { Copy-Item "$PSScriptRoot\$script" $installDir -Force }
+}
 
 # ---- machine-wide registration (COM + SOLIDWORKS add-in list, loads at start-up for everyone) ----
 $regasm = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\RegAsm.exe'
@@ -122,6 +138,9 @@ if ($LibraryShare) {
         if ($LASTEXITCODE -ge 8) { throw "Copying the library failed (robocopy code $LASTEXITCODE)" }
     } elseif (Test-Path (Join-Path $sharedLib 'catalog.json')) {
         Say "Keeping the library already on this PC ($sharedLib)"
+    } elseif ($Feed) {
+        New-Item -ItemType Directory -Force $sharedLib | Out-Null
+        Say "The library downloads in the background (about 25 GB the first time; log: $machineDir\updater.log)"
     } else {
         Write-Warning "No library given and none on this PC yet: students will see the built-in builders only. Re-run with -Library <folder> or -LibraryShare <\\server\share>."
     }
@@ -137,6 +156,34 @@ $defaults = [ordered]@{ Program = $Program; Units = $Units }
 if ($catalogSource) { $defaults.CatalogSource = $catalogSource }
 $defaults | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $machineDir 'lab-settings.json')
 Say "Defaults for new students: $($defaults.Keys | ForEach-Object { "$_=$($defaults[$_])" })"
+
+# ---- automatic updates ------------------------------------------------------------------------------
+$taskName = 'Redbacks Design Lib updater'
+if ($Feed) {
+    $updater = Join-Path $installDir 'lab-updater.ps1'
+    if (-not (Test-Path $updater)) { throw "lab-updater.ps1 isn't next to this script" }
+    $updaterSettings = [ordered]@{ feed = $Feed; program = $Program; units = $Units }
+    if ($Proxy) { $updaterSettings.proxy = $Proxy }
+    $updaterSettings | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $machineDir 'updater.json')
+    if ($Version) { Set-Content -Encoding ASCII (Join-Path $machineDir 'app-version.txt') $Version }
+    $action = New-ScheduledTaskAction -Execute 'powershell.exe' `
+        -Argument "-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$updater`""
+    $atStart = New-ScheduledTaskTrigger -AtStartup
+    $atStart.Delay = 'PT3M'
+    $night = New-ScheduledTaskTrigger -Daily -At '3:00' -RandomDelay (New-TimeSpan -Minutes 60)
+    $lunch = New-ScheduledTaskTrigger -Daily -At '12:30' -RandomDelay (New-TimeSpan -Minutes 30)
+    $principal = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
+    # StartWhenAvailable: a PC that was off at 3 am catches up when it's turned on
+    $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -AllowStartIfOnBatteries `
+        -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 12) -MultipleInstances IgnoreNew
+    Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $atStart, $night, $lunch -Principal $principal -Settings $settings `
+        -Description "Keeps Redbacks Design Lib and its parts library up to date from $Feed" -Force | Out-Null
+    Say "Automatic updates on: checks $Feed at start-up, about 3 am and about 12:30"
+    if (-not $Unattended) {
+        Start-ScheduledTask -TaskName $taskName
+        Say "Started the first update now (it runs in the background; progress in $machineDir\updater.log)"
+    }
+}
 
 $version = [Reflection.AssemblyName]::GetAssemblyName($dll).Version
 Say "Installed Redbacks Design Lib $version for everyone on $env:COMPUTERNAME"

@@ -11,6 +11,8 @@ $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     throw "Run this as administrator."
 }
+# automatic updates first, so the updater can't reinstall anything mid-way
+Unregister-ScheduledTask -TaskName 'Redbacks Design Lib updater' -Confirm:$false -ErrorAction SilentlyContinue
 while (Get-Process SLDWORKS -ErrorAction SilentlyContinue) {
     Write-Warning "SOLIDWORKS is open on this PC (maybe in another account). Close it, then press Enter."
     [void](Read-Host)
@@ -30,7 +32,9 @@ if (Test-Path $lighten) { & (Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4
 reg delete "HKLM\SOFTWARE\SolidWorks\AddIns\$AddinGuid" /f 2>$null | Out-Null
 reg delete "HKLM\SOFTWARE\SolidWorks\AddIns\{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}" /f 2>$null | Out-Null
 if (Test-Path $installDir) { Remove-Item $installDir -Recurse -Force }
-Remove-Item (Join-Path $machineDir 'lab-settings.json') -ErrorAction SilentlyContinue
+foreach ($f in 'lab-settings.json', 'updater.json', 'app-version.txt', 'sync-state.json') {
+    Remove-Item (Join-Path $machineDir $f) -ErrorAction SilentlyContinue
+}
 if ($RemoveLibrary -and (Test-Path $machineDir)) { Remove-Item $machineDir -Recurse -Force }
 
 Write-Host "Removed Redbacks Design Lib and Part Lighten from $env:COMPUTERNAME$(if (-not $RemoveLibrary) { ' (library kept in ' + $machineDir + ')' })."

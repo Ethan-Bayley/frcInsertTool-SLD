@@ -202,6 +202,25 @@ namespace FrcInsert.Core
             return stem + "-" + hash;
         }
 
+        /// <summary>
+        /// The converted .SLDPRT/.SLDASM of a source file in <paramref name="dir"/>, or null. Also finds one named for a
+        /// different folder: a library converted on another PC and copied to a longer or shorter path (a lab PC's
+        /// C:\ProgramData) has its long names shortened differently, but the hash at the end is the same.
+        /// </summary>
+        public static string FindConverted(string dir, string partId, string source)
+        {
+            if (dir == null || !Directory.Exists(dir)) return null;
+            var full = Safe(partId) + "__" + Safe(Path.GetFileNameWithoutExtension(source));
+            foreach (var ext in new[] { ".SLDPRT", ".SLDASM" })
+            {
+                foreach (var name in new[] { ConvertedName(dir, partId, source), full })
+                    if (File.Exists(Path.Combine(dir, name + ext))) return Path.Combine(dir, name + ext);
+                var other = Directory.GetFiles(dir, "*-" + ShortHash(full) + ext).FirstOrDefault();
+                if (other != null) return other;
+            }
+            return null;
+        }
+
         static string Safe(string s) => System.Text.RegularExpressions.Regex.Replace(s ?? "", "[^A-Za-z0-9._-]+", "-").Trim('-');
 
         public static string ShortHash(string s)

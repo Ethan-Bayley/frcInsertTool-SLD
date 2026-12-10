@@ -43,13 +43,18 @@ namespace FrcInsert.SolidWorks
         {
             _sw = sw;
             _library = library;
+            try { _rev = Revision(); } catch { /* asked again when first needed */ }
         }
+
+        string _rev;
+        // SOLIDWORKS' major version ("33" = 2025), read once on the SOLIDWORKS thread: FetchSource runs off it
+        string Revision() => _rev ?? (_rev = (_sw.RevisionNumber() ?? "0").Split('.')[0]);
 
         Library Lib => _library() ?? throw new UserException("The parts library hasn't loaded yet.");
 
         string OutputDir(CatalogPart part)
         {
-            var rev = (_sw.RevisionNumber() ?? "0").Split('.')[0];
+            var rev = Revision();
             if (part.Builtin != null)
                 return AppPaths.Ensure(Path.Combine(AppPaths.Converted, "builtin", "sw" + rev, SafeName(part.Id)));
             return AppPaths.Ensure(Path.Combine(AppPaths.Converted, Library.ShortHash(Lib.CatalogUri.AbsoluteUri), "sw" + rev, SafeName(part.Id)));
@@ -65,7 +70,7 @@ namespace FrcInsert.SolidWorks
             if (Lib.IsRemote) return null;
             try
             {
-                var rev = (_sw.RevisionNumber() ?? "0").Split('.')[0];
+                var rev = Revision();
                 var root = Path.GetDirectoryName(Lib.CatalogUri.LocalPath);
                 return AppPaths.Ensure(Path.Combine(root, "converted", "sw" + rev, SafeName(part.Id)));
             }
@@ -90,7 +95,25 @@ namespace FrcInsert.SolidWorks
             if (part.Builtin != null) return null; // built on the SOLIDWORKS thread in Prepare
             if (part.Mode == PartMode.Parametric) return Lib.GetFile(part.File, part.Sha256);
             var v = VariantResolver.FindVariant(part, selection) ?? throw new UserException("That combination isn't in the library.");
+            // a lab PC's library may hold only the converted part, not the STEP file it was made from
+            var local = Lib.LocalPathFor(v.File);
+            if (!Lib.IsRemote && !File.Exists(local) && ExistingConverted(part, local) != null) return local;
             return Lib.GetFile(v.File, v.Sha256);
+        }
+
+        /// <summary>
+        /// The converted copy of a vendor file already on this PC (the library's converted folder, then this user's
+        /// cache): one newer than its source, or any copy when the source isn't here (lab PCs get converted parts only).
+        /// </summary>
+        string ExistingConverted(CatalogPart part, string source)
+        {
+            var haveSource = File.Exists(source);
+            foreach (var dir in new[] { LibraryImportDir(part), OutputDir(part) }.Where(d => d != null))
+            {
+                var found = Library.FindConverted(dir, part.Id, source);
+                if (found != null && (!haveSource || UpToDate(found, source))) return found;
+            }
+            return null;
         }
 
         /// <summary>
@@ -109,13 +132,8 @@ namespace FrcInsert.SolidWorks
                 if (!Importable.Contains(ext)) return true;                     // .sldprt / .sldasm: just copied
                 var source = Lib.LocalPathFor(v.File);
                 // a source still to be downloaded is newer than any converted copy, so it gets imported again
-                if (!File.Exists(source)) return false;
-                foreach (var dir in new[] { LibraryImportDir(part), OutputDir(part) }.Where(d => d != null))
-                {
-                    var name = Library.ConvertedName(dir, part.Id, source);
-                    if (new[] { ".SLDPRT", ".SLDASM" }.Any(e => UpToDate(Path.Combine(dir, name + e), source))) return true;
-                }
-                return false;
+                if (Lib.IsRemote && !File.Exists(source)) return false;
+                return ExistingConverted(part, source) != null;
             }
             catch (Exception e) { AppPaths.WriteLog($"IsConverted {part.Id}: {e.Message}"); return true; }
         }
@@ -131,7 +149,9 @@ namespace FrcInsert.SolidWorks
             try
             {
                 var file = part.Mode == PartMode.Parametric ? part.File : VariantResolver.FindVariant(part, selection)?.File;
-                return string.IsNullOrEmpty(file) || File.Exists(Lib.LocalPathFor(file));
+                if (string.IsNullOrEmpty(file)) return true;
+                var path = Lib.LocalPathFor(file);
+                return File.Exists(path) || (part.Mode != PartMode.Parametric && !Lib.IsRemote && ExistingConverted(part, path) != null);
             }
             catch (Exception e) { AppPaths.WriteLog($"IsReady {part.Id}: {e.Message}"); return true; }
         }
@@ -176,13 +196,11 @@ namespace FrcInsert.SolidWorks
             var libDir = LibraryImportDir(part);
             // already converted, in the library (maybe read-only for this student) or this user's cache
             if (ext != ".sldprt" && ext != ".sldasm")
-                foreach (var dir in new[] { libDir, OutputDir(part) }.Where(d => d != null))
-                {
-                    var name = Library.ConvertedName(dir, part.Id, source);
-                    foreach (var existing in new[] { ".SLDPRT", ".SLDASM" }.Select(e => Path.Combine(dir, name + e)))
-                        if (UpToDate(existing, source))
-                            return new PreparedPart { Path = existing, IsAssembly = existing.EndsWith(".SLDASM") };
-                }
+            {
+                var existing = ExistingConverted(part, source);
+                if (existing != null)
+                    return new PreparedPart { Path = existing, IsAssembly = existing.EndsWith(".SLDASM", StringComparison.OrdinalIgnoreCase) };
+            }
             var outDir = libDir != null && Writable(libDir) ? libDir : OutputDir(part);
             var baseName = Library.ConvertedName(outDir, part.Id, source);
 
