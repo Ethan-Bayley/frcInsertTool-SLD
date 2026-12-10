@@ -53,6 +53,7 @@ namespace FrcInsert.DevTools
                     case "thumbnails-merge": return args.Length > 2 && args[2] == "--live"
                             ? ThumbnailsMerge(Path.GetFullPath(args[1]), null, live: true)
                             : ThumbnailsMerge(Path.GetFullPath(args[1]), args.Length > 2 ? args[2] : null);
+                    case "thumbnails-untint": return ThumbnailsUntint(Path.GetFullPath(args[1]), args.Contains("--dry"));
                     case "smoke-test": return SmokeTest(Path.GetFullPath(args[1]), args.Length > 2 ? Path.GetFullPath(args[2]) : null);
                     case "inspect": return Inspect(Path.GetFullPath(args[1]));
                     case "packandgo-test": return PackAndGoTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
@@ -953,7 +954,7 @@ namespace FrcInsert.DevTools
                         }
                         Directory.CreateDirectory(Path.GetDirectoryName(thumb));
                         Console.WriteLine("       imported, taking the picture");
-                        Thumb(doc, thumb, (string)part["id"]);
+                        Thumb(doc, thumb);
                         if (!File.Exists(thumb)) throw new Exception("thumbnail not saved");
                         variant["thumbnail"] = thumbRel;
                         variant["thumbStyle"] = "color";
@@ -1111,93 +1112,113 @@ namespace FrcInsert.DevTools
             return rel;
         }
 
-        // thumbnail colours for bodies the vendor left uncoloured: Redbacks red first, then distinct friendly colours
+        // the colours old pictures were tinted with (grey parts got one of these); only used to take the tint back out
         static readonly double[][] Palette =
         {
             new[] { 0.86, 0.15, 0.15 }, new[] { 0.23, 0.51, 0.96 }, new[] { 0.96, 0.62, 0.04 }, new[] { 0.13, 0.70, 0.37 },
             new[] { 0.55, 0.36, 0.96 }, new[] { 0.08, 0.66, 0.62 }, new[] { 0.98, 0.45, 0.09 }, new[] { 0.93, 0.29, 0.60 },
         };
 
-        /// <summary>A real colour (not grey/silver/black/white), e.g. goBILDA yellow or a red plastic part.</summary>
-        static bool Saturated(object v) =>
-            v is double[] a && a.Length >= 3 && a[0] >= 0 && Math.Max(a[0], Math.Max(a[1], a[2])) - Math.Min(a[0], Math.Min(a[1], a[2])) > 0.15;
-
-        /// <summary>
-        /// Gives every body that is grey (no colour, or the grey/silver most vendor STEP files use) a palette colour,
-        /// removing grey face colours so it shows. For the picture only: the document is closed without saving.
-        /// Bodies with a real colour (goBILDA yellow, coloured plastics) keep it.
-        /// </summary>
-        /// <returns>false when the part is too big to colour body by body quickly (the picture gets tinted instead)</returns>
-        static bool Colorize(ModelDoc2 doc, string seed)
-        {
-            if (!(doc is PartDoc part)) return false;
-            object bodiesObj = part.GetBodies2((int)swBodyType_e.swSolidBody, true);
-            var bodies = ((object[])bodiesObj ?? new object[0]).OfType<Body2>().ToList();
-            if (bodies.Count > 40 || bodies.Sum(b => b.GetFaceCount()) > 3000) return false;
-            var start = Math.Abs((seed ?? "").GetHashCode()) % Palette.Length;
-            var view = doc.ActiveView as ModelView;
-            if (view != null) view.EnableGraphicsUpdate = false;      // one redraw at the end, not one per body
-            try
-            {
-                var i = 0;
-                foreach (var body in bodies)
-                {
-                    if (Saturated(body.MaterialPropertyValues)) continue;
-                    var faces = new List<Face2>();
-                    object first = body.GetFirstFace();
-                    for (var f = first as Face2; f != null && faces.Count < 2000; )
-                    {
-                        faces.Add(f);
-                        object next = f.GetNextFace();
-                        f = next as Face2;
-                    }
-                    var faceColours = faces.Select(f => (object)f.MaterialPropertyValues).ToList();
-                    if (faceColours.Any(Saturated)) continue;
-                    var c = Palette[(start + i++) % Palette.Length];
-                    // R, G, B, ambient, diffuse, specular, shininess, transparency, emission
-                    body.MaterialPropertyValues = new[] { c[0], c[1], c[2], 0.5, 0.8, 0.45, 0.35, 0.0, 0.0 };
-                    for (var k = 0; k < faces.Count; k++)
-                        if (faceColours[k] is double[] a && a.Length >= 3 && a[0] >= 0)
-                            faces[k].MaterialPropertyValues = new[] { c[0], c[1], c[2], 0.5, 0.8, 0.45, 0.35, 0.0, 0.0 };
-                }
-            }
-            finally
-            {
-                if (view != null) view.EnableGraphicsUpdate = true;
-                doc.GraphicsRedraw2();
-            }
-            return true;
-        }
-
-        /// <summary>
-        /// Colours a rendered picture: grey pixels of the model take a palette colour at the same brightness (so shading
-        /// and edges stay), while the background and pixels that already have a real colour are left alone.
-        /// </summary>
-        static void Tint(Bitmap img, string seed)
-        {
-            var c = Palette[Math.Abs((seed ?? "").GetHashCode()) % Palette.Length];
-            var bg = img.GetPixel(1, 1);
-            for (var y = 0; y < img.Height; y++)
-                for (var x = 0; x < img.Width; x++)
-                {
-                    var p = img.GetPixel(x, y);
-                    if (Math.Abs(p.R - bg.R) + Math.Abs(p.G - bg.G) + Math.Abs(p.B - bg.B) < 24) continue;
-                    int max = Math.Max(p.R, Math.Max(p.G, p.B)), min = Math.Min(p.R, Math.Min(p.G, p.B));
-                    if (max - min > 40) continue;                                   // already coloured
-                    var l = (p.R * 0.3 + p.G * 0.59 + p.B * 0.11) / 255.0;
-                    var k = 0.35 + 0.95 * l;                                        // keep dark edges dark
-                    // 70% colour, 30% the original grey, so it still reads as shaded metal/plastic
-                    img.SetPixel(x, y, Color.FromArgb(p.A, Clamp(0.7 * c[0] * 255 * k + 0.3 * p.R),
-                        Clamp(0.7 * c[1] * 255 * k + 0.3 * p.G), Clamp(0.7 * c[2] * 255 * k + 0.3 * p.B)));
-                }
-        }
-
         static int Clamp(double v) => (int)Math.Max(0, Math.Min(255, v));
 
-        static void Thumb(ModelDoc2 doc, string png, string seed = null)
+        /// <summary>
+        /// Takes the palette tint (see the old Tint) back out of existing pictures, so parts show their real grey.
+        /// The tint was out = 0.7 c 255 k + 0.3 p with k = 0.35 + 0.95 luminance(p), which can be solved for p exactly.
+        /// Each picture's colour is found by trying every palette colour and keeping the one that explains the most pixels;
+        /// a pixel is only changed when tinting the restored grey gives back the pixel we see, so real vendor colours
+        /// (the blue Kraken logo, goBILDA yellow) stay. The old pictures are kept in thumbs.tinted-backup.
+        /// </summary>
+        static int ThumbnailsUntint(string libraryDir, bool dry)
+        {
+            var thumbs = Path.Combine(libraryDir, "thumbs");
+            var backup = Path.Combine(libraryDir, "thumbs.tinted-backup");
+            var files = Directory.GetFiles(thumbs, "*.png", SearchOption.AllDirectories);
+            int changed = 0, skipped = 0;
+            foreach (var file in files)
+            {
+                // already done: a second pass would take real colours that resemble a tint (yellow XT30 connectors) for one
+                if (File.Exists(Path.Combine(backup, file.Substring(thumbs.Length + 1)))) { skipped++; continue; }
+                Bitmap img;
+                using (var ms = new MemoryStream(File.ReadAllBytes(file))) using (var b = new Bitmap(ms)) img = new Bitmap(b);
+                using (img)
+                {
+                    var px = ReadPixels(img);
+                    var bg = px[1 * img.Width + 1];
+                    int model = px.Count(p => Far(p, bg, 24));
+                    int best = -1, bestCount = 0;
+                    for (var i = 0; i < Palette.Length; i++)
+                    {
+                        var n = px.Count(p => Far(p, bg, 24) && Untint(p, Palette[i]) != null);
+                        if (n > bestCount) { bestCount = n; best = i; }
+                    }
+                    // not tinted (an older picture): leave it. A part with a real colour may only have its dark edges tinted, so a
+                    // fixed pixel count, not a share of the picture: tinting the restored grey must match every pixel anyway
+                    if (best < 0 || bestCount < 100) { skipped++; continue; }
+                    for (var j = 0; j < px.Length; j++)
+                        if (Far(px[j], bg, 24) && Untint(px[j], Palette[best]) is Color g) px[j] = g;
+                    changed++;
+                    if (dry) { Console.WriteLine($"  {file.Substring(thumbs.Length + 1)}: palette {best}, {bestCount}/{model} pixels"); continue; }
+                    var keep = Path.Combine(backup, file.Substring(thumbs.Length + 1));
+                    Directory.CreateDirectory(Path.GetDirectoryName(keep));
+                    File.Copy(file, keep);
+                    WritePixels(img, px);
+                    img.Save(file, ImageFormat.Png);
+                }
+            }
+            Console.WriteLine($"{(dry ? "would restore" : "restored")} {changed} picture(s), left {skipped} as they were" + (dry ? "" : $"; originals in {backup}"));
+            return 0;
+        }
+
+        static bool Far(Color p, Color bg, int d) => Math.Abs(p.R - bg.R) + Math.Abs(p.G - bg.G) + Math.Abs(p.B - bg.B) >= d;
+
+        /// <summary>The grey this pixel was before Tint with colour c, or null when Tint can't have made it.</summary>
+        static Color? Untint(Color o, double[] c)
+        {
+            double[] outc = { o.R, o.G, o.B }, w = { 0.3, 0.59, 0.11 }, p = new double[3];
+            var free = Enumerable.Range(0, 3).Where(i => outc[i] > 0 && outc[i] < 255).ToList();
+            if (free.Count == 3)
+            {
+                // out = 62.475 c + 0.665 c L + 0.3 p per channel, with L = sum w p
+                double O = 0, C = 0;
+                for (var i = 0; i < 3; i++) { O += w[i] * outc[i]; C += w[i] * c[i]; }
+                var L = (O - 62.475 * C) / (0.3 + 0.665 * C);
+                for (var i = 0; i < 3; i++) p[i] = (outc[i] - 62.475 * c[i] - 0.665 * c[i] * L) / 0.3;
+            }
+            else
+            {
+                // a channel hit 0 or 255: assume it was a plain grey and use the channels that didn't
+                var g = free.Count == 0 ? (outc[0] >= 255 ? 255 : 0) : free.Average(i => (outc[i] - 62.475 * c[i]) / (0.665 * c[i] + 0.3));
+                p[0] = p[1] = p[2] = g;
+            }
+            if (p.Any(v => v < -4 || v > 259) || p.Max() - p.Min() > 44) return null;
+            var r = Color.FromArgb(o.A, Clamp(Math.Round(p[0])), Clamp(Math.Round(p[1])), Clamp(Math.Round(p[2])));
+            // tinting the restored grey must give back what we see
+            var k = 0.35 + 0.95 * (r.R * 0.3 + r.G * 0.59 + r.B * 0.11) / 255.0;
+            var back = new[] { r.R, r.G, r.B }.Select((v, i) => Clamp(0.7 * c[i] * 255 * k + 0.3 * v)).ToArray();
+            return Math.Abs(back[0] - o.R) + Math.Abs(back[1] - o.G) + Math.Abs(back[2] - o.B) <= 6 ? r : (Color?)null;
+        }
+
+        static Color[] ReadPixels(Bitmap img)
+        {
+            var d = img.LockBits(new Rectangle(0, 0, img.Width, img.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+            var raw = new int[img.Width * img.Height];
+            for (var y = 0; y < img.Height; y++) Marshal.Copy(d.Scan0 + y * d.Stride, raw, y * img.Width, img.Width);
+            img.UnlockBits(d);
+            return raw.Select(Color.FromArgb).ToArray();
+        }
+
+        static void WritePixels(Bitmap img, Color[] px)
+        {
+            var d = img.LockBits(new Rectangle(0, 0, img.Width, img.Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
+            var raw = px.Select(c => c.ToArgb()).ToArray();
+            for (var y = 0; y < img.Height; y++) Marshal.Copy(raw, y * img.Width, d.Scan0 + y * d.Stride, img.Width);
+            img.UnlockBits(d);
+        }
+
+        static void Thumb(ModelDoc2 doc, string png)
         {
             if (doc.ActiveView is ModelView mv) mv.EnableGraphicsUpdate = true;   // could be left off by an interrupted run
-            // (per-body colouring made thousands of small SOLIDWORKS calls and was where workers hung; Tint colours the picture)
+            // parts keep the colours their vendor gave them (grey parts used to be tinted a palette colour; see ThumbnailsUntint)
             doc.Extension.SetUserPreferenceToggle((int)swUserPreferenceToggle_e.swViewDisplayHideAllTypes, 0, true);
             // imported STEP files often carry a 3D sketch; keep sketches, axes, planes, origins and coordinate systems out of the picture
             foreach (var t in new[] { swUserPreferenceToggle_e.swDisplaySketches, swUserPreferenceToggle_e.swDisplayAxes,
@@ -1212,7 +1233,6 @@ namespace FrcInsert.DevTools
             using (var img = new Bitmap(bmp))
             using (var square = CropToContent(img, 256))
             {
-                Tint(square, seed);     // grey that's left (imported colours can override body colours) gets the part's colour
                 square.Save(png, ImageFormat.Png);
             }
             File.Delete(bmp);
