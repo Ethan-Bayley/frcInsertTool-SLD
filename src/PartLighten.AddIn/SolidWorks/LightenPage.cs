@@ -86,8 +86,13 @@ namespace PartLighten.SolidWorks
             SetResult(Intro);
 
             var g = Group(Id.GFaces, "Faces to lighten");
+            // Components only in an assembly: in a part, accepting them makes a click on a face select the whole part
+            // ("Part1"), and then SOLIDWORKS won't also select a sketch inside it for the ribs (or the other way round).
+            var faceFilters = _doc.GetType() == (int)swDocumentTypes_e.swDocASSEMBLY
+                ? new[] { swSelectType_e.swSelFACES, swSelectType_e.swSelSOLIDBODIES, swSelectType_e.swSelCOMPONENTS }
+                : new[] { swSelectType_e.swSelFACES, swSelectType_e.swSelSOLIDBODIES };
             _faces = Selection(g, Id.Faces, Id.FacesLabel, "Faces, bodies or parts", "Faces, bodies or parts to lighten. In an assembly, pick several parts: each gets pockets that fit its own holes.",
-                Selections.FaceMark, 4, -1, swSelectType_e.swSelFACES, swSelectType_e.swSelSOLIDBODIES, swSelectType_e.swSelCOMPONENTS);
+                Selections.FaceMark, 4, -1, faceFilters);
 
             g = Group(Id.GPreset, "Start from a preset");
             _preset = Combo(g, Id.Preset, "Preset (then change anything below)", "Settings for common jobs (then change anything below)", Presets.Names.Concat(new[] { "Last used" }).ToArray());

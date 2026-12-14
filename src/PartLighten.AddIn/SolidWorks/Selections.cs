@@ -35,7 +35,8 @@ namespace PartLighten.SolidWorks
                 var obj = sel.GetSelectedObject6(i, FaceMark);
                 var type = (swSelectType_e)sel.GetSelectedObjectType3(i, FaceMark);
                 var comp = isAsm ? (Component2)sel.GetSelectedObjectsComponent4(i, FaceMark) : null;
-                if (type == swSelectType_e.swSelCOMPONENTS) comp = (Component2)obj;
+                // in a part, a selected "component" is the part itself (its root component): lighten the part
+                if (type == swSelectType_e.swSelCOMPONENTS) comp = isAsm ? (Component2)obj : null;
                 try
                 {
                     var picked = Resolve(doc, obj, type, comp, problems);

@@ -44,6 +44,23 @@ Redbacks Design Lib tab.
   handler ever goes missing from it again. Needs a rebuild on a PC with Visual Studio / Build Tools (the school PCs
   have no MSBuild) and a new release before the lab PCs get it.
 
+### Part Lighten: couldn't pick a rib sketch drawn on the face being lightened
+
+- In a part, with a sketch drawn on the face to lighten: once the face was in **Faces**, the sketch couldn't be added
+  to **Rib sketch** (from the tree or the model), and the other way round. The panel also said "Nothing picked".
+- **Cause:** the Faces box also accepted components (for assemblies). In a part, that made a click on the face select
+  the part itself (`swSelCOMPONENTS` "Part1"), not the face, and SOLIDWORKS won't select a sketch inside a selected
+  part as well. Seen live on ROBO2QK5X63.
+- **Fix:** the Faces box only takes components in an assembly; in a part, a selected part counts as "lighten the
+  part" (its biggest flat face). Installed on ROBO2QK5X63 and checked: clicking the face now selects the face.
+- **Still broken (to do):** once Sketch2 is in **Rib sketch**, clicking the face is ignored. Nothing gets selected at
+  all, even with "Show pockets in red" off, so it isn't the preview. Picking the face first in a fresh panel works.
+  Through the API (`SelectData.Mark` 1 on the face plus `Feature.Select2(true, 2)` on the sketch), both stay selected
+  in either order, and the panel plans the 4 pockets. So SOLIDWORKS allows it; it's the interactive pick that drops
+  the face. Next things to try: log `OnSubmitSelection` (box id, type) to see whether the face click even reaches the
+  page; and check the selection box's focus/filter switching when the Rib box was last active.
+- Workaround meanwhile: pick the face first, then the sketch; or close and reopen the panel.
+
 ### Still to do
 
 - Republish the `lab-latest` release so new installs get the fixed scripts. PCs that are already installed pick up
