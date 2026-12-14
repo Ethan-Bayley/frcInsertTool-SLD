@@ -59,6 +59,7 @@ Redbacks Design Lib tab.
   in either order, and the panel plans the 4 pockets. So SOLIDWORKS allows it; it's the interactive pick that drops
   the face. Next things to try: log `OnSubmitSelection` (box id, type) to see whether the face click even reaches the
   page; and check the selection box's focus/filter switching when the Rib box was last active.
+- **Likely cause (found later at home):** clicks in the model go to the *active* selection box, through its filter. After the sketch was picked, **Rib sketch** (sketches only) stayed active, so a face click was filtered out; the API test skips that filter, which is why it couldn't reproduce it. Fix: after a rib sketch is picked and no face is picked yet, focus goes back to **Faces**. Not yet tried by hand on a lab PC. Manual way meanwhile: click inside the Faces box, then click the face.
 - Workaround meanwhile: pick the face first, then the sketch; or close and reopen the panel.
 
 ### Still to do

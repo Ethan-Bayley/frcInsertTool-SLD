@@ -83,6 +83,24 @@ def pick_cad(names: list[str]) -> str | None:
     return cad[0]
 
 
+def cad_from_zip(data: bytes, depth: int = 0) -> tuple[str | None, bytes | None]:
+    """The main CAD file in a zip as (name, bytes). Some vendors zip their zips (goBILDA's 5000-0002-0001.zip
+    holds "... part.zip" and "... assembly.zip"): then look inside those, the single-part one first."""
+    with zipfile.ZipFile(io.BytesIO(data)) as zf:
+        names = zf.namelist()
+        name = pick_cad(names)
+        if name:
+            return name, zf.read(name)
+        if depth >= 2:
+            return None, None
+        inner = [n for n in names if n.lower().endswith(".zip") and not n.startswith("__MACOSX")]
+        for n in sorted(inner, key=lambda n: (0 if "part" in Path(n).name.lower() else 1, n)):
+            found = cad_from_zip(zf.read(n), depth + 1)
+            if found[0]:
+                return found
+    return None, None
+
+
 def safe(s: str) -> str:
     s = re.sub(r"-{2,}", "-", "".join(c if c.isalnum() or c in "-_." else "-" for c in s)).strip("-")
     if len(s) > 72:   # keep paths well under Windows' 260-character limit
@@ -123,13 +141,12 @@ def build(args) -> int:
         data = download(url)
         dest_dir.mkdir(parents=True, exist_ok=True)
         if data[:4] == b"PK\x03\x04":
-            with zipfile.ZipFile(io.BytesIO(data)) as zf:
-                name = pick_cad(zf.namelist())
-                if not name:
-                    raise ValueError("zip has no CAD file")
-                f = dest_dir / (safe(stem) + Path(name).suffix.lower())
-                f.write_bytes(zf.read(name))
-                return f
+            name, content = cad_from_zip(data)
+            if not name:
+                raise ValueError("zip has no CAD file")
+            f = dest_dir / (safe(stem) + Path(name).suffix.lower())
+            f.write_bytes(content)
+            return f
         ext = Path(url.split("?")[0]).suffix.lower()
         if ext not in CAD_EXT and data[:200].lstrip().upper().startswith(b"ISO-10303"):
             ext = ".step"

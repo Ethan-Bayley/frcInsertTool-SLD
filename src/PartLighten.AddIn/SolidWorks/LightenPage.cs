@@ -531,6 +531,10 @@ namespace PartLighten.SolidWorks
         {
             // a new face: forget which earlier Lighten we started from
             if (id == (int)Id.Faces) _loadedFrom = null;
+            // Clicks in the model go to the ACTIVE selection box, through its filter, and Rib sketch only takes
+            // sketches: after a sketch is picked, a click on a face was filtered out ("ignored"). With no face picked
+            // yet, hand the focus back to Faces so the next click on a face lands there.
+            if (id == (int)Id.RibSketch && count > 0 && _faces.ItemCount == 0) _faces.SetSelectionFocus();
             Schedule();
         }
 

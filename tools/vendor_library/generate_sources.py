@@ -26,6 +26,8 @@ HERE = Path(__file__).resolve().parent
 # (category, regex on the product name) - first match wins
 RULES = [
     ("Field & Game Elements", r"biobuzz|decode|into the deep|reefscape|crescendo|centerstage|power play|scoring element|game element|\bfield\b|perimeter|\bhive\b|driver station"),
+    # bare DC motors sold with a pinion or gear on the shaft ("5000 Series 12VDC Motor with 8mm REX Pinion Shaft")
+    ("Motors", r"\b\d+ ?v ?dc motor\b"),
     ("Motors", r"(\bkraken\b|falcon 500|\bminion\b)(?!.*(gear|pinion|adapter|spacer|board|pulley|sprocket|hub|shaft|mount|plate))"),
     ("Electronics/Motor Controllers", r"\bspark (max|flex|mini|lite)\b|motor controller|talon|victor"),
     ("Motors/Servos", r"\bservos?\b(?!.*(hub|block|power|bracket|cable|horn|extension|programmer|tester|shaft|mount|plate))"),
