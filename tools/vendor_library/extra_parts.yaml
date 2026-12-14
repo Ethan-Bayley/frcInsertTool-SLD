@@ -4,7 +4,7 @@ parts:
 - id: sds-mk5i-swerve-module
   name: MK5i Swerve Module
   vendor: SDS
-  category: Wheels & Drivetrain/Swerve
+  category: Swerve
   programs:
   - FRC
   page: https://www.swervedrivespecialties.com/products/mk5i-swerve-module
@@ -17,7 +17,7 @@ parts:
 - id: sds-mk5n-swerve-module
   name: MK5n Swerve Module
   vendor: SDS
-  category: Wheels & Drivetrain/Swerve
+  category: Swerve
   programs:
   - FRC
   page: https://www.swervedrivespecialties.com/products/mk5n-swerve-module

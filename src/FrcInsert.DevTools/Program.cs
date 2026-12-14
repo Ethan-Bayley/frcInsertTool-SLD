@@ -619,7 +619,7 @@ namespace FrcInsert.DevTools
             return new Dictionary<string, object>
             {
                 ["id"] = "sample-tube", ["name"] = "Box tube (any length)", ["vendor"] = "Redbacks",
-                ["category"] = "Structure/Channel & Tube/Tube", ["tags"] = new[] { "tube", "box tube", "2x1", "1x1", "2x2", "1.5x1.5", "aluminum", "aluminium", "rectangular" },
+                ["category"] = "Extrusions & Shafts/Tube", ["tags"] = new[] { "tube", "box tube", "2x1", "1x1", "2x2", "1.5x1.5", "aluminum", "aluminium", "rectangular" },
                 ["mode"] = "parametric", ["file"] = file, ["sha256"] = Sha(Path.Combine(outDir, file)),
                 ["thumbnail"] = "thumbs/sample-tube.png",
                 ["connectors"] = new[] { "Start" },
@@ -676,7 +676,7 @@ namespace FrcInsert.DevTools
             return new Dictionary<string, object>
             {
                 ["id"] = "sample-spacer", ["name"] = "Round spacer (any length)", ["vendor"] = "Redbacks",
-                ["category"] = "Shafts, Bearings & Spacers/Spacers & Standoffs", ["tags"] = new[] { "spacer", "standoff", "round spacer", "aluminum" },
+                ["category"] = "Spacers & Standoffs", ["tags"] = new[] { "spacer", "standoff", "round spacer", "aluminum" },
                 ["mode"] = "parametric", ["file"] = file, ["sha256"] = Sha(Path.Combine(outDir, file)),
                 ["thumbnail"] = "thumbs/sample-spacer.png",
                 ["connectors"] = new[] { "Face" },
@@ -746,7 +746,7 @@ namespace FrcInsert.DevTools
             return new Dictionary<string, object>
             {
                 ["id"] = "sample-bearing", ["name"] = "Flanged bearing (exported example)", ["vendor"] = "Redbacks",
-                ["category"] = "Shafts, Bearings & Spacers/Bearings/Flanged Bearings", ["tags"] = new[] { "bearing", "sample", "exported" },
+                ["category"] = "Bearings & Bushings/Flanged Bearings", ["tags"] = new[] { "bearing", "sample", "exported" },
                 ["format"] = "PARASOLID", ["mode"] = "variants",
                 ["parameters"] = new object[]
                 {

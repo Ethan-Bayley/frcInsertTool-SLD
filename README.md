@@ -191,7 +191,7 @@ every configuration) and list their names: `"connectors": ["Start"]`.
 
 ## Bearing builder
 
-**Bearing builder (any size)** is always in the list (Shafts, Bearings & Spacers › Bearings), even without a library.
+**Bearing builder (any size)** is always in the list (Bearings & Bushings), even without a library.
 
 - **Code ↔ sizes, both ways.** Type a code and the bore, OD, width, flange and seal fill in. Change a size and the
   code updates, or shows "Custom size" with the nearest standard bearing.
@@ -219,20 +219,20 @@ every configuration) and list their names: `"connectors": ["Start"]`.
 
 ## Screw builder
 
-**Screws: socket, button, countersunk (metric)** and **(inch)** are always in the list (Fasteners & Hardware ›
+**Screws: socket, button, countersunk (metric)** and **(inch)** are always in the list (Fasteners ›
 Screws & Bolts). Pick the head
 (socket/SHCS, button/BHCS, flat/FHCS), the size and the length. Like the bearing, each screw is a configuration of
 one shipped, equation-driven master (`COTS/frc-screw-metric.SLDPRT` / `frc-screw-inch.SLDPRT`), named and part-numbered
 like `M3x10 SHCS` or `#10-32 x 0.5 BHCS`. Head sizes follow ISO 4762 / 7380 / 10642 and ASME B18.3. Its **Seat**
 coordinate system sits under the head, so **Mate by** puts the screw into a hole.
 
-**Nut & washer builder (metric / inch)**, in Fasteners & Hardware › Nuts & Washers, covers the same sizes: hex nuts
+**Nut & washer builder (metric / inch)**, in Fasteners › Nuts & Washers, covers the same sizes: hex nuts
 (ISO 4032 / ASME B18.6.3 and B18.2.2) and flat washers (ISO 7089 / SAE). Configurations are named `M3 hex nut`,
 `#10 flat washer` and so on. Threads aren't modelled.
 
 ## Shaft builder
 
-**Shaft builder (hex / round, any length)** is in Shafts, Bearings & Spacers › Shafts. Pick a profile (½″ or ⅜″ hex, or ½″, ⅜″,
+**Shaft builder (hex / round, any length)** is in Extrusions & Shafts › Shafts. Pick a profile (½″ or ⅜″ hex, or ½″, ⅜″,
 ¼″, 8, 6, 5 or 4 mm round) and a length (in any unit; it's named in inches). Each shaft is a configuration of `COTS/frc-shaft.SLDPRT` named and
 part-numbered like `1/2 hex x 6 in`. Each end can be **Plain**, a **Tapped hole**, or **Bolt + washer** (the tapped hole with
 a button-head retaining bolt and flat washer), always metric: M6 on ½″ shafts, M5 on ⅜″, M3 on ¼″, M4/M3/M2.5/M2 on 8/6/5/4 mm.
@@ -293,10 +293,13 @@ unit, so they are also the same configuration whichever unit the boxes show. Scr
 
 ## Folders
 
-The library is grouped the way a robot is built: **Structure**, **Fasteners & Hardware**, **Shafts, Bearings &
-Spacers**, **Power Transmission**, **Motors & Gearboxes**, **Wheels & Drivetrain**, **Electronics**, **Mechanisms**,
-**Pneumatics**, **Field & Game Elements**. Each has sub-folders (e.g. Power Transmission › Gears › Pinions), and big
-folders group their parts under collapsible vendor headings.
+The library uses the same groups as FRCDesignApp's FRCDesignLib in Onshape, in the same order: **Fasteners**,
+**Bearings & Bushings**, **Gears**, **Pulleys & Belt Accessories**, **Sprockets & Chain Accessories**, **Wheels**,
+**Gearboxes**, **Spacers & Standoffs**, **Shaft & Bearing Accessories**, **Control System**, **Sensors & Cameras**,
+**Motors & Servos**, **Pneumatics**, **Structure**, **Extrusions & Shafts**, **Swerve**, **Linear Mechanism Components**,
+then **Mechanisms** and **Field & Game Elements**, which FRCDesignLib doesn't have. Big groups have sub-folders (e.g. Gears ›
+Pinions), and big folders group their parts under collapsible vendor headings. The folders are set by `LAYOUT` in
+`tools/vendor_library/generate_sources.py`.
 
 ## Pack and Go
 

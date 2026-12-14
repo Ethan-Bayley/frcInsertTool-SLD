@@ -627,11 +627,13 @@ namespace FrcInsert.UI
             UpdatePreview();
         }
 
-        /// <summary>Top-level folders in the order you build a robot; anything else follows alphabetically.</summary>
+        /// <summary>Top-level folders in FRCDesignApp's order (its FRCDesignLib groups); anything else follows alphabetically.</summary>
         static readonly string[] TopOrder =
         {
-            "Structure", "Fasteners & Hardware", "Shafts, Bearings & Spacers", "Power Transmission", "Motors & Gearboxes",
-            "Wheels & Drivetrain", "Electronics", "Mechanisms", "Pneumatics", "Field & Game Elements", "Other",
+            "Fasteners", "Bearings & Bushings", "Gears", "Pulleys & Belt Accessories", "Sprockets & Chain Accessories", "Wheels",
+            "Gearboxes", "Spacers & Standoffs", "Shaft & Bearing Accessories", "Control System", "Sensors & Cameras",
+            "Motors & Servos", "Pneumatics", "Structure", "Extrusions & Shafts", "Swerve", "Linear Mechanism Components",
+            "Mechanisms", "Field & Game Elements", "Other",
         };
 
         /// <summary>Back to the home page from anywhere: closes a part page, leaves folders, clears the search and vendor filter.</summary>

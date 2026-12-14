@@ -124,27 +124,38 @@ SUBFOLDERS = {
 }
 
 
-# Final folder layout, grouped the way a robot is built (the RULES above only decide what a part is).
-# Longest prefix wins: "Motion/Gears/Pinions" -> "Power Transmission/Gears/Pinions".
+# Final folder layout: FRCDesign's groups (FRCDesignApp's FRCDesignLib), so it reads like the Onshape app; big groups
+# keep sub-folders. The RULES above only decide what a part is.
+# Longest prefix wins: "Motion/Gears/Pinions" -> "Gears/Pinions".
 LAYOUT = [
-    ("Hardware", "Fasteners & Hardware"),
-    ("Motion/Shafts & Spacers", "Shafts, Bearings & Spacers"),
-    ("Motion/Bearings", "Shafts, Bearings & Spacers/Bearings"),
-    ("Motion/Hubs & Couplers", "Shafts, Bearings & Spacers/Hubs & Couplers"),
-    ("Motion/Gears", "Power Transmission/Gears"),
-    ("Motion/Sprockets & Chain", "Power Transmission/Sprockets & Chain"),
-    ("Motion/Pulleys & Belts", "Power Transmission/Pulleys & Belts"),
+    ("Hardware", "Fasteners"),
+    ("Motion/Bearings", "Bearings & Bushings"),
+    ("Motion/Bearings/Bearing Blocks & Mounts", "Shaft & Bearing Accessories/Bearing Blocks & Mounts"),
+    ("Motion/Shafts & Spacers", "Spacers & Standoffs"),
+    ("Motion/Shafts & Spacers/Spacers & Standoffs", "Spacers & Standoffs"),
+    ("Motion/Shafts & Spacers/Shafts", "Extrusions & Shafts/Shafts"),
+    ("Motion/Shafts & Spacers/Collars", "Shaft & Bearing Accessories/Collars"),
+    ("Motion/Hubs & Couplers", "Shaft & Bearing Accessories/Hubs & Couplers"),
+    ("Motion/Gears", "Gears"),
+    ("Motion/Pulleys & Belts", "Pulleys & Belt Accessories"),
+    ("Motion/Sprockets & Chain", "Sprockets & Chain Accessories"),
     ("Motion/Springs, Hinges & Linkages", "Mechanisms/Springs, Hinges & Linkages"),
-    ("Motors/Brushless", "Motors & Gearboxes/Brushless Motors"),
-    ("Motors/Brushed & Gear Motors", "Motors & Gearboxes/Brushed & Gear Motors"),
-    ("Motors/Servos", "Motors & Gearboxes/Servos"),
-    ("Motors", "Motors & Gearboxes/Brushless Motors"),
-    ("Gearboxes/Planetary", "Motors & Gearboxes/Planetary Gearboxes"),
-    ("Gearboxes/Spur & Right-Angle", "Motors & Gearboxes/Spur & Right-Angle Gearboxes"),
-    ("Gearboxes", "Motors & Gearboxes/Spur & Right-Angle Gearboxes"),
-    ("Wheels", "Wheels & Drivetrain"),
-    ("Drivetrain & Chassis", "Wheels & Drivetrain/Chassis & Kits"),
-    ("Linear Motion", "Mechanisms/Linear Motion"),
+    ("Gearboxes/Planetary", "Gearboxes/Planetary"),
+    ("Gearboxes/Spur & Right-Angle", "Gearboxes/Spur & Right-Angle"),
+    ("Gearboxes", "Gearboxes/Spur & Right-Angle"),
+    ("Electronics", "Control System"),
+    ("Electronics/Control System", "Control System/Hubs, Radios & CAN"),
+    ("Electronics/Cameras & Vision", "Sensors & Cameras/Cameras & Vision"),
+    ("Electronics/Sensors & Encoders", "Sensors & Cameras/Sensors & Encoders"),
+    ("Motors/Brushless", "Motors & Servos/Brushless Motors"),
+    ("Motors/Brushed & Gear Motors", "Motors & Servos/Brushed & Gear Motors"),
+    ("Motors/Servos", "Motors & Servos/Servos"),
+    ("Motors", "Motors & Servos/Brushless Motors"),
+    ("Structure/Brackets & Plates", "Structure"),
+    ("Structure/Channel & Tube", "Extrusions & Shafts"),
+    ("Wheels/Swerve", "Swerve"),
+    ("Linear Motion", "Linear Mechanism Components"),
+    ("Drivetrain & Chassis", "Mechanisms/Drivetrains & Chassis"),
     ("Mechanisms", "Mechanisms/Shooters, Intakes & Arms"),
 ]
 
@@ -402,6 +413,61 @@ def sds_sources(path: Path) -> list[dict]:
                            "https://www.swervedrivespecialties.com/products/")
 
 
+# goBILDA's Yellow Jacket motors as ONE part with Speed and Shaft dropdowns, like ConfigLib's "Motors (GB)" in
+# FRCDesignApp, instead of one part per series. Shafts by part number prefix, in dropdown order.
+YJ_SHAFTS = [
+    ("5203-2402", "8mm REX, 24mm (5203)"),
+    ("5204-8002", "8mm REX, 80mm (5204)"),
+    ("5202-2402", "6mm D, 24mm, 36mm gearbox (5202)"),
+    ("5202-0002", "6mm D, 24mm (5202, older)"),
+    ("5000-0002-4008", "8mm REX pinion shaft (5000)"),
+    ("5000-0002-0001", "Plain motor shaft (5000)"),
+]
+YJ_ID = "gb-yellow-jacket-motor"
+BARE = "6000 RPM, bare motor (no gearbox)"
+YJ_DEFAULT = "5203-2402-0019"                          # 312 RPM, 8mm REX: the usual pick
+
+
+def merge_yellow_jackets(parts: list[dict]) -> list[dict]:
+    def shaft(pn):
+        return next((label for prefix, label in YJ_SHAFTS if pn.startswith(prefix)), None)
+
+    rows, members = [], []
+    for p in parts:
+        own = []
+        for v in p.get("variants") or [{"values": {"Option": p["name"]}, "cad": p.get("cad"), "partNo": p.get("partNo", "")}]:
+            pn, text = v.get("partNo") or "", next(iter(v["values"].values()), p["name"])
+            s = shaft(pn)
+            if not s or not v.get("cad"):
+                continue
+            if pn.startswith("5000-"):
+                rpm, speed = 6000, BARE
+            else:
+                ratio = re.search(r"([\d.]+):1 Ratio", text)
+                rpm = re.search(r"(\d+) RPM", text)
+                if not (ratio and rpm):
+                    continue
+                rpm = int(rpm.group(1))
+                speed = f"{rpm} RPM ({ratio.group(1)}:1)"
+            own.append((rpm, speed == BARE, [l for _, l in YJ_SHAFTS].index(s), {"values": {"Speed": speed, "Shaft": s}, "cad": v["cad"], "partNo": pn}))
+        if own and len(own) == len(p.get("variants") or [0]):     # only parts whose every file fits the dropdowns
+            rows += own
+            members.append(p["id"])
+    if not rows:
+        return parts
+    members = set(members)
+    first = next(p for p in parts if p["id"] in members)
+    rows.sort(key=lambda r: (-r[0], r[1], r[2]))            # fastest first, the 1:1 gearbox before the bare motor
+    pns = [r[3]["partNo"] for r in rows]
+    merged = {"id": YJ_ID, "name": "Yellow Jacket Motor (goBILDA)", "vendor": "goBILDA", "category": first["category"],
+              "programs": first.get("programs", []), "page": "https://www.gobilda.com/yellow-jacket-planetary-gear-motors/",
+              "tags": ["gobilda", "yellow jacket", "5202", "5203", "5204", "5000", "12vdc", "motor"] + pns,
+              # the dropdowns' order (build_library otherwise lists options in file order); the first file is the default
+              "options": {"Speed": list(dict.fromkeys(r[3]["values"]["Speed"] for r in rows)), "Shaft": [l for _, l in YJ_SHAFTS]},
+              "variants": sorted((r[3] for r in rows), key=lambda v: v["partNo"] != YJ_DEFAULT)}
+    return [merged] + [p for p in parts if p["id"] not in members]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rev", type=Path)
@@ -416,7 +482,7 @@ def main():
     if a.rev:
         parts += rev_sources(a.rev)
     if a.gobilda:
-        parts += gobilda_sources(a.gobilda)
+        parts += merge_yellow_jackets(gobilda_sources(a.gobilda))
     if a.andymark:
         parts += andymark_sources(a.andymark)
     if a.wcp:

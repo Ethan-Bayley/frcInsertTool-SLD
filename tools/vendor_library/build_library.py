@@ -213,6 +213,8 @@ def build(args) -> int:
             for r in records:
                 if r["values"][key] not in opts:
                     opts.append(r["values"][key])
+            order = (p.get("options") or {}).get(key) or []         # sources.yaml can set the dropdown's order
+            opts.sort(key=lambda o: order.index(o) if o in order else len(order))
             params.append({"key": key, "label": key, "type": "enum", "options": opts})
         entry = {
             "id": pid,
