@@ -29,8 +29,10 @@ if (Test-Path $dll) {
 }
 $lighten = Join-Path $installDir 'PartLighten.dll'
 if (Test-Path $lighten) { & (Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\RegAsm.exe') /unregister /silent $lighten | Out-Null }
-reg delete "HKLM\SOFTWARE\SolidWorks\AddIns\$AddinGuid" /f 2>$null | Out-Null
-reg delete "HKLM\SOFTWARE\SolidWorks\AddIns\{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}" /f 2>$null | Out-Null
+# PowerShell's registry provider, not reg.exe (school PCs block reg.exe by policy)
+foreach ($g in $AddinGuid, '{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}') {
+    Remove-Item "HKLM:\SOFTWARE\SolidWorks\AddIns\$g" -Recurse -Force -ErrorAction SilentlyContinue
+}
 if (Test-Path $installDir) { Remove-Item $installDir -Recurse -Force }
 foreach ($f in 'lab-settings.json', 'updater.json', 'app-version.txt', 'sync-state.json') {
     Remove-Item (Join-Path $machineDir $f) -ErrorAction SilentlyContinue

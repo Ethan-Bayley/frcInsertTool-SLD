@@ -95,11 +95,15 @@ foreach ($script in 'lab-updater.ps1', 'uninstall-lab.ps1') {
 $regasm = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\RegAsm.exe'
 $out = & $regasm /codebase /silent $dll 2>&1
 if ($LASTEXITCODE -ne 0) { throw "RegAsm failed: $out" }
-# (the DLL's own registration writes this too; repeated so it's certain) 1 = on at start-up unless a student turns it off
-$key = "HKLM\SOFTWARE\SolidWorks\AddIns\$AddinGuid"
-reg add $key /ve /t REG_DWORD /d 1 /f | Out-Null
-reg add $key /v Title /t REG_SZ /d 'Redbacks Design Lib' /f | Out-Null
-reg add $key /v Description /t REG_SZ /d 'FRC/FTC vendor parts and builders for Barker Redbacks' /f | Out-Null
+# (the DLL's own registration writes this too; repeated so it's certain) 1 = on at start-up unless a student turns it off.
+# PowerShell's registry provider, not reg.exe: school PCs block reg.exe by policy ("Registry editing has been disabled").
+function Set-AddinKey([string]$guid, [string]$title) {
+    $k = "HKLM:\SOFTWARE\SolidWorks\AddIns\$guid"
+    if (-not (Test-Path $k)) { New-Item $k -Force | Out-Null }
+    Set-ItemProperty $k -Name '(default)' -Value 1 -Type DWord
+    Set-ItemProperty $k -Name Title -Value $title -Type String
+}
+Set-AddinKey $AddinGuid 'Redbacks Design Lib'
 Say "Registered for all users (SOLIDWORKS > Tools > Add-Ins lists 'Redbacks Design Lib')"
 
 # Part Lighten (separate add-in, in the same folder): registers itself in HKLM AddIns, on at start-up
@@ -107,9 +111,7 @@ $lighten = Join-Path $installDir 'PartLighten.dll'
 if (Test-Path $lighten) {
     $out = & $regasm /codebase /silent $lighten 2>&1
     if ($LASTEXITCODE -ne 0) { throw "RegAsm failed for Part Lighten: $out" }
-    $lkey = 'HKLM\SOFTWARE\SolidWorks\AddIns\{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}'
-    reg add $lkey /ve /t REG_DWORD /d 1 /f | Out-Null
-    reg add $lkey /v Title /t REG_SZ /d 'Redbacks Part Lighten' /f | Out-Null
+    Set-AddinKey '{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}' 'Redbacks Part Lighten'
     Say "Registered Redbacks Part Lighten for all users"
     foreach ($p in 'HKCU:\Software\Classes\CLSID\{E8851ACB-CC1E-4EBA-B6FF-0B890451EBBE}', 'HKCU:\Software\Classes\PartLighten.SwAddin') {
         if (Test-Path $p) { Remove-Item $p -Recurse -Force }

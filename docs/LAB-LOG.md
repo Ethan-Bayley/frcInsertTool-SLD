@@ -1,0 +1,47 @@
+# Lab install log
+
+Notes from installing Redbacks Design Lib on real school PCs: what happened, what it meant, what changed.
+Newest first. Add an entry each time something new turns up on a lab PC.
+
+## 2026-12-14: first install on a school PC (ROBO2QK5X63)
+
+Installed with the one-line command from [LAB-INSTALL.md](LAB-INSTALL.md) (`lab-bootstrap.ps1` from the
+`lab-latest` release, add-in build `ae91e34e369c`, version 0.1.0.0).
+
+**Result: works.** Both add-ins load in SOLIDWORKS 33.5 (2025), and the vendor parts (1,177 parts) show in the
+Redbacks Design Lib tab.
+
+### What we saw
+
+- The admin window printed `ERROR: Registry editing has been disabled by your administrator.` five times.
+  - **Cause:** Barker's Group Policy blocks registry tools for students (`DisableRegistryTools = 2` under
+    `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\System`). That blocks `reg.exe` too.
+    `install-lab.ps1` ran five `reg add` lines as a second copy of the SOLIDWORKS add-in keys.
+  - **Effect:** none. `RegAsm` isn't blocked, and its `[ComRegisterFunction]` already writes
+    `HKLM\SOFTWARE\SolidWorks\AddIns\{guid}` (on at start-up, Title, Description) for both add-ins. Checked on the PC:
+    both keys exist, and the COM `CodeBase` points at `C:\Program Files\Redbacks Design Lib\`.
+  - **Fix:** `install-lab.ps1` and `uninstall-lab.ps1` now use PowerShell's registry provider
+    (`New-Item` / `Set-ItemProperty` / `Remove-Item` on `HKLM:\...`). The policy doesn't block that. Before this
+    change, the uninstaller's `reg delete` lines also failed silently on school PCs.
+- **The tab showed only the built-in parts at first.** This was expected. The library is 8.4 GB, 7,811 files, and the
+  first download took about 30 minutes (13:43 to 14:13). SOLIDWORKS was opened at 14:12, just before `catalog.json`
+  arrived (it's written last). The tab checks once a minute and picked the library up at 14:14 without a restart.
+- `thumbnail bearings.json: Library file missing` in `%LOCALAPPDATA%\FrcInsert\frcinsert.log`: harmless. The
+  library has no optional extra-bearings file.
+- If you run the bootstrap command from a normal PowerShell window, it prints `Asking Windows for administrator
+  rights...` and returns straight away. That's normal: the real output is in the admin window that opens.
+
+### Still to do
+
+- Republish the `lab-latest` release so new installs get the fixed scripts. PCs that are already installed pick up
+  the new `lab-updater.ps1` / add-in through the updater. They don't need the install scripts again.
+
+### Useful places on a lab PC
+
+| What | Where |
+|---|---|
+| Install log | `C:\ProgramData\RedbacksDesignLib\install.log` |
+| Library download log | `C:\ProgramData\RedbacksDesignLib\updater.log` |
+| Add-in log (per student) | `%LOCALAPPDATA%\FrcInsert\frcinsert.log` |
+| Student settings | `%APPDATA%\FrcInsert\settings.json` (first run copies `C:\ProgramData\RedbacksDesignLib\lab-settings.json`) |
+| Shared library | `C:\ProgramData\RedbacksDesignLib\vendor-library` |

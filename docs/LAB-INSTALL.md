@@ -49,6 +49,7 @@ the PC meanwhile. If the PC is shut down, it carries on after the next start-up.
 | A red error about running scripts being disabled | School policy blocks PowerShell scripts on this PC: IT has to install it (send them this page). |
 | `The background download couldn't start` | Usually a proxy. Run the command again with ` -Proxy http://<proxy>:<port>` added at the very end. |
 | `SOLIDWORKS is open on this PC` | Close SOLIDWORKS (also in other accounts signed in on the PC), then press Enter. |
+| `ERROR: Registry editing has been disabled by your administrator.` (up to 5 times) | Harmless: older installers also ran `reg.exe`, which school policy blocks; the add-ins were registered anyway. |
 | No Redbacks tab in SOLIDWORKS | Tools › Add-Ins › tick **Redbacks Design Lib** (both boxes), OK. |
 | The vendor parts never show up | Open `C:\ProgramData\RedbacksDesignLib\updater.log` and read the last lines. |
 
