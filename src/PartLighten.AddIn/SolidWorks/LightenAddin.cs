@@ -39,6 +39,12 @@ namespace PartLighten.SolidWorks
         string PanelResult { get; }
         /// <summary>Closes the open panel with OK (true: cuts the pockets) or Cancel.</summary>
         void ClosePanel(bool ok);
+
+        // Ribbon / menu callbacks. SOLIDWORKS calls these by name through IDispatch, and with ClassInterfaceType.None
+        // IDispatch only knows this interface: leave one out and its button silently does nothing.
+        void OnLighten();
+        int OnLightenEnable();
+        void OnHelp();
     }
 
     [ComVisible(true)]
@@ -127,8 +133,8 @@ namespace PartLighten.SolidWorks
             group.IconList = icons.Strips;
             group.MainIconList = icons.Main;
             var both = (int)(swCommandItemType_e.swMenuItem | swCommandItemType_e.swToolbarItem);
-            var lighten = group.AddCommandItem2("Lighten", -1, "Cut lightening pockets into flat faces (walls, bosses, ribs, patterns)", "Part Lighten", 0, nameof(OnLighten), nameof(OnLightenEnable), CmdLighten, both);
-            var help = group.AddCommandItem2("Part Lighten help", -1, "How Part Lighten works", "Part Lighten help", 1, nameof(OnHelp), "", CmdHelp, both);
+            var lighten = group.AddCommandItem2("Lighten", -1, "Cut lightening pockets into flat faces (walls, bosses, ribs, patterns)", "Part Lighten", 0, Callback(nameof(OnLighten)), Callback(nameof(OnLightenEnable)), CmdLighten, both);
+            var help = group.AddCommandItem2("Part Lighten help", -1, "How Part Lighten works", "Part Lighten help", 1, Callback(nameof(OnHelp)), "", CmdHelp, both);
             group.HasToolbar = true;
             group.HasMenu = true;
             group.Activate();
@@ -142,6 +148,14 @@ namespace PartLighten.SolidWorks
                 box.AddCommands(new[] { group.CommandID[lighten], group.CommandID[help] },
                     new[] { (int)swCommandTabButtonTextDisplay_e.swCommandTabButton_TextBelow, (int)swCommandTabButtonTextDisplay_e.swCommandTabButton_TextBelow });
             }
+        }
+
+        /// <summary>A button's callback name; logs loudly if SOLIDWORKS won't be able to reach it through IDispatch.</summary>
+        static string Callback(string name)
+        {
+            if (typeof(IPartLightenApi).GetMethod(name) == null)
+                Log.Write($"BUG: {name} isn't in IPartLightenApi, so SOLIDWORKS can't call it and its button will do nothing");
+            return name;
         }
 
         // ------------------------------------------------------------------ commands (called by SOLIDWORKS by name)

@@ -31,6 +31,19 @@ Redbacks Design Lib tab.
 - If you run the bootstrap command from a normal PowerShell window, it prints `Asking Windows for administrator
   rights...` and returns straight away. That's normal: the real output is in the admin window that opens.
 
+### Part Lighten's ribbon button did nothing
+
+- Clicking **Lighten** (or **Part Lighten help**) did nothing: no panel, no error, and `partlighten.log` never says
+  `panel opened`. This was true since the first version; the smoke test opens the panel through the scripting API
+  (`ShowPanel`), so it never caught it.
+- **Cause:** SOLIDWORKS calls a button's handler by name through the add-in's IDispatch. `LightenAddin` is
+  `ClassInterfaceType.None` with `IPartLightenApi` as its default interface, so IDispatch only knows that
+  interface's members. Checked against the installed DLL: `Version` and `ShowPanel` are found, but `OnLighten`,
+  `OnLightenEnable` and `OnHelp` come back `DISP_E_UNKNOWNNAME`.
+- **Fix:** those three are now in `IPartLightenApi`, and the add-in logs a `BUG:` line at start-up if a button's
+  handler ever goes missing from it again. Needs a rebuild on a PC with Visual Studio / Build Tools (the school PCs
+  have no MSBuild) and a new release before the lab PCs get it.
+
 ### Still to do
 
 - Republish the `lab-latest` release so new installs get the fixed scripts. PCs that are already installed pick up
