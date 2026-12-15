@@ -74,6 +74,11 @@ namespace FrcInsert.UI
 
             _params.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             _params.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            // scroll up and down only: the rows always fit the width, but the vertical bar appearing used to bring a sideways one
+            _body.AutoScroll = false;
+            _body.HorizontalScroll.Maximum = 0;
+            _body.HorizontalScroll.Enabled = _body.HorizontalScroll.Visible = false;
+            _body.AutoScroll = true;
             _body.Controls.Add(_preview);
             _body.Controls.Add(_params);
             _body.Controls.Add(_meta);
@@ -163,20 +168,32 @@ namespace FrcInsert.UI
         {
             Part = part;
             Selection = VariantResolver.DefaultSelection(part);
-            if (values != null) foreach (var kv in values) Selection[kv.Key] = kv.Value;
-            if (part.Mode == PartMode.Variants && VariantResolver.FindVariant(part, Selection) == null)
+            if (values != null)
+            {
+                var v = new Dictionary<string, string>(values, StringComparer.OrdinalIgnoreCase);
+                part.Upgrade(v);                                   // a component inserted by an earlier version
+                foreach (var kv in v) Selection[kv.Key] = kv.Value;
+            }
+            if (part.Mode == PartMode.Variants && part.Cut == null && VariantResolver.FindVariant(part, Selection) == null)
                 VariantResolver.Reconcile(part, Selection, Selection.Keys.FirstOrDefault() ?? "");
 
             _title.Text = part.Name;
-            var meta = new List<string>();
-            if (!string.IsNullOrEmpty(part.Vendor)) meta.Add(part.Vendor);
-            if (part.Properties.TryGetValue("PartNo", out var pn)) meta.Add(pn);
-            meta.Add(part.Category);
-            _meta.Text = string.Join("  ·  ", meta);
             UpdateFav();
             BuildParams();
+            UpdateMeta();
             _body.AutoScrollPosition = Point.Empty;
             LayoutBody();
+        }
+
+        /// <summary>The small line under the options; for stock that is cut to length, also which piece to buy.</summary>
+        void UpdateMeta()
+        {
+            var meta = new List<string>();
+            if (!string.IsNullOrEmpty(Part.Vendor)) meta.Add(Part.Vendor);
+            if (Part.Properties.TryGetValue("PartNo", out var pn)) meta.Add(pn);
+            var cut = Part.Cut?.Describe(Selection);
+            meta.Add(cut ?? Part.Category);
+            _meta.Text = string.Join("  ·  ", meta);
         }
 
         void BuildParams()
@@ -193,7 +210,7 @@ namespace FrcInsert.UI
                 var prm = Part.Parameters.FirstOrDefault(p => VariantResolver.Same(p.Key, key));
                 var label = new Label
                 {
-                    Text = prm?.Label ?? key, UseMnemonic = false, AutoSize = true, Anchor = AnchorStyles.Left,
+                    Name = key, Text = prm?.LabelFor?.Invoke(Selection) ?? prm?.Label ?? key, UseMnemonic = false, AutoSize = true, Anchor = AnchorStyles.Left,
                     Margin = new Padding(4, 10, 10, 6), ForeColor = Theme.Current.Text, BackColor = Theme.Current.Bg,
                 };
                 Control input;
@@ -223,6 +240,7 @@ namespace FrcInsert.UI
                         else if (raw.Length > 0 && !System.Text.RegularExpressions.Regex.IsMatch(raw, "[A-Za-z\"'′″°]") && !string.IsNullOrEmpty(unit))
                             raw += " " + unit;
                         Selection[key] = raw;
+                        if (Part.Cut != null) UpdateMeta();
                         if (!_updating) SelectionChanged?.Invoke();   // the preview follows as you type
                     };
                     box.Box.KeyDown += (s, e) =>
@@ -231,21 +249,34 @@ namespace FrcInsert.UI
                         e.Handled = e.SuppressKeyPress = true;   // no beep
                         InsertClicked?.Invoke();
                     };
-                    box.Box.Leave += (s, e) =>
+                    void Tidy()
                     {
                         // tidy what was typed into the box's unit: "1in" in a mm box becomes "25.4 mm"
                         // (from the box, not the selection: an untouched box shows "152.4 mm" for a selection of "6" inches)
                         if (Units.IsLength(unit) && Units.TryParse(box.Box.Text, unit, out var tv, out var tu))
                         {
                             var tidy = Units.Format(Units.Convert(tv, tu, unit), unit);
-                            if (tidy != box.Box.Text.Trim()) { box.Box.Text = tidy; Selection[key] = tidy; }
+                            if (tidy != box.Box.Text.Trim())
+                            {
+                                // the box rounds for showing (5/16 in is 7.938 mm); the part keeps exactly what was typed
+                                var exact = Selection.TryGetValue(key, out var x) ? x : tidy;
+                                box.Box.Text = tidy;
+                                Selection[key] = exact;
+                            }
                         }
                         SelectionChanged?.Invoke();
-                    };
+                    }
+                    box.Box.Leave += (s, e) => Tidy();
+                    if (prm.Suggest != null)
+                    {
+                        box.Suggest = () => prm.Suggest(Selection);
+                        box.Picked += Tidy;
+                    }
                     string R(double x) => Units.IsLength(prm.Unit) ? Units.Format(Units.Convert(x, prm.Unit, unit), unit) : $"{VariantResolver.FormatNumber(x)} {unit}";
                     _tips.SetToolTip(box.Box, (prm.Min.HasValue || prm.Max.HasValue
                         ? $"{R(prm.Min ?? 0)} to {(prm.Max.HasValue ? R(prm.Max.Value) : "∞")}" : unit) +
-                        (Units.IsLength(unit) ? "\nType any unit: 25 mm, 1 in, 1/2\", 2.5 cm" : ""));
+                        (Units.IsLength(unit) ? (prm.Suggest != null ? "\nType any value, or pick a common one from the list" : "") +
+                        "\nType any unit: 25 mm, 1 in, 1/2\", 2.5 cm" : ""));
                     input = box;
                 }
                 else if (IsBoolean(prm, options))
@@ -310,6 +341,10 @@ namespace FrcInsert.UI
         void RefreshOptions()
         {
             _updating = true;
+            foreach (var l in _params.Controls.OfType<Label>())
+                if (Part.Parameters.FirstOrDefault(p => p.Key == l.Name)?.LabelFor is Func<IDictionary<string, string>, string> labelFor)
+                    l.Text = labelFor(Selection);
+            if (Part.Cut != null) UpdateMeta();
             foreach (Control c in _params.Controls)
             {
                 var key = c.Tag as string;

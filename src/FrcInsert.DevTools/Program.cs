@@ -58,6 +58,8 @@ namespace FrcInsert.DevTools
                     case "inspect": return Inspect(Path.GetFullPath(args[1]));
                     case "packandgo-test": return PackAndGoTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
                     case "shaft-test": return ShaftTest(Path.GetFullPath(args[1]));
+                    case "cut-insert-test": return CutInsertTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
+                    case "cut-test": return CutTest(Path.GetFullPath(args[1]), args.Skip(2).ToArray());
                     case "loadaddin-test":
                     {
                         // can SOLIDWORKS load the add-in itself (no VBA macro) for a per-user install?
@@ -202,13 +204,13 @@ namespace FrcInsert.DevTools
             if (Directory.Exists(outDir)) Directory.Delete(outDir, true);
             Directory.CreateDirectory(outDir);
 
-            var values = T("FrcInsert.Core.Shafts").GetMethod("Values");
-            var profiles = (System.Collections.IEnumerable)T("FrcInsert.Core.Shafts").GetField("Profiles").GetValue(null);
-            Dictionary<string, double> SizesIn(string profileName)
+            var make = T("FrcInsert.Core.Shafts").GetMethod("Make");
+            var values = T("FrcInsert.Core.Shafts").GetMethod("EndSizes");
+            Dictionary<string, double> SizesIn(string shape, double mm)
             {
-                var prof = profiles.Cast<object>().First(x => (string)x.GetType().GetField("Name").GetValue(x) == profileName);
-                var d = (Dictionary<string, string>)values.Invoke(null, new[] { prof });
-                return d.Where(kv => kv.Key != "Type").ToDictionary(kv => kv.Key, kv =>
+                var d = (Dictionary<string, string>)values.Invoke(null, new[] { make.Invoke(null, new object[] { shape == "Hex", mm }) });
+                d["S"] = mm.ToString(System.Globalization.CultureInfo.InvariantCulture) + " mm";
+                return d.ToDictionary(kv => kv.Key, kv =>
                 {
                     var m = Regex.Match(kv.Value, "^([0-9.]+)\\s*(mm|in)$");
                     var v = double.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
@@ -217,33 +219,39 @@ namespace FrcInsert.DevTools
             }
             var cases = new[]
             {
-                ("1/2 in. hex", "6", "Tapped hole", "Bolt + washer"),
-                ("1/2 in. hex", "6", "Plain", "Plain"),
-                ("3/8 in. hex", "100 mm", "Bolt + washer", "Bolt + washer"),
-                ("8 mm round", "100 mm", "Bolt + washer", "Plain"),
-                ("3/8 in. hex", "4", "Tapped hole", "Tapped hole"),
+                ("Hex", 12.7, "6", "Tapped hole", "Bolt + washer"),
+                ("Hex", 12.7, "6", "Plain", "Plain"),
+                ("Hex", 9.525, "100 mm", "Bolt + washer", "Bolt + washer"),
+                ("Round", 8.0, "100 mm", "Bolt + washer", "Plain"),
+                ("Hex", 9.525, "4", "Tapped hole", "Tapped hole"),
+                // sizes typed in: odd ones, and the ends of the range
+                ("Round", 7.35, "123.4 mm", "Plain", "Tapped hole"),
+                ("Hex", 17.3, "33.33 mm", "Plain", "Plain"),
+                ("Round", 1.0, "20 mm", "Plain", "Plain"),
+                ("Round", 150.0, "10 mm", "Plain", "Plain"),
+                ("Round", 31.75, "1500 mm", "Bolt + washer", "Plain"),
             };
             string file = null;
-            var made = new List<(string cfg, string prof, double len, int e1, int e2)>();
-            foreach (var (prof, len, e1, e2) in cases)
+            var made = new List<(string cfg, string prof, double mm, double len, int e1, int e2)>();
+            foreach (var (prof, mm, len, e1, e2) in cases)
             {
-                var sel = new Dictionary<string, string> { ["Profile"] = prof, ["Length"] = len, ["End1"] = e1, ["End2"] = e2 };
+                var sel = new Dictionary<string, string> { ["Shape"] = prof, ["Size"] = mm.ToString(System.Globalization.CultureInfo.InvariantCulture) + " mm", ["Length"] = len, ["End1"] = e1, ["End2"] = e2 };
                 var prepared = prepare.Invoke(preparer, new object[] { part, sel, null, outDir });
                 file = (string)prepared.GetType().GetField("Path").GetValue(prepared);
                 var cfg = (string)prepared.GetType().GetField("Configuration").GetValue(prepared);
                 var lenIn = len.EndsWith("mm") ? double.Parse(len.Replace("mm", "").Trim(), System.Globalization.CultureInfo.InvariantCulture) / 25.4 : double.Parse(len, System.Globalization.CultureInfo.InvariantCulture);
                 int Idx(string e) => e == "Plain" ? 0 : e == "Tapped hole" ? 1 : 2;
-                made.Add((cfg, prof, lenIn, Idx(e1), Idx(e2)));
+                made.Add((cfg, prof, mm, lenIn, Idx(e1), Idx(e2)));
                 Console.WriteLine($"  made [{cfg}]");
             }
             int err = 0, warn = 0;
             var doc = _sw.OpenDoc6(file, (int)swDocumentTypes_e.swDocPART, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref err, ref warn);
-            foreach (var (cfg, prof, lenIn, e1, e2) in made)
+            foreach (var (cfg, prof, mm, lenIn, e1, e2) in made)
             {
                 doc.ShowConfiguration2(cfg);
                 doc.ForceRebuild3(false);
-                var s = SizesIn(prof);
-                var hex = prof.Contains("hex");
+                var s = SizesIn(prof, mm);
+                var hex = prof == "Hex";
                 var area = hex ? Math.Sqrt(3) / 2 * s["S"] * s["S"] : Math.PI * s["S"] * s["S"] / 4;
                 double Hole() => Math.PI * s["TapD"] * s["TapD"] / 4 * s["TapDepth"];
                 double Bolt() => Math.PI * (s["WasherOD"] * s["WasherOD"] - s["TapD"] * s["TapD"]) / 4 * s["WasherT"] + Math.PI * s["HeadD"] * s["HeadD"] / 4 * s["HeadH"];
@@ -260,6 +268,136 @@ namespace FrcInsert.DevTools
             }
             _sw.CloseDoc(doc.GetTitle());
             Console.WriteLine(fails == 0 ? "\nShaft test passed." : $"\n{fails} shaft check(s) FAILED.");
+            return fails == 0 ? 0 : 1;
+        }
+
+        // ============================================================ cut to length
+        /// <summary>
+        /// cut-test &lt;libraryDir&gt; [partId...] [--own-instance]: cuts the library's shafts, tubes and rails to odd lengths with
+        /// the add-in's own code and checks each file: exact length, same width, a clip still on, volume in proportion.
+        /// </summary>
+        static int CutTest(string libraryDir, string[] only)
+        {
+            int fails = 0;
+            void Check(bool ok, string what) { Console.WriteLine((ok ? "  ok    " : "  FAIL  ") + what); if (!ok) fails++; }
+            var dll = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "Release", "FrcInsert.dll"));
+            var asm = System.Reflection.Assembly.LoadFrom(dll);
+            Type T(string n) => asm.GetType(n, true);
+            dynamic Get(object o, string name) => o.GetType().GetField(name) is System.Reflection.FieldInfo f ? f.GetValue(o) : o.GetType().GetProperty(name).GetValue(o);
+            var libType = T("FrcInsert.Core.Library");
+            var lib = Activator.CreateInstance(libType, libraryDir, null);
+            libType.GetMethod("Load").Invoke(lib, null);
+            var getLib = System.Linq.Expressions.Expression.Lambda(typeof(Func<>).MakeGenericType(libType),
+                System.Linq.Expressions.Expression.Constant(lib, libType)).Compile();
+            var preparer = Activator.CreateInstance(T("FrcInsert.SolidWorks.PartPreparer"), _sw, getLib);
+            var prepare = preparer.GetType().GetMethod("Prepare");
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+
+            double[] Measure(string path, out int bodies)
+            {
+                int e = 0, w = 0;
+                var doc = _sw.OpenDoc6(path, (int)swDocumentTypes_e.swDocPART, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref e, ref w);
+                object list = ((PartDoc)doc).GetBodies2((int)swBodyType_e.swSolidBody, false);
+                var all = ((object[])list).Cast<Body2>().ToList();
+                bodies = all.Count;
+                var main = all.OrderByDescending(b => ((double[])b.GetMassProperties(1))[3]).First();
+                double Span(int a)
+                {
+                    main.GetExtremePoint(a == 0 ? 1 : 0, a == 1 ? 1 : 0, a == 2 ? 1 : 0, out var x, out var y, out var z);
+                    main.GetExtremePoint(a == 0 ? -1 : 0, a == 1 ? -1 : 0, a == 2 ? -1 : 0, out var x2, out var y2, out var z2);
+                    return ((a == 0 ? x : a == 1 ? y : z) - (a == 0 ? x2 : a == 1 ? y2 : z2)) * 1000;
+                }
+                var r = new[] { Span(0), Span(1), Span(2) }.OrderByDescending(v => v).Concat(new[] { ((double[])main.GetMassProperties(1))[3] * 1e9 }).ToArray();
+                _sw.CloseDoc(doc.GetTitle());
+                return r;
+            }
+
+            foreach (var part in (System.Collections.IEnumerable)Get(Get(lib, "Catalog"), "Parts"))
+            {
+                object cut = Get(part, "Cut");
+                string id = Get(part, "Id");
+                if (cut == null || (only.Length > 0 && !only.Contains(id))) continue;
+                string unit = Get(cut, "Unit");
+                foreach (var type in (List<string>)Get(cut, "Types"))
+                {
+                    var lengths = ((System.Collections.IEnumerable)Get(cut, "Pieces")).Cast<object>()
+                        .Where(p => (string)Get(p, "Type") == type).Select(p => (double)Get(p, "Length")).OrderBy(v => v).ToList();
+                    var sold = lengths[lengths.Count / 2];
+                    var want = Math.Round(sold * 0.8731, 2);
+                    if (lengths.Any(l => l >= want && l < sold)) want = Math.Round(sold - (unit == "in" ? 0.13 : 1.37), 2);
+                    try
+                    {
+                        string Make(double len)
+                        {
+                            var sel = new Dictionary<string, string> { ["Type"] = type, ["Length"] = len.ToString(inv) + " " + unit };
+                            var t0 = DateTime.Now;
+                            var prepared = prepare.Invoke(preparer, new object[] { part, sel, null, null });
+                            Console.WriteLine($"        {len} {unit}: {(DateTime.Now - t0).TotalSeconds:0.0} s");
+                            return (string)Get(prepared, "Path");
+                        }
+                        var whole = Measure(Make(sold), out var wholeBodies);
+                        var path = Make(want);
+                        var got = Measure(path, out var bodies);
+                        var mm = want * (unit == "in" ? 25.4 : 1);
+                        var all = new[] { got[0], got[1], got[2] };
+                        Check(all.Any(v => Math.Abs(v - mm) < 0.001) && bodies == wholeBodies && got[3] < whole[3] && Math.Abs(got[3] / whole[3] - want / sold) < 0.06,
+                            $"{id} [{type}] {sold} -> {want} {unit}: measures {string.Join(" x ", all.Select(v => v.ToString("0.###", inv)))} mm, {bodies}/{wholeBodies} bodies, volume {got[3] / whole[3]:0.000} of it (length {want / sold:0.000})  {Path.GetFileName(path)}");
+                    }
+                    catch (Exception e) { Check(false, $"{id} [{type}]: {e.InnerException ?? e}"); }
+                }
+            }
+            Console.WriteLine(fails == 0 ? "\nCut test passed." : $"\n{fails} cut check(s) FAILED.");
+            return fails == 0 ? 0 : 1;
+        }
+
+        /// <summary>
+        /// cut-insert-test &lt;libraryDir&gt; &lt;outDir&gt; [--own-instance]: inserts a cut shaft and a built one into a saved assembly
+        /// with the add-in's own InsertService, then changes both with Replace, and checks what the assembly ends up with.
+        /// </summary>
+        static int CutInsertTest(string libraryDir, string outDir)
+        {
+            int fails = 0;
+            void Check(bool ok, string what) { Console.WriteLine((ok ? "  ok    " : "  FAIL  ") + what); if (!ok) fails++; }
+            var asm = System.Reflection.Assembly.LoadFrom(Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "Release", "FrcInsert.dll")));
+            Type T(string n) => asm.GetType(n, true);
+            object Func(Type t, object value) => System.Linq.Expressions.Expression.Lambda(typeof(Func<>).MakeGenericType(t),
+                System.Linq.Expressions.Expression.Constant(value, t)).Compile();
+            var libType = T("FrcInsert.Core.Library");
+            var lib = Activator.CreateInstance(libType, libraryDir, null);
+            var catalog = libType.GetMethod("Load").Invoke(lib, null);
+            var preparer = Activator.CreateInstance(T("FrcInsert.SolidWorks.PartPreparer"), _sw, Func(libType, lib));
+            var settingsType = T("FrcInsert.Core.Settings");
+            var inserter = Activator.CreateInstance(T("FrcInsert.SolidWorks.InsertService"), _sw, preparer, Func(settingsType, Activator.CreateInstance(settingsType)));
+            var gb = catalog.GetType().GetMethod("Find").Invoke(catalog, new object[] { "gb-12mm-rex-shaft" });
+            var built = T("FrcInsert.Core.Builtins").GetMethod("Shaft").Invoke(null, null);
+            Dictionary<string, string> D(params string[] kv) => Enumerable.Range(0, kv.Length / 2).ToDictionary(i => kv[i * 2], i => kv[i * 2 + 1]);
+
+            if (Directory.Exists(outDir)) Directory.Delete(outDir, true);
+            Directory.CreateDirectory(outDir);
+            int e = 0, w = 0;
+            var doc = (ModelDoc2)_sw.NewDocument(_sw.GetUserPreferenceStringValue((int)swUserPreferenceStringValue_e.swDefaultTemplateAssembly), 0, 0, 0);
+            var asmPath = Path.Combine(outDir, "CutInsert.SLDASM");
+            doc.Extension.SaveAs3(asmPath, 0, (int)swSaveAsOptions_e.swSaveAsOptions_Silent, null, null, ref e, ref w);
+
+            void Expect(string step, params double[] lengths)
+            {
+                var active = ((ModelDoc2)_sw.ActiveDoc)?.GetPathName();
+                var got = Components((AssemblyDoc)doc).Select(c => Extent(c).Max() * 25.4).OrderBy(v => v).ToList();
+                Check(string.Equals(active, asmPath, StringComparison.OrdinalIgnoreCase), step + ": the assembly is still the open document");
+                Check(got.Count == lengths.Length && got.Zip(lengths.OrderBy(v => v), (a, b) => Math.Abs(a - b) < 0.06).All(x => x),
+                    $"{step}: {string.Join(", ", got.Select(v => v.ToString("0.##")))} mm (want {string.Join(", ", lengths)})");
+            }
+            void Run(string method, object part, Dictionary<string, string> sel)
+            {
+                var m = inserter.GetType().GetMethod(method);
+                m.Invoke(inserter, m.GetParameters().Length == 4 ? new object[] { part, sel, null, null } : new object[] { part, sel, null });
+            }
+            Run("Insert", gb, D("Type", "Stainless Steel", "Length", "77.7 mm")); Expect("insert a cut REX shaft", 77.7);
+            Run("ReplaceSelected", gb, D("Type", "Stainless Steel", "Length", "91.3 mm")); Expect("change its length", 91.3);
+            Run("Insert", built, D("Shape", "Round", "Size", "10 mm", "Length", "123.4 mm", "End1", "Plain", "End2", "Plain")); Expect("insert a 10 mm round shaft", 91.3, 123.4);
+            Run("ReplaceSelected", built, D("Shape", "Hex", "Size", "11 mm", "Length", "55.5 mm", "End1", "Plain", "End2", "Plain")); Expect("change it to an 11 mm hex", 55.5, 91.3);
+            foreach (var f in Directory.GetFiles(Path.Combine(outDir, "COTS"))) Console.WriteLine("        " + Path.GetFileName(f));
+            Console.WriteLine(fails == 0 ? "\nCut insert test passed." : $"\n{fails} check(s) FAILED.");
             return fails == 0 ? 0 : 1;
         }
 
@@ -1565,10 +1703,10 @@ namespace FrcInsert.DevTools
             else Check(false, "screw file open");
 
             // ---- shaft builder
-            string sh1 = Insert(api, "frc-shaft", "{\"Profile\":\"1/2 in. hex\",\"Length\":\"6\"}");
-            string sh2 = Insert(api, "frc-shaft", "{\"Profile\":\"8 mm round\",\"Length\":\"4.25\"}");
+            string sh1 = Insert(api, "frc-shaft", "{\"Shape\":\"Hex\",\"Size\":\"1/2 in\",\"Length\":\"6\"}");
+            string sh2 = Insert(api, "frc-shaft", "{\"Shape\":\"Round\",\"Size\":\"8 mm\",\"Length\":\"4.25\"}");
             Check(sh1 == Path.Combine(cots, "frc-shaft.SLDPRT") && sh2 == sh1, $"shafts: one file ({sh1} | {sh2})");
-            foreach (var (cfg, across, len) in new[] { ("1⁄2 hex x 6 in", 0.5, 6.0), ("8mm round x 4.25 in", 8 / 25.4, 4.25) })
+            foreach (var (cfg, across, len) in new[] { ("1⁄2 hex x 6 in", 0.5, 6.0), ("8mm round x 107.95 mm", 8 / 25.4, 4.25) })
             {
                 var c = Components(asm).FirstOrDefault(x => x.ReferencedConfiguration == cfg);
                 var ext = c != null ? Extent(c).OrderBy(v => v).ToArray() : new double[3];

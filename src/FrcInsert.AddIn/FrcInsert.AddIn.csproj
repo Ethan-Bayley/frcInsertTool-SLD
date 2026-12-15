@@ -65,6 +65,7 @@
     <Compile Include="Core\Library.cs" />
     <Compile Include="Core\Screws.cs" />
     <Compile Include="Core\Shafts.cs" />
+    <Compile Include="Core\CutStock.cs" />
     <Compile Include="Core\Nuts.cs" />
     <Compile Include="Core\Units.cs" />
     <Compile Include="Core\Settings.cs" />
@@ -75,6 +76,7 @@
     <Compile Include="SolidWorks\PartPreparer.cs" />
     <Compile Include="SolidWorks\ScrewMaster.cs" />
     <Compile Include="SolidWorks\ShaftMaster.cs" />
+    <Compile Include="SolidWorks\StockCutter.cs" />
     <Compile Include="SolidWorks\NutMaster.cs" />
     <Compile Include="SolidWorks\SwAddin.cs" />
     <Compile Include="UI\BearingView.cs">

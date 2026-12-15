@@ -270,7 +270,7 @@ namespace FrcInsert.UI
         static string Describe(CatalogPart p)
         {
             var pn = p.Properties.TryGetValue("PartNo", out var n) ? n : p.Variants.Count == 1 ? p.Variants[0].PartNo : null;
-            var line2 = string.Join("  ·  ", new[] { p.Vendor, pn, p.Variants.Count > 1 ? $"{p.Variants.Count} options" : null }
+            var line2 = string.Join("  ·  ", new[] { p.Vendor, pn, p.Cut != null ? "any length" : p.Variants.Count > 1 ? $"{p.Variants.Count} options" : null }
                 .Where(x => !string.IsNullOrEmpty(x)));
             return line2.Length == 0 ? p.Name : p.Name + "\n" + line2;
         }

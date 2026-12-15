@@ -92,14 +92,14 @@ namespace FrcInsert.Core
 
         public const string ShaftId = "frc-shaft";
 
-        /// <summary>Shaft builder: 1/2" or 3/8" hex, or round stock, cut to any length. Each is a configuration
+        /// <summary>Shaft builder: hex or round stock of any size, cut to any length. Each is a configuration
         /// of one shipped master, named like "1/2 hex x 6 in", with an "End" coordinate system on its axis.</summary>
         public static CatalogPart Shaft()
         {
             var part = new CatalogPart
             {
                 Id = ShaftId,
-                Name = "Shaft builder (hex / round, any length)",
+                Name = "Shaft builder (hex / round, any size)",
                 Vendor = "Built in",
                 Category = "Extrusions & Shafts/Shafts",
                 Tags = new List<string> { "shaft", "hex shaft", "round shaft", "axle", "1/2 hex", "3/8 hex", "8mm", "dead axle", "stock" },
@@ -108,17 +108,22 @@ namespace FrcInsert.Core
                 Builtin = "shaft",
                 Connectors = new List<CatalogConnector> { new CatalogConnector { Name = "End" } },
             };
-            var profile = new CatalogParameter { Key = "Profile", Label = "Profile", Type = ParamType.Enum, DefaultOption = Shafts.Profiles[0].Name };
-            foreach (var p in Shafts.Profiles)
+            var shape = new CatalogParameter { Key = "Shape", Label = "Shape", Type = ParamType.Enum, Options = { Shafts.Hex, Shafts.Round }, DefaultOption = Shafts.Hex };
+            shape.OptionValues[Shafts.Hex] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Type"] = "1" };
+            shape.OptionValues[Shafts.Round] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Type"] = "2" };
+            part.Parameters.Add(shape);
+            bool IsHex(IDictionary<string, string> sel) => sel.TryGetValue("Shape", out var v) && VariantResolver.Same(v, Shafts.Hex);
+            part.Parameters.Add(new CatalogParameter
             {
-                profile.Options.Add(p.Name);
-                profile.OptionValues[p.Name] = Shafts.Values(p);
-            }
-            part.Parameters.Add(profile);
+                Key = "Size", Label = "Diameter", Type = ParamType.Number, Unit = "mm", Drives = "S@GlobalVariables",
+                Default = 12.7, Min = Shafts.MinSize, Max = Shafts.MaxSize,
+                Suggest = sel => Shafts.CommonSizes(IsHex(sel)),
+                LabelFor = sel => IsHex(sel) ? "Across flats" : "Diameter",
+            });
             part.Parameters.Add(new CatalogParameter
             {
                 Key = "Length", Label = "Length", Type = ParamType.Number, Unit = "in", Drives = "L@GlobalVariables",
-                Default = 6, Min = 0.125, Max = 96, Step = 0.25,
+                Default = 6, Min = 0.04, Max = 96, Step = 0.25,
             });
             // what's on each end: nothing, a tapped hole, or a tapped hole with a button-head bolt and washer
             foreach (var (key, label, variable) in new[] { ("End1", "End 1", "End1"), ("End2", "End 2", "End2") })

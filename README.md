@@ -17,7 +17,8 @@ It's inspired by the Onshape insert workflow teams already know.
 - BOM-ready **custom properties** (vendor, part number, description, category)
 - **Bearing builder**: type a code (`6205ZZ`, `F608-2RS`, `FR8ZZ-HEX`, `1611-0514-0008`) or enter sizes, and get any ball bearing
 - **Screw builder**: socket head, button head or countersunk (flat head), metric (M2–M8) or inch (#4-40 to 3/8-16), any length
-- **Shaft builder**: ½″ / ⅜″ hex or round stock (½″, ⅜″, ¼″, 8, 6, 5, 4 mm) cut to any length
+- **Shaft builder**: hex or round, any diameter, any length
+- **Cut to length**: goBILDA shafts, REX, D-shaft, tube and goRAIL (and WCP / AndyMark stock) at any length you type
 - **Nut & washer builder**: hex nuts and flat washers in the screw builder's sizes
 - **FRC / FTC tabs** at the top: goBILDA, REV DUO and other FTC parts only show under FTC, FRC parts under FRC, and
   common parts (bearings, screws) under both
@@ -232,14 +233,23 @@ coordinate system sits under the head, so **Mate by** puts the screw into a hole
 
 ## Shaft builder
 
-**Shaft builder (hex / round, any length)** is in Extrusions & Shafts › Shafts. Pick a profile (½″ or ⅜″ hex, or ½″, ⅜″,
-¼″, 8, 6, 5 or 4 mm round) and a length (in any unit; it's named in inches). Each shaft is a configuration of `COTS/frc-shaft.SLDPRT` named and
-part-numbered like `1/2 hex x 6 in`. Each end can be **Plain**, a **Tapped hole**, or **Bolt + washer** (the tapped hole with
-a button-head retaining bolt and flat washer), always metric: M6 on ½″ shafts, M5 on ⅜″, M3 on ¼″, M4/M3/M2.5/M2 on 8/6/5/4 mm.
+**Shaft builder (hex / round, any size)** is in Extrusions & Shafts › Shafts. Pick **Hex** or **Round**, then type any diameter
+(across flats for a hex) and any length, in any unit; the arrows beside the size list the common ones. Each shaft is a
+configuration of `COTS/frc-shaft.SLDPRT`, named and part-numbered like `1/2 hex x 6 in` or `8mm round x 123.4 mm`. Each end can
+be **Plain**, a **Tapped hole**, or **Bolt + washer** (the tapped hole with a button-head retaining bolt and flat washer),
+always metric and picked from the shaft's size: M6 on ½″ and up, M5 on ⅜″, M4 on 8 mm, M3 on ¼″ and 6 mm, M2.5 on 5 mm, M2 below.
 Ends show in the name, e.g. `1/2 hex x 6 in T-B` (end 1 tapped, end 2 bolted). The part page draws the shaft to scale
 as you type (long shafts with a break), and the screw and nut / washer pages do the same, so you see exactly what will
-be inserted. The **End** coordinate system is on the axis
-at end 1, Z along the shaft.
+be inserted. The **End** coordinate system is on the axis at end 1, Z along the shaft.
+
+### Vendor shafts, tubes and rails cut to length
+
+Vendor stock that comes in a list of lengths (goBILDA shafts, REX, D-shaft, tube, goRAIL, goTUBE; WCP and AndyMark shaft and
+tube stock) has a **Length** box instead of that list. Type any length up to the longest one sold. A length that is sold
+uses that part as it is; any other is a copy of the next longer one with one end cut off square (`CutToLength`), and the page
+says which part number to buy, e.g. `cut from 2104-0012-0144 (144 mm)`. The cut end loses its tapped hole, like the real one, and
+an E-clip shaft keeps its clip end. Which parts this applies to is worked out from their option names (`Core/CutStock.cs`),
+so the library needs no changes.
 
 ## Vendor parts (REV, goBILDA, AndyMark, WCP, CTRE, SDS)
 

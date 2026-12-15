@@ -30,7 +30,7 @@ namespace FrcInsert.Core
         public static Dictionary<string, string> DefaultSelection(CatalogPart part)
         {
             var sel = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            if (part.Mode == PartMode.Variants)
+            if (part.Mode == PartMode.Variants && part.Cut == null)
             {
                 var first = part.Variants.FirstOrDefault();
                 if (first != null) foreach (var kv in first.Values) sel[kv.Key] = kv.Value;
@@ -55,7 +55,7 @@ namespace FrcInsert.Core
             var all = param?.Options.Count > 0
                 ? param.Options
                 : part.Variants.Select(v => v.Values.TryGetValue(key, out var x) ? x : null).Where(x => x != null).Distinct().ToList();
-            if (part.Mode == PartMode.Parametric) return all.ToList();
+            if (part.Mode == PartMode.Parametric || part.Cut != null) return all.ToList();
 
             var valid = part.Variants
                 .Where(v => selection.Where(s => !Same(s.Key, key))
@@ -70,7 +70,7 @@ namespace FrcInsert.Core
         /// <summary>After the user changes <paramref name="changedKey"/>, snap other picks to valid ones.</summary>
         public static void Reconcile(CatalogPart part, Dictionary<string, string> selection, string changedKey)
         {
-            if (part.Mode != PartMode.Variants) return;
+            if (part.Mode != PartMode.Variants || part.Cut != null) return;
             if (FindVariant(part, selection) != null) return;
             // keep changed key, pick the first variant consistent with it and as many other picks as possible
             var best = part.Variants
@@ -83,6 +83,7 @@ namespace FrcInsert.Core
         public static CatalogVariant FindVariant(CatalogPart part, IDictionary<string, string> selection)
         {
             if (part.Mode != PartMode.Variants) return null;
+            if (part.Cut != null) return part.Cut.Find(selection)?.Variant;     // the piece sold that it is, or is cut from
             return part.Variants.FirstOrDefault(v =>
                 v.Values.All(kv => selection.TryGetValue(kv.Key, out var s) && Same(s, kv.Value)));
         }
@@ -90,6 +91,7 @@ namespace FrcInsert.Core
         /// <summary>Validates numeric picks for parametric parts. Returns null if OK, else a message.</summary>
         public static string Validate(CatalogPart part, IDictionary<string, string> selection)
         {
+            if (part.Cut != null) return part.Cut.Validate(part, selection);
             if (part.Mode == PartMode.Variants)
                 return FindVariant(part, selection) == null ? "That combination isn't in the library." : null;
             foreach (var p in part.Parameters)
@@ -106,6 +108,7 @@ namespace FrcInsert.Core
             }
             try { Plan(part, selection); }
             catch (FormatException e) { return e.Message; }
+            if (part.Builtin == "shaft") return Shafts.Validate(selection);
             if (part.Builtin == "bearing") return Bearings.Validate(Bearings.FromSelection(selection));
             return null;
         }
@@ -190,6 +193,13 @@ namespace FrcInsert.Core
                     ?? throw new FormatException($"{p.Label}: option '{option}' needs a value in the catalog's \"values\" map.");
                 plan.Assignments.Add(Make(target, quantity.rhs, quantity.system));
             }
+            // the end tap, bolt and washer follow from the shaft's size
+            if (part.Builtin == "shaft" && Shafts.From(selection) is Shafts.Profile shaft)
+                foreach (var kv in Shafts.EndSizes(shaft))
+                {
+                    var q = ParseQuantity(kv.Value);
+                    plan.Assignments.Add(Make(kv.Key, q?.rhs ?? kv.Value, q?.system));
+                }
             return plan;
         }
 

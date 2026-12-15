@@ -70,7 +70,7 @@ namespace FrcInsert.SolidWorks
             try
             {
                 const double inch = 0.0254, size = 0.5 * inch, len = 6 * inch;
-                var p = Shafts.Profiles[0];                                  // 1/2" hex, metric (M6) ends
+                var p = Shafts.Make(true, 12.7);                                // 1/2" hex, metric (M6) ends
                 var screw = Screws.Metric.First(x => x.Name == p.Thread);
                 var washer = Nuts.Metric.First(x => x.Name == p.Thread);
                 const double mm = 0.001;

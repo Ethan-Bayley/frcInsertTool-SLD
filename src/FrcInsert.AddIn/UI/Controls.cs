@@ -164,9 +164,40 @@ namespace FrcInsert.UI
             Box.GotFocus += (s, e) => Invalidate();
             Box.LostFocus += (s, e) => Invalidate();
             Box.HandleCreated += (s, e) => ApplyCue();
+            Box.KeyDown += (s, e) =>
+            {
+                if (_suggest == null || e.KeyCode != Keys.Down) return;     // ↓ opens the list, like a Windows combo box
+                e.Handled = e.SuppressKeyPress = true;
+                OpenList();
+            };
             Cue = cue;
             Theme.Changed += ApplyTheme;
             ApplyTheme();
+        }
+
+        Func<System.Collections.Generic.List<string>> _suggest;
+        /// <summary>Common values offered in a list from an arrow at the right; anything else can still be typed.</summary>
+        public Func<System.Collections.Generic.List<string>> Suggest { get => _suggest; set { _suggest = value; Cursor = value != null ? Cursors.Hand : Cursors.Default; PerformLayout(); Invalidate(); } }
+        /// <summary>A value was picked from the <see cref="Suggest"/> list (the box already holds it).</summary>
+        public event Action Picked;
+        int ListWidth => _suggest != null ? 28 : 0;
+
+        void OpenList()
+        {
+            var items = _suggest?.Invoke();
+            if (items == null || items.Count == 0) return;
+            void Pick(int i) { Box.Text = items[i]; Picked?.Invoke(); }
+            if (items.Count > 15) { FilterPopup.Show(this, items.ToArray(), -1, Pick); return; }
+            var menu = MenuRenderer.NewMenu();
+            for (var i = 0; i < items.Count; i++)
+            {
+                var idx = i;
+                var item = new ToolStripMenuItem(items[i].Replace("&", "&&"));
+                item.Click += (s, a) => Pick(idx);
+                menu.Items.Add(item);
+            }
+            menu.MinimumSize = new Size(Width, 0);
+            menu.Show(this, new Point(0, Height));
         }
 
         public string Cue { get => _cue; set { _cue = value; ApplyCue(); } }
@@ -190,11 +221,16 @@ namespace FrcInsert.UI
         protected override void OnLayout(LayoutEventArgs e)
         {
             var left = _glyph != null ? 34 : 10;
-            Box.SetBounds(left, (Height - Box.PreferredHeight) / 2 + 1, Math.Max(10, Width - left - 10), Box.PreferredHeight);
+            Box.SetBounds(left, (Height - Box.PreferredHeight) / 2 + 1, Math.Max(10, Width - left - 10 - ListWidth), Box.PreferredHeight);
             base.OnLayout(e);
         }
 
-        protected override void OnMouseDown(MouseEventArgs e) { Box.Focus(); base.OnMouseDown(e); }
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            base.OnMouseDown(e);
+            if (_suggest != null && e.X >= Width - ListWidth - 4) OpenList();
+            else Box.Focus();
+        }
 
         protected override void OnPaint(PaintEventArgs e)
         {
@@ -209,6 +245,9 @@ namespace FrcInsert.UI
                 e.Graphics.DrawPath(pen, path);
             }
             if (_glyph != null) Theme.DrawGlyph(e.Graphics, _glyph, Theme.Glyph, t.Muted, new Rectangle(8, 0, 22, Height));
+            if (_suggest == null) return;
+            Theme.DrawGlyph(e.Graphics, Glyphs.ChevronUp, Theme.GlyphFont(6.5f), t.Muted, new Rectangle(Width - 28, -5, 20, Height));
+            Theme.DrawGlyph(e.Graphics, Glyphs.ChevronDown, Theme.GlyphFont(6.5f), t.Muted, new Rectangle(Width - 28, 5, 20, Height));
         }
 
         protected override void Dispose(bool disposing)

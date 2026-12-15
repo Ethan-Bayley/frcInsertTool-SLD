@@ -135,15 +135,15 @@ namespace FrcInsert.UI
         // ------------------------------------------------------------------ shaft: side view, long shafts shown with a break
         static string Shaft(Graphics g, RectangleF area, IDictionary<string, string> sel, Theme t)
         {
-            var p = Shafts.Profiles.FirstOrDefault(x => VariantResolver.Same(x.Name, G(sel, "Profile")));
-            if (p == null || !Units.TryParse(p.Size, "mm", out var sv, out var su)) return null;
-            var size = Units.Convert(sv, su, "mm");
-            if (!Length(sel, "mm", out var len)) return null;
+            var p = Shafts.From(sel);
+            if (p == null || p.Size < Shafts.MinSize || p.Size > Shafts.MaxSize) return null;
+            var size = p.Size;
+            if (!Length(sel, "in", out var inches)) return null;   // a bare number is in the length's own unit
+            var len = inches * 25.4;
             int End(string k) => Math.Max(0, Array.FindIndex(Shafts.Ends, e => VariantResolver.Same(e, G(sel, k))));
             int e1 = End("End1"), e2 = End("End2");
-            var metric = p.Thread.StartsWith("M");
-            var screw = (metric ? Screws.Metric : Screws.Inch).First(x => x.Name == p.Thread);
-            var washer = (metric ? Nuts.Metric : Nuts.Inch).First(x => x.Name == p.Thread);
+            var screw = Screws.Metric.First(x => x.Name == p.Thread);
+            var washer = Nuts.Metric.First(x => x.Name == p.Thread);
             double Out(int e) => e == 2 ? washer.WasherT + screw.BtnH : 0;     // bolt + washer stick out past the end
 
             // a shaft many times longer than it is wide is drawn with a break in the middle so the ends stay readable
@@ -167,7 +167,7 @@ namespace FrcInsert.UI
             {
                 var body = new RectangleF(x0, cy - half, x1 - x0, half * 2);
                 g.FillRectangle(fill, body);
-                if (p.Hex)   // hex seen across a corner: the two side edges of the top and bottom faces
+                if (p.IsHex)   // hex seen across a corner: the two side edges of the top and bottom faces
                 {
                     g.DrawLine(faint, x0, cy - half * 0.5f, x1, cy - half * 0.5f);
                     g.DrawLine(faint, x0, cy + half * 0.5f, x1, cy + half * 0.5f);

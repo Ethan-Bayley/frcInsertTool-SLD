@@ -499,16 +499,50 @@ namespace FrcInsert.Tests
         {
             var shaft = Builtins.Shaft();
             var sel = VariantResolver.DefaultSelection(shaft);
-            Eq("1/2 in. hex", sel["Profile"]); Eq("6", sel["Length"]);
+            Eq("Hex", sel["Shape"]); Eq("12.7", sel["Size"]); Eq("6", sel["Length"]);
             Eq("1⁄2 hex x 6 in", VariantResolver.ConfigurationName(shaft, sel), "no '/' in config names");
             Eq(null, VariantResolver.Validate(shaft, sel));
             var a = VariantResolver.Plan(shaft, sel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
-            Eq("1", a["Type"]); Eq("0.5in", a["S"]); Eq("6in", a["L"]);
+            Eq("1", a["Type"]); Eq("12.7mm", a["S"]); Eq("6in", a["L"]);
 
-            sel["Profile"] = "8 mm round"; sel["Length"] = "4.25";
+            sel["Shape"] = "Round"; sel["Size"] = "8 mm"; sel["Length"] = "4.25";
             a = VariantResolver.Plan(shaft, sel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
             Eq("2", a["Type"]); Eq("8mm", a["S"], "metric stock stays exact"); Eq("4.25in", a["L"]);
-            Eq("8mm round x 4.25 in", Shafts.ConfigurationName(sel), "part number keeps the plain name");
+            Eq("8mm round x 107.95 mm", Shafts.ConfigurationName(sel), "a metric shaft reads in mm");
+            sel["Length"] = "123.4 mm";
+            Eq("8mm round x 123.4 mm", Shafts.ConfigurationName(sel));
+
+            // any size can be typed, in any unit, and gets one name
+            string Name(string shape, string size) { sel["Shape"] = shape; sel["Size"] = size; return VariantResolver.Validate(shaft, sel) ?? Shafts.From(sel).Short; }
+            Eq("1/2 hex", Name("Hex", "1/2 in")); Eq("1/2 hex", Name("Hex", "12.7 mm")); Eq("1/2 hex", Name("Hex", "0.5in"));
+            Eq("5/16 hex", Name("Hex", "5/16 in")); Eq("1in round", Name("Round", "1 in")); Eq("1-1/4in round", Name("Round", "1 1/4 in"));
+            Eq("7.35mm round", Name("Round", "7.35")); Eq("12mm hex", Name("Hex", "1.2 cm"));
+            a = VariantResolver.Plan(shaft, sel).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
+            Eq("1.2cm", a["S"]); Eq("5mm", a["TapD"], "the end tap follows the size");
+            True(Name("Round", "0.5 mm").Contains("at least 1 mm"), "too thin"); True(Name("Round", "abc").Contains("enter a number"), "not a size");
+            sel["Shape"] = "Round"; sel["Size"] = "2 mm"; sel["End1"] = "Tapped hole";
+            True(VariantResolver.Validate(shaft, sel).Contains("too thin for a tapped end"), "2 mm can't be tapped");
+            sel["End1"] = "Plain";
+            Eq(null, VariantResolver.Validate(shaft, sel));
+            sel["Size"] = "8 mm";
+
+            // the labels and the lists beside the boxes follow the shape
+            var size = shaft.Parameters.First(p => p.Key == "Size");
+            Eq("Diameter", size.LabelFor(sel)); True(size.Suggest(sel).Contains("8 mm"), "common round sizes");
+            foreach (var hex in new[] { true, false })
+                foreach (var s in Shafts.CommonSizes(hex))
+                {
+                    sel["Shape"] = hex ? "Hex" : "Round"; sel["Size"] = s;
+                    Eq(null, VariantResolver.Validate(shaft, sel), s);
+                }
+
+            // shafts inserted when shape and size were one list still load
+            foreach (var (old, now) in new[] { ("1/2 in. hex", "1/2 hex"), ("3/8 in. round", "3/8 round"), ("8 mm round", "8mm round") })
+            {
+                var saved = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Profile"] = old, ["Length"] = "6" };
+                shaft.Upgrade(saved);
+                True(!saved.ContainsKey("Profile"), "old key gone"); Eq(now, Shafts.From(saved).Short);
+            }
             sel["Length"] = "200";
             True(VariantResolver.Validate(shaft, sel).Contains("at most 96"), "length range");
 
@@ -519,10 +553,67 @@ namespace FrcInsert.Tests
             Eq("1⁄2 hex x 6 in T-B", VariantResolver.ConfigurationName(shaft, e));
             var ea = VariantResolver.Plan(shaft, e).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
             Eq("1", ea["End1"]); Eq("2", ea["End2"]); Eq("5mm", ea["TapD"], "M6 tap drill"); Eq("12mm", ea["WasherOD"], "M6 washer");
-            e["Profile"] = "8 mm round"; e["End2"] = "Plain";
+            e["Shape"] = "Round"; e["Size"] = "8 mm"; e["End2"] = "Plain";
             var em = VariantResolver.Plan(shaft, e).Assignments.ToDictionary(x => x.Target, x => x.Rhs);
             Eq("3.3mm", em["TapD"], "M4 tap drill"); Eq("7.6mm", em["HeadD"], "M4 button head");
-            Eq("8mm round x 6 in T-P", VariantResolver.ConfigurationName(shaft, e));
+            Eq("8mm round x 152.4 mm T-P", VariantResolver.ConfigurationName(shaft, e));
+        }
+
+        static void TestCutToLength()
+        {
+            string Part(string cat, params string[] options) => "{\"parts\":[{\"id\":\"s\",\"name\":\"S\",\"vendor\":\"goBILDA\",\"category\":\"" + cat + "\",\"parameters\":[{\"key\":\"Option\",\"type\":\"enum\",\"options\":[" +
+                string.Join(",", options.Select(o => "\"" + o.Replace("\"", "\\\"") + "\"")) + "]}],\"variants\":[" +
+                string.Join(",", options.Select((o, i) => "{\"values\":{\"Option\":\"" + o.Replace("\"", "\\\"") + "\"},\"file\":\"" + i + ".step\",\"partNo\":\"pn" + i + "\"}")) + "]}]}";
+            const string shafts = "Extrusions & Shafts/Shafts";
+            CatalogPart P(string cat, params string[] options) => Catalog.Parse(Part(cat, options)).Parts[0];
+
+            // two materials: a Type list and a length box
+            var rex = P(shafts, "Aluminum, 1200mm Length", "Aluminum, 96mm Length", "Aluminum, 43mm Length", "Stainless Steel, 100mm Length", "Stainless Steel, 300mm Length");
+            Eq("Type,Length", string.Join(",", rex.Parameters.Select(p => p.Key)));
+            var sel = VariantResolver.DefaultSelection(rex);
+            Eq("Aluminum", sel["Type"]); Eq("96", sel["Length"]);
+            Eq(null, VariantResolver.Validate(rex, sel));
+            True(!rex.Cut.NeedsCut(sel), "96 is sold"); Eq("pn1", VariantResolver.FindVariant(rex, sel).PartNo);
+            sel["Length"] = "123.45 mm";
+            Eq(null, VariantResolver.Validate(rex, sel)); True(rex.Cut.NeedsCut(sel), "cut");
+            Eq("pn0", VariantResolver.FindVariant(rex, sel).PartNo, "from the next longer one");
+            Eq("Aluminum-cut-123.45mm", rex.Cut.FileSuffix(sel)); Eq("cut from pn0 (1200 mm)", rex.Cut.Describe(sel));
+            var uncut = rex.Cut.Uncut(sel);
+            True(!rex.Cut.NeedsCut(uncut) && VariantResolver.FindVariant(rex, uncut).PartNo == "pn0", "the uncut piece");
+            sel["Length"] = "2 in"; Eq("pn1", VariantResolver.FindVariant(rex, sel).PartNo, "any unit can be typed");
+            sel["Type"] = "Stainless Steel";
+            Eq("100 mm,300 mm", string.Join(",", rex.Parameters.Last().Suggest(sel)));
+            Eq("pn3", VariantResolver.FindVariant(rex, sel).PartNo);
+            sel["Length"] = "301"; True(VariantResolver.Validate(rex, sel).Contains("longest goBILDA sells is 300 mm"), "too long");
+            sel["Length"] = "0"; True(VariantResolver.Validate(rex, sel).Contains("at least 1 mm"), "too short");
+            sel["Length"] = ""; True(VariantResolver.Validate(rex, sel).Contains("enter a number"), "empty");
+
+            // a component inserted when the lengths were a list
+            var saved = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["Option"] = "Stainless Steel, 300mm Length" };
+            rex.Upgrade(saved);
+            Eq("Stainless Steel", saved["Type"]); Eq("300 mm", saved["Length"]); True(!saved.ContainsKey("Option"), "old key gone");
+
+            // one type: only the length box
+            var rail = P("Extrusions & Shafts/Extrusion & Rail", "120mm Length", "1200mm Length");
+            Eq("Length", string.Join(",", rail.Parameters.Select(p => p.Key)));
+            sel = VariantResolver.DefaultSelection(rail); sel["Length"] = "500";
+            Eq("pn1", VariantResolver.FindVariant(rail, sel).PartNo); Eq("cut-500mm", rail.Cut.FileSuffix(sel));
+
+            // inch stock, sold in one length
+            var wcp = P(shafts, ".375\" OD Hex Stock (36\")", ".500\" OD x .159\" ID Hex Stock (36\")", "3\" SplineXS Steel Stock (#10-32 Tapped)");
+            Eq("in", wcp.Cut.Unit); Eq("36", VariantResolver.DefaultSelection(wcp)["Length"]); Eq(3, wcp.Cut.Types.Count);
+
+            // not stock: splined servo shafts in one length, channel with holes, and lists that aren't lengths
+            foreach (var p in new[]
+            {
+                P(shafts, "24 Tooth Spline, 36mm Length", "25 Tooth Spline, 36mm Length"),
+                P("Extrusions & Shafts/Channel", "1 Hole, 48mm Length", "2 Hole, 72mm Length"),
+                P(shafts, "96mm Length", "Collar"),
+            })
+            {
+                True(p.Cut == null && p.Parameters[0].Key == "Option", "left alone");
+                Eq(null, VariantResolver.Validate(p, VariantResolver.DefaultSelection(p)));
+            }
         }
 
         static void TestProgramsTag()

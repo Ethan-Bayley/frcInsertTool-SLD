@@ -160,6 +160,8 @@ namespace FrcInsert.SolidWorks
         /// <param name="projectDir">COTS folder of the target assembly, or null to keep the file in the cache.</param>
         public PreparedPart Prepare(CatalogPart part, IDictionary<string, string> selection, string source = null, string projectDir = null)
         {
+            selection = new Dictionary<string, string>(selection, StringComparer.OrdinalIgnoreCase);
+            part.Upgrade(selection);
             var problem = VariantResolver.Validate(part, selection);
             if (problem != null) throw new UserException(problem);
             if (part.Builtin == "bearing") source = BearingMaster.Ensure(_sw);
@@ -185,7 +187,58 @@ namespace FrcInsert.SolidWorks
             source = source ?? FetchSource(part, selection);
             return part.Mode == PartMode.Parametric
                 ? PrepareParametric(part, selection, source, projectDir)
+                : part.Cut?.NeedsCut(selection) == true ? PrepareCut(part, selection, source)
                 : PrepareVariant(part, selection, source);
+        }
+
+        // ------------------------------------------------------------- cut to length
+        /// <summary>
+        /// Vendor stock at a length that isn't sold: a copy of the next longer piece with one end cut off square
+        /// ("CutToLength"). Its own file per length, like every other vendor option.
+        /// </summary>
+        PreparedPart PrepareCut(CatalogPart part, IDictionary<string, string> selection, string source)
+        {
+            var cut = part.Cut;
+            var uncut = PrepareVariant(part, cut.Uncut(selection), source);
+            if (uncut.IsAssembly) throw new UserException($"{part.Name} is an assembly, so it can't be cut to length.");
+            var target = Path.Combine(OutputDir(part), SafeName(part.Id) + "__" + cut.FileSuffix(selection) + ".SLDPRT");
+            if (UpToDate(target, uncut.Path)) return new PreparedPart { Path = target };
+
+            cut.TryLength(selection, out var length);
+            var metres = Units.Convert(length, cut.Unit, "m");
+            var sold = Units.Convert(cut.Find(selection).Length, cut.Unit, "m");
+            // cut under another name, so a failed cut never leaves a wrong-length file behind that looks finished
+            var work = Path.Combine(OutputDir(part), "cutting-" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".SLDPRT");
+            File.Copy(uncut.Path, work, true);
+            File.SetAttributes(work, FileAttributes.Normal);
+            const int type = (int)swDocumentTypes_e.swDocPART;
+            ModelDoc2 doc = null;
+            _sw.DocumentVisible(false, type);
+            try
+            {
+                int e = 0, w = 0;
+                doc = _sw.OpenDoc6(work, type, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref e, ref w)
+                      ?? throw new UserException($"Couldn't open {Path.GetFileName(uncut.Path)} to cut it (error {e}).");
+                // drawing the cut in a hidden document crashes SOLIDWORKS: show it for a moment
+                doc.Visible = true;
+                _sw.ActivateDoc3(doc.GetTitle(), false, (int)swRebuildOnActivation_e.swDontRebuildActiveDoc, ref e);
+                StockCutter.Cut(_sw, doc, sold, metres, part.Name);
+                WriteProperties(doc, part, selection);
+                if (!doc.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent, ref e, ref w))
+                    throw new UserException($"Couldn't save the cut {part.Name} (error {e}).");
+                _sw.CloseDoc(doc.GetTitle());
+                doc = null;
+                if (File.Exists(target)) File.Delete(target);
+                File.Move(work, target);
+                AppPaths.WriteLog($"{part.Id}: cut {uncut.Path} to {Units.Format(length, cut.Unit)} -> {target}");
+                return new PreparedPart { Path = target };
+            }
+            finally
+            {
+                if (doc != null) _sw.CloseDoc(doc.GetTitle());
+                _sw.DocumentVisible(true, type);
+                try { if (File.Exists(work)) File.Delete(work); } catch (IOException) { /* a leftover in the cache */ }
+            }
         }
 
         // ------------------------------------------------------------------ variants
@@ -542,8 +595,14 @@ namespace FrcInsert.SolidWorks
             Set(config, PropValues, new JavaScriptSerializer().Serialize(selection));
             if (selection.TryGetValue("Code", out var code) && !string.IsNullOrWhiteSpace(code)) Set(config, "PartNo", code.Trim());
             else if (part.Mode == PartMode.Variants && VariantResolver.FindVariant(part, selection)?.PartNo is string pn && pn != "")
-                Set(file, "PartNo", pn);   // each vendor option is its own file, so its part number is file-level
+                Set(file, "PartNo", part.Cut?.NeedsCut(selection) == true ? $"{pn} cut to {CutLengthText(part, selection)}" : pn);   // each vendor option is its own file, so its part number is file-level
             Set(config, "Description", string.IsNullOrEmpty(summary) ? part.Name : $"{part.Name} ({summary})");
+        }
+
+        static string CutLengthText(CatalogPart part, IDictionary<string, string> selection)
+        {
+            part.Cut.TryLength(selection, out var l);
+            return Units.Format(l, part.Cut.Unit);
         }
 
         public static (string id, Dictionary<string, string> values)? ReadProperties(ModelDoc2 doc, string configuration = null)

@@ -29,6 +29,11 @@ namespace FrcInsert.Core
         public Dictionary<string, Dictionary<string, string>> OptionValues =
             new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>Number boxes: common values to offer in a list beside the box (any other can still be typed).</summary>
+        public Func<IDictionary<string, string>, List<string>> Suggest;
+        /// <summary>A label that depends on the other options ("Across flats" of a hex, "Diameter" of a round). Null = <see cref="Label"/>.</summary>
+        public Func<IDictionary<string, string>, string> LabelFor;
+
         public bool IsNumeric => Type == ParamType.Number || (Type == ParamType.Quantity && Options.Count == 0);
     }
 
@@ -77,6 +82,16 @@ namespace FrcInsert.Core
         public List<CatalogParameter> Parameters = new List<CatalogParameter>();
         public List<CatalogVariant> Variants = new List<CatalogVariant>();
         public List<CatalogConnector> Connectors = new List<CatalogConnector>();
+
+        /// <summary>Set for vendor stock that is cut to any length (shafts, tubes, rails).</summary>
+        public CutStock Cut;
+
+        /// <summary>Values saved in a component by an earlier version, changed in place to this version's options.</summary>
+        public void Upgrade(IDictionary<string, string> values)
+        {
+            if (Builtin == "shaft") Shafts.Upgrade(values);
+            Cut?.Upgrade(values);
+        }
 
         /// <summary>Every connector name offered for mating (part-level plus any variant's).</summary>
         public List<string> ConnectorNames =>
@@ -213,6 +228,7 @@ namespace FrcInsert.Core
             }
             if (part.Mode == PartMode.Parametric && part.File == null)
                 throw new FormatException("parametric part needs 'file' (the SolidWorks master)");
+            CutStock.Apply(part);
             return part;
         }
 
