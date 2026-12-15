@@ -3018,3 +3018,1173 @@ parts:
   - onshape
   cad: local:fd193-0.step
   partNo: TTB-0241
+- id: frcdesign-ftc-yellow-jacket-motors-gb
+  name: Yellow Jacket Motors (GB)
+  vendor: goBILDA
+  category: Motors & Servos/Brushed & Gear Motors
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/e95b6d59a5f8408e165838d1/v/377a39f9e29fd592e9f89b08/e/00658d95285fc862f2707e57
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 6000rpm Motor - Bare (GB)
+    cad: local:ft001-0.step
+  - values:
+      Option: 6000rpm Motor - Yellowjacket (GB)
+    cad: local:ft001-1.step
+  - values:
+      Option: 312rpm Motor - Yellowjacket (GB)
+    cad: local:ft001-2.step
+  - values:
+      Option: 6000rpm Motor - Bare REX (GB)
+    cad: local:ft001-3.step
+- id: frcdesign-ftc-radial-bearing-gb
+  name: Radial Bearing (GB)
+  vendor: goBILDA
+  category: Bearings & Bushings/Ball Bearings
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/51595963ff8376d871dc5832/v/e0f63a8acf48981c7944af84/e/cbdd1b22205522ef411a1463
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 4x10x4mm Bearing - Round Bore (GB)
+    cad: local:ft002-0.step
+  - values:
+      Option: 4x16x4mm Bearing - Round Bore (GB)
+    cad: local:ft002-1.step
+  - values:
+      Option: 8x22x7mm Bearing - Round Bore (GB)
+    cad: local:ft002-2.step
+  - values:
+      Option: 6x16x4mm Bearing - Round Bore (GB)
+    cad: local:ft002-3.step
+  - values:
+      Option: 8x14x5mm Bearing - Round Bore (GB)
+    cad: local:ft002-4.step
+  - values:
+      Option: 4x14x5mm Bearing - Round Bore (GB)
+    cad: local:ft002-5.step
+- id: frcdesign-ftc-quad-block-mount-gb
+  name: Quad Block Mount (GB)
+  vendor: goBILDA
+  category: Structure/Mounts & Blocks
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a/v/e023fa3ffe1390d1f2f2b5bb/e/e9d09d30247568f414d6ff56
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft003-0.step
+- id: frcdesign-ftc-sonic-hub-gb
+  name: Sonic Hub (GB)
+  vendor: goBILDA
+  category: Shaft & Bearing Accessories/Hubs & Couplers
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/51595963ff8376d871dc5832/v/e0f63a8acf48981c7944af84/e/2f153589d8a8cee4de0f7b11
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft004-0.step
+- id: frcdesign-ftc-dual-block-mount-gb
+  name: Dual Block Mount (GB)
+  vendor: goBILDA
+  category: Structure/Mounts & Blocks
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a/v/e023fa3ffe1390d1f2f2b5bb/e/8a65d6bf6f814e698a51fc94
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft005-0.step
+- id: frcdesign-ftc-servo-hub-gb
+  name: Servo Hub (GB)
+  vendor: goBILDA
+  category: Shaft & Bearing Accessories/Hubs & Couplers
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/e95b6d59a5f8408e165838d1/v/377a39f9e29fd592e9f89b08/e/df5895c68c65c3efcd94641d
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: Servo Hub (GB)
+    cad: local:ft006-0.step
+  - values:
+      Option: Servo Hub Shaft - 16mm (GB)
+    cad: local:ft006-1.step
+- id: frcdesign-ftc-control-hub-expansion-hub-rev
+  name: Control Hub & Expansion Hub (REV)
+  vendor: REV
+  category: Control System/Hubs, Radios & CAN
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/a17c3f45387f5824075bd871/v/eaa1f0acd9cf9313db6bbf52/e/a72d2028886661407d06bbb9
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: Control Hub
+    cad: local:ft007-0.step
+  - values:
+      Option: Expansion Hub
+    cad: local:ft007-1.step
+- id: frcdesign-ftc-axon-servo-axon
+  name: Axon Servo (AXON)
+  vendor: Axon
+  category: Motors & Servos/Servos
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/e95b6d59a5f8408e165838d1/v/377a39f9e29fd592e9f89b08/e/1d37fe6c2b67833bc72ba9d1
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: Max Servo - 25t spline (AXON)
+    cad: local:ft008-0.step
+  - values:
+      Option: Mini Servo - 25t spline (AXON)
+    cad: local:ft008-1.step
+- id: frcdesign-ftc-rhino-wheels-gb
+  name: Rhino Wheels (GB)
+  vendor: goBILDA
+  category: Wheels/Traction & Colson
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff/v/c19e6d2e5947f4f07861ab23/e/c6fbf316c10d829979ef75a3
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft009-0.step
+- id: frcdesign-ftc-servo-mounts-blocks-gb
+  name: Servo Mounts & Blocks (GB)
+  vendor: goBILDA
+  category: Structure/Mounts & Blocks
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/e95b6d59a5f8408e165838d1/v/377a39f9e29fd592e9f89b08/e/ba8966f91db482df2f94df4f
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: Servo Frame (GB)
+    cad: local:ft010-0.step
+  - values:
+      Option: Servo Block (GB)
+    cad: local:ft010-1.step
+  - values:
+      Option: Compact Servo Block (GB)
+    cad: local:ft010-2.step
+- id: frcdesign-ftc-hyper-hub-gb
+  name: Hyper Hub (GB)
+  vendor: goBILDA
+  category: Shaft & Bearing Accessories/Hubs & Couplers
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/51595963ff8376d871dc5832/v/e0f63a8acf48981c7944af84/e/5af9fa25651ac35fd2802e2f
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 8mm REX Hyper Hub Hub
+    cad: local:ft011-0.step
+  - values:
+      Option: 12mm REX Hyper Hub Hub
+    cad: local:ft011-1.step
+- id: frcdesign-ftc-4-bar-odo-pod-gb
+  name: 4-Bar Odo Pod (GB)
+  vendor: goBILDA
+  category: Sensors & Cameras/Sensors & Encoders
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/a17c3f45387f5824075bd871/v/eaa1f0acd9cf9313db6bbf52/e/a85cc1dad4a61f57851f0eca
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft012-0.step
+- id: frcdesign-ftc-set-screw-collars-gb
+  name: Set Screw Collars (GB)
+  vendor: goBILDA
+  category: Shaft & Bearing Accessories/Collars
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/51595963ff8376d871dc5832/v/e0f63a8acf48981c7944af84/e/75c60af193d8be0b98e237cb
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft013-0.step
+- id: frcdesign-ftc-clamping-collars-gb
+  name: Clamping Collars (GB)
+  vendor: goBILDA
+  category: Shaft & Bearing Accessories/Collars
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/51595963ff8376d871dc5832/v/e0f63a8acf48981c7944af84/e/5dbb557d37574b60414ceb05
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft014-0.step
+- id: frcdesign-ftc-intake-wheels-swyft
+  name: Intake Wheels (SWYFT)
+  vendor: Swyft
+  category: Wheels
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff/v/c19e6d2e5947f4f07861ab23/e/2431ac002affc2e18147c996
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 3.5in OD 7mm Hex Bore
+    cad: local:ft015-0.step
+  - values:
+      Option: 2.5in OD 7mm Hex Bore
+    cad: local:ft015-1.step
+  - values:
+      Option: 4.5in OD 7mm Hex Bore
+    cad: local:ft015-2.step
+  - values:
+      Option: 1.5in OD 7mm Hex Bore
+    cad: local:ft015-3.step
+- id: frcdesign-ftc-hd-hex-motors-rev
+  name: HD Hex Motors (REV)
+  vendor: REV
+  category: Motors & Servos/Brushed & Gear Motors
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/e95b6d59a5f8408e165838d1/v/377a39f9e29fd592e9f89b08/e/c253016af033a5002a0457ee
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 0 Stage HD Hex Motor (REV)
+    cad: local:ft016-0.step
+  - values:
+      Option: 1 Stage HD Hex Motor (REV)
+    cad: local:ft016-1.step
+  - values:
+      Option: 2 Stage HD Hex Motor (REV)
+    cad: local:ft016-2.step
+- id: frcdesign-ftc-limelight-3a-camera
+  name: Limelight 3A Camera
+  vendor: Limelight
+  category: Sensors & Cameras/Cameras & Vision
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/a17c3f45387f5824075bd871/v/eaa1f0acd9cf9313db6bbf52/e/910001a30ff96a22f0473578
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft017-0.step
+- id: frcdesign-ftc-simba-s-vector-wheel-6-rollers-custom
+  name: Simba's Vector Wheel - 6 Rollers (Custom)
+  vendor: Custom
+  category: Wheels/Hubs, Rims & Parts
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff/v/c19e6d2e5947f4f07861ab23/e/5d101287bb93eb3f2f014a72
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: Standard
+    cad: local:ft018-0.step
+  - values:
+      Option: Mirrored
+    cad: local:ft018-1.step
+- id: frcdesign-ftc-set-screw-sprocket-gb
+  name: Set Screw Sprocket (GB)
+  vendor: goBILDA
+  category: Sprockets & Chain Accessories
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/10f95c1c843890d2c6bc8e1c/v/8ce7a35d0c65f450b5f1b41a/e/1c6559834479256a4a50f19f
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft019-0.step
+- id: frcdesign-ftc-hogback-wheels-gb
+  name: Hogback Wheels (GB)
+  vendor: goBILDA
+  category: Wheels
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff/v/c19e6d2e5947f4f07861ab23/e/fc358a5d56ab9b80088880f5
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft020-0.step
+- id: frcdesign-ftc-shims-gb
+  name: Shims (GB)
+  vendor: goBILDA
+  category: Spacers & Standoffs
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/c35c5483f4a0608a90dbbef3/v/281ee39032350068a0a37afb/e/d15943de1cb66d256d7941d2
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 8mm bore, 1mm thick (plastic)
+    cad: local:ft021-0.step
+  - values:
+      Option: 8mm bore, 1mm thick (steel)
+    cad: local:ft021-1.step
+  - values:
+      Option: 4mm bore, 1mm thick
+    cad: local:ft021-2.step
+- id: frcdesign-ftc-flywheels-gb
+  name: Flywheels (GB)
+  vendor: goBILDA
+  category: Mechanisms/Shooters, Intakes & Arms
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff/v/c19e6d2e5947f4f07861ab23/e/fcdcdbce6cfd9ac9f342ee2c
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 60mm
+    cad: local:ft022-0.step
+  - values:
+      Option: 82mm
+    cad: local:ft022-1.step
+- id: frcdesign-ftc-boot-wheels-gb
+  name: Boot Wheels (GB)
+  vendor: goBILDA
+  category: Wheels
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff/v/c19e6d2e5947f4f07861ab23/e/40101a2f1d9c42a10cdd302e
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 48mm
+    cad: local:ft023-0.step
+  - values:
+      Option: 72mm
+    cad: local:ft023-1.step
+  - values:
+      Option: 96mm
+    cad: local:ft023-2.step
+- id: frcdesign-ftc-swyft-servo-swyft
+  name: Swyft Servo (SWYFT)
+  vendor: Swyft
+  category: Motors & Servos/Servos
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/e95b6d59a5f8408e165838d1/v/377a39f9e29fd592e9f89b08/e/40f4d72a52f151e0e62f0e08
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: Servo - Balance (SWYFT)
+    cad: local:ft024-0.step
+  - values:
+      Option: Servo - Torque (SWYFT)
+    cad: local:ft024-1.step
+  - values:
+      Option: Servo - Speed (SWYFT)
+    cad: local:ft024-2.step
+- id: frcdesign-ftc-threaded-l-bracket-gb
+  name: Threaded L Bracket (GB)
+  vendor: goBILDA
+  category: Structure/Gussets & Brackets
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a/v/e023fa3ffe1390d1f2f2b5bb/e/445dc4cebedffdf4b7a2f6fb
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 1 hole Threaded L-Bracket (GB)
+    cad: local:ft025-0.step
+  - values:
+      Option: 3 hole Threaded L-Bracket (GB)
+    cad: local:ft025-1.step
+  - values:
+      Option: 5 hole Threaded L-Bracket (GB)
+    cad: local:ft025-2.step
+- id: frcdesign-ftc-servo-arm-gb
+  name: Servo Arm (GB)
+  vendor: goBILDA
+  category: Motors & Servos/Servos
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/e95b6d59a5f8408e165838d1/v/377a39f9e29fd592e9f89b08/e/025de3996a76d47e372998f2
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft026-0.step
+- id: frcdesign-ftc-rollers-gb
+  name: Rollers (GB)
+  vendor: goBILDA
+  category: Mechanisms/Shooters, Intakes & Arms
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff/v/c19e6d2e5947f4f07861ab23/e/fcfb413599e04e140073cd55
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 12mm
+    cad: local:ft027-0.step
+  - values:
+      Option: 12mm, expanded on a shaft
+    cad: local:ft027-1.step
+  - values:
+      Option: 16mm
+    cad: local:ft027-2.step
+- id: frcdesign-ftc-servo-shaft-gb
+  name: Servo Shaft (GB)
+  vendor: goBILDA
+  category: Extrusions & Shafts/Shafts
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/e95b6d59a5f8408e165838d1/v/377a39f9e29fd592e9f89b08/e/8f4b31a25ad47ba29b1c6a2c
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft028-0.step
+- id: frcdesign-ftc-simba-s-vector-wheel-7-rollers-custom
+  name: Simba's Vector Wheel - 7 Rollers (Custom)
+  vendor: Custom
+  category: Wheels/Hubs, Rims & Parts
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff/v/c19e6d2e5947f4f07861ab23/e/9979e678d0a176ff1453038e
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft029-0.step
+- id: frcdesign-ftc-omni-wheels-gb
+  name: Omni Wheels (GB)
+  vendor: goBILDA
+  category: Wheels/Omni & Mecanum
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff/v/c19e6d2e5947f4f07861ab23/e/b934fb70b4ddb6f8ed145728
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 96mm
+    cad: local:ft030-0.step
+  - values:
+      Option: 32mm
+    cad: local:ft030-1.step
+  - values:
+      Option: 48mm
+    cad: local:ft030-2.step
+- id: frcdesign-ftc-clamping-mount-gb
+  name: Clamping Mount (GB)
+  vendor: goBILDA
+  category: Shaft & Bearing Accessories/Hubs & Couplers
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a/v/e023fa3ffe1390d1f2f2b5bb/e/d8be578c9c0e6415b8176091
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 1-Side 2-Post, 36mm bore
+    cad: local:ft031-0.step
+  - values:
+      Option: 1-Side 2-Post, 32mm bore
+    cad: local:ft031-1.step
+  - values:
+      Option: 2-Side 2-Post, 36mm bore
+    cad: local:ft031-2.step
+- id: frcdesign-ftc-throughbore-encoders
+  name: Throughbore Encoders
+  vendor: FRCDesignLib
+  category: Sensors & Cameras/Sensors & Encoders
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/a17c3f45387f5824075bd871/v/eaa1f0acd9cf9313db6bbf52/e/da9a6419989320ea8979ac2f
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: Absolute Encoder (REV)
+    cad: local:ft032-0.step
+  - values:
+      Option: Absolute Encoder (MB)
+    cad: local:ft032-1.step
+- id: frcdesign-ftc-thrust-bearing-gb
+  name: Thrust Bearing (GB)
+  vendor: goBILDA
+  category: Bearings & Bushings/Ball Bearings
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/51595963ff8376d871dc5832/v/e0f63a8acf48981c7944af84/e/fda006b8afa4006b6dce2665
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 8mm bore
+    cad: local:ft033-0.step
+  - values:
+      Option: 12mm bore
+    cad: local:ft033-1.step
+  - values:
+      Option: 6mm bore
+    cad: local:ft033-2.step
+- id: frcdesign-ftc-mecanum-wheel-bsrkr
+  name: Mecanum Wheel (BSRKR)
+  vendor: BSRKR
+  category: Wheels/Omni & Mecanum
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff/v/c19e6d2e5947f4f07861ab23/e/cecf04ed84f6f1869737cbd3
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: Right
+    cad: local:ft034-0.step
+  - values:
+      Option: Left
+    cad: local:ft034-1.step
+- id: frcdesign-ftc-simba-s-custom-wheel
+  name: Simba's Custom Wheel
+  vendor: Custom
+  category: Wheels
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff/v/c19e6d2e5947f4f07861ab23/e/12ebe08ff7ecdc093e70133b
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft035-0.step
+- id: frcdesign-ftc-pattern-spacer-gb
+  name: Pattern Spacer (GB)
+  vendor: goBILDA
+  category: Spacers & Standoffs
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/c35c5483f4a0608a90dbbef3/v/281ee39032350068a0a37afb/e/228d29ae6ed8832736d89fa9
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 8mm
+    cad: local:ft036-0.step
+  - values:
+      Option: 4mm
+    cad: local:ft036-1.step
+  - values:
+      Option: 2mm
+    cad: local:ft036-2.step
+- id: frcdesign-ftc-sensors-rev
+  name: Sensors (REV)
+  vendor: REV
+  category: Sensors & Cameras/Sensors & Encoders
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/a17c3f45387f5824075bd871/v/eaa1f0acd9cf9313db6bbf52/e/cb0cd28c676a96ad2bb3b9b1
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: Touch Sensor
+    cad: local:ft037-0.step
+  - values:
+      Option: Magnetic Limit Switch
+    cad: local:ft037-1.step
+  - values:
+      Option: Color Sensor
+    cad: local:ft037-2.step
+  - values:
+      Option: Distance Sensor
+    cad: local:ft037-3.step
+- id: frcdesign-ftc-motors-swyft
+  name: Motors (SWYFT)
+  vendor: Swyft
+  category: Motors & Servos/Brushed & Gear Motors
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/e95b6d59a5f8408e165838d1/v/377a39f9e29fd592e9f89b08/e/6c2b7c92db6625a97195ddae
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 6000rpm, bare
+    cad: local:ft038-0.step
+  - values:
+      Option: 435rpm, 13.7:1
+    cad: local:ft038-1.step
+  - values:
+      Option: 312rpm, 19.2:1
+    cad: local:ft038-2.step
+- id: frcdesign-ftc-hyper-couplers-gb
+  name: Hyper Couplers (GB)
+  vendor: goBILDA
+  category: Shaft & Bearing Accessories/Hubs & Couplers
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/51595963ff8376d871dc5832/v/e0f63a8acf48981c7944af84/e/2d0a540ffcd77e0afcaaab88
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 8mm REX to 8mm REX
+    cad: local:ft039-0.step
+  - values:
+      Option: 8mm REX to 12mm REX
+    cad: local:ft039-1.step
+- id: frcdesign-ftc-xt30-power-distribution-board-gb
+  name: XT30 Power Distribution Board (GB)
+  vendor: goBILDA
+  category: Control System/Power
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/a17c3f45387f5824075bd871/v/eaa1f0acd9cf9313db6bbf52/e/6eef7c0c0a140f6f2d5d3377
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft040-0.step
+- id: frcdesign-ftc-fit-sprocket-gb
+  name: Fit Sprocket (GB)
+  vendor: goBILDA
+  category: Sprockets & Chain Accessories
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/10f95c1c843890d2c6bc8e1c/v/8ce7a35d0c65f450b5f1b41a/e/6a0fd5d53e3e59b3eaa0dd9d
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 8t, 6mm round (slip fit)
+    cad: local:ft041-0.step
+  - values:
+      Option: 8t, 8mm REX (press fit)
+    cad: local:ft041-1.step
+- id: frcdesign-ftc-clamping-sprocket-gb
+  name: Clamping Sprocket (GB)
+  vendor: goBILDA
+  category: Sprockets & Chain Accessories
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/10f95c1c843890d2c6bc8e1c/v/8ce7a35d0c65f450b5f1b41a/e/050b01ee1a65f1ee75f83e52
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 14t, 8mm REX
+    cad: local:ft042-0.step
+  - values:
+      Option: 14t, 12mm REX
+    cad: local:ft042-1.step
+- id: frcdesign-ftc-super-servo-mb
+  name: Super Servo (MB)
+  vendor: Melonbotics
+  category: Motors & Servos/Servos
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/e95b6d59a5f8408e165838d1/v/377a39f9e29fd592e9f89b08/e/fe2131c86b3f082689330759
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft043-0.step
+- id: frcdesign-ftc-flywheels-swyft
+  name: Flywheels (SWYFT)
+  vendor: Swyft
+  category: Mechanisms/Shooters, Intakes & Arms
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f7a0a9366a9ce3ea1a41f4ff/v/c19e6d2e5947f4f07861ab23/e/405d200b4eba0b0c9f9b8845
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 72mm
+    cad: local:ft044-0.step
+  - values:
+      Option: 96mm
+    cad: local:ft044-1.step
+  - values:
+      Option: 4in
+    cad: local:ft044-2.step
+- id: frcdesign-ftc-linear-rail
+  name: Linear Rail
+  vendor: FRCDesignLib
+  category: Linear Mechanism Components
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f0a33f10cc168b34761523c1/v/b5d1e3b8389ecb94d6b41cc2/e/70061e04b378269e97a05e84
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft045-0.step
+- id: frcdesign-ftc-14mm-hub-mount-sprocket-gb
+  name: 14mm Hub Mount Sprocket (GB)
+  vendor: goBILDA
+  category: Sprockets & Chain Accessories
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/10f95c1c843890d2c6bc8e1c/v/8ce7a35d0c65f450b5f1b41a/e/54f622d98fc58da467e23919
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 14t (steel)
+    cad: local:ft046-0.step
+  - values:
+      Option: 28t (aluminum)
+    cad: local:ft046-1.step
+- id: frcdesign-ftc-pillow-block-gb
+  name: Pillow Block (GB)
+  vendor: goBILDA
+  category: Shaft & Bearing Accessories/Bearing Blocks & Mounts
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/51595963ff8376d871dc5832/v/e0f63a8acf48981c7944af84/e/a7241959d034c4d0aaa2616b
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 1-Side 2-Post, 32mm bore
+    cad: local:ft047-0.step
+  - values:
+      Option: 1-Side 2-Post, 8mm REX bore
+    cad: local:ft047-1.step
+- id: frcdesign-ftc-slip-ring-bsrkr
+  name: Slip Ring (BSRKR)
+  vendor: BSRKR
+  category: Control System
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/a17c3f45387f5824075bd871/v/eaa1f0acd9cf9313db6bbf52/e/a4f1bdaaae801f825bf43248
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft048-0.step
+- id: frcdesign-ftc-angled-brackets
+  name: Angled brackets
+  vendor: FRCDesignLib
+  category: Structure/Gussets & Brackets
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a/v/e023fa3ffe1390d1f2f2b5bb/e/d9f28dec86dd92d40bb0bbd2
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 1 hole
+    cad: local:ft049-0.step
+  - values:
+      Option: 3 holes
+    cad: local:ft049-1.step
+  - values:
+      Option: 45 degrees
+    cad: local:ft049-2.step
+- id: frcdesign-ftc-v-groove-bearing-gb
+  name: V-Groove Bearing (GB)
+  vendor: goBILDA
+  category: Bearings & Bushings/Ball Bearings
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/51595963ff8376d871dc5832/v/e0f63a8acf48981c7944af84/e/0b37ffda1edbb7acf791b820
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 4mm ID, 13mm OD
+    cad: local:ft050-0.step
+  - values:
+      Option: 4mm ID, 10.5mm OD
+    cad: local:ft050-1.step
+- id: frcdesign-ftc-swingarm-odo-pod-gb
+  name: Swingarm Odo Pod (GB)
+  vendor: goBILDA
+  category: Sensors & Cameras/Sensors & Encoders
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/a17c3f45387f5824075bd871/v/eaa1f0acd9cf9313db6bbf52/e/0e92115742db23a06a94c4aa
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft051-0.step
+- id: frcdesign-ftc-servo-coupler-gb
+  name: Servo Coupler (GB)
+  vendor: goBILDA
+  category: Motors & Servos/Servos
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/e95b6d59a5f8408e165838d1/v/377a39f9e29fd592e9f89b08/e/1e5305a5873c70d8c20b3709
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft052-0.step
+- id: frcdesign-ftc-pulley-ferra
+  name: Pulley (Ferra)
+  vendor: Ferra
+  category: Pulleys & Belt Accessories
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/10f95c1c843890d2c6bc8e1c/v/8ce7a35d0c65f450b5f1b41a/e/505781ed26550b0032714af9
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft053-0.step
+- id: frcdesign-ftc-square-threaded-plate-gb
+  name: Square Threaded Plate (GB)
+  vendor: goBILDA
+  category: Structure/Plates
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a/v/e023fa3ffe1390d1f2f2b5bb/e/ec05097b9ce32b714454064c
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 16mm
+    cad: local:ft054-0.step
+  - values:
+      Option: 32mm
+    cad: local:ft054-1.step
+- id: frcdesign-ftc-viper-linear-slide-gb
+  name: Viper Linear Slide (GB)
+  vendor: goBILDA
+  category: Linear Mechanism Components
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f0a33f10cc168b34761523c1/v/b5d1e3b8389ecb94d6b41cc2/e/4df48346ef2f30c648b15ae5
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft055-0.step
+- id: frcdesign-ftc-acetal-sprocket-gb
+  name: Acetal Sprocket (GB)
+  vendor: goBILDA
+  category: Sprockets & Chain Accessories
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/10f95c1c843890d2c6bc8e1c/v/8ce7a35d0c65f450b5f1b41a/e/24bec64bf32d6809f4275284
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 16t
+    cad: local:ft056-0.step
+  - values:
+      Option: 24t
+    cad: local:ft056-1.step
+- id: frcdesign-ftc-hinge-assembly-gb
+  name: Hinge Assembly (GB)
+  vendor: goBILDA
+  category: Mechanisms/Springs, Hinges & Linkages
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a/v/e023fa3ffe1390d1f2f2b5bb/e/49a5e4d1bc98602c7f27bd83
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft057-0.step
+- id: frcdesign-ftc-threaded-plate-gb
+  name: Threaded Plate (GB)
+  vendor: goBILDA
+  category: Structure/Plates
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a/v/e023fa3ffe1390d1f2f2b5bb/e/089e63bf7f755a49cd2bd510
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 1x1
+    cad: local:ft058-0.step
+  - values:
+      Option: 1x3
+    cad: local:ft058-1.step
+- id: frcdesign-ftc-set-screw-hub-gb
+  name: Set Screw Hub (GB)
+  vendor: goBILDA
+  category: Shaft & Bearing Accessories/Hubs & Couplers
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/51595963ff8376d871dc5832/v/e0f63a8acf48981c7944af84/e/3e482e8df6c2cc1c646e28de
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 1/8 in bore
+    cad: local:ft059-0.step
+  - values:
+      Option: 6mm bore
+    cad: local:ft059-1.step
+- id: frcdesign-ftc-hub-mount-control-arms-gb
+  name: Hub-Mount Control Arms (GB)
+  vendor: goBILDA
+  category: Mechanisms/Shooters, Intakes & Arms
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a/v/e023fa3ffe1390d1f2f2b5bb/e/0cdfd97b9a645ffb6d4620bf
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: Single, 24mm
+    cad: local:ft060-0.step
+  - values:
+      Option: Double, 24mm
+    cad: local:ft060-1.step
+- id: frcdesign-ftc-linear-slide-bwt
+  name: Linear Slide (BWT)
+  vendor: BWT
+  category: Linear Mechanism Components
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f0a33f10cc168b34761523c1/v/b5d1e3b8389ecb94d6b41cc2/e/931f499af595703010b9d89d
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft061-0.step
+- id: frcdesign-ftc-octoquad
+  name: Octoquad
+  vendor: FRCDesignLib
+  category: Sensors & Cameras/Sensors & Encoders
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/a17c3f45387f5824075bd871/v/eaa1f0acd9cf9313db6bbf52/e/61cbf324ae63881002e6ee8a
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft062-0.step
+- id: frcdesign-ftc-carbon-fiber-connectors-os
+  name: Carbon Fiber Connectors (OS)
+  vendor: OS
+  category: Structure/Mounts & Blocks
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a/v/e023fa3ffe1390d1f2f2b5bb/e/571ac4fc45cc1eb44e6ddfdc
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft063-0.step
+- id: frcdesign-ftc-flexible-clamping-shaft-couplers-gb
+  name: Flexible Clamping Shaft Couplers (GB)
+  vendor: goBILDA
+  category: Shaft & Bearing Accessories/Hubs & Couplers
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/51595963ff8376d871dc5832/v/e0f63a8acf48981c7944af84/e/11e93d504320ea2fa8faba6f
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 5mm to 8mm
+    cad: local:ft064-0.step
+  - values:
+      Option: 6mm to 8mm
+    cad: local:ft064-1.step
+- id: frcdesign-ftc-counterbored-pattern-spacer-8mm-gb
+  name: Counterbored Pattern Spacer (8mm) (GB)
+  vendor: goBILDA
+  category: Spacers & Standoffs
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/c35c5483f4a0608a90dbbef3/v/281ee39032350068a0a37afb/e/d0b23caab35596df955e98ec
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft065-0.step
+- id: frcdesign-ftc-hall-effect-encoders
+  name: Hall Effect Encoders
+  vendor: FRCDesignLib
+  category: Sensors & Cameras/Sensors & Encoders
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/a17c3f45387f5824075bd871/v/eaa1f0acd9cf9313db6bbf52/e/9e3c898035a90efda1cefec0
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: Nano Encoder (MB)
+    cad: local:ft066-0.step
+  - values:
+      Option: Barecoder (MB)
+    cad: local:ft066-1.step
+- id: frcdesign-ftc-32mm-hub-sprocket-gb
+  name: 32mm Hub Sprocket (GB)
+  vendor: goBILDA
+  category: Sprockets & Chain Accessories
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/10f95c1c843890d2c6bc8e1c/v/8ce7a35d0c65f450b5f1b41a/e/99fe598d3e65f69c89c6e8af
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 28t
+    cad: local:ft067-0.step
+  - values:
+      Option: 42t
+    cad: local:ft067-1.step
+- id: frcdesign-ftc-disks-gb
+  name: Disks (GB)
+  vendor: goBILDA
+  category: Structure/Plates
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a/v/e023fa3ffe1390d1f2f2b5bb/e/824c0e30b308491b11b24364
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft068-0.step
+- id: frcdesign-ftc-clamping-control-arm-gb
+  name: Clamping Control Arm (GB)
+  vendor: goBILDA
+  category: Mechanisms/Shooters, Intakes & Arms
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/d27f6611d9012810fbaf7f9a/v/e023fa3ffe1390d1f2f2b5bb/e/eafec605a4b41aa86201d6a3
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft069-0.step
+- id: frcdesign-ftc-clamping-shaft-couplers-gb
+  name: Clamping Shaft Couplers (GB)
+  vendor: goBILDA
+  category: Shaft & Bearing Accessories/Hubs & Couplers
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/51595963ff8376d871dc5832/v/e0f63a8acf48981c7944af84/e/14c1d9c518d7bcf7bebb1eea
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  variants:
+  - values:
+      Option: 4mm to 6mm
+    cad: local:ft070-0.step
+  - values:
+      Option: 5mm to 8mm
+    cad: local:ft070-1.step
+- id: frcdesign-ftc-bsrkr-linear-slides
+  name: BSRKR linear slides
+  vendor: BSRKR
+  category: Linear Mechanism Components
+  programs:
+  - FTC
+  page: https://cad.onshape.com/documents/f0a33f10cc168b34761523c1/v/b5d1e3b8389ecb94d6b41cc2/e/9a80c0fb6cfac41a40bbd51b
+  tags:
+  - frcdesign
+  - configlib
+  - onshape
+  cad: local:ft071-0.step

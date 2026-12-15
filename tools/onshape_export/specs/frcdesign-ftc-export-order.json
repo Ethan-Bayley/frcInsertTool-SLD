@@ -1,0 +1,2620 @@
+[
+ {
+  "file": "ft001-0",
+  "rank": 1,
+  "name": "Motors (GB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "6000rpm Motor - Bare (GB)",
+  "insertableId": "90c2bb26-2018-4b19-95bf-365471d2350f",
+  "lib": "config-lib",
+  "uses": 4326,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "00658d95285fc862f2707e57"
+ },
+ {
+  "file": "ft001-1",
+  "rank": 1,
+  "name": "Motors (GB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_PLr6tfzkQfsRZA=_6000rpm_YellowJacket",
+  "pickName": "6000rpm Motor - Yellowjacket (GB)",
+  "insertableId": "90c2bb26-2018-4b19-95bf-365471d2350f",
+  "lib": "config-lib",
+  "uses": 4326,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "00658d95285fc862f2707e57"
+ },
+ {
+  "file": "ft001-2",
+  "rank": 1,
+  "name": "Motors (GB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_PLr6tfzkQfsRZA=_312rpm_Yellowjacket",
+  "pickName": "312rpm Motor - Yellowjacket (GB)",
+  "insertableId": "90c2bb26-2018-4b19-95bf-365471d2350f",
+  "lib": "config-lib",
+  "uses": 4326,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "00658d95285fc862f2707e57"
+ },
+ {
+  "file": "ft001-3",
+  "rank": 1,
+  "name": "Motors (GB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_PLr6tfzkQfsRZA=_6000rpm_Bare_REX",
+  "pickName": "6000rpm Motor - Bare REX (GB)",
+  "insertableId": "90c2bb26-2018-4b19-95bf-365471d2350f",
+  "lib": "config-lib",
+  "uses": 4326,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "00658d95285fc862f2707e57"
+ },
+ {
+  "file": "ft002-0",
+  "rank": 2,
+  "name": "S - Radial Bearing (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_5NuhCH3KFj9cnF=Non_Flanged;List_LiwCXo1I6IrJVS=_4x10x4",
+  "pickName": "4x10x4mm Bearing - Round Bore (GB)",
+  "insertableId": "1e20a2a5-377f-4f7b-a869-272a702c5302",
+  "lib": "config-lib",
+  "uses": 3832,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "cbdd1b22205522ef411a1463"
+ },
+ {
+  "file": "ft002-1",
+  "rank": 2,
+  "name": "S - Radial Bearing (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_5NuhCH3KFj9cnF=Non_Flanged;List_LiwCXo1I6IrJVS=_4x16x4",
+  "pickName": "4x16x4mm Bearing - Round Bore (GB)",
+  "insertableId": "1e20a2a5-377f-4f7b-a869-272a702c5302",
+  "lib": "config-lib",
+  "uses": 3832,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "cbdd1b22205522ef411a1463"
+ },
+ {
+  "file": "ft002-2",
+  "rank": 2,
+  "name": "S - Radial Bearing (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_5NuhCH3KFj9cnF=Non_Flanged;List_LiwCXo1I6IrJVS=_8x",
+  "pickName": "8x22x7mm Bearing - Round Bore (GB)",
+  "insertableId": "1e20a2a5-377f-4f7b-a869-272a702c5302",
+  "lib": "config-lib",
+  "uses": 3832,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "cbdd1b22205522ef411a1463"
+ },
+ {
+  "file": "ft002-3",
+  "rank": 2,
+  "name": "S - Radial Bearing (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_5NuhCH3KFj9cnF=Non_Flanged;List_LiwCXo1I6IrJVS=_6x16x4",
+  "pickName": "6x16x4mm Bearing - Round Bore (GB)",
+  "insertableId": "1e20a2a5-377f-4f7b-a869-272a702c5302",
+  "lib": "config-lib",
+  "uses": 3832,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "cbdd1b22205522ef411a1463"
+ },
+ {
+  "file": "ft002-4",
+  "rank": 2,
+  "name": "S - Radial Bearing (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "8x14x5mm Bearing - Round Bore (GB)",
+  "insertableId": "1e20a2a5-377f-4f7b-a869-272a702c5302",
+  "lib": "config-lib",
+  "uses": 3832,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "cbdd1b22205522ef411a1463"
+ },
+ {
+  "file": "ft002-5",
+  "rank": 2,
+  "name": "S - Radial Bearing (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_LiwCXo1I6IrJVS=Default",
+  "pickName": "4x14x5mm Bearing - Round Bore (GB)",
+  "insertableId": "1e20a2a5-377f-4f7b-a869-272a702c5302",
+  "lib": "config-lib",
+  "uses": 3832,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "cbdd1b22205522ef411a1463"
+ },
+ {
+  "file": "ft003-0",
+  "rank": 3,
+  "name": "S - Quad Block Mount (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Quad Block (GB)",
+  "insertableId": "6ef814a3-7f04-4c6f-94d0-51f01a22f457",
+  "lib": "config-lib",
+  "uses": 2503,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "e9d09d30247568f414d6ff56"
+ },
+ {
+  "file": "ft004-0",
+  "rank": 4,
+  "name": "C - Sonic Hub (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Sonic Hub - 8mm  REX  (GB)",
+  "insertableId": "5ba839c8-7808-4f06-b2ca-90babefe8158",
+  "lib": "config-lib",
+  "uses": 1607,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "2f153589d8a8cee4de0f7b11"
+ },
+ {
+  "file": "ft005-0",
+  "rank": 5,
+  "name": "S - Dual Block Mount (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Dual Block (GB)",
+  "insertableId": "8a3051ad-55ce-4a73-b088-7d471cc3344b",
+  "lib": "config-lib",
+  "uses": 1494,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "8a65d6bf6f814e698a51fc94"
+ },
+ {
+  "file": "ft006-0",
+  "rank": 6,
+  "name": "Servo Hub (GB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Servo Hub (GB)",
+  "insertableId": "66ac9818-fe0c-4a6b-a132-0ee70ce0a1d5",
+  "lib": "config-lib",
+  "uses": 1220,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "df5895c68c65c3efcd94641d"
+ },
+ {
+  "file": "ft006-1",
+  "rank": 6,
+  "name": "Servo Hub (GB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_PZWfR9Bl81TyLR=Default",
+  "pickName": "Servo Hub Shaft - 16mm (GB)",
+  "insertableId": "66ac9818-fe0c-4a6b-a132-0ee70ce0a1d5",
+  "lib": "config-lib",
+  "uses": 1220,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "df5895c68c65c3efcd94641d"
+ },
+ {
+  "file": "ft007-0",
+  "rank": 7,
+  "name": "Hubs (REV)",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Control Hub",
+  "insertableId": "ea132da9-0849-4ff0-b741-25c4c825e524",
+  "lib": "config-lib",
+  "uses": 979,
+  "vendors": [
+   "REV"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "a72d2028886661407d06bbb9"
+ },
+ {
+  "file": "ft007-1",
+  "rank": 7,
+  "name": "Hubs (REV)",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_3N0V5Vx23ew5Zh=Expansion_Hub",
+  "pickName": "Expansion Hub",
+  "insertableId": "ea132da9-0849-4ff0-b741-25c4c825e524",
+  "lib": "config-lib",
+  "uses": 979,
+  "vendors": [
+   "REV"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "a72d2028886661407d06bbb9"
+ },
+ {
+  "file": "ft008-0",
+  "rank": 8,
+  "name": "Axon Servo (AXON)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Max Servo - 25t spline (AXON)",
+  "insertableId": "235f12a3-bf3f-4f77-84a6-b00875fe929d",
+  "lib": "config-lib",
+  "uses": 804,
+  "vendors": [
+   "AXON"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "1d37fe6c2b67833bc72ba9d1"
+ },
+ {
+  "file": "ft008-1",
+  "rank": 8,
+  "name": "Axon Servo (AXON)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_Lw45WBHgEM8zOe=Axon_Mini",
+  "pickName": "Mini Servo - 25t spline (AXON)",
+  "insertableId": "235f12a3-bf3f-4f77-84a6-b00875fe929d",
+  "lib": "config-lib",
+  "uses": 804,
+  "vendors": [
+   "AXON"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "1d37fe6c2b67833bc72ba9d1"
+ },
+ {
+  "file": "ft009-0",
+  "rank": 9,
+  "name": "Rhino Wheels (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_WhoA95TjYeFqs9=_96mm",
+  "pickName": "3601 Series Rhino Wheel (14mm Bore, 96mm Diameter)",
+  "insertableId": "5bbeba5a-1564-4826-9189-565d4052bdd6",
+  "lib": "config-lib",
+  "uses": 733,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "c6fbf316c10d829979ef75a3"
+ },
+ {
+  "file": "ft010-0",
+  "rank": 10,
+  "name": "Servo Mounts & Blocks (GB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Servo Frame (GB)",
+  "insertableId": "7cf4b730-77cf-4787-80f2-c913e3c498c1",
+  "lib": "config-lib",
+  "uses": 701,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "ba8966f91db482df2f94df4f"
+ },
+ {
+  "file": "ft010-1",
+  "rank": 10,
+  "name": "Servo Mounts & Blocks (GB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_2ysBmichWDuVSh=Servo_Block",
+  "pickName": "Servo Block (GB)",
+  "insertableId": "7cf4b730-77cf-4787-80f2-c913e3c498c1",
+  "lib": "config-lib",
+  "uses": 701,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "ba8966f91db482df2f94df4f"
+ },
+ {
+  "file": "ft010-2",
+  "rank": 10,
+  "name": "Servo Mounts & Blocks (GB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_2ysBmichWDuVSh=Compact_Servo_Block",
+  "pickName": "Compact Servo Block (GB)",
+  "insertableId": "7cf4b730-77cf-4787-80f2-c913e3c498c1",
+  "lib": "config-lib",
+  "uses": 701,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "ba8966f91db482df2f94df4f"
+ },
+ {
+  "file": "ft011-0",
+  "rank": 11,
+  "name": "C - Hyper Hub (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "8mm REX Hyper Hub Hub",
+  "insertableId": "ee4692f8-a549-4749-ae55-fa5466c93e67",
+  "lib": "config-lib",
+  "uses": 650,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "5af9fa25651ac35fd2802e2f"
+ },
+ {
+  "file": "ft011-1",
+  "rank": 11,
+  "name": "C - Hyper Hub (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_aANTwwpEsEALvz=_12mm",
+  "pickName": "12mm REX Hyper Hub Hub",
+  "insertableId": "ee4692f8-a549-4749-ae55-fa5466c93e67",
+  "lib": "config-lib",
+  "uses": 650,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "5af9fa25651ac35fd2802e2f"
+ },
+ {
+  "file": "ft012-0",
+  "rank": 12,
+  "name": "4-Bar Odo Pod (GB)",
+  "group": "Electronics",
+  "type": "ASSEMBLY",
+  "partNumber": null,
+  "config": "",
+  "pickName": "4-Bar Odo Pod (GB)",
+  "insertableId": "a4677dc0-feb1-473e-ad6c-02eff5ac4bd2",
+  "lib": "config-lib",
+  "uses": 590,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "a85cc1dad4a61f57851f0eca"
+ },
+ {
+  "file": "ft013-0",
+  "rank": 13,
+  "name": "S - Set Screw Collars (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Set Screw Collar - 8mm REX Bore (GB)",
+  "insertableId": "b6448738-cee8-4174-a1eb-9d2892bf6b64",
+  "lib": "config-lib",
+  "uses": 579,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "75c60af193d8be0b98e237cb"
+ },
+ {
+  "file": "ft014-0",
+  "rank": 14,
+  "name": "S - Clamping Collars (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Clamping Collar - 8mm REX Bore (GB)",
+  "insertableId": "b53c5dba-800c-489f-ba62-16675f94a923",
+  "lib": "config-lib",
+  "uses": 483,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "5dbb557d37574b60414ceb05"
+ },
+ {
+  "file": "ft015-0",
+  "rank": 15,
+  "name": "S - Intake Wheels (SWYFT)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_vTy3j3pYwq5sot=_3_5_",
+  "pickName": "3.5in OD 7mm Hex Bore",
+  "insertableId": "4eadb3fe-e7cb-464a-a70f-e3b34efa6ee7",
+  "lib": "config-lib",
+  "uses": 399,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "2431ac002affc2e18147c996"
+ },
+ {
+  "file": "ft015-1",
+  "rank": 15,
+  "name": "S - Intake Wheels (SWYFT)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_vTy3j3pYwq5sot=_2_5_",
+  "pickName": "2.5in OD 7mm Hex Bore",
+  "insertableId": "4eadb3fe-e7cb-464a-a70f-e3b34efa6ee7",
+  "lib": "config-lib",
+  "uses": 399,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "2431ac002affc2e18147c996"
+ },
+ {
+  "file": "ft015-2",
+  "rank": 15,
+  "name": "S - Intake Wheels (SWYFT)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_vTy3j3pYwq5sot=_4_5_",
+  "pickName": "4.5in OD 7mm Hex Bore",
+  "insertableId": "4eadb3fe-e7cb-464a-a70f-e3b34efa6ee7",
+  "lib": "config-lib",
+  "uses": 399,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "2431ac002affc2e18147c996"
+ },
+ {
+  "file": "ft015-3",
+  "rank": 15,
+  "name": "S - Intake Wheels (SWYFT)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "1.5in OD 7mm Hex Bore",
+  "insertableId": "4eadb3fe-e7cb-464a-a70f-e3b34efa6ee7",
+  "lib": "config-lib",
+  "uses": 399,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "2431ac002affc2e18147c996"
+ },
+ {
+  "file": "ft016-0",
+  "rank": 16,
+  "name": "Motors (REV)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_xq0YU2cMsbz7Ng=_0___6000rpm",
+  "pickName": "0 Stage HD Hex Motor (REV)",
+  "insertableId": "48479d3a-4aaf-493c-9f64-43995693dc1f",
+  "lib": "config-lib",
+  "uses": 391,
+  "vendors": [
+   "REV"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "c253016af033a5002a0457ee"
+ },
+ {
+  "file": "ft016-1",
+  "rank": 16,
+  "name": "Motors (REV)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_xq0YU2cMsbz7Ng=_1",
+  "pickName": "1 Stage HD Hex Motor (REV)",
+  "insertableId": "48479d3a-4aaf-493c-9f64-43995693dc1f",
+  "lib": "config-lib",
+  "uses": 391,
+  "vendors": [
+   "REV"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "c253016af033a5002a0457ee"
+ },
+ {
+  "file": "ft016-2",
+  "rank": 16,
+  "name": "Motors (REV)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_xq0YU2cMsbz7Ng=_2",
+  "pickName": "2 Stage HD Hex Motor (REV)",
+  "insertableId": "48479d3a-4aaf-493c-9f64-43995693dc1f",
+  "lib": "config-lib",
+  "uses": 391,
+  "vendors": [
+   "REV"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "c253016af033a5002a0457ee"
+ },
+ {
+  "file": "ft016-3",
+  "rank": 16,
+  "name": "Motors (REV)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "0 Stage HD Hex Motor (REV)",
+  "insertableId": "48479d3a-4aaf-493c-9f64-43995693dc1f",
+  "lib": "config-lib",
+  "uses": 391,
+  "vendors": [
+   "REV"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "c253016af033a5002a0457ee"
+ },
+ {
+  "file": "ft017-0",
+  "rank": 17,
+  "name": "Limelight 3A Camera",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Limelight 3A Camera",
+  "insertableId": "ebef9497-aaca-4403-9f54-2c47a2c4092e",
+  "lib": "config-lib",
+  "uses": 368,
+  "vendors": [],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "910001a30ff96a22f0473578"
+ },
+ {
+  "file": "ft018-0",
+  "rank": 18,
+  "name": "Simba's Vector Wheel - 6 Rollers (Custom)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Standard",
+  "insertableId": "1fb2cad5-de6f-42ac-b682-3128d60c787f",
+  "lib": "config-lib",
+  "uses": 332,
+  "vendors": [
+   "Custom"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "5d101287bb93eb3f2f014a72"
+ },
+ {
+  "file": "ft018-1",
+  "rank": 18,
+  "name": "Simba's Vector Wheel - 6 Rollers (Custom)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "Mirror=true",
+  "pickName": "Mirrored",
+  "insertableId": "1fb2cad5-de6f-42ac-b682-3128d60c787f",
+  "lib": "config-lib",
+  "uses": 332,
+  "vendors": [
+   "Custom"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "5d101287bb93eb3f2f014a72"
+ },
+ {
+  "file": "ft019-0",
+  "rank": 19,
+  "name": "Set Screw Sprocket (GB)",
+  "group": "Pulleys & Sprockets",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "10t Set Screw Sprocket - 8mm REX (GB)",
+  "insertableId": "2a0c5b47-cbd0-41d0-9ed5-ea3562be9aa9",
+  "lib": "config-lib",
+  "uses": 300,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "1c6559834479256a4a50f19f"
+ },
+ {
+  "file": "ft020-0",
+  "rank": 20,
+  "name": "Hogback Wheels (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "72mm Hogback Wheel (GB)",
+  "insertableId": "80e635f2-60fe-475d-ad5d-e6cb4f0427e6",
+  "lib": "config-lib",
+  "uses": 265,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "fc358a5d56ab9b80088880f5"
+ },
+ {
+  "file": "ft021-0",
+  "rank": 21,
+  "name": "S - Shims (GB)",
+  "group": "Standoffs, Spacers, & Beams",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_w7u4jtUAYO04Ex=_1mm__Plastic_",
+  "pickName": "8mm bore, 1mm thick (plastic)",
+  "insertableId": "bb4a9575-39b3-415b-8b4e-192947d0384e",
+  "lib": "config-lib",
+  "uses": 253,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "c35c5483f4a0608a90dbbef3",
+  "versionId": "281ee39032350068a0a37afb",
+  "elementId": "d15943de1cb66d256d7941d2"
+ },
+ {
+  "file": "ft021-1",
+  "rank": 21,
+  "name": "S - Shims (GB)",
+  "group": "Standoffs, Spacers, & Beams",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_w7u4jtUAYO04Ex=_0_5mm",
+  "pickName": "8mm bore, 1mm thick (steel)",
+  "insertableId": "bb4a9575-39b3-415b-8b4e-192947d0384e",
+  "lib": "config-lib",
+  "uses": 253,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "c35c5483f4a0608a90dbbef3",
+  "versionId": "281ee39032350068a0a37afb",
+  "elementId": "d15943de1cb66d256d7941d2"
+ },
+ {
+  "file": "ft021-2",
+  "rank": 21,
+  "name": "S - Shims (GB)",
+  "group": "Standoffs, Spacers, & Beams",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_XFfePQsUHtsb0k=_4mm;List_w7u4jtUAYO04Ex=_1mm__Plastic_",
+  "pickName": "4mm bore, 1mm thick",
+  "insertableId": "bb4a9575-39b3-415b-8b4e-192947d0384e",
+  "lib": "config-lib",
+  "uses": 253,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "c35c5483f4a0608a90dbbef3",
+  "versionId": "281ee39032350068a0a37afb",
+  "elementId": "d15943de1cb66d256d7941d2"
+ },
+ {
+  "file": "ft022-0",
+  "rank": 22,
+  "name": "S - Flywheels (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "60mm",
+  "insertableId": "a0a0c4f9-6d66-45d8-9fd8-440affe0ad03",
+  "lib": "config-lib",
+  "uses": 243,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "fcdcdbce6cfd9ac9f342ee2c"
+ },
+ {
+  "file": "ft022-1",
+  "rank": 22,
+  "name": "S - Flywheels (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_pQgSQAVt6Czimt=_82mm",
+  "pickName": "82mm",
+  "insertableId": "a0a0c4f9-6d66-45d8-9fd8-440affe0ad03",
+  "lib": "config-lib",
+  "uses": 243,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "fcdcdbce6cfd9ac9f342ee2c"
+ },
+ {
+  "file": "ft023-0",
+  "rank": 23,
+  "name": "S - Boot Wheels (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "48mm",
+  "insertableId": "46d74e22-883b-497d-a65c-f8ca71cad072",
+  "lib": "config-lib",
+  "uses": 240,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "40101a2f1d9c42a10cdd302e"
+ },
+ {
+  "file": "ft023-1",
+  "rank": 23,
+  "name": "S - Boot Wheels (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_1kHAupb3JRLXBc=_72mm",
+  "pickName": "72mm",
+  "insertableId": "46d74e22-883b-497d-a65c-f8ca71cad072",
+  "lib": "config-lib",
+  "uses": 240,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "40101a2f1d9c42a10cdd302e"
+ },
+ {
+  "file": "ft023-2",
+  "rank": 23,
+  "name": "S - Boot Wheels (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_1kHAupb3JRLXBc=_96mm",
+  "pickName": "96mm",
+  "insertableId": "46d74e22-883b-497d-a65c-f8ca71cad072",
+  "lib": "config-lib",
+  "uses": 240,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "40101a2f1d9c42a10cdd302e"
+ },
+ {
+  "file": "ft024-0",
+  "rank": 24,
+  "name": "Swyft Servo (SWYFT)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Servo - Balance (SWYFT)",
+  "insertableId": "668ff0cc-46fc-45d7-9106-de3eda3a3a5a",
+  "lib": "config-lib",
+  "uses": 235,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "40f4d72a52f151e0e62f0e08"
+ },
+ {
+  "file": "ft024-1",
+  "rank": 24,
+  "name": "Swyft Servo (SWYFT)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_z5d3wV9cbsm3eO=Torque",
+  "pickName": "Servo - Torque (SWYFT)",
+  "insertableId": "668ff0cc-46fc-45d7-9106-de3eda3a3a5a",
+  "lib": "config-lib",
+  "uses": 235,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "40f4d72a52f151e0e62f0e08"
+ },
+ {
+  "file": "ft024-2",
+  "rank": 24,
+  "name": "Swyft Servo (SWYFT)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_z5d3wV9cbsm3eO=Slim",
+  "pickName": "Servo - Speed (SWYFT)",
+  "insertableId": "668ff0cc-46fc-45d7-9106-de3eda3a3a5a",
+  "lib": "config-lib",
+  "uses": 235,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "40f4d72a52f151e0e62f0e08"
+ },
+ {
+  "file": "ft025-0",
+  "rank": 25,
+  "name": "S - Threaded L Bracket (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "1 hole Threaded L-Bracket (GB)",
+  "insertableId": "fc2c2049-f4f4-44a9-95dc-a14963526f1f",
+  "lib": "config-lib",
+  "uses": 218,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "445dc4cebedffdf4b7a2f6fb"
+ },
+ {
+  "file": "ft025-1",
+  "rank": 25,
+  "name": "S - Threaded L Bracket (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_3rxoyrCkUau022=_3_holes",
+  "pickName": "3 hole Threaded L-Bracket (GB)",
+  "insertableId": "fc2c2049-f4f4-44a9-95dc-a14963526f1f",
+  "lib": "config-lib",
+  "uses": 218,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "445dc4cebedffdf4b7a2f6fb"
+ },
+ {
+  "file": "ft025-2",
+  "rank": 25,
+  "name": "S - Threaded L Bracket (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_3rxoyrCkUau022=_5_holes",
+  "pickName": "5 hole Threaded L-Bracket (GB)",
+  "insertableId": "fc2c2049-f4f4-44a9-95dc-a14963526f1f",
+  "lib": "config-lib",
+  "uses": 218,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "445dc4cebedffdf4b7a2f6fb"
+ },
+ {
+  "file": "ft026-0",
+  "rank": 26,
+  "name": "Servo Arm (GB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Servo Arm - 4 holes",
+  "insertableId": "14445939-1536-483f-92ec-de5eeb608d54",
+  "lib": "config-lib",
+  "uses": 213,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "025de3996a76d47e372998f2"
+ },
+ {
+  "file": "ft027-0",
+  "rank": 27,
+  "name": "S - Rollers (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_MdANuloNGF3uA5=_16mm_expanded__on_a_shaft_",
+  "pickName": "12mm",
+  "insertableId": "dfe487ed-35ef-47cc-81dd-b189adf2bbe7",
+  "lib": "config-lib",
+  "uses": 193,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "fcfb413599e04e140073cd55"
+ },
+ {
+  "file": "ft027-1",
+  "rank": 27,
+  "name": "S - Rollers (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "12mm, expanded on a shaft",
+  "insertableId": "dfe487ed-35ef-47cc-81dd-b189adf2bbe7",
+  "lib": "config-lib",
+  "uses": 193,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "fcfb413599e04e140073cd55"
+ },
+ {
+  "file": "ft027-2",
+  "rank": 27,
+  "name": "S - Rollers (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_MdANuloNGF3uA5=_16mm",
+  "pickName": "16mm",
+  "insertableId": "dfe487ed-35ef-47cc-81dd-b189adf2bbe7",
+  "lib": "config-lib",
+  "uses": 193,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "fcfb413599e04e140073cd55"
+ },
+ {
+  "file": "ft028-0",
+  "rank": 28,
+  "name": "Servo Shaft (GB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Servo Shaft (GB)",
+  "insertableId": "3b6c6e63-2dcc-4369-9d60-c5199a9652bc",
+  "lib": "config-lib",
+  "uses": 179,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "8f4b31a25ad47ba29b1c6a2c"
+ },
+ {
+  "file": "ft029-0",
+  "rank": 29,
+  "name": "Simba's Vector Wheel - 7 Rollers (Custom)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Standard",
+  "insertableId": "de658338-a6dd-4638-8e2d-86a5eba58372",
+  "lib": "config-lib",
+  "uses": 164,
+  "vendors": [
+   "Custom"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "9979e678d0a176ff1453038e"
+ },
+ {
+  "file": "ft030-0",
+  "rank": 30,
+  "name": "Omni Wheels (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_q01sfzYuIAp3N2=_96mm",
+  "pickName": "96mm",
+  "insertableId": "57d499dc-e693-467f-8b06-fdbdaa8fc3d7",
+  "lib": "config-lib",
+  "uses": 161,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "b934fb70b4ddb6f8ed145728"
+ },
+ {
+  "file": "ft030-1",
+  "rank": 30,
+  "name": "Omni Wheels (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "32mm",
+  "insertableId": "57d499dc-e693-467f-8b06-fdbdaa8fc3d7",
+  "lib": "config-lib",
+  "uses": 161,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "b934fb70b4ddb6f8ed145728"
+ },
+ {
+  "file": "ft030-2",
+  "rank": 30,
+  "name": "Omni Wheels (GB)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_q01sfzYuIAp3N2=_48mm",
+  "pickName": "48mm",
+  "insertableId": "57d499dc-e693-467f-8b06-fdbdaa8fc3d7",
+  "lib": "config-lib",
+  "uses": 161,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "b934fb70b4ddb6f8ed145728"
+ },
+ {
+  "file": "ft031-0",
+  "rank": 31,
+  "name": "S - Clamping Mount (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_pMXVwT4rFcadne=_36",
+  "pickName": "1-Side 2-Post, 36mm bore",
+  "insertableId": "5f3d8b3f-9846-44af-85d9-a40f3ace1171",
+  "lib": "config-lib",
+  "uses": 146,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "d8be578c9c0e6415b8176091"
+ },
+ {
+  "file": "ft031-1",
+  "rank": 31,
+  "name": "S - Clamping Mount (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "1-Side 2-Post, 32mm bore",
+  "insertableId": "5f3d8b3f-9846-44af-85d9-a40f3ace1171",
+  "lib": "config-lib",
+  "uses": 146,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "d8be578c9c0e6415b8176091"
+ },
+ {
+  "file": "ft031-2",
+  "rank": 31,
+  "name": "S - Clamping Mount (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_pMXVwT4rFcadne=_36;List_xUmLpg8NH1tcuF=_1_Side_2_Post",
+  "pickName": "2-Side 2-Post, 36mm bore",
+  "insertableId": "5f3d8b3f-9846-44af-85d9-a40f3ace1171",
+  "lib": "config-lib",
+  "uses": 146,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "d8be578c9c0e6415b8176091"
+ },
+ {
+  "file": "ft032-0",
+  "rank": 32,
+  "name": "Throughbore Encoders",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "List_DVEVpzKOUVpYqc=REV",
+  "pickName": "Absolute Encoder (REV)",
+  "insertableId": "9639c5c9-e1fe-4349-a293-54725c19518f",
+  "lib": "config-lib",
+  "uses": 143,
+  "vendors": [
+   "REV",
+   "ELC",
+   "MB",
+   "SO"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "da9a6419989320ea8979ac2f"
+ },
+ {
+  "file": "ft032-1",
+  "rank": 32,
+  "name": "Throughbore Encoders",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": null,
+  "config": "",
+  "pickName": "Absolute Encoder (MB)",
+  "insertableId": "9639c5c9-e1fe-4349-a293-54725c19518f",
+  "lib": "config-lib",
+  "uses": 143,
+  "vendors": [
+   "REV",
+   "ELC",
+   "MB",
+   "SO"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "da9a6419989320ea8979ac2f"
+ },
+ {
+  "file": "ft033-0",
+  "rank": 33,
+  "name": "S - Thrust Bearing (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "8mm bore",
+  "insertableId": "5e24c192-3923-4825-8d6c-de5567fb5157",
+  "lib": "config-lib",
+  "uses": 118,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "fda006b8afa4006b6dce2665"
+ },
+ {
+  "file": "ft033-1",
+  "rank": 33,
+  "name": "S - Thrust Bearing (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "12mm bore",
+  "insertableId": "5e24c192-3923-4825-8d6c-de5567fb5157",
+  "lib": "config-lib",
+  "uses": 118,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "fda006b8afa4006b6dce2665"
+ },
+ {
+  "file": "ft033-2",
+  "rank": 33,
+  "name": "S - Thrust Bearing (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "6mm bore",
+  "insertableId": "5e24c192-3923-4825-8d6c-de5567fb5157",
+  "lib": "config-lib",
+  "uses": 118,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "fda006b8afa4006b6dce2665"
+ },
+ {
+  "file": "ft034-0",
+  "rank": 34,
+  "name": "Mecanum Wheel (BSRKR)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Right",
+  "insertableId": "10036f0b-91dc-4bbe-95fa-ec6da4122500",
+  "lib": "config-lib",
+  "uses": 107,
+  "vendors": [
+   "BSRKR"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "cecf04ed84f6f1869737cbd3"
+ },
+ {
+  "file": "ft034-1",
+  "rank": 34,
+  "name": "Mecanum Wheel (BSRKR)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Left",
+  "insertableId": "10036f0b-91dc-4bbe-95fa-ec6da4122500",
+  "lib": "config-lib",
+  "uses": 107,
+  "vendors": [
+   "BSRKR"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "cecf04ed84f6f1869737cbd3"
+ },
+ {
+  "file": "ft035-0",
+  "rank": 35,
+  "name": "Simba's Custom Wheel",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Simba's Wheel",
+  "insertableId": "96096f09-271e-436b-be9b-c75b4480715d",
+  "lib": "config-lib",
+  "uses": 105,
+  "vendors": [
+   "Custom"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "12ebe08ff7ecdc093e70133b"
+ },
+ {
+  "file": "ft036-0",
+  "rank": 36,
+  "name": "S - Pattern Spacer (GB)",
+  "group": "Standoffs, Spacers, & Beams",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "8mm",
+  "insertableId": "58795424-1837-487a-85ee-1057ca06b7bf",
+  "lib": "config-lib",
+  "uses": 102,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "c35c5483f4a0608a90dbbef3",
+  "versionId": "281ee39032350068a0a37afb",
+  "elementId": "228d29ae6ed8832736d89fa9"
+ },
+ {
+  "file": "ft036-1",
+  "rank": 36,
+  "name": "S - Pattern Spacer (GB)",
+  "group": "Standoffs, Spacers, & Beams",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "4mm",
+  "insertableId": "58795424-1837-487a-85ee-1057ca06b7bf",
+  "lib": "config-lib",
+  "uses": 102,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "c35c5483f4a0608a90dbbef3",
+  "versionId": "281ee39032350068a0a37afb",
+  "elementId": "228d29ae6ed8832736d89fa9"
+ },
+ {
+  "file": "ft036-2",
+  "rank": 36,
+  "name": "S - Pattern Spacer (GB)",
+  "group": "Standoffs, Spacers, & Beams",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "2mm",
+  "insertableId": "58795424-1837-487a-85ee-1057ca06b7bf",
+  "lib": "config-lib",
+  "uses": 102,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "c35c5483f4a0608a90dbbef3",
+  "versionId": "281ee39032350068a0a37afb",
+  "elementId": "228d29ae6ed8832736d89fa9"
+ },
+ {
+  "file": "ft037-0",
+  "rank": 37,
+  "name": "S - Sensors (REV)",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Touch Sensor",
+  "insertableId": "7d90c6a6-b0a0-444d-94fd-3067e39f62d4",
+  "lib": "config-lib",
+  "uses": 89,
+  "vendors": [
+   "REV"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "cb0cd28c676a96ad2bb3b9b1"
+ },
+ {
+  "file": "ft037-1",
+  "rank": 37,
+  "name": "S - Sensors (REV)",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Magnetic Limit Switch",
+  "insertableId": "7d90c6a6-b0a0-444d-94fd-3067e39f62d4",
+  "lib": "config-lib",
+  "uses": 89,
+  "vendors": [
+   "REV"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "cb0cd28c676a96ad2bb3b9b1"
+ },
+ {
+  "file": "ft037-2",
+  "rank": 37,
+  "name": "S - Sensors (REV)",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Color Sensor",
+  "insertableId": "7d90c6a6-b0a0-444d-94fd-3067e39f62d4",
+  "lib": "config-lib",
+  "uses": 89,
+  "vendors": [
+   "REV"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "cb0cd28c676a96ad2bb3b9b1"
+ },
+ {
+  "file": "ft037-3",
+  "rank": 37,
+  "name": "S - Sensors (REV)",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Distance Sensor",
+  "insertableId": "7d90c6a6-b0a0-444d-94fd-3067e39f62d4",
+  "lib": "config-lib",
+  "uses": 89,
+  "vendors": [
+   "REV"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "cb0cd28c676a96ad2bb3b9b1"
+ },
+ {
+  "file": "ft038-0",
+  "rank": 38,
+  "name": "Motors (SWYFT)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "6000rpm, bare",
+  "insertableId": "34ede575-32d2-46fe-8cbd-c9fd5141619f",
+  "lib": "config-lib",
+  "uses": 87,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "6c2b7c92db6625a97195ddae"
+ },
+ {
+  "file": "ft038-1",
+  "rank": 38,
+  "name": "Motors (SWYFT)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "435rpm, 13.7:1",
+  "insertableId": "34ede575-32d2-46fe-8cbd-c9fd5141619f",
+  "lib": "config-lib",
+  "uses": 87,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "6c2b7c92db6625a97195ddae"
+ },
+ {
+  "file": "ft038-2",
+  "rank": 38,
+  "name": "Motors (SWYFT)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "312rpm, 19.2:1",
+  "insertableId": "34ede575-32d2-46fe-8cbd-c9fd5141619f",
+  "lib": "config-lib",
+  "uses": 87,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "6c2b7c92db6625a97195ddae"
+ },
+ {
+  "file": "ft039-0",
+  "rank": 39,
+  "name": "S - Hyper Couplers (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "8mm REX to 8mm REX",
+  "insertableId": "c21cd541-bf87-43ac-869a-f844f407aa5e",
+  "lib": "config-lib",
+  "uses": 85,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "2d0a540ffcd77e0afcaaab88"
+ },
+ {
+  "file": "ft039-1",
+  "rank": 39,
+  "name": "S - Hyper Couplers (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "8mm REX to 12mm REX",
+  "insertableId": "c21cd541-bf87-43ac-869a-f844f407aa5e",
+  "lib": "config-lib",
+  "uses": 85,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "2d0a540ffcd77e0afcaaab88"
+ },
+ {
+  "file": "ft040-0",
+  "rank": 40,
+  "name": "XT30 Power Distribution Board (GB)",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "xt30 pdb",
+  "insertableId": "9298b4fb-9111-4ebd-8cc3-15c183fa0b47",
+  "lib": "config-lib",
+  "uses": 70,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "6eef7c0c0a140f6f2d5d3377"
+ },
+ {
+  "file": "ft041-0",
+  "rank": 41,
+  "name": "Fit Sprocket (GB)",
+  "group": "Pulleys & Sprockets",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "8t, 6mm round (slip fit)",
+  "insertableId": "e750d39a-1bcd-44da-948e-62ebfe562e33",
+  "lib": "config-lib",
+  "uses": 69,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "6a0fd5d53e3e59b3eaa0dd9d"
+ },
+ {
+  "file": "ft041-1",
+  "rank": 41,
+  "name": "Fit Sprocket (GB)",
+  "group": "Pulleys & Sprockets",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "8t, 8mm REX (press fit)",
+  "insertableId": "e750d39a-1bcd-44da-948e-62ebfe562e33",
+  "lib": "config-lib",
+  "uses": 69,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "6a0fd5d53e3e59b3eaa0dd9d"
+ },
+ {
+  "file": "ft042-0",
+  "rank": 42,
+  "name": "Clamping Sprocket (GB)",
+  "group": "Pulleys & Sprockets",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "14t, 8mm REX",
+  "insertableId": "835cf3e7-5a3e-47c6-b682-86f2fbfbb9ac",
+  "lib": "config-lib",
+  "uses": 68,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "050b01ee1a65f1ee75f83e52"
+ },
+ {
+  "file": "ft042-1",
+  "rank": 42,
+  "name": "Clamping Sprocket (GB)",
+  "group": "Pulleys & Sprockets",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "14t, 12mm REX",
+  "insertableId": "835cf3e7-5a3e-47c6-b682-86f2fbfbb9ac",
+  "lib": "config-lib",
+  "uses": 68,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "050b01ee1a65f1ee75f83e52"
+ },
+ {
+  "file": "ft043-0",
+  "rank": 43,
+  "name": "Super Servo (MB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Super Servo Plus (MB)",
+  "insertableId": "2c887d05-823f-43d6-958b-f9899bdca1f7",
+  "lib": "config-lib",
+  "uses": 67,
+  "vendors": [
+   "MB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "fe2131c86b3f082689330759"
+ },
+ {
+  "file": "ft044-0",
+  "rank": 44,
+  "name": "S - Flywheels (SWYFT)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "72mm",
+  "insertableId": "9e8dcff6-7081-42b2-b24c-114842ae8a24",
+  "lib": "config-lib",
+  "uses": 67,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "405d200b4eba0b0c9f9b8845"
+ },
+ {
+  "file": "ft044-1",
+  "rank": 44,
+  "name": "S - Flywheels (SWYFT)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "96mm",
+  "insertableId": "9e8dcff6-7081-42b2-b24c-114842ae8a24",
+  "lib": "config-lib",
+  "uses": 67,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "405d200b4eba0b0c9f9b8845"
+ },
+ {
+  "file": "ft044-2",
+  "rank": 44,
+  "name": "S - Flywheels (SWYFT)",
+  "group": "Wheels",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "4in",
+  "insertableId": "9e8dcff6-7081-42b2-b24c-114842ae8a24",
+  "lib": "config-lib",
+  "uses": 67,
+  "vendors": [
+   "SWYFT"
+  ],
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "405d200b4eba0b0c9f9b8845"
+ },
+ {
+  "file": "ft045-0",
+  "rank": 45,
+  "name": "S - Linear Rail",
+  "group": "Linear Motion",
+  "type": "ASSEMBLY",
+  "partNumber": "",
+  "config": "",
+  "pickName": "(default)",
+  "insertableId": "36ad6992-daf1-4e06-8542-eea46b9391b1",
+  "lib": "config-lib",
+  "uses": 60,
+  "vendors": [],
+  "documentId": "f0a33f10cc168b34761523c1",
+  "versionId": "b5d1e3b8389ecb94d6b41cc2",
+  "elementId": "70061e04b378269e97a05e84"
+ },
+ {
+  "file": "ft046-0",
+  "rank": 46,
+  "name": "14mm Hub Mount Sprocket (GB)",
+  "group": "Pulleys & Sprockets",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "14t (steel)",
+  "insertableId": "7fac64a7-1e58-4a2b-883c-a42a6e266957",
+  "lib": "config-lib",
+  "uses": 59,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "54f622d98fc58da467e23919"
+ },
+ {
+  "file": "ft046-1",
+  "rank": 46,
+  "name": "14mm Hub Mount Sprocket (GB)",
+  "group": "Pulleys & Sprockets",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "28t (aluminum)",
+  "insertableId": "7fac64a7-1e58-4a2b-883c-a42a6e266957",
+  "lib": "config-lib",
+  "uses": 59,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "54f622d98fc58da467e23919"
+ },
+ {
+  "file": "ft047-0",
+  "rank": 47,
+  "name": "S - Pillow Block (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "1-Side 2-Post, 32mm bore",
+  "insertableId": "4ad89750-8af0-4fad-86d6-16ea44fbc691",
+  "lib": "config-lib",
+  "uses": 57,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "a7241959d034c4d0aaa2616b"
+ },
+ {
+  "file": "ft047-1",
+  "rank": 47,
+  "name": "S - Pillow Block (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "1-Side 2-Post, 8mm REX bore",
+  "insertableId": "4ad89750-8af0-4fad-86d6-16ea44fbc691",
+  "lib": "config-lib",
+  "uses": 57,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "a7241959d034c4d0aaa2616b"
+ },
+ {
+  "file": "ft048-0",
+  "rank": 48,
+  "name": "Slip Ring (BSRKR)",
+  "group": "Electronics",
+  "type": "ASSEMBLY",
+  "partNumber": "",
+  "config": "",
+  "pickName": "(default)",
+  "insertableId": "7426c904-0ff9-446b-b495-1a4c38f84270",
+  "lib": "config-lib",
+  "uses": 55,
+  "vendors": [
+   "BSRKR"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "a4f1bdaaae801f825bf43248"
+ },
+ {
+  "file": "ft049-0",
+  "rank": 49,
+  "name": "Angled brackets",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "1 hole",
+  "insertableId": "f6ad487a-5784-4e2a-8a6d-0d4ed79aa914",
+  "lib": "config-lib",
+  "uses": 54,
+  "vendors": [],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "d9f28dec86dd92d40bb0bbd2"
+ },
+ {
+  "file": "ft049-1",
+  "rank": 49,
+  "name": "Angled brackets",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "3 holes",
+  "insertableId": "f6ad487a-5784-4e2a-8a6d-0d4ed79aa914",
+  "lib": "config-lib",
+  "uses": 54,
+  "vendors": [],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "d9f28dec86dd92d40bb0bbd2"
+ },
+ {
+  "file": "ft049-2",
+  "rank": 49,
+  "name": "Angled brackets",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "45 degrees",
+  "insertableId": "f6ad487a-5784-4e2a-8a6d-0d4ed79aa914",
+  "lib": "config-lib",
+  "uses": 54,
+  "vendors": [],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "d9f28dec86dd92d40bb0bbd2"
+ },
+ {
+  "file": "ft050-0",
+  "rank": 50,
+  "name": "S - V-Groove Bearing (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "4mm ID, 13mm OD",
+  "insertableId": "e7d093b5-f8dc-47da-aa24-fdfa642ad680",
+  "lib": "config-lib",
+  "uses": 53,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "0b37ffda1edbb7acf791b820"
+ },
+ {
+  "file": "ft050-1",
+  "rank": 50,
+  "name": "S - V-Groove Bearing (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "4mm ID, 10.5mm OD",
+  "insertableId": "e7d093b5-f8dc-47da-aa24-fdfa642ad680",
+  "lib": "config-lib",
+  "uses": 53,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "0b37ffda1edbb7acf791b820"
+ },
+ {
+  "file": "ft051-0",
+  "rank": 51,
+  "name": "Swingarm Odo Pod (GB)",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Swingarm",
+  "insertableId": "c09de5ae-e84e-4d29-b554-25450d8de3f7",
+  "lib": "config-lib",
+  "uses": 50,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "0e92115742db23a06a94c4aa"
+ },
+ {
+  "file": "ft052-0",
+  "rank": 52,
+  "name": "Servo Coupler (GB)",
+  "group": "Motors & Servos",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Servo Clamp (GB)",
+  "insertableId": "a0f096d8-4ea1-4d64-8dd8-760bf578e387",
+  "lib": "config-lib",
+  "uses": 50,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "1e5305a5873c70d8c20b3709"
+ },
+ {
+  "file": "ft053-0",
+  "rank": 53,
+  "name": "S - Pulley (Ferra)",
+  "group": "Pulleys & Sprockets",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Part 1 (3)",
+  "insertableId": "d571c018-aa99-4cd3-aa55-a937ee94d90d",
+  "lib": "config-lib",
+  "uses": 43,
+  "vendors": [
+   "Ferra"
+  ],
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "505781ed26550b0032714af9"
+ },
+ {
+  "file": "ft054-0",
+  "rank": 54,
+  "name": "S - Square Threaded Plate (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "16mm",
+  "insertableId": "6f49cecb-669c-4936-8fd9-36c8525c9b2d",
+  "lib": "config-lib",
+  "uses": 39,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "ec05097b9ce32b714454064c"
+ },
+ {
+  "file": "ft054-1",
+  "rank": 54,
+  "name": "S - Square Threaded Plate (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "32mm",
+  "insertableId": "6f49cecb-669c-4936-8fd9-36c8525c9b2d",
+  "lib": "config-lib",
+  "uses": 39,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "ec05097b9ce32b714454064c"
+ },
+ {
+  "file": "ft055-0",
+  "rank": 55,
+  "name": "Viper Linear Slide (GB)",
+  "group": "Linear Motion",
+  "type": "ASSEMBLY",
+  "partNumber": "",
+  "config": "",
+  "pickName": "(default)",
+  "insertableId": "64a872c0-8a84-4e5c-bec1-8bb6b7cc962b",
+  "lib": "config-lib",
+  "uses": 37,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "f0a33f10cc168b34761523c1",
+  "versionId": "b5d1e3b8389ecb94d6b41cc2",
+  "elementId": "4df48346ef2f30c648b15ae5"
+ },
+ {
+  "file": "ft056-0",
+  "rank": 56,
+  "name": "Acetal Sprocket (GB)",
+  "group": "Pulleys & Sprockets",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "16t",
+  "insertableId": "cf77a59b-c82d-4dc6-a487-21ec73d10eae",
+  "lib": "config-lib",
+  "uses": 35,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "24bec64bf32d6809f4275284"
+ },
+ {
+  "file": "ft056-1",
+  "rank": 56,
+  "name": "Acetal Sprocket (GB)",
+  "group": "Pulleys & Sprockets",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "24t",
+  "insertableId": "cf77a59b-c82d-4dc6-a487-21ec73d10eae",
+  "lib": "config-lib",
+  "uses": 35,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "24bec64bf32d6809f4275284"
+ },
+ {
+  "file": "ft057-0",
+  "rank": 57,
+  "name": "C - Hinge Assembly (GB)",
+  "group": "Structure",
+  "type": "ASSEMBLY",
+  "partNumber": "",
+  "config": "",
+  "pickName": "(default)",
+  "insertableId": "19c5526f-ae85-4254-be4c-527b595894b0",
+  "lib": "config-lib",
+  "uses": 31,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "49a5e4d1bc98602c7f27bd83"
+ },
+ {
+  "file": "ft058-0",
+  "rank": 58,
+  "name": "S - Threaded Plate  (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "1x1",
+  "insertableId": "72c67a80-daf2-4031-9c19-88208942d07a",
+  "lib": "config-lib",
+  "uses": 28,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "089e63bf7f755a49cd2bd510"
+ },
+ {
+  "file": "ft058-1",
+  "rank": 58,
+  "name": "S - Threaded Plate  (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "1x3",
+  "insertableId": "72c67a80-daf2-4031-9c19-88208942d07a",
+  "lib": "config-lib",
+  "uses": 28,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "089e63bf7f755a49cd2bd510"
+ },
+ {
+  "file": "ft059-0",
+  "rank": 59,
+  "name": "C - Set Screw Hub (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "1/8 in bore",
+  "insertableId": "1c492703-4f25-4a48-bc3e-a7a22024666e",
+  "lib": "config-lib",
+  "uses": 19,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "3e482e8df6c2cc1c646e28de"
+ },
+ {
+  "file": "ft059-1",
+  "rank": 59,
+  "name": "C - Set Screw Hub (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "6mm bore",
+  "insertableId": "1c492703-4f25-4a48-bc3e-a7a22024666e",
+  "lib": "config-lib",
+  "uses": 19,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "3e482e8df6c2cc1c646e28de"
+ },
+ {
+  "file": "ft060-0",
+  "rank": 60,
+  "name": "S - Hub-Mount Control Arms (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Single, 24mm",
+  "insertableId": "e878e20c-8fed-44fa-878d-4caa0ae06ab4",
+  "lib": "config-lib",
+  "uses": 18,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "0cdfd97b9a645ffb6d4620bf"
+ },
+ {
+  "file": "ft060-1",
+  "rank": 60,
+  "name": "S - Hub-Mount Control Arms (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Double, 24mm",
+  "insertableId": "e878e20c-8fed-44fa-878d-4caa0ae06ab4",
+  "lib": "config-lib",
+  "uses": 18,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "0cdfd97b9a645ffb6d4620bf"
+ },
+ {
+  "file": "ft061-0",
+  "rank": 61,
+  "name": "S - Linear Slide (BWT)",
+  "group": "Linear Motion",
+  "type": "ASSEMBLY",
+  "partNumber": "",
+  "config": "",
+  "pickName": "(default)",
+  "insertableId": "05df5e0b-0f3d-43bd-98fc-0b58a3925748",
+  "lib": "config-lib",
+  "uses": 12,
+  "vendors": [
+   "BWT"
+  ],
+  "documentId": "f0a33f10cc168b34761523c1",
+  "versionId": "b5d1e3b8389ecb94d6b41cc2",
+  "elementId": "931f499af595703010b9d89d"
+ },
+ {
+  "file": "ft062-0",
+  "rank": 62,
+  "name": "Octoquad",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Octoquad - SLM",
+  "insertableId": "4bbf1183-b4d9-425a-9f58-1034242cc690",
+  "lib": "config-lib",
+  "uses": 11,
+  "vendors": [],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "61cbf324ae63881002e6ee8a"
+ },
+ {
+  "file": "ft063-0",
+  "rank": 63,
+  "name": "Carbon Fiber Connectors (OS)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Anchor Block",
+  "insertableId": "afc5ef27-2b36-49c7-8783-ce31cb8b1441",
+  "lib": "config-lib",
+  "uses": 11,
+  "vendors": [
+   "OS"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "571ac4fc45cc1eb44e6ddfdc"
+ },
+ {
+  "file": "ft064-0",
+  "rank": 64,
+  "name": "S - Flexible Clamping Shaft Couplers (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "5mm to 8mm",
+  "insertableId": "d24466d0-5c46-43e6-a7ce-69716f1f4b77",
+  "lib": "config-lib",
+  "uses": 8,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "11e93d504320ea2fa8faba6f"
+ },
+ {
+  "file": "ft064-1",
+  "rank": 64,
+  "name": "S - Flexible Clamping Shaft Couplers (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "6mm to 8mm",
+  "insertableId": "d24466d0-5c46-43e6-a7ce-69716f1f4b77",
+  "lib": "config-lib",
+  "uses": 8,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "11e93d504320ea2fa8faba6f"
+ },
+ {
+  "file": "ft065-0",
+  "rank": 65,
+  "name": "S - Counterbored Pattern Spacer (8mm) (GB)",
+  "group": "Standoffs, Spacers, & Beams",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "8mm Counterbored Pattern Spacer",
+  "insertableId": "a4773ec3-4672-4107-8242-ef34b04a00cb",
+  "lib": "config-lib",
+  "uses": 7,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "c35c5483f4a0608a90dbbef3",
+  "versionId": "281ee39032350068a0a37afb",
+  "elementId": "d0b23caab35596df955e98ec"
+ },
+ {
+  "file": "ft066-0",
+  "rank": 66,
+  "name": "Hall Effect Encoders",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Nano Encoder (MB)",
+  "insertableId": "d7670827-5f69-4543-9283-ba155ac60114",
+  "lib": "config-lib",
+  "uses": 5,
+  "vendors": [
+   "MB",
+   "ELC"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "9e3c898035a90efda1cefec0"
+ },
+ {
+  "file": "ft066-1",
+  "rank": 66,
+  "name": "Hall Effect Encoders",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "Barecoder (MB)",
+  "insertableId": "d7670827-5f69-4543-9283-ba155ac60114",
+  "lib": "config-lib",
+  "uses": 5,
+  "vendors": [
+   "MB",
+   "ELC"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "9e3c898035a90efda1cefec0"
+ },
+ {
+  "file": "ft067-0",
+  "rank": 67,
+  "name": "32mm Hub Sprocket (GB)",
+  "group": "Pulleys & Sprockets",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "28t",
+  "insertableId": "f1c783b2-ddfe-4859-8590-5e13bea8f88a",
+  "lib": "config-lib",
+  "uses": 5,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "99fe598d3e65f69c89c6e8af"
+ },
+ {
+  "file": "ft067-1",
+  "rank": 67,
+  "name": "32mm Hub Sprocket (GB)",
+  "group": "Pulleys & Sprockets",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "42t",
+  "insertableId": "f1c783b2-ddfe-4859-8590-5e13bea8f88a",
+  "lib": "config-lib",
+  "uses": 5,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "99fe598d3e65f69c89c6e8af"
+ },
+ {
+  "file": "ft068-0",
+  "rank": 68,
+  "name": "S - Disks (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "96mm, 14mm bore",
+  "insertableId": "262f9cef-e948-4b54-8c8f-6aecfa82683f",
+  "lib": "config-lib",
+  "uses": 5,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "824c0e30b308491b11b24364"
+ },
+ {
+  "file": "ft069-0",
+  "rank": 69,
+  "name": "S - Clamping Control Arm (GB)",
+  "group": "Structure",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "8mm Rex 48mm Clamping Control Arm",
+  "insertableId": "b812bf66-5a9a-480a-96f8-896b59312b05",
+  "lib": "config-lib",
+  "uses": 3,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "eafec605a4b41aa86201d6a3"
+ },
+ {
+  "file": "ft070-0",
+  "rank": 70,
+  "name": "S - Clamping Shaft Couplers (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "4mm to 6mm",
+  "insertableId": "9d887ec3-feb4-4eb6-bede-4c42f32d7473",
+  "lib": "config-lib",
+  "uses": 1,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "14c1d9c518d7bcf7bebb1eea"
+ },
+ {
+  "file": "ft070-1",
+  "rank": 70,
+  "name": "S - Clamping Shaft Couplers (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "5mm to 8mm",
+  "insertableId": "9d887ec3-feb4-4eb6-bede-4c42f32d7473",
+  "lib": "config-lib",
+  "uses": 1,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "14c1d9c518d7bcf7bebb1eea"
+ },
+ {
+  "file": "ft071-0",
+  "rank": 71,
+  "name": "C -  BSRKR linear slides",
+  "group": "Linear Motion",
+  "type": "ASSEMBLY",
+  "partNumber": "",
+  "config": "",
+  "pickName": "(default)",
+  "insertableId": "6910943d-d31b-4b8e-b004-e7c7c14cd33f",
+  "lib": "config-lib",
+  "uses": 0,
+  "vendors": [
+   "BSRKR"
+  ],
+  "documentId": "f0a33f10cc168b34761523c1",
+  "versionId": "b5d1e3b8389ecb94d6b41cc2",
+  "elementId": "9a80c0fb6cfac41a40bbd51b"
+ },
+ {
+  "file": "ft072-0",
+  "rank": 72,
+  "name": "4-Bar Odo Pod Parts (GB)",
+  "group": "Electronics",
+  "type": "PARTSTUDIO",
+  "partNumber": "",
+  "config": "",
+  "pickName": "(default)",
+  "insertableId": "6df41ebc-0998-4c8b-ab6a-9a48478a582f",
+  "lib": "config-lib",
+  "uses": 0,
+  "vendors": [
+   "GB"
+  ],
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "78916ed53b9bb2df0abc1f32"
+ }
+]
