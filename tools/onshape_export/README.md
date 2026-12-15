@@ -40,6 +40,25 @@ library/
   thumbs/<id>/<variant>.png
 ```
 
+## FRCDesignApp parts, without API keys
+
+`specs/frcdesign-shortlist.md` lists the FRCDesignApp parts teams insert most. They were exported by hand from Onshape's
+browser UI (each version inserted into an assembly, then exported as STEP), so no API calls were used. To turn those
+exports into library parts:
+
+```powershell
+python collect_browser_export.py     # STEPs -> %USERPROFILE%\OnshapeExport\library, parts -> sources.yaml
+cd ..\vendor_library
+python build_library.py --only <the frcdesign-... ids it lists>   # or a full build
+..\..\scripts\make-thumbnails.ps1                                  # converts to SOLIDWORKS and makes thumbnails
+```
+
+It reads the export log (`%USERPROFILE%\OnshapeExport\batches.tsv`, `assemblies.tsv` and the batch zips in Downloads)
+and `specs/frcdesign-export-order.json`, which gives every exported version an id like `fd012-3`. Each FRCDesignApp part
+becomes one library part (`frcdesign-...`, tag `frcdesign`) with an **Option** dropdown for its versions, in the
+folder matching its FRCDesignLib group. The part list goes in `tools/vendor_library/frcdesign_parts.yaml`; the STEP
+files stay outside the repo (`cad: local:<id>.step`, read from `local_dir` in `sources.yaml`).
+
 ## Things to know
 
 - **API quota.** Onshape limits API calls per year on non-Enterprise plans. Each variant costs about

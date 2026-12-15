@@ -53,3 +53,7 @@ python generate_sources.py --rev crawl/rev.json --gobilda crawl/gobilda.json --a
 groups related files (goBILDA series, WCP tables split by category, AndyMark CAD lists) into one part with options.
 
 ThriftyBot only publishes Onshape links, so it isn't included (use `tools/onshape_export` for those).
+
+`generate_sources.py` also adds `extra_parts.yaml` (parts added by hand) and `frcdesign_parts.yaml` (FRCDesignApp parts
+exported from Onshape, written by `tools/onshape_export/collect_browser_export.py`). A `cad:` of `local:<file>` is
+copied from `local_dir` (default `%USERPROFILE%\OnshapeExport\library`) instead of downloaded.

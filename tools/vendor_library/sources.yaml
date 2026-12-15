@@ -28621,3 +28621,3021 @@ parts:
   - values:
       Layout: B
     cad: https://drive.google.com/uc?export=download&id=1xV08Z-Ivc6TTzaK6jhvPTcSsEvnKmbeV
+- id: frcdesign-maxplanetary-rev
+  name: MAXPlanetary (REV)
+  vendor: REV
+  category: Gearboxes/Planetary
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/5661b13bbebaf6fd4bef03aa/v/4a9838de07dbe8da58d76f67/e/8cff3f98b55cf5a01ff67a7d
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd001-0.step
+- id: frcdesign-robot-battery
+  name: Robot Battery
+  vendor: FRCDesignLib
+  category: Control System/Power
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/d4fb95979d4ad65e959318a5
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd002-0.step
+  partNo: ES17-12
+- id: frcdesign-motor-shaft-spacer-8mm-id
+  name: Motor Shaft Spacer - 8mm ID
+  vendor: FRCDesignLib
+  category: Spacers & Standoffs
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c4dcc85e670893bc8e75e785/v/2073a074395a6cc522f964d8/e/2eb1dea5a5275d401445c76c
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 8mm Motor Spacer (1/4" L, 5/8" OD)
+    cad: local:fd003-0.step
+    partNo: WCP-1405
+  - values:
+      Option: 8mm Motor Spacer (1/8" L, 5/8" OD)
+    cad: local:fd003-1.step
+    partNo: WCP-1404
+- id: frcdesign-roborio
+  name: roboRIO
+  vendor: FRCDesignLib
+  category: Control System/Hubs, Radios & CAN
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/9ab551bdb91ea59eeb4479be
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd004-0.step
+  partNo: am-3000a
+- id: frcdesign-shaft-adapter
+  name: Shaft Adapter
+  vendor: FRCDesignLib
+  category: Shaft & Bearing Accessories/Hubs & Couplers
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e/v/96dcf73d9a1fac9d5508c552/e/a079a1db16810c517144609b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 1/2" Hex Adapter (1" L, 8mm SplineXS Bore)
+    cad: local:fd005-0.step
+    partNo: WCP-1118
+  - values:
+      Option: 1/2" Hex Adapter (1" L, 8mm Keyed Bore)
+    cad: local:fd005-1.step
+    partNo: WCP-0794
+- id: frcdesign-motor-shaft-spacer-falcon-500
+  name: Motor Shaft Spacer - Falcon 500
+  vendor: Custom
+  category: Spacers & Standoffs
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c4dcc85e670893bc8e75e785/v/2073a074395a6cc522f964d8/e/1943bc9bddfea949a45288e3
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Falcon 500 Motor Shaft Spacer (1/4" L, 7/16" OD)
+    cad: local:fd006-0.step
+    partNo: 19-707783
+  - values:
+      Option: Falcon 500 Motor Shaft Spacer (1/8" L, 7/16" OD)
+    cad: local:fd006-1.step
+    partNo: 19-707783
+- id: frcdesign-power-distribution-hub-pdh
+  name: Power Distribution Hub (PDH)
+  vendor: FRCDesignLib
+  category: Control System/Power
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/0ef93e9d0e823b55448015a0
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Power Distribution Hub (PDH)
+    cad: local:fd007-0.step
+    partNo: REV-11-1850
+  - values:
+      Option: Power Distribution Hub (PDH) [1]
+    cad: local:fd007-1.step
+    partNo: REV-11-1850
+- id: frcdesign-tube-plug-sds
+  name: Tube Plug (SDS)
+  vendor: SDS
+  category: Structure
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/0e4d5b4deb977946a961895c
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd008-0.step
+  partNo: Tube Plug
+- id: frcdesign-tube-plug-rev
+  name: Tube Plug (REV)
+  vendor: REV
+  category: Structure
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/a3a2a191ea35fefa81ff27f7
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Tube Plug (2" x 1" x 1/16" Tube)
+    cad: local:fd011-0.step
+    partNo: REV-21-3612
+  - values:
+      Option: Tube Plug (2" x 1" x 1/8" Tube)
+    cad: local:fd011-1.step
+    partNo: REV-21-3613
+  - values:
+      Option: Tube Plug (2" x 1" Classic Normal MAXTube)
+    cad: local:fd011-2.step
+    partNo: REV-21-2711
+  - values:
+      Option: Tube Plug (1" x 1" Classic MAXTube)
+    cad: local:fd011-3.step
+    partNo: REV-21-2712
+  - values:
+      Option: Tube Plug (1" x 1" x 1/8" Tube)
+    cad: local:fd011-4.step
+    partNo: REV-21-3611
+- id: frcdesign-htd-5mm-pulley-1-2-hex-bore-vex
+  name: HTD 5mm Pulley - 1/2" Hex Bore (VEX)
+  vendor: VEX
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/ff7d6124b9b99e0006351a34
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2" Hex Bore)
+    cad: local:fd012-0.step
+    partNo: 217-3225
+  - values:
+      Option: 24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2" Hex Bore)
+    cad: local:fd012-1.step
+    partNo: 217-3227
+  - values:
+      Option: 24t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2" Hex Bore)
+    cad: local:fd012-2.step
+    partNo: 217-4101
+  - values:
+      Option: 18t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2" Hex Bore)
+    cad: local:fd012-3.step
+    partNo: 217-4100
+  - values:
+      Option: 36t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2" Hex Bore)
+    cad: local:fd012-4.step
+    partNo: 217-3231
+- id: frcdesign-pinion-pulley-8mm-cim-neo-bore
+  name: Pinion Pulley - 8mm CIM/NEO Bore
+  vendor: FRCDesignLib
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/0b7e71624500a351e63d4c2b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm Keyed Bore)
+    cad: local:fd013-0.step
+    partNo: WCP-0076
+  - values:
+      Option: 12t Aluminum Pulley (HTD 5mm, 15mm Wide, 8mm Keyed Bore)
+    cad: local:fd013-1.step
+    partNo: WCP-0077
+- id: frcdesign-brass-flywheel-sds
+  name: Brass Flywheel (SDS)
+  vendor: SDS
+  category: Wheels
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/fded3019157a077e5a99b2c8
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd014-0.step
+- id: frcdesign-spark-max-brushless-motor-controller
+  name: SPARK MAX Brushless Motor Controller
+  vendor: FRCDesignLib
+  category: Control System/Motor Controllers
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/83e33bed86955620408c185f
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd015-0.step
+  partNo: REV-11-2158
+- id: frcdesign-max-90-degree-gearbox-rev
+  name: MAX 90 Degree Gearbox (REV)
+  vendor: REV
+  category: Gearboxes/Spur & Right-Angle
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/5661b13bbebaf6fd4bef03aa/v/4a9838de07dbe8da58d76f67/e/d1fd54bdc75b8a95262c4348
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd016-0.step
+- id: frcdesign-nut-strip-rev
+  name: Nut Strip (REV)
+  vendor: REV
+  category: Structure
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/617faa3414035fc49e25bc9f
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 'Nut Strip (3/8" Square, 3 Positions, #10-32 Holes, Aligned .5" Hole Spacing)'
+    cad: local:fd017-0.step
+    partNo: REV-21-3420
+  - values:
+      Option: 'Nut Strip (3/8" Square, 5 Positions, #10-32 Holes, Aligned .5" Hole Spacing)'
+    cad: local:fd017-1.step
+    partNo: REV-21-3422
+  - values:
+      Option: 'Nut Strip (3/8" Square, 7 Positions, #10-32 Holes, Aligned .5" Hole Spacing)'
+    cad: local:fd017-2.step
+    partNo: REV-21-3424
+- id: frcdesign-wcp-swerve-x2
+  name: WCP Swerve X2
+  vendor: WCP
+  category: Swerve
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/698e922b5304f1d6a2b06339/v/e135cc530403ab0d63edd718/e/fcd1dccc6d32ba3f3455ee1c
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd019-0.step
+- id: frcdesign-neo-550-brushless-motor
+  name: NEO 550 Brushless Motor
+  vendor: FRCDesignLib
+  category: Motors & Servos/Brushless Motors
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/1e490f667f2060acc06d66b0/v/10c0d00e492c5231f90f1b24/e/9476bb3a984197286b9d8028
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd020-0.step
+  partNo: REV-21-1651
+- id: frcdesign-bracket-gusset-ttb
+  name: Bracket/Gusset (TTB)
+  vendor: ThriftyBot
+  category: Structure/Gussets & Brackets
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/83d08b8de149e4e2ade4f688
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: T Gusset (#10, 0.098" Thick)
+    cad: local:fd021-0.step
+    partNo: TTB-0083
+  - values:
+      Option: L Gusset (#10, 0.098" Thick)
+    cad: local:fd021-1.step
+    partNo: TTB-0082
+- id: frcdesign-greyt-telescope-bearing-block-wcp
+  name: Greyt Telescope Bearing Block (WCP)
+  vendor: WCP
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/d99b6c5025cd64a8dc1d6834
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Greyt Telescope Bearing Block (Internal, 1.5" Tube, w/Sleeve, 0.625" OD Bearings)
+    cad: local:fd022-0.step
+  - values:
+      Option: Greyt Telescope Bearing Block (WCP)
+    cad: local:fd022-1.step
+  - values:
+      Option: Greyt Telescope Bearing Block (External, 1.5" Tube)
+    cad: local:fd022-2.step
+  - values:
+      Option: Greyt Telescope Bearing Block (Internal, 1" Tube, w/Sleeve, 0.625" OD Bearings)
+    cad: local:fd022-3.step
+- id: frcdesign-10-32-aluminum-standoff-1-2-hex-rev
+  name: '#10-32 Aluminum Standoff - 1/2" Hex (REV)'
+  vendor: REV
+  category: Spacers & Standoffs
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c4dcc85e670893bc8e75e785/v/2073a074395a6cc522f964d8/e/4f9c5856935433f33fb5ca03
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: '#10 Aluminum Standoff (1-1/2" L, 1/2" Hex Profile)'
+    cad: local:fd023-0.step
+    partNo: REV-21-2810
+  - values:
+      Option: '#10 Aluminum Standoff (1" L, 1/2" Hex Profile)'
+    cad: local:fd023-1.step
+    partNo: REV-21-2809
+  - values:
+      Option: '#10 Aluminum Standoff (2" L, 1/2" Hex Profile)'
+    cad: local:fd023-2.step
+    partNo: REV-21-2811
+  - values:
+      Option: '#10 Aluminum Standoff (12" L, 1/2" Hex Profile)'
+    cad: local:fd023-3.step
+    partNo: REV-21-2825
+  - values:
+      Option: '#10 Aluminum Standoff (6" L, 1/2" Hex Profile)'
+    cad: local:fd023-4.step
+    partNo: REV-21-2819
+  - values:
+      Option: '#10 Aluminum Standoff (3" L, 1/2" Hex Profile)'
+    cad: local:fd023-5.step
+    partNo: REV-21-2813
+- id: frcdesign-x-contact-bearing
+  name: X-Contact Bearing
+  vendor: FRCDesignLib
+  category: Bearings & Bushings/Ball Bearings
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/836cd26e60025118646fa104/v/012dfd9839386d9ff4af51d2/e/694b402620eeffc9809dcc1d
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 7" ID X-Contact Bearing (7.5" OD, 0.25" WD, Shielded)
+    cad: local:fd024-0.step
+  - values:
+      Option: 2.5" ID X-Contact Bearing (3" OD, 0.25" WD)
+    cad: local:fd024-1.step
+    partNo: WCP-1503
+  - values:
+      Option: 7" ID X-Contact Bearing (7.5" OD, 0.25" WD, Shielded) [2]
+    cad: local:fd024-2.step
+    partNo: WCP-2500
+  - values:
+      Option: 5.5" ID X-Contact Bearing (6" OD, 0.25" WD, Shielded)
+    cad: local:fd024-3.step
+  - values:
+      Option: 3.5" ID X-Contact Bearing (4" OD, 0.25" WD)
+    cad: local:fd024-4.step
+    partNo: WCP-0037
+  - values:
+      Option: 3" ID X-Contact Bearing (3.5" OD, 0.25" WD)
+    cad: local:fd024-5.step
+    partNo: WCP-0357
+- id: frcdesign-shaft-collar-vex
+  name: Shaft Collar (VEX)
+  vendor: VEX
+  category: Shaft & Bearing Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e/v/96dcf73d9a1fac9d5508c552/e/4777f2d6a5158648b10d6f6b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd025-0.step
+  partNo: 217-2737
+- id: frcdesign-battery-connector
+  name: Battery Connector
+  vendor: AndyMark
+  category: Control System/Power
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/4826f2620dbc3df453b98aff
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Anderson SB50 Connector
+    cad: local:fd026-0.step
+    partNo: am-0546
+  - values:
+      Option: Anderson SB120 Connector
+    cad: local:fd026-1.step
+    partNo: am-3858
+  - values:
+      Option: Anderson SB50 Connector [2]
+    cad: local:fd026-2.step
+    partNo: 992G1
+- id: frcdesign-8020-bracket
+  name: 8020 Bracket
+  vendor: FRCDesignLib
+  category: Structure/Gussets & Brackets
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/4b6415356228941bb4de2c1d
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 4132 1x1x1 - Triangle 4132
+    cad: local:fd027-0.step
+    partNo: '4015'
+  - values:
+      Option: 4119 1x1x1 4136
+    cad: local:fd027-1.step
+    partNo: '4015'
+  - values:
+      Option: 4136 1x2x2 - Triangle 4136
+    cad: local:fd027-2.step
+    partNo: '4015'
+  - values:
+      Option: 4115 1x2x2 4115
+    cad: local:fd027-3.step
+    partNo: '4015'
+  - values:
+      Option: 4113 2x1x1 4113
+    cad: local:fd027-4.step
+    partNo: '4015'
+  - values:
+      Option: 4176 1x2x1 4176
+    cad: local:fd027-5.step
+    partNo: '4015'
+- id: frcdesign-htd-5mm-pulley-1-2-hex-bore-lai
+  name: HTD 5mm Pulley - 1/2" Hex Bore (LAI)
+  vendor: Lucky Ape Industries
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/99f9d1ab489e9b9e9e66ea92
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2" Hex Bore)
+    cad: local:fd028-0.step
+    partNo: '240107'
+  - values:
+      Option: 24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2" Hex Bore)
+    cad: local:fd028-1.step
+    partNo: '240108'
+  - values:
+      Option: 30t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2" Hex Bore)
+    cad: local:fd028-2.step
+    partNo: '240109'
+- id: frcdesign-25-sprocket-1-2-hex-bore-rev
+  name: '#25 Sprocket - 1/2" Hex Bore (REV)'
+  vendor: REV
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/b11af2af7ab3ecd04a9adb1a
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 16t Steel Sprocket (#25, 1/2" Hex Bore, Double Hub)
+    cad: local:fd029-0.step
+    partNo: REV-21-2016
+  - values:
+      Option: 12t Steel Sprocket (#25, 1/2" Rounded Hex Bore, Double Hub)
+    cad: local:fd029-1.step
+    partNo: REV-21-2014
+  - values:
+      Option: 32t Aluminum Sprocket (#25, 1/2" Hex Bore, Double Hub)
+    cad: local:fd029-2.step
+    partNo: REV-21-2018
+- id: frcdesign-elevator-bearing-block-sds
+  name: Elevator Bearing Block (SDS)
+  vendor: SDS
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/42ce0c4776e5c403ac137b76
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Elevator Bearing Block (Long Spacers)
+    cad: local:fd030-0.step
+    partNo: Billet Elevator Bearing Block
+  - values:
+      Option: Elevator Bearing Block (Short Spacers)
+    cad: local:fd030-1.step
+    partNo: Billet Elevator Bearing Block
+- id: frcdesign-hub-versahub-vex
+  name: Hub - VersaHub (VEX)
+  vendor: VEX
+  category: Shaft & Bearing Accessories/Hubs & Couplers
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e/v/96dcf73d9a1fac9d5508c552/e/95f58ca05560a5d94b278866
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: '1/2" Hex Hub (1.125" OD, #8 Clearance, 0.5" WD, Aluminum)'
+    cad: local:fd031-0.step
+    partNo: 217-2592
+  - values:
+      Option: '1/4" ID Hub (1.125" OD, #8 Clearance, 0.5" WD, Aluminum)'
+    cad: local:fd031-1.step
+    partNo: 217-3237
+- id: frcdesign-rev-maxswerve
+  name: REV MAXSwerve
+  vendor: REV
+  category: Swerve
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/698e922b5304f1d6a2b06339/v/c0e332281e7818bd4639a234/e/6560e65799efb4dc9a6ca58b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd032-0.step
+- id: frcdesign-mini-power-module-mpm
+  name: Mini Power Module (MPM)
+  vendor: FRCDesignLib
+  category: Control System/Power
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/a55cd024115eca9476aabff9
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd033-0.step
+  partNo: REV-11-1956
+- id: frcdesign-bearing-retention-hat-ttb
+  name: Bearing Retention Hat (TTB)
+  vendor: ThriftyBot
+  category: Shaft & Bearing Accessories/Bearing Blocks & Mounts
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e/v/96dcf73d9a1fac9d5508c552/e/56fcb19121320cabc079e003
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 1.125" OD Bearing Retention Plate (Centered, 2" C-C)
+    cad: local:fd034-0.step
+    partNo: TTB-0059
+  - values:
+      Option: 1.125" OD Bearing Retention Plate (Inline, 0.5" C-C)
+    cad: local:fd034-1.step
+    partNo: TTB-0101
+- id: frcdesign-versaplanetary-v2-vex
+  name: VersaPlanetary v2 (VEX)
+  vendor: VEX
+  category: Gearboxes/Planetary
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/5661b13bbebaf6fd4bef03aa/v/4a9838de07dbe8da58d76f67/e/c424782cb9875b6f79c885a3
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd035-0.step
+- id: frcdesign-solid-rubber-wheel-ttb
+  name: Solid Rubber Wheel (TTB)
+  vendor: ThriftyBot
+  category: Wheels
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/cf190916b59897a7840b5133
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 4" Solid Urethane Wheel (45A, 1.5" Wide, 1/2" Hex Bore)
+    cad: local:fd036-0.step
+    partNo: TTB-0106
+  - values:
+      Option: 3" Solid Urethane Wheel (45A, 1" Wide, 1/2" Hex Bore)
+    cad: local:fd036-1.step
+    partNo: TTB-0334
+  - values:
+      Option: 2" Solid Urethane Wheel (45A, 1" Wide, 1/2" Hex Bore)
+    cad: local:fd036-2.step
+    partNo: TTB-0332
+- id: frcdesign-wcp-through-bore-encoder
+  name: WCP Through Bore Encoder
+  vendor: WCP
+  category: Sensors & Cameras/Sensors & Encoders
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/990a1de0f0e5dded8f3cec1b/v/b569e2bd005e19abd4ac33e7/e/9774e7d770044bb84e4cf055
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd037-0.step
+  partNo: WCP-1655
+- id: frcdesign-voltage-regulator-module-vrm
+  name: Voltage Regulator Module (VRM)
+  vendor: FRCDesignLib
+  category: Control System/Power
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/ab746dd8c392db23b46cbabe
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd039-0.step
+  partNo: 14-868277
+- id: frcdesign-10-32-aluminum-standoff-3-8-hex-rev
+  name: '#10-32 Aluminum Standoff - 3/8" Hex (REV)'
+  vendor: REV
+  category: Spacers & Standoffs
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c4dcc85e670893bc8e75e785/v/2073a074395a6cc522f964d8/e/32208e83e803f946a0de2b7c
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: '#10-32 Aluminum Standoff (3/8" Hex, 0.75" L)'
+    cad: local:fd041-0.step
+    partNo: REV-21-2062
+  - values:
+      Option: '#10-32 Aluminum Standoff (3/8" Hex, 1" L)'
+    cad: local:fd041-1.step
+    partNo: REV-21-2063
+  - values:
+      Option: '#10-32 Aluminum Standoff (3/8" Hex, 1.5" L)'
+    cad: local:fd041-2.step
+    partNo: REV-21-2066
+  - values:
+      Option: '#10-32 Aluminum Standoff (3/8" Hex, 2" L)'
+    cad: local:fd041-3.step
+    partNo: REV-21-2068
+  - values:
+      Option: '#10-32 Aluminum Standoff (3/8" Hex, 1.25" L)'
+    cad: local:fd041-4.step
+    partNo: REV-21-2065
+  - values:
+      Option: '#10-32 Aluminum Standoff (3/8" Hex, 6" L)'
+    cad: local:fd041-5.step
+    partNo: REV-21-2075
+- id: frcdesign-squish-wheel-ttb
+  name: Squish Wheel (TTB)
+  vendor: ThriftyBot
+  category: Wheels
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/56ec2597f3ebfddba9d41d6b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 2" Thrifty Squish Wheel (45A, 1" Wide, 1/2" Hex Bore)
+    cad: local:fd042-0.step
+    partNo: TTB-0032
+  - values:
+      Option: 4" Thrifty Squish Wheel (45A, 1" Wide, 1/2" Hex Bore)
+    cad: local:fd042-1.step
+    partNo: TTB-0057
+- id: frcdesign-flex-wheel-vex
+  name: Flex Wheel (VEX)
+  vendor: VEX
+  category: Wheels/Compliant & Flex
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/9d0532f1105006cacd07474e
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 2" Flex Wheel (30A, 1/2" Wide, 1/2" Hex Stretch Bore)
+    cad: local:fd043-0.step
+    partNo: 217-6353
+  - values:
+      Option: 1.625" Flex Wheel (30A, 1/2" Wide, 1/2" Hex Stretch Bore)
+    cad: local:fd043-1.step
+    partNo: 217-6350
+  - values:
+      Option: 3" Flex Wheel (30A, 1" Wide, 1.125" Round Bore)
+    cad: local:fd043-2.step
+    partNo: 217-6447
+  - values:
+      Option: 2" Flex Wheel (60A, 1/2" Wide, 1/2" Hex Stretch Bore)
+    cad: local:fd043-3.step
+    partNo: 217-6446
+- id: frcdesign-1-inside-corner-bracket-rev
+  name: 1" Inside Corner Bracket (REV)
+  vendor: REV
+  category: Structure/Gussets & Brackets
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/c9a7d8fea9715ed289fe71a1
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd044-0.step
+- id: frcdesign-htd-5mm-pulley-1-2-hex-bore-ttb
+  name: HTD 5mm Pulley - 1/2" Hex Bore (TTB)
+  vendor: ThriftyBot
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/81ac4d707b69ba4fb7a8b60b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 15t Aluminum Pulley (HTD 5mm, 18.5mm Wide, 1/2" Hex Bore)
+    cad: local:fd045-0.step
+    partNo: TTB-0058
+  - values:
+      Option: 24t Aluminum Pulley (HTD 5mm, 18.5mm Wide, 1/2" Hex Bore)
+    cad: local:fd045-1.step
+    partNo: TTB-0126
+  - values:
+      Option: 15t Aluminum Pulley (HTD 5mm, 9.5mm Wide, 1/2" Hex Bore)
+    cad: local:fd045-2.step
+    partNo: TTB-0435
+- id: frcdesign-colson-performa-wheel-vex
+  name: Colson Performa Wheel (VEX)
+  vendor: VEX
+  category: Wheels/Traction & Colson
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/9eddddd89034016c8fcfb22b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 4" Colson Performa Wheel (1.5" WD, 1/2" Hex Bore)
+    cad: local:fd046-0.step
+    partNo: 217-4051
+  - values:
+      Option: 1.625" Colson Performa Wheel (0.875" WD, 1/2" Hex Bore)
+    cad: local:fd046-1.step
+    partNo: 217-4045
+  - values:
+      Option: 4" Colson Performa Wheel (2" WD, 1/2" Hex Bore)
+    cad: local:fd046-2.step
+    partNo: 217-4054
+  - values:
+      Option: 2.5" Colson Performa Wheel (1.25" WD, 1/2" Hex Bore)
+    cad: local:fd046-3.step
+    partNo: 217-4046
+  - values:
+      Option: 4" Colson Performa Wheel (0.875" WD, 1/2" Hex Bore)
+    cad: local:fd046-4.step
+    partNo: 217-4050
+- id: frcdesign-usb-camera-38mm-square
+  name: USB Camera (38mm Square)
+  vendor: Custom
+  category: Sensors & Cameras/Cameras & Vision
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/990a1de0f0e5dded8f3cec1b/v/b569e2bd005e19abd4ac33e7/e/637ff5d3a56f11612404c109
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Arducam OV9281
+    cad: local:fd048-0.step
+    partNo: B0332
+  - values:
+      Option: Arducam OV9281 [1]
+    cad: local:fd048-1.step
+- id: frcdesign-rev-through-bore-encoder
+  name: REV Through Bore Encoder
+  vendor: REV
+  category: Sensors & Cameras/Sensors & Encoders
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/990a1de0f0e5dded8f3cec1b/v/b569e2bd005e19abd4ac33e7/e/b390bf5b909ab15065c832d6
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd049-0.step
+  partNo: REV-11-1271
+- id: frcdesign-rev-maxswerve-simplified
+  name: REV MAXSwerve (Simplified)
+  vendor: REV
+  category: Swerve
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/698e922b5304f1d6a2b06339/v/c0e332281e7818bd4639a234/e/891f113fdd0f5989308f7206
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Simplified MAXSwerve Module
+    cad: local:fd050-0.step
+    partNo: REV-21-3005
+  - values:
+      Option: Simplified MAXSwerve Module [1]
+    cad: local:fd050-1.step
+    partNo: REV-21-3005
+  - values:
+      Option: Simplified MAXSwerve Module [2]
+    cad: local:fd050-2.step
+    partNo: REV-21-3005
+  - values:
+      Option: Simplified MAXSwerve Module [3]
+    cad: local:fd050-3.step
+    partNo: REV-21-3005
+- id: frcdesign-10-32-aluminum-standoff-3-8-hex-mcm
+  name: '#10-32 Aluminum Standoff - 3/8" Hex (MCM)'
+  vendor: McMaster-Carr
+  category: Spacers & Standoffs
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c4dcc85e670893bc8e75e785/v/2073a074395a6cc522f964d8/e/90edae9b997289184b8625fd
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: '#10-32 Aluminum Standoff (3/8" Hex, 1" L)'
+    cad: local:fd051-0.step
+    partNo: 91780A300
+  - values:
+      Option: '#10-32 Aluminum Standoff (3/8" Hex, 2" L)'
+    cad: local:fd051-1.step
+    partNo: 91780A343
+  - values:
+      Option: '#10-32 Aluminum Standoff (3/8" Hex, 6" L)'
+    cad: local:fd051-2.step
+    partNo: 91780A094
+  - values:
+      Option: '#10-32 Aluminum Standoff (3/8" Hex, 1/2" L)'
+    cad: local:fd051-3.step
+    partNo: 91780A284
+  - values:
+      Option: '#10-32 Aluminum Standoff (3/8" Hex, 1 1/2" L)'
+    cad: local:fd051-4.step
+    partNo: 91780A308
+  - values:
+      Option: '#10-32 Aluminum Standoff (3/8" Hex, 1 1/4" L)'
+    cad: local:fd051-5.step
+    partNo: 91780A304
+- id: frcdesign-10-32-aluminum-standoff-7mm-round-swyft
+  name: '#10-32 Aluminum Standoff - 7mm Round (SWYFT)'
+  vendor: Swyft
+  category: Spacers & Standoffs
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c4dcc85e670893bc8e75e785/v/2073a074395a6cc522f964d8/e/ba3e939ff8f6b9ff7b710d8f
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: '#10-32 Aluminum Standoff (7mm OD, 3/4" L)'
+    cad: local:fd052-0.step
+    partNo: SR-STANDOFF-1032-07
+  - values:
+      Option: '#10-32 Aluminum Standoff (7mm OD, 1" L)'
+    cad: local:fd052-1.step
+    partNo: SR-STANDOFF-1032-10
+  - values:
+      Option: '#10-32 Aluminum Standoff (7mm OD, 1-1/2" L)'
+    cad: local:fd052-2.step
+    partNo: SR-STANDOFF-1032-15
+  - values:
+      Option: '#10-32 Aluminum Standoff (7mm OD, 2" L)'
+    cad: local:fd052-3.step
+    partNo: SR-STANDOFF-1032-20
+  - values:
+      Option: '#10-32 Aluminum Standoff (7mm OD, 1-1/4" L)'
+    cad: local:fd052-4.step
+    partNo: SR-STANDOFF-1032-12
+- id: frcdesign-elevator-gusset-ttb
+  name: Elevator Gusset (TTB)
+  vendor: ThriftyBot
+  category: Structure/Gussets & Brackets
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/8212fee0aa7f9bbee8485cdf
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd053-0.step
+  partNo: ELEV-GUSSETS-001
+- id: frcdesign-10-aluminum-spacer-mcm
+  name: '#10 Aluminum Spacer (MCM)'
+  vendor: McMaster-Carr
+  category: Spacers & Standoffs
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c4dcc85e670893bc8e75e785/v/2073a074395a6cc522f964d8/e/03fe942eed39b775105e23f4
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: '#10 Aluminum Spacer (1/16" L 3/8" OD)'
+    cad: local:fd054-0.step
+    partNo: 92510A392
+  - values:
+      Option: '#10 Aluminum Spacer (1" L 3/8" OD)'
+    cad: local:fd054-1.step
+    partNo: 92510A649
+  - values:
+      Option: '#10 Aluminum Spacer (1/8" L 3/8" OD)'
+    cad: local:fd054-2.step
+    partNo: 92510A640
+  - values:
+      Option: '#10 Aluminum Spacer (1/4" L 3/8" OD)'
+    cad: local:fd054-3.step
+    partNo: 92510A642
+  - values:
+      Option: '#10 Aluminum Spacer (1/2" L 3/8" OD)'
+    cad: local:fd054-4.step
+    partNo: 92510A645
+  - values:
+      Option: '#10 Aluminum Spacer (3/4" L 3/8" OD)'
+    cad: local:fd054-5.step
+    partNo: 92510A647
+- id: frcdesign-gt2-3mm-pulley-1-2-hex-bore-vex
+  name: GT2 3mm Pulley - 1/2" Hex Bore (VEX)
+  vendor: VEX
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/e0b78b7fc5296db321f026d1
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 24t Aluminum Pulley (GT2 3mm, 9mm Wide, 1/2" Hex Bore)
+    cad: local:fd055-0.step
+    partNo: 217-5875
+  - values:
+      Option: 36t Aluminum Pulley (GT2 3mm, 9mm Wide, 1/2" Hex Bore)
+    cad: local:fd055-1.step
+    partNo: 217-5873
+- id: frcdesign-rt25-pulley-1-2-hex-bore-rev
+  name: RT25 Pulley - 1/2" Hex Bore (REV)
+  vendor: REV
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/b2b2c7e65105d8b88f38a7f0
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd056-0.step
+  partNo: REV-21-2205
+- id: frcdesign-maxhub-rev
+  name: MAXHub (REV)
+  vendor: REV
+  category: Shaft & Bearing Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e/v/96dcf73d9a1fac9d5508c552/e/1b213f07575357beead780b0
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd057-0.step
+  partNo: REV-21-2037
+- id: frcdesign-shaft-collar-rev
+  name: Shaft Collar (REV)
+  vendor: REV
+  category: Shaft & Bearing Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e/v/96dcf73d9a1fac9d5508c552/e/8b3b6bb4059e7c135f69d16c
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: MAXSpline Clamping Shaft Collar
+    cad: local:fd058-0.step
+    partNo: REV-21-2581
+  - values:
+      Option: 1/2" Hex Clamping Shaft Collar
+    cad: local:fd058-1.step
+    partNo: REV-21-1911
+- id: frcdesign-ion-compliant-wheel-rev
+  name: ION Compliant Wheel (REV)
+  vendor: REV
+  category: Wheels/Compliant & Flex
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/bd49ba5a3feb9b44c7ed00b7
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 2" ION Compliant Wheel (30A, 1/2" Hex Bore)
+    cad: local:fd059-0.step
+    partNo: REV-21-2029
+  - values:
+      Option: 2" ION Compliant Wheel (60A, 1/2" Hex Bore)
+    cad: local:fd059-1.step
+    partNo: REV-21-2031
+  - values:
+      Option: 2" ION Compliant Wheel (40A, 1/2" Hex Bore)
+    cad: local:fd059-2.step
+    partNo: REV-21-2030
+- id: frcdesign-ion-omni-wheel-rev
+  name: ION Omni Wheel (REV)
+  vendor: REV
+  category: Wheels/Omni & Mecanum
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/44f484e3bab14da94c87894a
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 6" ION Omni Wheel (MAXSpline Bore)
+    cad: local:fd060-0.step
+    partNo: REV-21-2476
+  - values:
+      Option: 2" ION Omni Wheel (1/2" Hex Bore)
+    cad: local:fd060-1.step
+    partNo: REV-21-2472
+  - values:
+      Option: 4" ION Omni Wheel (MAXSpline Bore)
+    cad: local:fd060-2.step
+    partNo: REV-21-2474
+  - values:
+      Option: 3" ION Omni Wheel (MAXSpline Bore)
+    cad: local:fd060-3.step
+    partNo: REV-21-2473
+- id: frcdesign-25-sprocket-1-125-round-bore-vex
+  name: '#25 Sprocket - 1.125" Round Bore (VEX)'
+  vendor: VEX
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/e3678c5d4f5e133a4af5b614
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 32t Aluminum Plate Sprocket (#25, 1.125" Round Bore)
+    cad: local:fd061-0.step
+    partNo: 217-2690 (Discontinued)
+  - values:
+      Option: 36t Aluminum Plate Sprocket (#25, 1.125" Round Bore)
+    cad: local:fd061-1.step
+    partNo: 217-2639 (Discontinued)
+  - values:
+      Option: 48t Aluminum Plate Sprocket (#25, 1.125" Round Bore)
+    cad: local:fd061-2.step
+    partNo: 217-2634 (Discontinued)
+  - values:
+      Option: 60t Aluminum Plate Sprocket (#25, 1.125" Round Bore)
+    cad: local:fd061-3.step
+    partNo: 217-2631 (Discontinued)
+  - values:
+      Option: 40t Aluminum Plate Sprocket (#25, 1.125" Round Bore)
+    cad: local:fd061-4.step
+    partNo: 217-2637 (Discontinued)
+- id: frcdesign-25-sprocket-1-2-hex-bore-vex
+  name: '#25 Sprocket - 1/2" Hex Bore (VEX)'
+  vendor: VEX
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/bdf0ad4d225446fcf5e8cf83
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 16t Aluminum Sprocket (#25, 1/2" Hex Bore, Single Hub)
+    cad: local:fd063-0.step
+    partNo: 217-2642 (Discontinued)
+  - values:
+      Option: 18t Aluminum Sprocket (#25, 1/2" Hex Bore, Single Hub)
+    cad: local:fd063-1.step
+    partNo: 217-3488 (Discontinued)
+  - values:
+      Option: 22t Aluminum Sprocket (#25, 1/2" Hex Bore, Single Hub)
+    cad: local:fd063-2.step
+    partNo: 217-2640 (Discontinued)
+- id: frcdesign-omni-wheel-vex
+  name: Omni Wheel (VEX)
+  vendor: VEX
+  category: Wheels/Omni & Mecanum
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/99969f91cdd1d7e25cec6f49
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 6" Omni Wheel (1.125" Bearing Bore)
+    cad: local:fd064-0.step
+    partNo: 217-2585
+  - values:
+      Option: 4" Omni Wheel (1.125" Bearing Bore)
+    cad: local:fd064-1.step
+    partNo: 217-6194
+  - values:
+      Option: 3.25" Omni Wheel (1/2" Hex Bore)
+    cad: local:fd064-2.step
+    partNo: 217-4775
+  - values:
+      Option: 6" Omni Wheel (1.125" Bearing Bore) [3]
+    cad: local:fd064-3.step
+    partNo: 217-6200
+- id: frcdesign-25-sprocket-maxspline-bore-rev
+  name: '#25 Sprocket - MAXSpline Bore (REV)'
+  vendor: REV
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/7598650e2d59d03c0911badd
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 48t Aluminum Plate Sprocket (#25, MAXSpline Bore)
+    cad: local:fd065-0.step
+    partNo: REV-21-1964
+  - values:
+      Option: 24t Aluminum Sprocket (#25, MAXSpline Bore, Double Hub)
+    cad: local:fd065-1.step
+    partNo: REV-21-2015
+  - values:
+      Option: 40t Aluminum Billet Sprocket (#25, MAXSpline Bore)
+    cad: local:fd065-2.step
+    partNo: REV-21-3370
+  - values:
+      Option: 64t Aluminum Plate Sprocket (#25, MAXSpline Bore)
+    cad: local:fd065-3.step
+    partNo: REV-21-1972
+  - values:
+      Option: 48t Aluminum Billet Sprocket (#25, MAXSpline Bore)
+    cad: local:fd065-4.step
+    partNo: REV-21-3374
+  - values:
+      Option: 32t Aluminum Sprocket (#25, MAXSpline Bore, Double Hub)
+    cad: local:fd065-5.step
+    partNo: REV-21-2019
+- id: frcdesign-10-nylon-spacer-rev
+  name: '#10 Nylon Spacer (REV)'
+  vendor: REV
+  category: Spacers & Standoffs
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c4dcc85e670893bc8e75e785/v/2073a074395a6cc522f964d8/e/c9ec94ebc3e17813e4a8d914
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: '#10 Nylon Spacer (1/8" L, 0.380" OD)'
+    cad: local:fd066-0.step
+    partNo: REV-21-2085
+  - values:
+      Option: '#10 Nylon Spacer (1/4" L, 0.380" OD)'
+    cad: local:fd066-1.step
+    partNo: REV-21-2085
+  - values:
+      Option: '#10 Nylon Spacer (1" L, 0.380" OD)'
+    cad: local:fd066-2.step
+    partNo: REV-21-2090
+  - values:
+      Option: '#10 Nylon Spacer (1/2" L, 0.380" OD)'
+    cad: local:fd066-3.step
+    partNo: REV-21-2088
+  - values:
+      Option: '#10 Nylon Spacer (3/4" L, 0.380" OD)'
+    cad: local:fd066-4.step
+    partNo: REV-21-2089
+- id: frcdesign-shaft-collar-ttb
+  name: Shaft Collar (TTB)
+  vendor: ThriftyBot
+  category: Shaft & Bearing Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e/v/96dcf73d9a1fac9d5508c552/e/96e8adf959ecaa70da8b6422
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd067-0.step
+  partNo: TTB-0013
+- id: frcdesign-thrifty-cycloidal-ttb
+  name: Thrifty Cycloidal (TTB)
+  vendor: ThriftyBot
+  category: Gearboxes
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/5661b13bbebaf6fd4bef03aa/v/4a9838de07dbe8da58d76f67/e/9111f0a5986d7fbfc7fd59b0
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Thrifty Cycloidal (TTB)
+    cad: local:fd069-0.step
+    partNo: TTB-0300
+  - values:
+      Option: Thrifty Cycloidal (TTB) [1]
+    cad: local:fd069-1.step
+    partNo: TTB-0300
+  - values:
+      Option: Thrifty Cycloidal (TTB) [2]
+    cad: local:fd069-2.step
+    partNo: TTB-0300
+  - values:
+      Option: Thrifty Cycloidal (TTB) [3]
+    cad: local:fd069-3.step
+    partNo: TTB-0300
+- id: frcdesign-vectored-intake-wheel-ttb
+  name: Vectored Intake Wheel (TTB)
+  vendor: ThriftyBot
+  category: Wheels
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/6cf854cfe784409f377e64b6
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 2" Vectored Intake Wheel (Left-Hand, 1/2" Hex Bore, Black)
+    cad: local:fd070-0.step
+    partNo: TTB-0010-BLACK
+  - values:
+      Option: 2" Vectored Intake Wheel (Right-Hand, 1/2" Hex Bore, Black)
+    cad: local:fd070-1.step
+    partNo: TTB-0010-BLACK
+- id: frcdesign-elevator-bearing-block-ttb
+  name: Elevator Bearing Block (TTB)
+  vendor: ThriftyBot
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/f406f2bc26f9f428ea3dd70a
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd071-0.step
+  partNo: TTB-ELEV-SLIDE
+- id: frcdesign-tube-roller-hub-ttb
+  name: Tube Roller Hub (TTB)
+  vendor: ThriftyBot
+  category: Wheels
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/127063e606dc268072814718
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 24t HTD 5mm Pulley x 1-1/8" OD Aluminum Tube Roller Hub (#10 Clearance Bore)
+    cad: local:fd072-0.step
+    partNo: TTB-0098
+  - values:
+      Option: 24t HTD 5mm Pulley x 1-1/8" OD Aluminum Tube Roller Hub (1/2" Hex Bore)
+    cad: local:fd072-1.step
+    partNo: TTB-0098
+  - values:
+      Option: 1/2" Hex Bore Tube Roller Hub (1-1/8" OD, 3/4" WD)
+    cad: local:fd072-2.step
+    partNo: TTB-0097
+- id: frcdesign-maxspline-spacer-rev
+  name: MAXSpline Spacer (REV)
+  vendor: REV
+  category: Spacers & Standoffs
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c4dcc85e670893bc8e75e785/v/2073a074395a6cc522f964d8/e/1e7953a6e39e9656f73c7c2e
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: MAXSpline Spacer (1/16" L, 1-1/2" OD, Acetal)
+    cad: local:fd074-0.step
+    partNo: REV-21-2540
+  - values:
+      Option: MAXSpline Spacer (1/2" L, 1-1/2" OD, Acetal)
+    cad: local:fd074-1.step
+    partNo: REV-21-2543
+  - values:
+      Option: MAXSpline Spacer (1/8" L, 1-1/2" OD, Acetal)
+    cad: local:fd074-2.step
+    partNo: REV-21-2541
+  - values:
+      Option: MAXSpline Spacer (1/4" L, 1-1/2" OD, Acetal)
+    cad: local:fd074-3.step
+    partNo: REV-21-2542
+- id: frcdesign-wcp-swerve-x-flipped
+  name: WCP Swerve X Flipped
+  vendor: WCP
+  category: Swerve
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/698e922b5304f1d6a2b06339/v/e135cc530403ab0d63edd718/e/b092fe572cbc977455df3590
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd075-0.step
+- id: frcdesign-bracket-gusset-rev
+  name: Bracket/Gusset (REV)
+  vendor: REV
+  category: Structure/Gussets & Brackets
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/50053d6646729904fe2a5e58
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 90 Degree Gusset, Sharp Corner (#10, 0.098" Thick)
+    cad: local:fd076-0.step
+    partNo: REV-21-2295
+  - values:
+      Option: T Gusset, Sharp Corners (#10, 0.098" Thick)
+    cad: local:fd076-1.step
+    partNo: REV-21-2328
+  - values:
+      Option: '30 Degree Gusset (V1, #10, 0.125" Thick)'
+    cad: local:fd076-2.step
+    partNo: REV-21-1570
+  - values:
+      Option: T Gusset (#10, 0.098" Thick)
+    cad: local:fd076-3.step
+    partNo: REV-21-2329
+  - values:
+      Option: 90 Degree Gusset (#10, 0.098" Thick)
+    cad: local:fd076-4.step
+    partNo: REV-21-2296
+  - values:
+      Option: '30 Degree Gusset (V2, #10, 0.098" Thick)'
+    cad: local:fd076-5.step
+    partNo: REV-21-2291
+- id: frcdesign-mecanum-wheel-vex
+  name: Mecanum Wheel (VEX)
+  vendor: VEX
+  category: Wheels/Omni & Mecanum
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/8ceadcfbbc0d48392787282a
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 2" Mecanum Wheel (Left-Hand, V1, 1/2" Hex Bore)
+    cad: local:fd078-0.step
+    partNo: 217-7400
+  - values:
+      Option: 2" Mecanum Wheel (Right-Hand, V1, 1/2" Hex Bore)
+    cad: local:fd078-1.step
+    partNo: 217-7400
+  - values:
+      Option: 4" Mecanum Wheel (Left-Hand, 1/2" Hex Bore)
+    cad: local:fd078-2.step
+    partNo: 217-3645
+  - values:
+      Option: 2" Mecanum Wheel (Left-Hand, V2, 1/2" Hex Bore)
+    cad: local:fd078-3.step
+    partNo: 276-9041-801
+  - values:
+      Option: 4" Mecanum Wheel (Right-Hand, 1/2" Hex Bore)
+    cad: local:fd078-4.step
+    partNo: 217-3644
+- id: frcdesign-wcp-swerve-x2s
+  name: WCP Swerve X2S
+  vendor: WCP
+  category: Swerve
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/698e922b5304f1d6a2b06339/v/e135cc530403ab0d63edd718/e/3ebc6fdcf50cf5876ec4e12a
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd080-0.step
+- id: frcdesign-35-sprocket-1-2-hex-bore-rev
+  name: '#35 Sprocket - 1/2" Hex Bore (REV)'
+  vendor: REV
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/fb97615572be6b67d1e1eaa3
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 12t Steel Sprocket (#35, 1/2" Hex Bore, Double Hub)
+    cad: local:fd082-0.step
+    partNo: REV-21-3709
+  - values:
+      Option: 24t Aluminum Sprocket (#35, 1/2" Hex Bore, Double Hub)
+    cad: local:fd082-1.step
+    partNo: REV-21-3713
+  - values:
+      Option: 9t Steel Sprocket (#35, 1/2" Rounded Hex Bore, Double Hub)
+    cad: local:fd082-2.step
+    partNo: REV-21-3706
+  - values:
+      Option: 16t Aluminum Sprocket (#35, 1/2" Hex Bore, Double Hub)
+    cad: local:fd082-3.step
+    partNo: REV-21-3710
+  - values:
+      Option: 10t Steel Sprocket (#35, 1/2" Hex Bore, Double Hub)
+    cad: local:fd082-4.step
+    partNo: REV-21-3707
+- id: frcdesign-hub-thrifty-ttb
+  name: Hub - Thrifty (TTB)
+  vendor: ThriftyBot
+  category: Shaft & Bearing Accessories/Hubs & Couplers
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e/v/96dcf73d9a1fac9d5508c552/e/1607977665433b3fc056bf49
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: '1/2" Hex Hub (1.125" OD, #10 Clearance, 0.75" WD)'
+    cad: local:fd083-0.step
+    partNo: TTB-0273
+  - values:
+      Option: '1/2" Hex Hub (1.125" OD, #10 Clearance, 0.375" WD)'
+    cad: local:fd083-1.step
+    partNo: TTB-0272
+  - values:
+      Option: '1/2" Hex Hub (1.125" OD, #8 Clearance, 0.75" WD)'
+    cad: local:fd083-2.step
+    partNo: TTB-0005
+- id: frcdesign-25-sprocket-1-125-round-bore-ttb
+  name: '#25 Sprocket - 1.125" Round Bore (TTB)'
+  vendor: ThriftyBot
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/fef9a4f4d997523086cbad2e
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 36t Aluminum Billet Sprocket (#25, 1.125" Round Bore)
+    cad: local:fd084-0.step
+    partNo: TTB-0248
+  - values:
+      Option: 36t Aluminum Plate Sprocket (#25, 1.125" Round Bore)
+    cad: local:fd084-1.step
+    partNo: TTB-0274
+  - values:
+      Option: 48t Aluminum Plate Sprocket (#25, 1.125" Round Bore)
+    cad: local:fd084-2.step
+    partNo: TTB-0275
+  - values:
+      Option: 60t Aluminum Plate Sprocket (#25, 1.125" Round Bore)
+    cad: local:fd084-3.step
+    partNo: TTB-0276
+- id: frcdesign-25-chain-attachment-part-ttb
+  name: '#25 Chain Attachment Part (TTB)'
+  vendor: ThriftyBot
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/e9f8a2e191da036615b20d0b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd086-0.step
+- id: frcdesign-maxspline-shaft-bearing-block-rev
+  name: MAXSpline Shaft Bearing Block (REV)
+  vendor: REV
+  category: Shaft & Bearing Accessories/Bearing Blocks & Mounts
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e/v/96dcf73d9a1fac9d5508c552/e/5e46916f9cd4fca1cb9befe7
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: MAXSpline Shaft Bearing Block (Side Mount, Non-Flanged Bearings)
+    cad: local:fd088-0.step
+    partNo: REV-21-3298
+  - values:
+      Option: MAXSpline Shaft Bearing Block (Top Mount, Non-Flanged Bearings)
+    cad: local:fd088-1.step
+    partNo: REV-21-3297
+  - values:
+      Option: MAXSpline Shaft Bearing Block (Side Mount, Flanged Bearings)
+    cad: local:fd088-2.step
+    partNo: REV-21-3298
+  - values:
+      Option: MAXSpline Shaft Bearing Block (Parallel Mount, Non-Flanged Bearings)
+    cad: local:fd088-3.step
+    partNo: REV-21-3299
+  - values:
+      Option: MAXSpline Shaft Bearing Block (Top Mount, Flanged Bearings)
+    cad: local:fd088-4.step
+    partNo: REV-21-3297
+- id: frcdesign-35-sprocket-maxspline-bore-rev
+  name: '#35 Sprocket - MAXSpline Bore (REV)'
+  vendor: REV
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/072494e1435e9ebbb4e52ce3
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 16t Aluminum Sprocket (#35, MAXSpline Bore, Double Hub)
+    cad: local:fd089-0.step
+    partNo: REV-21-3714
+  - values:
+      Option: 28t Aluminum Billet Sprocket (#35, MAXSpline Bore)
+    cad: local:fd089-1.step
+    partNo: REV-21-3718
+  - values:
+      Option: 36t Aluminum Billet Sprocket (#35, MAXSpline Bore)
+    cad: local:fd089-2.step
+    partNo: REV-21-3720
+  - values:
+      Option: 32t Aluminum Billet Sprocket (#35, MAXSpline Bore)
+    cad: local:fd089-3.step
+    partNo: REV-21-3719
+  - values:
+      Option: 48t Aluminum Billet Sprocket (#35, MAXSpline Bore)
+    cad: local:fd089-4.step
+    partNo: REV-21-3723
+  - values:
+      Option: 60t Aluminum Billet Sprocket (#35, MAXSpline Bore)
+    cad: local:fd089-5.step
+    partNo: REV-21-3726
+- id: frcdesign-orangepi5-case-redux
+  name: OrangePi5 Case (Redux)
+  vendor: Redux
+  category: Control System
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/fab1cc1c13074af6425f633a
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: OrangePi5 Case (Redux)
+    cad: local:fd092-0.step
+  - values:
+      Option: OrangePi5 Case (Redux) [2]
+    cad: local:fd092-2.step
+  - values:
+      Option: OrangePi5 Case (Redux) [3]
+    cad: local:fd092-3.step
+  - values:
+      Option: OrangePi5 Case (Redux) [4]
+    cad: local:fd092-4.step
+- id: frcdesign-35-sprocket-1-125-round-bore-vex
+  name: '#35 Sprocket - 1.125" Round Bore (VEX)'
+  vendor: VEX
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/18090f93cf941fea743de808
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 28t Aluminum Plate Sprocket (#35, 1.125" Round Bore)
+    cad: local:fd093-0.step
+    partNo: 217-2653 (Discontinued)
+  - values:
+      Option: 22t Aluminum Plate Sprocket (#35, 1.125" Round Bore)
+    cad: local:fd093-1.step
+    partNo: 217-2688 (Discontinued)
+  - values:
+      Option: 24t Aluminum Plate Sprocket (#35, 1.125" Round Bore)
+    cad: local:fd093-2.step
+    partNo: 217-2655 (Discontinued)
+  - values:
+      Option: 36t Aluminum Plate Sprocket (#35, 1.125" Round Bore)
+    cad: local:fd093-3.step
+    partNo: 217-2649 (Discontinued)
+  - values:
+      Option: 32t Aluminum Plate Sprocket (#35, 1.125" Round Bore)
+    cad: local:fd093-4.step
+    partNo: 217-2651 (Discontinued)
+  - values:
+      Option: 30t Aluminum Plate Sprocket (#35, 1.125" Round Bore)
+    cad: local:fd093-5.step
+    partNo: 217-2652 (Discontinued)
+- id: frcdesign-telescoping-tube-kit-ttb
+  name: Telescoping Tube Kit (TTB)
+  vendor: ThriftyBot
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/73a9a47f0d6762528c83e9fd
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Thrifty Telescoping Tube Bearing Block (1.5" Tube)
+    cad: local:fd094-0.step
+  - values:
+      Option: Thrifty Telescoping Tube Slider Block (1.5" Tube)
+    cad: local:fd094-1.step
+- id: frcdesign-bearing-retention-plate-rev
+  name: Bearing Retention Plate (REV)
+  vendor: REV
+  category: Shaft & Bearing Accessories/Bearing Blocks & Mounts
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e/v/96dcf73d9a1fac9d5508c552/e/80a27e534bcf454aa9b15f79
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd095-0.step
+- id: frcdesign-ion-flap-wheel-rev
+  name: ION Flap Wheel (REV)
+  vendor: REV
+  category: Wheels
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/2af9f5b5cf5340d1267d1aa4
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 4" ION Flap Wheel (30A, 1/2" Hex Bore)
+    cad: local:fd096-0.step
+    partNo: REV-21-2704
+  - values:
+      Option: 4" ION Flap Wheel (40A, 1/2" Hex Bore)
+    cad: local:fd096-1.step
+    partNo: REV-21-2705
+  - values:
+      Option: 4" ION Flap Wheel (60A, 1/2" Hex Bore)
+    cad: local:fd096-2.step
+    partNo: REV-21-2706
+- id: frcdesign-maxspline-shaft-endcap-rev
+  name: MAXSpline Shaft Endcap (REV)
+  vendor: REV
+  category: Shaft & Bearing Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e/v/96dcf73d9a1fac9d5508c552/e/5f01870230825e6c4d633654
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: MAXSpline Shaft Endcap (1/2" Hex Bore, Aluminum)
+    cad: local:fd098-0.step
+    partNo: REV-21-2589
+  - values:
+      Option: MAXSpline Shaft Endcap (1/2" Hex Bore, Plastic)
+    cad: local:fd098-1.step
+    partNo: REV-21-2393
+  - values:
+      Option: MAXSpline Shaft Endcap (Needle Bearing Carrier)
+    cad: local:fd098-2.step
+    partNo: REV-21-2385
+- id: frcdesign-compliant-intake-wheel-swyft
+  name: Compliant Intake Wheel (Swyft)
+  vendor: Swyft
+  category: Wheels/Compliant & Flex
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/d5807d38348213a33167410f
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 4.5" Compliant Intake Wheel (30A, 1/2" Wide, 1/2" Hex Bore)
+    cad: local:fd099-0.step
+    partNo: SR-INTAKEWHEEL-45-12
+  - values:
+      Option: 2.5" Compliant Intake Wheel (30A, 1/2" Wide, 1/2" Hex Bore)
+    cad: local:fd099-1.step
+    partNo: SR-INTAKEWHEEL-25-12
+  - values:
+      Option: 3.5" Compliant Intake Wheel (30A, 1/2" Wide, 1/2" Hex Bore)
+    cad: local:fd099-2.step
+    partNo: SR-INTAKEWHEEL-35-12
+  - values:
+      Option: 1.5" Compliant Intake Wheel (30A, 1/2" Wide, 1/2" Hex Bore)
+    cad: local:fd099-3.step
+    partNo: SR-INTAKEWHEEL-15-12
+- id: frcdesign-bracket-gusset-vex
+  name: Bracket/Gusset (VEX)
+  vendor: VEX
+  category: Structure/Gussets & Brackets
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/2497e6e6473eaddd892c56b2
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 90 Degree Gusset (#8, 0.09" Thick)
+    cad: local:fd100-0.step
+    partNo: 217-3548
+  - values:
+      Option: 30 Degree Gusset (#8, 0.09" Thick)
+    cad: local:fd100-1.step
+    partNo: 217-3555
+  - values:
+      Option: T Gusset (#8, 0.09" Thick)
+    cad: local:fd100-2.step
+    partNo: 217-3547
+  - values:
+      Option: Corner Bracket (#8, 0.125" Thick)
+    cad: local:fd100-3.step
+    partNo: 217-4238
+  - values:
+      Option: 60 Degree Gusset (#8, 0.09" Thick)
+    cad: local:fd100-4.step
+    partNo: 217-3551
+- id: frcdesign-radio-power-module-rpm
+  name: Radio Power Module (RPM)
+  vendor: FRCDesignLib
+  category: Control System/Power
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/738c68c3e357f7bcca4ee76f
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd101-0.step
+  partNo: REV-11-1856
+- id: frcdesign-brainboxes-sw-005-network-switch
+  name: Brainboxes SW-005 Network Switch
+  vendor: FRCDesignLib
+  category: Control System/Power
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/e3284f1070dc420d6047c336
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd102-0.step
+  partNo: SW-005
+- id: frcdesign-aluminum-round-groove-pulley-ttb
+  name: Aluminum Round Groove Pulley (TTB)
+  vendor: ThriftyBot
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/effb33e95351c8ca3a435cdc
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd104-0.step
+- id: frcdesign-htd-5mm-pulley-bearing-bore
+  name: HTD 5mm Pulley - Bearing Bore
+  vendor: ThriftyBot
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/d148072de8ea8b794663e7a0
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd105-0.step
+- id: frcdesign-elevator-rope-pulley-mounting-kit-ttb
+  name: Elevator Rope Pulley Mounting Kit (TTB)
+  vendor: ThriftyBot
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/bbeebed7525e13011e689b85
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd106-0.step
+- id: frcdesign-tube-plug-lai
+  name: Tube Plug (LAI)
+  vendor: Lucky Ape Industries
+  category: Structure
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/5eb1d6d5a0dc90f29c08dbb3
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Aluminum Tube Plug (1" x 1" x 0.0625" Tube)
+    cad: local:fd109-0.step
+    partNo: '240102'
+  - values:
+      Option: Aluminum Tube Plug (2" x 1" x 0.0625" Tube)
+    cad: local:fd109-1.step
+    partNo: '240104'
+  - values:
+      Option: Aluminum Tube Plug (1" x 1" x 0.125" Tube)
+    cad: local:fd109-2.step
+    partNo: '240103'
+- id: frcdesign-pinion-pulley-550-bore
+  name: Pinion Pulley - 550 Bore
+  vendor: FRCDesignLib
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/b1a5445f24f8c62c0f09e66d
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd111-0.step
+  partNo: WCP-0614
+- id: frcdesign-elevator-rope-clamp-plate-ttb
+  name: Elevator Rope Clamp Plate (TTB)
+  vendor: ThriftyBot
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/8b60fe0706123fbd15995f15
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Cable Clamp Base Plate
+    cad: local:fd112-0.step
+    partNo: ELEV-PULLEY-004
+  - values:
+      Option: Cable Clamp Top Plate
+    cad: local:fd112-1.step
+    partNo: ELEV-PULLEY-005
+- id: frcdesign-nut-strip-lai
+  name: Nut Strip (LAI)
+  vendor: Lucky Ape Industries
+  category: Structure
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/ec1ee75c39fcb52457ac2896
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd113-0.step
+  partNo: '240111'
+- id: frcdesign-elevator-bearing-block-maxlift-face-mount-rev
+  name: Elevator Bearing Block - MAXLift Face-Mount (REV)
+  vendor: REV
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/6ccae7d07b45d8353b288467
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd114-0.step
+- id: frcdesign-tube-plug-ttb
+  name: Tube Plug (TTB)
+  vendor: ThriftyBot
+  category: Structure
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/cd41f32a8a902d161b24abbb
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Tube Plug (TTB)
+    cad: local:fd116-0.step
+  - values:
+      Option: Tube Plug (TTB) [1]
+    cad: local:fd116-1.step
+  - values:
+      Option: Tube Plug (TTB) [2]
+    cad: local:fd116-2.step
+  - values:
+      Option: Tube Plug (TTB) [4]
+    cad: local:fd116-4.step
+- id: frcdesign-35-sprocket-1-2-hex-bore-vex
+  name: '#35 Sprocket - 1/2" Hex Bore (VEX)'
+  vendor: VEX
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/f2f7a9798bccab05e02168cf
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 12t Aluminum Sprocket (#35, 1/2" Hex Bore, Single Hub)
+    cad: local:fd118-0.step
+    partNo: 217-2662 (Discontinued)
+  - values:
+      Option: 15t Aluminum Sprocket (#35, 1/2" Hex Bore, Single Hub)
+    cad: local:fd118-1.step
+    partNo: 217-2660 (Discontinued)
+  - values:
+      Option: 15t Steel Sprocket (#35, 1/2" Hex Bore, Single Hub)
+    cad: local:fd118-2.step
+    partNo: 217-5844 (Discontinued)
+- id: frcdesign-elevator-bearing-block-maxlift-end-mount-rev
+  name: Elevator Bearing Block - MAXLift End-Mount (REV)
+  vendor: REV
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/cbe0f01b13e9c51051ec1965
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd120-0.step
+- id: frcdesign-rt25-pulley-maxspline-bore-rev
+  name: RT25 Pulley - MAXSpline Bore (REV)
+  vendor: REV
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/e1e749203c17965a05557e98
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 40t Plastic Pulley (RT25, 1/2" Wide, MAXSpline Bore)
+    cad: local:fd121-1.step
+    partNo: REV-25-2248
+  - values:
+      Option: 32t Plastic Pulley (RT25, 1/2" Wide, MAXSpline Bore)
+    cad: local:fd121-2.step
+    partNo: REV-25-2236
+  - values:
+      Option: 64t Plastic Pulley (RT25, 1/2" Wide, MAXSpline Bore)
+    cad: local:fd121-3.step
+    partNo: REV-25-2284
+  - values:
+      Option: 24t Plastic Pulley (RT25, 1" Wide, MAXSpline Bore)
+    cad: local:fd121-4.step
+    partNo: REV-25-2224
+- id: frcdesign-redux-canandgyro
+  name: Redux Canandgyro
+  vendor: Redux
+  category: Sensors & Cameras
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/990a1de0f0e5dded8f3cec1b/v/b569e2bd005e19abd4ac33e7/e/287d14868f69a970259d18e8
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd122-0.step
+  partNo: boron-canandgyro
+- id: frcdesign-35-sprocket-1-125-round-bore-ttb
+  name: '#35 Sprocket - 1.125" Round Bore (TTB)'
+  vendor: ThriftyBot
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/3601466dbcf87aba1b0ae7b3
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 36t Aluminum Billet Sprocket (#35, 1.125" Round Bore)
+    cad: local:fd123-0.step
+    partNo: TTB-0245
+  - values:
+      Option: 24t Aluminum Plate Sprocket (#35, 1.125" Round Bore)
+    cad: local:fd123-1.step
+    partNo: TTB-0279
+  - values:
+      Option: 36t Aluminum Plate Sprocket (#35, 1.125" Round Bore)
+    cad: local:fd123-2.step
+    partNo: TTB-0280
+  - values:
+      Option: 48t Aluminum Plate Sprocket (#35, 1.125" Round Bore)
+    cad: local:fd123-3.step
+    partNo: TTB-0281
+  - values:
+      Option: 60t Aluminum Plate Sprocket (#35, 1.125" Round Bore)
+    cad: local:fd123-4.step
+    partNo: TTB-0284
+  - values:
+      Option: 72t Aluminum Plate Sprocket (#35, 1.125" Round Bore)
+    cad: local:fd123-5.step
+    partNo: TTB-0282
+- id: frcdesign-25-sprocket-1-2-hex-bore-ttb
+  name: '#25 Sprocket - 1/2" Hex Bore (TTB)'
+  vendor: ThriftyBot
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/ba1f2f46eaf2ee8879a0c3e6
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 14t Steel Sprocket (#25, 1/2" Hex Bore, Double Hub)
+    cad: local:fd124-0.step
+    partNo: TTB-0253
+  - values:
+      Option: 22t Aluminum Sprocket (#25, 1/2" Hex Bore, Single Hub)
+    cad: local:fd124-1.step
+    partNo: ELEV-DRIVE-003
+- id: frcdesign-rev-magnetic-limit-switch
+  name: REV Magnetic Limit Switch
+  vendor: REV
+  category: Sensors & Cameras/Sensors & Encoders
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/990a1de0f0e5dded8f3cec1b/v/b569e2bd005e19abd4ac33e7/e/3e86e93c626019fa3e068357
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: REV Magnetic Limit Switch (Sensor Assembly)
+    cad: local:fd125-0.step
+    partNo: REV-31-1462
+  - values:
+      Option: REV Magnetic Limit Switch (Magnet Assembly)
+    cad: local:fd125-1.step
+    partNo: REV-31-1462
+- id: frcdesign-htd-5mm-versapulley-vex
+  name: HTD 5mm VersaPulley (VEX)
+  vendor: VEX
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/079fa13fd1a76926aa28d7de
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 42t Plastic VersaPulley (HTD 5mm, 9mm Wide, 1.125" Round Bore)
+    cad: local:fd127-0.step
+    partNo: 217-3199
+  - values:
+      Option: 42t Plastic VersaPulley (HTD 5mm, 18mm Wide, 1.125" Round Bore)
+    cad: local:fd127-1.step
+    partNo: 217-3199
+- id: frcdesign-tube-roller-hub-vex
+  name: Tube Roller Hub (VEX)
+  vendor: VEX
+  category: Wheels
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/eca4355f657df929ed87a8f3
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 1/2" Hex Bore Round Roller Hub (1-1/8" OD, 1/2" WD, Aluminum)
+    cad: local:fd129-0.step
+    partNo: 217-5895
+  - values:
+      Option: VersaRoller Hub (For 2" Tube, 30t HTD 5mm Pulley, 1/2" Hex Bore)
+    cad: local:fd129-1.step
+    partNo: 217-9038
+  - values:
+      Option: VersaRoller Hub (For 2" Tube, 1/2" Hex Bore)
+    cad: local:fd129-2.step
+    partNo: 217-9038
+- id: frcdesign-ion-grip-wheel-maxspline-bore-rev
+  name: ION Grip Wheel - MAXSpline Bore (REV)
+  vendor: REV
+  category: Wheels/Traction & Colson
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/e1f35f715789a418ed6cfcb0
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 4" ION Grip Wheel (60A, MAXSpline Bore)
+    cad: local:fd130-0.step
+    partNo: REV-21-2444
+  - values:
+      Option: 2" ION Grip Wheel (30A, MAXSpline Bore)
+    cad: local:fd130-1.step
+    partNo: REV-21-2432
+  - values:
+      Option: 3" ION Grip Wheel (30A, MAXSpline Bore)
+    cad: local:fd130-2.step
+    partNo: REV-21-2433
+  - values:
+      Option: 2" ION Grip Wheel (60A, MAXSpline Bore)
+    cad: local:fd130-3.step
+    partNo: REV-21-2442
+  - values:
+      Option: 3" ION Grip Wheel (45A, MAXSpline Bore)
+    cad: local:fd130-4.step
+    partNo: REV-21-2438
+  - values:
+      Option: 3" ION Grip Wheel (60A, MAXSpline Bore)
+    cad: local:fd130-5.step
+    partNo: REV-21-2443
+- id: frcdesign-motor-mount-spacer-ttb
+  name: Motor Mount Spacer (TTB)
+  vendor: ThriftyBot
+  category: Spacers & Standoffs
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c4dcc85e670893bc8e75e785/v/2073a074395a6cc522f964d8/e/2f320923090b4c6fc967d97e
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Motor Spacer (2" Bolt Circle, 1-1/8" L)
+    cad: local:fd136-0.step
+    partNo: TTB-0286
+  - values:
+      Option: Motor Spacer (Kraken X44 Bolt Circle, 1-1/8" L)
+    cad: local:fd136-1.step
+    partNo: TTB-0293
+- id: frcdesign-linear-actuator-rev
+  name: Linear Actuator (REV)
+  vendor: REV
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/e0d66756595d7f4fbe4cb3f1
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Linear Actuator (REV)
+    cad: local:fd137-0.step
+  - values:
+      Option: Linear Actuator (REV) [1]
+    cad: local:fd137-1.step
+  - values:
+      Option: Linear Actuator (REV) [2]
+    cad: local:fd137-2.step
+  - values:
+      Option: Linear Actuator (REV) [3]
+    cad: local:fd137-3.step
+- id: frcdesign-versawheel-vex
+  name: VersaWheel (VEX)
+  vendor: VEX
+  category: Wheels
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/35591e671e93a63279cfefa7
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 4" VersaWheel DT (1.125" Bearing Bore)
+    cad: local:fd142-0.step
+    partNo: 217-3197
+  - values:
+      Option: 4" VersaWheel (1.125" Bearing Bore)
+    cad: local:fd142-1.step
+    partNo: 217-2903
+- id: frcdesign-constant-force-spring-ttb
+  name: Constant Force Spring (TTB)
+  vendor: ThriftyBot
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/163bdf09ed341654005e0a06
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Constant Force Spring (16.5 lbs, 50" Travel, 1.25" Width)
+    cad: local:fd143-0.step
+    partNo: ELEV-SPRING-002
+  - values:
+      Option: Constant Force Spring (6 lbs, 39" Travel, 0.75" Width)
+    cad: local:fd143-1.step
+    partNo: TTB-TUBE-003
+- id: frcdesign-max-180-degree-gearbox
+  name: MAX 180 Degree Gearbox
+  vendor: FRCDesignLib
+  category: Gearboxes/Spur & Right-Angle
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/5661b13bbebaf6fd4bef03aa/v/4a9838de07dbe8da58d76f67/e/0c80afb9226db81956e07a0f
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd144-0.step
+  partNo: REV-25-2741
+- id: frcdesign-thrust-bushing-mcm
+  name: Thrust Bushing (MCM)
+  vendor: McMaster-Carr
+  category: Bearings & Bushings/Bushings
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/836cd26e60025118646fa104/v/012dfd9839386d9ff4af51d2/e/71ceff3dc22d2fd097c97651
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: .875" ID Thrust Bronze Bushing (1.5" OD x .125" WD)
+    cad: local:fd147-0.step
+    partNo: 5906K571
+  - values:
+      Option: .375" ID Thrust Bronze Bushing (.75" OD x .125" WD)
+    cad: local:fd147-1.step
+    partNo: 5906K533
+  - values:
+      Option: 4" ID Thrust Bronze Bushing (5.5" OD x .125" WD)
+    cad: local:fd147-2.step
+    partNo: 5906K626
+  - values:
+      Option: 1.125" ID Thrust Bronze Bushing (1.875" OD x .125" WD)
+    cad: local:fd147-3.step
+    partNo: 5906K576
+  - values:
+      Option: 1.1875" ID Thrust Bronze Bushing (2" OD x .125" WD)
+    cad: local:fd147-4.step
+    partNo: 5906K577
+- id: frcdesign-10-32-aluminum-standoff-1-4-mcm
+  name: '#10-32 Aluminum Standoff - 1/4" (MCM)'
+  vendor: McMaster-Carr
+  category: Spacers & Standoffs
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c4dcc85e670893bc8e75e785/v/2073a074395a6cc522f964d8/e/edb65cb253a29f14e152a778
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: '#10-32 Aluminum Standoff (1" L, 1/4" Hex)'
+    cad: local:fd148-0.step
+    partNo: 91780A188
+  - values:
+      Option: '#10-32 Aluminum Standoff (2" L, 1/4" Hex)'
+    cad: local:fd148-1.step
+    partNo: 91780A176
+  - values:
+      Option: '#10-32 Aluminum Standoff (1.5" L, 1/4" Hex)'
+    cad: local:fd148-2.step
+    partNo: 91780A190
+  - values:
+      Option: '#10-32 Aluminum Standoff (0.625" L, 1/4" Hex)'
+    cad: local:fd148-3.step
+    partNo: 91780A186
+  - values:
+      Option: '#10-32 Aluminum Standoff (1" L, 1/4" Hex) [4]'
+    cad: local:fd148-4.step
+    partNo: 91780A188
+  - values:
+      Option: '#10-32 Aluminum Standoff (1" L," 1/4\" Round)"'
+    cad: local:fd148-5.step
+    partNo: 93330A476
+- id: frcdesign-ion-grip-wheel-1-2-hex-bore-rev
+  name: ION Grip Wheel - 1/2" Hex Bore (REV)
+  vendor: REV
+  category: Wheels/Traction & Colson
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/86dd2bce6fb7d2705fdf4d24
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 2" ION Grip Wheel (30A, 1/2" Hex Bore)
+    cad: local:fd149-0.step
+    partNo: REV-21-2044
+  - values:
+      Option: 2" ION Grip Wheel (45A, 1/2" Hex Bore)
+    cad: local:fd149-1.step
+    partNo: REV-21-2043
+  - values:
+      Option: 1" ION Grip Wheel (30A, 1/2" Hex Bore)
+    cad: local:fd149-2.step
+    partNo: REV-21-2048
+  - values:
+      Option: 2" ION Grip Wheel (60A, 1/2" Hex Bore)
+    cad: local:fd149-3.step
+    partNo: REV-21-2026
+- id: frcdesign-constant-force-spring-mounting-kit-ttb
+  name: Constant Force Spring Mounting Kit (TTB)
+  vendor: ThriftyBot
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/d8c05789b4441494a8755bea
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd150-0.step
+- id: frcdesign-25-sprocket-3-8-hex-bore-ttb
+  name: '#25 Sprocket - 3/8" Hex Bore (TTB)'
+  vendor: ThriftyBot
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/0bc142783619d42368199384
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 12t Steel Sprocket (#25, 3/8" Hex Bore, Double Hub)
+    cad: local:fd153-0.step
+    partNo: TTB-0252
+  - values:
+      Option: 9t Steel Sprocket (#25, 3/8" Hex Bore, Double Hub)
+    cad: local:fd153-1.step
+    partNo: TTB-0250
+- id: frcdesign-max-pattern-bracket-rev
+  name: MAX Pattern Bracket (REV)
+  vendor: REV
+  category: Structure/Gussets & Brackets
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/25129e42f2434bca1ff5ca8b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: MAX Pattern Stacked Bracket (0.118" Thick)
+    cad: local:fd154-0.step
+    partNo: REV-21-2350
+  - values:
+      Option: MAX Pattern T Bracket (0.118" Thick)
+    cad: local:fd154-1.step
+    partNo: REV-21-2353
+  - values:
+      Option: MAX Pattern Bent Motor Mount (0.118" Thick)
+    cad: local:fd154-2.step
+    partNo: REV-21-2361
+  - values:
+      Option: MAX Pattern Offset Mount (0.118" Thick)
+    cad: local:fd154-3.step
+    partNo: REV-21-2351
+- id: frcdesign-mounting-plate-rev
+  name: Mounting Plate (REV)
+  vendor: REV
+  category: Structure/Mounts & Blocks
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/b597e10eaf1c78b8eec34d91
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd156-0.step
+- id: frcdesign-thrifty-pulsar-775-brushless-motor
+  name: Thrifty Pulsar 775 Brushless Motor
+  vendor: FRCDesignLib
+  category: Motors & Servos/Brushless Motors
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/1e490f667f2060acc06d66b0/v/10c0d00e492c5231f90f1b24/e/eefed883790305479b0d9b1d
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Thrifty Pulsar 775 Brushless Motor
+    cad: local:fd157-0.step
+    partNo: TTB-0350
+  - values:
+      Option: Thrifty Pulsar 775 Brushless Motor [1]
+    cad: local:fd157-1.step
+    partNo: TTB-0350
+- id: frcdesign-mounting-plate-ttb
+  name: Mounting Plate (TTB)
+  vendor: ThriftyBot
+  category: Structure/Mounts & Blocks
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/f1d3ec82fa631ef6b91cd666
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Thrifty Bearing Megaplate (#10, 0.157" Thick)
+    cad: local:fd158-0.step
+    partNo: TTB-0042
+  - values:
+      Option: Thrifty Motor Megaplate (#8, 0.157" Thick)
+    cad: local:fd158-1.step
+    partNo: TTB-0035
+- id: frcdesign-max-pattern-plate-rev
+  name: MAX Pattern Plate (REV)
+  vendor: REV
+  category: Structure/Plates
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/41c00a942ac39b8303fc4bff
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: MAX Pattern Plate (2-Position, 0.118" Thick)
+    cad: local:fd159-0.step
+    partNo: REV-21-2861
+  - values:
+      Option: MAX Pattern Plate (1-Position, 0.118" Thick)
+    cad: local:fd159-1.step
+    partNo: REV-21-2860
+  - values:
+      Option: MAX Pattern Plate (3-Position, 0.118" Thick)
+    cad: local:fd159-2.step
+    partNo: REV-21-2862
+- id: frcdesign-mounting-bracket-vex
+  name: Mounting Bracket (VEX)
+  vendor: VEX
+  category: Structure/Gussets & Brackets
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/15e2f01643d8418022c3a798
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: End Bearing Mount (#8, 0.09" Thick)
+    cad: local:fd160-0.step
+    partNo: 217-3554
+  - values:
+      Option: Side Bearing Mount (#8, 0.09" Thick)
+    cad: local:fd160-1.step
+    partNo: 217-3553
+- id: frcdesign-wcp-swerve-x
+  name: WCP Swerve X
+  vendor: WCP
+  category: Swerve
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/698e922b5304f1d6a2b06339/v/e135cc530403ab0d63edd718/e/68efbc4dce92e3b8727782c4
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd162-0.step
+- id: frcdesign-belt-idler-pulley-lai
+  name: Belt Idler Pulley (LAI)
+  vendor: Lucky Ape Industries
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/56fb4d2c094b992a6d3b423b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd163-0.step
+  partNo: '250152'
+- id: frcdesign-evo-slim
+  name: EVO Slim
+  vendor: FRCDesignLib
+  category: Gearboxes
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/5661b13bbebaf6fd4bef03aa/v/4a9838de07dbe8da58d76f67/e/bef09d840d6118bb0791e108
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: EVO Slim
+    cad: local:fd164-0.step
+    partNo: am-3805
+  - values:
+      Option: EVO Slim [1]
+    cad: local:fd164-1.step
+    partNo: am-3805
+  - values:
+      Option: EVO Slim [2]
+    cad: local:fd164-2.step
+    partNo: am-3805
+  - values:
+      Option: EVO Slim [3]
+    cad: local:fd164-3.step
+    partNo: am-3805
+- id: frcdesign-maxtube-internal-support-rev
+  name: MAXTube Internal Support (REV)
+  vendor: REV
+  category: Structure
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/2fe7e28def11e4c2a4c5f12b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: MAXTube Internal Support (2" x 1" x 1/16" Tube)
+    cad: local:fd167-0.step
+    partNo: REV-21-3620
+  - values:
+      Option: MAXTube Internal Support (2" x 1" Classic Normal MAXTube)
+    cad: local:fd167-1.step
+    partNo: REV-21-2715
+  - values:
+      Option: MAXTube Internal Support (2" x 1" x 1/8" Tube)
+    cad: local:fd167-2.step
+    partNo: REV-21-3619
+  - values:
+      Option: MAXTube Internal Support (1" x 1" x 1/16" Tube)
+    cad: local:fd167-3.step
+    partNo: REV-21-3717
+  - values:
+      Option: MAXTube Internal Support (1" x 1" Classic MAXTube)
+    cad: local:fd167-4.step
+    partNo: REV-21-2717
+  - values:
+      Option: MAXTube Internal Support (2" x 1" Classic Light MAXTube)
+    cad: local:fd167-5.step
+    partNo: REV-21-2716
+- id: frcdesign-greyt-telescope-gearbox-wcp
+  name: Greyt Telescope Gearbox (WCP)
+  vendor: WCP
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/1822be61eb996a68afd54913
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Greyt Telescope Gearbox (WCP)
+    cad: local:fd168-0.step
+  - values:
+      Option: Greyt Telescope Gearbox (WCP) [1]
+    cad: local:fd168-1.step
+  - values:
+      Option: Greyt Telescope Gearbox (WCP) [2]
+    cad: local:fd168-2.step
+  - values:
+      Option: Greyt Telescope Gearbox (WCP) [3]
+    cad: local:fd168-3.step
+- id: frcdesign-25-sprocket-3-8-hex-bore-vex
+  name: '#25 Sprocket - 3/8" Hex Bore (VEX)'
+  vendor: VEX
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/38ec6ebd93364b0ef6c6cc8b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd169-0.step
+  partNo: 217-5833 (Discontinued)
+- id: frcdesign-ion-traction-wheel-rev
+  name: ION Traction Wheel (REV)
+  vendor: REV
+  category: Wheels/Traction & Colson
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/5a2a5b6fb2f5cdf9498ed5e2
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 2" ION Traction Wheel (60A, MAXSpline Bore)
+    cad: local:fd170-0.step
+    partNo: REV-21-2422
+  - values:
+      Option: 4" ION Traction Wheel (60A, MAXSpline Bore)
+    cad: local:fd170-1.step
+    partNo: REV-21-2424
+  - values:
+      Option: 3" ION Traction Wheel (60A, MAXSpline Bore)
+    cad: local:fd170-2.step
+    partNo: REV-21-2423
+  - values:
+      Option: 6" ION Traction Wheel (60A, MAXSpline Bore)
+    cad: local:fd170-3.step
+    partNo: REV-21-2426
+- id: frcdesign-elevator-chain-drive-plate-ttb
+  name: Elevator Chain Drive Plate (TTB)
+  vendor: ThriftyBot
+  category: Structure
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b0e317da377b0565c96fc265/v/4a7c76d786b648b09dc8e6ce/e/93638e90e4ef566e7be8535f
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd171-0.step
+  partNo: ELEV-DRIVE-002
+- id: frcdesign-versahex-adapter-vex
+  name: VersaHex Adapter (VEX)
+  vendor: VEX
+  category: Shaft & Bearing Accessories/Hubs & Couplers
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/871d0cad06b1c23db69c5d1e/v/96dcf73d9a1fac9d5508c552/e/25bc1b523a938983b845df9b
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd172-0.step
+  partNo: 217-7949
+- id: frcdesign-bumper-mounting-stud-mcm
+  name: Bumper Mounting Stud (MCM)
+  vendor: McMaster-Carr
+  category: Structure/Mounts & Blocks
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c559dc1b8f5457e1ea9357b1/v/dc9f4e7eabd283b750628255/e/b3eda92400a77f53717826e6
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 5/16-18 Bumper Mounting Stud (1-1/2" L)
+    cad: local:fd173-0.step
+    partNo: 97590A440
+  - values:
+      Option: 1/4-20 Bumper Mounting Stud (1-1/2" L)
+    cad: local:fd173-1.step
+    partNo: 97590A340
+- id: frcdesign-luma-p1
+  name: Luma P1
+  vendor: FRCDesignLib
+  category: Sensors & Cameras
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/990a1de0f0e5dded8f3cec1b/v/b569e2bd005e19abd4ac33e7/e/f6a3c877dc49e9e75182c549
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Luma P1
+    cad: local:fd175-0.step
+  - values:
+      Option: Luma P1 [1]
+    cad: local:fd175-1.step
+  - values:
+      Option: Luma P1 [2]
+    cad: local:fd175-2.step
+  - values:
+      Option: Luma P1 [3]
+    cad: local:fd175-3.step
+- id: frcdesign-traction-wheel-vex
+  name: Traction Wheel (VEX)
+  vendor: VEX
+  category: Wheels/Traction & Colson
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/8293a9c30ec90f3f3078fde2/v/f080f573743e308adfbe756d/e/7a705f5f066301e820b03189
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 4.25" Traction Wheel (1" WD)
+    cad: local:fd176-0.step
+    partNo: 217-2588
+  - values:
+      Option: 6.25" Traction Wheel (1" WD)
+    cad: local:fd176-1.step
+    partNo: 217-2589
+- id: frcdesign-zinc-v-step-down-regulator
+  name: Zinc-V Step-Down Regulator
+  vendor: FRCDesignLib
+  category: Control System
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/b6e4e62116f44cb967013855
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd182-0.step
+  partNo: zinc-v
+- id: frcdesign-25-chain-idler-sprocket-lai
+  name: '#25 Chain Idler Sprocket (LAI)'
+  vendor: Lucky Ape Industries
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/83aea52a64dd223e166ac4d4
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd183-0.step
+- id: frcdesign-belt-tensioner-closed-loop-lai
+  name: Belt Tensioner - Closed Loop (LAI)
+  vendor: Lucky Ape Industries
+  category: Pulleys & Belt Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/7348c911d6b36d3b222c1dfe/v/5db200ca6057ca8ec4e643fd/e/b473f1fe9e8a0ecd64e63485
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd184-0.step
+- id: frcdesign-neo-vortex-solo-adapter
+  name: NEO Vortex Solo Adapter
+  vendor: FRCDesignLib
+  category: Control System
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/42fa14634bb2b746fb6f9829
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd186-0.step
+  partNo: REV-11-2828
+- id: frcdesign-35-sprocket-1-2-hex-bore-ttb
+  name: '#35 Sprocket - 1/2" Hex Bore (TTB)'
+  vendor: ThriftyBot
+  category: Sprockets & Chain Accessories
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/a7548e2dd12e2a920f212fae/v/adec08a8f5ff1338e5c1976f/e/dcc120db65e6d812533added
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd187-0.step
+  partNo: TTB-0257
+- id: frcdesign-mitocandria
+  name: MitoCANdria
+  vendor: ThriftyBot
+  category: Control System
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/913294293c53429a987b0e72/v/1935affef663e243a4b4ba57/e/7a86611b933e271500e43a7e
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd188-0.step
+  partNo: TTB-0237
+- id: frcdesign-1-linear-motion-kit-rev
+  name: 1" Linear Motion Kit (REV)
+  vendor: REV
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/4d91b7b4b798fbe69068ffe3
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd189-0.step
+- id: frcdesign-rope-tensioning-cam-ttb
+  name: Rope Tensioning Cam (TTB)
+  vendor: ThriftyBot
+  category: Linear Mechanism Components
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/f984b6b78196881d9906e72e/v/c943e74bfaf1c16445719ea3/e/52310f05e075e4daed365399
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd190-0.step
+- id: frcdesign-bumper-mounting-nut-mcm
+  name: Bumper Mounting Nut (MCM)
+  vendor: McMaster-Carr
+  category: Structure/Mounts & Blocks
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/c559dc1b8f5457e1ea9357b1/v/dc9f4e7eabd283b750628255/e/a06cdf4bafb736feb936cfb7
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: 5/16-18 Flanged Nylon-Insert Locknut (0.68" OD)
+    cad: local:fd191-0.step
+    partNo: 93298A120
+  - values:
+      Option: 1/4-20 Flanged Nylon-Insert Locknut (0.56" OD)
+    cad: local:fd191-1.step
+    partNo: 93298A110
+- id: frcdesign-fitting-kop-parker
+  name: Fitting (KOP, Parker)
+  vendor: Parker
+  category: Pneumatics
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/b03982302b9bdf74a4b349e0/v/0f095f8e6b9cc57402b3d77e/e/44b7775b7fd2132a95732e3c
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  variants:
+  - values:
+      Option: Brass Pneumatic Union Tee (1/8" NPT, Parker)
+    cad: local:fd192-0.step
+    partNo: 2203P-2
+  - values:
+      Option: Push-Connect Male Connector (1/8" NPT to 1/4" Tube)
+    cad: local:fd192-1.step
+    partNo: W68PLP-4-2
+  - values:
+      Option: Brass Pneumatic Hex Nipple (1/8" NPT, Parker)
+    cad: local:fd192-2.step
+    partNo: 216P-2
+  - values:
+      Option: Push-Connect Elbow Connector (1/8" NPT to 1/4" Tube)
+    cad: local:fd192-3.step
+    partNo: W369PLP-4-2
+- id: frcdesign-thriftycam
+  name: ThriftyCam
+  vendor: FRCDesignLib
+  category: Sensors & Cameras
+  programs:
+  - FRC
+  page: https://cad.onshape.com/documents/990a1de0f0e5dded8f3cec1b/v/b569e2bd005e19abd4ac33e7/e/ba42c686c987405bbade724d
+  tags:
+  - frcdesign
+  - frcdesignlib
+  - onshape
+  cad: local:fd193-0.step
+  partNo: TTB-0241
+local_dir: '%USERPROFILE%/OnshapeExport/library'

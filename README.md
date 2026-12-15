@@ -253,6 +253,7 @@ at end 1, Z along the shaft.
 | WCP | ~150 (gears, pulleys, sprockets, Kraken, swerve X2, Colsons…) | the CAD table on each wcproducts.com page | FRC |
 | CTRE | ~20 (Talon FX/FXS, CANcoder, Pigeon, CANivore, CANdle, PDP…) | store.ctr-electronics.com / CTRE's GitHub | FRC |
 | SDS | a few (billet wheel, bevel gears, flywheel) | swervedrivespecialties.com | FRC |
+| FRCDesignApp | ~140 of the most-inserted FRCDesignLib parts (REV, TTB, VEX, WCP, LAI…), in colour | exported from Onshape ([how](tools/onshape_export/README.md#frcdesignapp-parts-without-api-keys)) | FRC |
 
 Bearings and hardware from AndyMark, WCP, CTRE and SDS, and REV's control-system parts (Control Hub, sensors), show
 under both tabs. goBILDA and REV DUO parts stay FTC-only.

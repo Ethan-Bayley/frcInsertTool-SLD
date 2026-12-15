@@ -136,8 +136,19 @@ def build(args) -> int:
         entries = {k: v for k, v in old.items() if k in wanted_ids}
     ok, skipped, failed = 0, 0, []
 
+    local_dir = Path(os.path.expandvars(spec.get("local_dir", "%USERPROFILE%/OnshapeExport/library")))
+
     def fetch(url: str, dest_dir: Path, stem: str) -> Path:
-        """Downloads one CAD file (unzipping if needed) into dest_dir as <stem>.<ext>."""
+        """Downloads one CAD file (unzipping if needed) into dest_dir as <stem>.<ext>. "local:<file>" copies
+        <file> from local_dir instead (parts exported from Onshape by hand, see tools/onshape_export)."""
+        if url.startswith("local:"):
+            f = local_dir / url[len("local:"):]
+            if not f.exists():
+                raise ValueError(f"not found: {f}")
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            dest = dest_dir / (safe(stem) + f.suffix.lower())
+            shutil.copy2(f, dest)
+            return dest
         data = download(url)
         dest_dir.mkdir(parents=True, exist_ok=True)
         if data[:4] == b"PK\x03\x04":
@@ -184,7 +195,8 @@ def build(args) -> int:
                     cad_file = fetch(v["cad"], part_dir, stem)
                     with lock:
                         counts["ok"] += 1
-                    time.sleep(args.delay)
+                    if not v["cad"].startswith("local:"):
+                        time.sleep(args.delay)
             except Exception as e:
                 with lock:
                     failed.append((f"{pid} {v['values'] or ''}".strip(), str(e)))

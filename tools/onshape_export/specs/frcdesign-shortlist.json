@@ -1,0 +1,7243 @@
+[
+ {
+  "lib": "frc-design-lib",
+  "name": "MAXPlanetary (REV)",
+  "group": "Gearboxes",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 14210,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "5661b13bbebaf6fd4bef03aa",
+  "versionId": "4a9838de07dbe8da58d76f67",
+  "elementId": "8cff3f98b55cf5a01ff67a7d",
+  "elementType": "ASSEMBLY",
+  "insertableId": "46504c09-ce16-41b5-a378-63e723d3dee6",
+  "pick": [
+   {
+    "name": "MAXPlanetary (REV)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Robot Battery",
+  "group": "Control System",
+  "vendors": [
+   "AM",
+   "WCP",
+   "CTRE",
+   "REV"
+  ],
+  "uses": 10504,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "d4fb95979d4ad65e959318a5",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "27069dd7-40e7-48f1-b1ac-7eea2fd8f41f",
+  "pick": [
+   {
+    "name": "Robot Battery",
+    "partNumber": "ES17-12",
+    "configurationKey": "",
+    "share": 0.858
+   }
+  ],
+  "coverage": 0.86,
+  "listed": 6
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "20 DP Gear - 1/2\" Hex Bore (VEX)",
+  "group": "Gears",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 8700,
+  "decision": "NEED (missing)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "5e0a5e8e991bf285cf21c91b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "1ca29af5-6ac6-4789-a059-d04f10e312f5",
+  "pick": [
+   {
+    "name": "18t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+    "partNumber": "217-3209",
+    "configurationKey": "",
+    "share": 0.13
+   },
+   {
+    "name": "60t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+    "partNumber": "217-3574",
+    "configurationKey": "List_nRgoRvQdZzrBgV=_60t_Aluminum",
+    "share": 0.085
+   },
+   {
+    "name": "30t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+    "partNumber": "217-2705",
+    "configurationKey": "List_nRgoRvQdZzrBgV=_30t_Aluminum",
+    "share": 0.074
+   },
+   {
+    "name": "40t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+    "partNumber": "217-2708",
+    "configurationKey": "List_nRgoRvQdZzrBgV=_40t_Aluminum",
+    "share": 0.074
+   },
+   {
+    "name": "20t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+    "partNumber": "217-2702",
+    "configurationKey": "List_nRgoRvQdZzrBgV=_20t_Aluminum",
+    "share": 0.056
+   },
+   {
+    "name": "24t Aluminum Spur Gear (20 DP, 1/2\" Hex Bore)",
+    "partNumber": "217-2704",
+    "configurationKey": "List_nRgoRvQdZzrBgV=_24t_Aluminum",
+    "share": 0.055
+   }
+  ],
+  "coverage": 0.47,
+  "listed": 47
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Motor Shaft Spacer - 8mm ID",
+  "group": "Spacers & Standoffs",
+  "vendors": [
+   "WCP",
+   "REV",
+   "Custom"
+  ],
+  "uses": 7253,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "c4dcc85e670893bc8e75e785",
+  "versionId": "2073a074395a6cc522f964d8",
+  "elementId": "2eb1dea5a5275d401445c76c",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "2ad2e974-a511-49b8-b12d-cc5ebfe9e1e5",
+  "pick": [
+   {
+    "name": "8mm Motor Spacer (1/4\" L, 5/8\" OD)",
+    "partNumber": "WCP-1405",
+    "configurationKey": "List_05pu6U3aehfKjX=_1_4_",
+    "share": 0.461
+   },
+   {
+    "name": "8mm Motor Spacer (1/8\" L, 5/8\" OD)",
+    "partNumber": "WCP-1404",
+    "configurationKey": "",
+    "share": 0.447
+   }
+  ],
+  "coverage": 0.91,
+  "listed": 5
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "roboRIO",
+  "group": "Control System",
+  "vendors": [],
+  "uses": 7180,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "9ab551bdb91ea59eeb4479be",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "da89359e-6cab-4d85-a2a6-a70fdb68bd43",
+  "pick": [
+   {
+    "name": "roboRIO 2.0",
+    "partNumber": "am-3000a",
+    "configurationKey": "",
+    "share": 0.884
+   }
+  ],
+  "coverage": 0.88,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Shaft Adapter",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "WCP",
+   "VEX",
+   "AM",
+   "TTB",
+   "SWYFT",
+   "REV"
+  ],
+  "uses": 7172,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "a079a1db16810c517144609b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "533cfb2a-81a7-40b2-a457-d071ab5f9aa7",
+  "pick": [
+   {
+    "name": "1/2\" Hex Adapter (1\" L, 8mm SplineXS Bore)",
+    "partNumber": "WCP-1118",
+    "configurationKey": "",
+    "share": 0.655
+   },
+   {
+    "name": "1/2\" Hex Adapter (1\" L, 8mm Keyed Bore)",
+    "partNumber": "WCP-0794",
+    "configurationKey": "List_whmuUB2IhvLqcj=_8mm_Keyed_to_1_2__Hex",
+    "share": 0.156
+   }
+  ],
+  "coverage": 0.81,
+  "listed": 16
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Motor Shaft Spacer - Falcon 500",
+  "group": "Spacers & Standoffs",
+  "vendors": [
+   "Custom"
+  ],
+  "uses": 6907,
+  "decision": "NEED (missing)",
+  "documentId": "c4dcc85e670893bc8e75e785",
+  "versionId": "2073a074395a6cc522f964d8",
+  "elementId": "1943bc9bddfea949a45288e3",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "3080d929-1fe8-46aa-b97d-91a997a5a34f",
+  "pick": [
+   {
+    "name": "Falcon 500 Motor Shaft Spacer (1/4\" L, 7/16\" OD)",
+    "partNumber": "19-707783",
+    "configurationKey": "List_TuhOMrI5tgjIg7=_1_4_",
+    "share": 0.661
+   },
+   {
+    "name": "Falcon 500 Motor Shaft Spacer (1/8\" L, 7/16\" OD)",
+    "partNumber": "19-707783",
+    "configurationKey": "",
+    "share": 0.264
+   }
+  ],
+  "coverage": 0.93,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Power Distribution Hub (PDH)",
+  "group": "Control System",
+  "vendors": [],
+  "uses": 5682,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "0ef93e9d0e823b55448015a0",
+  "elementType": "ASSEMBLY",
+  "insertableId": "954985e8-4cd0-4160-8dd1-4f1a43081508",
+  "pick": [
+   {
+    "name": "Power Distribution Hub (PDH)",
+    "partNumber": "REV-11-1850",
+    "configurationKey": "",
+    "share": 0.654
+   },
+   {
+    "name": "Power Distribution Hub (PDH)",
+    "partNumber": "REV-11-1850",
+    "configurationKey": "Breakers=true",
+    "share": 0.26
+   }
+  ],
+  "coverage": 0.91,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "20 DP Gear - 1/2\" Hex Bore (REV)",
+  "group": "Gears",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 5213,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "0b476183cb5cb280d5b3be66",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "ec1bf8d1-ad2d-4a02-900e-8fe29d0a0354",
+  "pick": [
+   {
+    "name": "16t Steel Spur Gear (20 DP, 1/2\" Rounded Hex Bore)",
+    "partNumber": "REV-21-2196",
+    "configurationKey": "",
+    "share": 0.155
+   },
+   {
+    "name": "20t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-1921",
+    "configurationKey": "List_JjCRnEGEZhLB70=_20t_Steel",
+    "share": 0.107
+   },
+   {
+    "name": "40t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-1931",
+    "configurationKey": "List_JjCRnEGEZhLB70=_40t_Steel",
+    "share": 0.083
+   },
+   {
+    "name": "30t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-1926",
+    "configurationKey": "List_JjCRnEGEZhLB70=_30t_Steel",
+    "share": 0.076
+   },
+   {
+    "name": "60t Pocketed Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-1941",
+    "configurationKey": "List_JjCRnEGEZhLB70=_60t_Steel",
+    "share": 0.063
+   },
+   {
+    "name": "24t Steel Spur Gear (20 DP, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-1923",
+    "configurationKey": "List_JjCRnEGEZhLB70=_24t_Steel",
+    "share": 0.059
+   }
+  ],
+  "coverage": 0.54,
+  "listed": 29
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Tube Plug (SDS)",
+  "group": "Structure",
+  "vendors": [
+   "SDS"
+  ],
+  "uses": 4941,
+  "decision": "NEED (missing)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "0e4d5b4deb977946a961895c",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "3dfadc66-556a-4ebc-acfe-cae6f0c57f30",
+  "pick": [
+   {
+    "name": "Tube Plug (2\" x 1\" x 1/16\" Tube)",
+    "partNumber": "Tube Plug",
+    "configurationKey": "",
+    "share": 0.885
+   }
+  ],
+  "coverage": 0.89,
+  "listed": 2
+ },
+ {
+  "lib": "config-lib",
+  "name": "Motors (GB)",
+  "group": "Motors & Servos",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 4326,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "00658d95285fc862f2707e57",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "90c2bb26-2018-4b19-95bf-365471d2350f",
+  "pick": [
+   {
+    "name": "6000rpm Motor - Bare (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.212
+   },
+   {
+    "name": "6000rpm Motor - Yellowjacket (GB)",
+    "partNumber": null,
+    "configurationKey": "List_PLr6tfzkQfsRZA=_6000rpm_YellowJacket",
+    "share": 0.176
+   },
+   {
+    "name": "312rpm Motor - Yellowjacket (GB)",
+    "partNumber": null,
+    "configurationKey": "List_PLr6tfzkQfsRZA=_312rpm_Yellowjacket",
+    "share": 0.174
+   },
+   {
+    "name": "6000rpm Motor - Bare REX (GB)",
+    "partNumber": null,
+    "configurationKey": "List_PLr6tfzkQfsRZA=_6000rpm_Bare_REX",
+    "share": 0.1
+   }
+  ],
+  "coverage": 0.66,
+  "listed": 81
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Radial Bearing (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 3832,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "cbdd1b22205522ef411a1463",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "1e20a2a5-377f-4f7b-a869-272a702c5302",
+  "pick": [
+   {
+    "name": "4x10x4mm Bearing - Round Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "List_5NuhCH3KFj9cnF=Non_Flanged;List_LiwCXo1I6IrJVS=_4x10x4",
+    "share": 0.39
+   },
+   {
+    "name": "4x16x4mm Bearing - Round Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "List_5NuhCH3KFj9cnF=Non_Flanged;List_LiwCXo1I6IrJVS=_4x16x4",
+    "share": 0.171
+   },
+   {
+    "name": "8x22x7mm Bearing - Round Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "List_5NuhCH3KFj9cnF=Non_Flanged;List_LiwCXo1I6IrJVS=_8x",
+    "share": 0.114
+   },
+   {
+    "name": "6x16x4mm Bearing - Round Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "List_5NuhCH3KFj9cnF=Non_Flanged;List_LiwCXo1I6IrJVS=_6x16x4",
+    "share": 0.057
+   },
+   {
+    "name": "8x14x5mm Bearing - Round Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.033
+   },
+   {
+    "name": "4x14x5mm Bearing - Round Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "List_LiwCXo1I6IrJVS=Default",
+    "share": 0.033
+   }
+  ],
+  "coverage": 0.8,
+  "listed": 13
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Tube Plug (REV)",
+  "group": "Structure",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 3691,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "a3a2a191ea35fefa81ff27f7",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "f389c12f-6c68-4894-ae4d-9cc97e03a89d",
+  "pick": [
+   {
+    "name": "Tube Plug (2\" x 1\" x 1/16\" Tube)",
+    "partNumber": "REV-21-3612",
+    "configurationKey": "",
+    "share": 0.353
+   },
+   {
+    "name": "Tube Plug (2\" x 1\" x 1/8\" Tube)",
+    "partNumber": "REV-21-3613",
+    "configurationKey": "List_e3xW4LkZkfUeXg=_2__x_1____1_16__Wall0",
+    "share": 0.224
+   },
+   {
+    "name": "Tube Plug (2\" x 1\" Classic Normal MAXTube)",
+    "partNumber": "REV-21-2711",
+    "configurationKey": "List_e3xW4LkZkfUeXg=_2_x1___Classic",
+    "share": 0.13
+   },
+   {
+    "name": "Tube Plug (1\" x 1\" Classic MAXTube)",
+    "partNumber": "REV-21-2712",
+    "configurationKey": "List_e3xW4LkZkfUeXg=Default",
+    "share": 0.074
+   },
+   {
+    "name": "Tube Plug (1\" x 1\" x 1/8\" Tube)",
+    "partNumber": "REV-21-3611",
+    "configurationKey": "List_e3xW4LkZkfUeXg=_1x1__1_16__Wall",
+    "share": 0.072
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 16
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "HTD 5mm Pulley - 1/2\" Hex Bore (VEX)",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 3030,
+  "decision": "NEED (missing)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "ff7d6124b9b99e0006351a34",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "97c34815-60df-4edf-b31c-f97c6fd997b7",
+  "pick": [
+   {
+    "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "217-3225",
+    "configurationKey": "",
+    "share": 0.332
+   },
+   {
+    "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "217-3227",
+    "configurationKey": "List_33MiSyP9U9NQ1D=_24t_Regular",
+    "share": 0.191
+   },
+   {
+    "name": "24t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "217-4101",
+    "configurationKey": "List_33MiSyP9U9NQ1D=Copy_of_24t_x_9mm",
+    "share": 0.12
+   },
+   {
+    "name": "18t Aluminum Pulley (HTD 5mm, 15mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "217-4100",
+    "configurationKey": "List_33MiSyP9U9NQ1D=Copy_of_18t_x_9mm",
+    "share": 0.117
+   },
+   {
+    "name": "36t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "217-3231",
+    "configurationKey": "List_33MiSyP9U9NQ1D=_36t_Regular",
+    "share": 0.077
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 8
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Pinion Pulley - 8mm CIM/NEO Bore",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "TTB",
+   "WCP",
+   "REV"
+  ],
+  "uses": 2896,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "0b7e71624500a351e63d4c2b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "c4de25c8-cf52-46ab-9b5a-b9452c51d2d7",
+  "pick": [
+   {
+    "name": "12t Aluminum Pulley (HTD 5mm, 9mm Wide, 8mm Keyed Bore)",
+    "partNumber": "WCP-0076",
+    "configurationKey": "",
+    "share": 0.797
+   },
+   {
+    "name": "12t Aluminum Pulley (HTD 5mm, 15mm Wide, 8mm Keyed Bore)",
+    "partNumber": "WCP-0077",
+    "configurationKey": "List_YWji3ZOXT2GsiV=_12t_x_18mm__HTD_5mm_",
+    "share": 0.085
+   }
+  ],
+  "coverage": 0.88,
+  "listed": 6
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Brass Flywheel (SDS)",
+  "group": "Wheels",
+  "vendors": [
+   "SDS"
+  ],
+  "uses": 2889,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "fded3019157a077e5a99b2c8",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "dca83609-b6c6-42b4-b034-fcd7a641054e",
+  "pick": [
+   {
+    "name": "Brass Flywheel (SDS)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "SPARK MAX Brushless Motor Controller",
+  "group": "Control System",
+  "vendors": [],
+  "uses": 2886,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "83e33bed86955620408c185f",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "0f984aac-8e98-49f4-911f-660594211e96",
+  "pick": [
+   {
+    "name": "SPARK MAX Brushless Motor Controller",
+    "partNumber": "REV-11-2158",
+    "configurationKey": "",
+    "share": 0.846
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "MAX 90 Degree Gearbox (REV)",
+  "group": "Gearboxes",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 2840,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "5661b13bbebaf6fd4bef03aa",
+  "versionId": "4a9838de07dbe8da58d76f67",
+  "elementId": "d1fd54bdc75b8a95262c4348",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "97e2cd18-144a-45a3-9b4a-2737c4e0c6db",
+  "pick": [
+   {
+    "name": "MAX 90 Degree Gearbox (REV)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Nut Strip (REV)",
+  "group": "Structure",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 2505,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "617faa3414035fc49e25bc9f",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "8073449c-c1f0-46a2-859d-ddd6c28f6c79",
+  "pick": [
+   {
+    "name": "Nut Strip (3/8\" Square, 3 Positions, #10-32 Holes, Aligned .5\" Hole Spacing)",
+    "partNumber": "REV-21-3420",
+    "configurationKey": "List_0sR5aJnN1AOEIl=Default",
+    "share": 0.343
+   },
+   {
+    "name": "Nut Strip (3/8\" Square, 5 Positions, #10-32 Holes, Aligned .5\" Hole Spacing)",
+    "partNumber": "REV-21-3422",
+    "configurationKey": "List_0sR5aJnN1AOEIl=_5pos",
+    "share": 0.268
+   },
+   {
+    "name": "Nut Strip (3/8\" Square, 7 Positions, #10-32 Holes, Aligned .5\" Hole Spacing)",
+    "partNumber": "REV-21-3424",
+    "configurationKey": "",
+    "share": 0.248
+   }
+  ],
+  "coverage": 0.86,
+  "listed": 6
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Quad Block Mount (GB)",
+  "group": "Structure",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 2503,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "e9d09d30247568f414d6ff56",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "6ef814a3-7f04-4c6f-94d0-51f01a22f457",
+  "pick": [
+   {
+    "name": "Quad Block (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.94
+   }
+  ],
+  "coverage": 0.94,
+  "listed": 14
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "WCP Swerve X2",
+  "group": "Swerve",
+  "vendors": [
+   "WCP"
+  ],
+  "uses": 2413,
+  "decision": "NEED (missing)",
+  "documentId": "698e922b5304f1d6a2b06339",
+  "versionId": "e135cc530403ab0d63edd718",
+  "elementId": "fcd1dccc6d32ba3f3455ee1c",
+  "elementType": "ASSEMBLY",
+  "insertableId": "0c4ec77e-e4e6-4616-b9b7-8e8f2cf0e5a3",
+  "pick": [
+   {
+    "name": "WCP Swerve X2",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "NEO 550 Brushless Motor",
+  "group": "Motors & Servos",
+  "vendors": [
+   "REV",
+   "AM"
+  ],
+  "uses": 2365,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "1e490f667f2060acc06d66b0",
+  "versionId": "10c0d00e492c5231f90f1b24",
+  "elementId": "9476bb3a984197286b9d8028",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "07997be9-fc8d-4cae-8463-6a8d8192fab5",
+  "pick": [
+   {
+    "name": "NEO 550 Brushless Motor",
+    "partNumber": "REV-21-1651",
+    "configurationKey": "",
+    "share": 0.927
+   }
+  ],
+  "coverage": 0.93,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Bracket/Gusset (TTB)",
+  "group": "Structure",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 2239,
+  "decision": "NEED (missing)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "83d08b8de149e4e2ade4f688",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "f3be3e88-7a07-44a8-8ec7-1b128df041e2",
+  "pick": [
+   {
+    "name": "T Gusset (#10, 0.098\" Thick)",
+    "partNumber": "TTB-0083",
+    "configurationKey": "",
+    "share": 0.642
+   },
+   {
+    "name": "L Gusset (#10, 0.098\" Thick)",
+    "partNumber": "TTB-0082",
+    "configurationKey": "List_fQyOHkZRNJv43p=L___10_Clearance",
+    "share": 0.191
+   }
+  ],
+  "coverage": 0.83,
+  "listed": 9
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Greyt Telescope Bearing Block (WCP)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "WCP"
+  ],
+  "uses": 2218,
+  "decision": "NEED (missing)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "d99b6c5025cd64a8dc1d6834",
+  "elementType": "ASSEMBLY",
+  "insertableId": "88c1ee93-4f77-4c66-b2a4-120690fa5e32",
+  "pick": [
+   {
+    "name": "Greyt Telescope Bearing Block (Internal, 1.5\" Tube, w/Sleeve, 0.625\" OD Bearings)",
+    "partNumber": null,
+    "configurationKey": "List_wNJoxjRkA41X1O=Internal;List_Ke2Y8SjnN6Gn7u=_1_5_",
+    "share": 0.36
+   },
+   {
+    "name": "Greyt Telescope Bearing Block (WCP)",
+    "partNumber": null,
+    "configurationKey": "List_44Qzh1FcJMY8GF=_2_",
+    "share": 0.278
+   },
+   {
+    "name": "Greyt Telescope Bearing Block (External, 1.5\" Tube)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.099
+   },
+   {
+    "name": "Greyt Telescope Bearing Block (Internal, 1\" Tube, w/Sleeve, 0.625\" OD Bearings)",
+    "partNumber": null,
+    "configurationKey": "List_wNJoxjRkA41X1O=Internal",
+    "share": 0.083
+   }
+  ],
+  "coverage": 0.82,
+  "listed": 20
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#10-32 Aluminum Standoff - 1/2\" Hex (REV)",
+  "group": "Spacers & Standoffs",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 2124,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "c4dcc85e670893bc8e75e785",
+  "versionId": "2073a074395a6cc522f964d8",
+  "elementId": "4f9c5856935433f33fb5ca03",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "5155d9ca-516a-4249-a93b-47fd60873d71",
+  "pick": [
+   {
+    "name": "#10 Aluminum Standoff (1-1/2\" L, 1/2\" Hex Profile)",
+    "partNumber": "REV-21-2810",
+    "configurationKey": "",
+    "share": 0.272
+   },
+   {
+    "name": "#10 Aluminum Standoff (1\" L, 1/2\" Hex Profile)",
+    "partNumber": "REV-21-2809",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_1_2__Hex_2__L",
+    "share": 0.15
+   },
+   {
+    "name": "#10 Aluminum Standoff (2\" L, 1/2\" Hex Profile)",
+    "partNumber": "REV-21-2811",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_1_2__Hex_4__L",
+    "share": 0.133
+   },
+   {
+    "name": "#10 Aluminum Standoff (12\" L, 1/2\" Hex Profile)",
+    "partNumber": "REV-21-2825",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_12_",
+    "share": 0.083
+   },
+   {
+    "name": "#10 Aluminum Standoff (6\" L, 1/2\" Hex Profile)",
+    "partNumber": "REV-21-2819",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_6_",
+    "share": 0.062
+   },
+   {
+    "name": "#10 Aluminum Standoff (3\" L, 1/2\" Hex Profile)",
+    "partNumber": "REV-21-2813",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_3_",
+    "share": 0.056
+   }
+  ],
+  "coverage": 0.76,
+  "listed": 12
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "X-Contact Bearing",
+  "group": "Bearings & Bushings",
+  "vendors": [
+   "WCP",
+   "SDS",
+   "TTB"
+  ],
+  "uses": 2086,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "836cd26e60025118646fa104",
+  "versionId": "012dfd9839386d9ff4af51d2",
+  "elementId": "694b402620eeffc9809dcc1d",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "24859436-0472-4248-8190-51eb95915eaf",
+  "pick": [
+   {
+    "name": "7\" ID X-Contact Bearing (7.5\" OD, 0.25\" WD, Shielded)",
+    "partNumber": null,
+    "configurationKey": "List_JNPXWMnjX2nuOt=Copy_of_6__ID_x_6_5__OD_x_0_25__WD",
+    "share": 0.346
+   },
+   {
+    "name": "2.5\" ID X-Contact Bearing (3\" OD, 0.25\" WD)",
+    "partNumber": "WCP-1503",
+    "configurationKey": "",
+    "share": 0.091
+   },
+   {
+    "name": "7\" ID X-Contact Bearing (7.5\" OD, 0.25\" WD, Shielded)",
+    "partNumber": "WCP-2500",
+    "configurationKey": "List_JruoACGTahfkCh=West_Coast_Products;List_JNPXWMnjX2nuOt=Copy_of_6__ID_x_6_5__OD_x_0_25__WD",
+    "share": 0.078
+   },
+   {
+    "name": "5.5\" ID X-Contact Bearing (6\" OD, 0.25\" WD, Shielded)",
+    "partNumber": null,
+    "configurationKey": "List_JNPXWMnjX2nuOt=Copy_of_4_5__ID_x_5__OD_x_0_25__WD",
+    "share": 0.076
+   },
+   {
+    "name": "3.5\" ID X-Contact Bearing (4\" OD, 0.25\" WD)",
+    "partNumber": "WCP-0037",
+    "configurationKey": "List_JNPXWMnjX2nuOt=_3_5__ID_x_4__OD_x__25__WD",
+    "share": 0.06
+   },
+   {
+    "name": "3\" ID X-Contact Bearing (3.5\" OD, 0.25\" WD)",
+    "partNumber": "WCP-0357",
+    "configurationKey": "List_JNPXWMnjX2nuOt=_3__ID_x_3_5__OD_x__25__WD",
+    "share": 0.048
+   }
+  ],
+  "coverage": 0.7,
+  "listed": 53
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Shaft Collar (VEX)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 2065,
+  "decision": "NEED (missing)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "4777f2d6a5158648b10d6f6b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "6d276c20-966d-4e0f-9210-72d8c2d973ee",
+  "pick": [
+   {
+    "name": "1/2\" Hex Clamping Shaft Collar",
+    "partNumber": "217-2737",
+    "configurationKey": "",
+    "share": 0.886
+   }
+  ],
+  "coverage": 0.89,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Battery Connector",
+  "group": "Control System",
+  "vendors": [
+   "AM"
+  ],
+  "uses": 2035,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "4826f2620dbc3df453b98aff",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "e2915682-c80d-47dc-92ea-f7ec7c0a7850",
+  "pick": [
+   {
+    "name": "Anderson SB50 Connector",
+    "partNumber": "am-0546",
+    "configurationKey": "",
+    "share": 0.626
+   },
+   {
+    "name": "Anderson SB120 Connector",
+    "partNumber": "am-3858",
+    "configurationKey": "List_EbpAOlYu2M5QXb=SB120",
+    "share": 0.145
+   },
+   {
+    "name": "Anderson SB50 Connector",
+    "partNumber": "992G1",
+    "configurationKey": "List_40zZ6XlR3k2C9E=Anderson",
+    "share": 0.096
+   }
+  ],
+  "coverage": 0.87,
+  "listed": 8
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "8020 Bracket",
+  "group": "Structure",
+  "vendors": [],
+  "uses": 1947,
+  "decision": "NEED (missing)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "4b6415356228941bb4de2c1d",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "f2ce3ac6-34a4-4106-8e38-7db7dc9d99d4",
+  "pick": [
+   {
+    "name": "4132 1x1x1 - Triangle 4132",
+    "partNumber": "4015",
+    "configurationKey": "",
+    "share": 0.432
+   },
+   {
+    "name": "4119 1x1x1 4136",
+    "partNumber": "4015",
+    "configurationKey": "List_Aw6AcjkyOZldYo=_1x1x1___L_Shape",
+    "share": 0.111
+   },
+   {
+    "name": "4136 1x2x2 - Triangle 4136",
+    "partNumber": "4015",
+    "configurationKey": "List_Aw6AcjkyOZldYo=_2x2x1_80_20_Bracket",
+    "share": 0.095
+   },
+   {
+    "name": "4115 1x2x2 4115",
+    "partNumber": "4015",
+    "configurationKey": "List_Aw6AcjkyOZldYo=_1x2x2",
+    "share": 0.073
+   },
+   {
+    "name": "4113 2x1x1 4113",
+    "partNumber": "4015",
+    "configurationKey": "List_Aw6AcjkyOZldYo=_2x1x10",
+    "share": 0.064
+   },
+   {
+    "name": "4176 1x2x1 4176",
+    "partNumber": "4015",
+    "configurationKey": "List_Aw6AcjkyOZldYo=_2x1x1",
+    "share": 0.058
+   }
+  ],
+  "coverage": 0.83,
+  "listed": 15
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "HTD 5mm Pulley - 1/2\" Hex Bore (LAI)",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "LAI"
+  ],
+  "uses": 1942,
+  "decision": "NEED (missing)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "99f9d1ab489e9b9e9e66ea92",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "062badca-a476-40e5-bd6c-ab1035ff5bc4",
+  "pick": [
+   {
+    "name": "18t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "240107",
+    "configurationKey": "",
+    "share": 0.521
+   },
+   {
+    "name": "24t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "240108",
+    "configurationKey": "List_33MiSyP9U9NQ1D=_24t_Regular",
+    "share": 0.244
+   },
+   {
+    "name": "30t Aluminum Pulley (HTD 5mm, 9mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "240109",
+    "configurationKey": "List_33MiSyP9U9NQ1D=_30t_Regular",
+    "share": 0.077
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 7
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#25 Sprocket - 1/2\" Hex Bore (REV)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 1941,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "b11af2af7ab3ecd04a9adb1a",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "a927e698-ea74-4493-8efa-2ad78771dfd0",
+  "pick": [
+   {
+    "name": "16t Steel Sprocket (#25, 1/2\" Hex Bore, Double Hub)",
+    "partNumber": "REV-21-2016",
+    "configurationKey": "",
+    "share": 0.476
+   },
+   {
+    "name": "12t Steel Sprocket (#25, 1/2\" Rounded Hex Bore, Double Hub)",
+    "partNumber": "REV-21-2014",
+    "configurationKey": "List_miHamtgOhdzyeP=_12t",
+    "share": 0.17
+   },
+   {
+    "name": "32t Aluminum Sprocket (#25, 1/2\" Hex Bore, Double Hub)",
+    "partNumber": "REV-21-2018",
+    "configurationKey": "List_miHamtgOhdzyeP=_16t_Aluminum_Double",
+    "share": 0.166
+   }
+  ],
+  "coverage": 0.81,
+  "listed": 5
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Elevator Bearing Block (SDS)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "SDS"
+  ],
+  "uses": 1855,
+  "decision": "NEED (missing)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "42ce0c4776e5c403ac137b76",
+  "elementType": "ASSEMBLY",
+  "insertableId": "4ba7da71-c2dc-4945-8bc7-866f46206af2",
+  "pick": [
+   {
+    "name": "Elevator Bearing Block (Long Spacers)",
+    "partNumber": "Billet Elevator Bearing Block",
+    "configurationKey": "",
+    "share": 0.651
+   },
+   {
+    "name": "Elevator Bearing Block (Short Spacers)",
+    "partNumber": "Billet Elevator Bearing Block",
+    "configurationKey": "List_EdHJkQMitH9Lnc=Short__Screw_Head_Clearance_",
+    "share": 0.349
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Hub - VersaHub (VEX)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 1784,
+  "decision": "NEED (missing)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "95f58ca05560a5d94b278866",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "b1721443-aca4-4a6e-9af5-6bab66b88f74",
+  "pick": [
+   {
+    "name": "1/2\" Hex Hub (1.125\" OD, #8 Clearance, 0.5\" WD, Aluminum)",
+    "partNumber": "217-2592",
+    "configurationKey": "List_H4rqJjyeJQwwxy=_1_2__Hex_Bore_Aluminum",
+    "share": 0.695
+   },
+   {
+    "name": "1/4\" ID Hub (1.125\" OD, #8 Clearance, 0.5\" WD, Aluminum)",
+    "partNumber": "217-3237",
+    "configurationKey": "",
+    "share": 0.116
+   }
+  ],
+  "coverage": 0.81,
+  "listed": 12
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "REV MAXSwerve",
+  "group": "Swerve",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 1745,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "698e922b5304f1d6a2b06339",
+  "versionId": "c0e332281e7818bd4639a234",
+  "elementId": "6560e65799efb4dc9a6ca58b",
+  "elementType": "ASSEMBLY",
+  "insertableId": "b8a55a16-dae2-45eb-9b2a-2f08b15dd3ea",
+  "pick": [
+   {
+    "name": "REV MAXSwerve",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Mini Power Module (MPM)",
+  "group": "Control System",
+  "vendors": [],
+  "uses": 1726,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "a55cd024115eca9476aabff9",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "cd5f9425-58d5-432c-b793-5bc506a1f7d1",
+  "pick": [
+   {
+    "name": "Mini Power Module (MPM)",
+    "partNumber": "REV-11-1956",
+    "configurationKey": "",
+    "share": 0.917
+   }
+  ],
+  "coverage": 0.92,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Bearing Retention Hat (TTB)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 1724,
+  "decision": "NEED (missing)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "56fcb19121320cabc079e003",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "b1bfa53a-f7bc-43fa-bc8b-fbf86d3dc784",
+  "pick": [
+   {
+    "name": "1.125\" OD Bearing Retention Plate (Centered, 2\" C-C)",
+    "partNumber": "TTB-0059",
+    "configurationKey": "",
+    "share": 0.77
+   },
+   {
+    "name": "1.125\" OD Bearing Retention Plate (Inline, 0.5\" C-C)",
+    "partNumber": "TTB-0101",
+    "configurationKey": "List_zloBNmPrNJdBkE=Inline",
+    "share": 0.23
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "VersaPlanetary v2 (VEX)",
+  "group": "Gearboxes",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 1715,
+  "decision": "NEED (missing)",
+  "documentId": "5661b13bbebaf6fd4bef03aa",
+  "versionId": "4a9838de07dbe8da58d76f67",
+  "elementId": "c424782cb9875b6f79c885a3",
+  "elementType": "ASSEMBLY",
+  "insertableId": "2b7410c9-b367-4300-87b2-3d66bd2dfdbc",
+  "pick": [
+   {
+    "name": "VersaPlanetary v2 (VEX)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Solid Rubber Wheel (TTB)",
+  "group": "Wheels",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 1656,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "cf190916b59897a7840b5133",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "8d7ed35c-01dc-4d49-b396-463a8811d5eb",
+  "pick": [
+   {
+    "name": "4\" Solid Urethane Wheel (45A, 1.5\" Wide, 1/2\" Hex Bore)",
+    "partNumber": "TTB-0106",
+    "configurationKey": "",
+    "share": 0.487
+   },
+   {
+    "name": "3\" Solid Urethane Wheel (45A, 1\" Wide, 1/2\" Hex Bore)",
+    "partNumber": "TTB-0334",
+    "configurationKey": "List_xiKKE0ImDucvSB=_3__OD_x_1__WD",
+    "share": 0.237
+   },
+   {
+    "name": "2\" Solid Urethane Wheel (45A, 1\" Wide, 1/2\" Hex Bore)",
+    "partNumber": "TTB-0332",
+    "configurationKey": "List_xiKKE0ImDucvSB=_2__OD_x_1__WD",
+    "share": 0.189
+   }
+  ],
+  "coverage": 0.91,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "WCP Through Bore Encoder",
+  "group": "Sensors & Cameras",
+  "vendors": [
+   "WCP"
+  ],
+  "uses": 1655,
+  "decision": "NEED (missing)",
+  "documentId": "990a1de0f0e5dded8f3cec1b",
+  "versionId": "b569e2bd005e19abd4ac33e7",
+  "elementId": "9774e7d770044bb84e4cf055",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "92ff6ecd-7adf-4f96-8c06-359bead65ea5",
+  "pick": [
+   {
+    "name": "WCP Through Bore Encoder",
+    "partNumber": "WCP-1655",
+    "configurationKey": "",
+    "share": 0.893
+   }
+  ],
+  "coverage": 0.89,
+  "listed": 2
+ },
+ {
+  "lib": "config-lib",
+  "name": "C - Sonic Hub (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 1607,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "2f153589d8a8cee4de0f7b11",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "5ba839c8-7808-4f06-b2ca-90babefe8158",
+  "pick": [
+   {
+    "name": "Sonic Hub - 8mm  REX  (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.858
+   }
+  ],
+  "coverage": 0.86,
+  "listed": 11
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Voltage Regulator Module (VRM)",
+  "group": "Control System",
+  "vendors": [
+   "CTRE",
+   "AM",
+   "VEX"
+  ],
+  "uses": 1505,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "ab746dd8c392db23b46cbabe",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "6e6523e2-91c8-485f-a0df-20e8835739cb",
+  "pick": [
+   {
+    "name": "Voltage Regulator Module (VRM)",
+    "partNumber": "14-868277",
+    "configurationKey": "",
+    "share": 0.912
+   }
+  ],
+  "coverage": 0.91,
+  "listed": 6
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Dual Block Mount (GB)",
+  "group": "Structure",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 1494,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "8a65d6bf6f814e698a51fc94",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "8a3051ad-55ce-4a73-b088-7d471cc3344b",
+  "pick": [
+   {
+    "name": "Dual Block (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.828
+   }
+  ],
+  "coverage": 0.83,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#10-32 Aluminum Standoff - 3/8\" Hex (REV)",
+  "group": "Spacers & Standoffs",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 1475,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "c4dcc85e670893bc8e75e785",
+  "versionId": "2073a074395a6cc522f964d8",
+  "elementId": "32208e83e803f946a0de2b7c",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "0f766993-17ce-4fd1-a68d-3f2d9e87172e",
+  "pick": [
+   {
+    "name": "#10-32 Aluminum Standoff (3/8\" Hex, 0.75\" L)",
+    "partNumber": "REV-21-2062",
+    "configurationKey": "",
+    "share": 0.205
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1\" L)",
+    "partNumber": "REV-21-2063",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_3_8__Hex_3__L",
+    "share": 0.177
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1.5\" L)",
+    "partNumber": "REV-21-2066",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_3_8__Hex_5__L",
+    "share": 0.124
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (3/8\" Hex, 2\" L)",
+    "partNumber": "REV-21-2068",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_3_8__Hex_7__L",
+    "share": 0.115
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1.25\" L)",
+    "partNumber": "REV-21-2065",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_3_8__Hex_4__L",
+    "share": 0.084
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (3/8\" Hex, 6\" L)",
+    "partNumber": "REV-21-2075",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_6__L",
+    "share": 0.048
+   }
+  ],
+  "coverage": 0.75,
+  "listed": 14
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Squish Wheel (TTB)",
+  "group": "Wheels",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 1419,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "56ec2597f3ebfddba9d41d6b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "5daaec6e-282f-4823-a89d-eab4f3c21838",
+  "pick": [
+   {
+    "name": "2\" Thrifty Squish Wheel (45A, 1\" Wide, 1/2\" Hex Bore)",
+    "partNumber": "TTB-0032",
+    "configurationKey": "",
+    "share": 0.673
+   },
+   {
+    "name": "4\" Thrifty Squish Wheel (45A, 1\" Wide, 1/2\" Hex Bore)",
+    "partNumber": "TTB-0057",
+    "configurationKey": "List_dtFj2KIvGGsvF7=_4_",
+    "share": 0.184
+   }
+  ],
+  "coverage": 0.86,
+  "listed": 3
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Flex Wheel (VEX)",
+  "group": "Wheels",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 1336,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "9d0532f1105006cacd07474e",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "457983ed-e333-4103-bc66-374b693d1b50",
+  "pick": [
+   {
+    "name": "2\" Flex Wheel (30A, 1/2\" Wide, 1/2\" Hex Stretch Bore)",
+    "partNumber": "217-6353",
+    "configurationKey": "List_KtnFLDsz3psLjw=_2__OD__1_2__Hex_Bore",
+    "share": 0.369
+   },
+   {
+    "name": "1.625\" Flex Wheel (30A, 1/2\" Wide, 1/2\" Hex Stretch Bore)",
+    "partNumber": "217-6350",
+    "configurationKey": "",
+    "share": 0.335
+   },
+   {
+    "name": "3\" Flex Wheel (30A, 1\" Wide, 1.125\" Round Bore)",
+    "partNumber": "217-6447",
+    "configurationKey": "List_KtnFLDsz3psLjw=_3__OD",
+    "share": 0.062
+   },
+   {
+    "name": "2\" Flex Wheel (60A, 1/2\" Wide, 1/2\" Hex Stretch Bore)",
+    "partNumber": "217-6446",
+    "configurationKey": "List_KtnFLDsz3psLjw=_2__OD__1_2__Hex_Bore;List_6A0X4lTbTb9dqM=_60A",
+    "share": 0.039
+   }
+  ],
+  "coverage": 0.8,
+  "listed": 21
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "1\" Inside Corner Bracket (REV)",
+  "group": "Structure",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 1326,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "c9a7d8fea9715ed289fe71a1",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "e97e8f6a-fe8b-4891-8a7c-2ad096771e46",
+  "pick": [
+   {
+    "name": "1\" Inside Corner Bracket (REV)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "HTD 5mm Pulley - 1/2\" Hex Bore (TTB)",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 1290,
+  "decision": "NEED (missing)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "81ac4d707b69ba4fb7a8b60b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "e6d76089-ea2f-4e03-9d33-463a96c0af21",
+  "pick": [
+   {
+    "name": "15t Aluminum Pulley (HTD 5mm, 18.5mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "TTB-0058",
+    "configurationKey": "List_33MiSyP9U9NQ1D=Copy_of_18t_x_9mm",
+    "share": 0.436
+   },
+   {
+    "name": "24t Aluminum Pulley (HTD 5mm, 18.5mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "TTB-0126",
+    "configurationKey": "List_33MiSyP9U9NQ1D=Copy_of_24t_x_9mm",
+    "share": 0.301
+   },
+   {
+    "name": "15t Aluminum Pulley (HTD 5mm, 9.5mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "TTB-0435",
+    "configurationKey": "",
+    "share": 0.104
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 9
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Colson Performa Wheel (VEX)",
+  "group": "Wheels",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 1249,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "9eddddd89034016c8fcfb22b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "e062ef3d-8fb1-4f5c-b839-08f027634943",
+  "pick": [
+   {
+    "name": "4\" Colson Performa Wheel (1.5\" WD, 1/2\" Hex Bore)",
+    "partNumber": "217-4051",
+    "configurationKey": "List_CfiSMhe7ErVpb7=_4__x_1_5__WD__1_2__Hex_Bore",
+    "share": 0.274
+   },
+   {
+    "name": "1.625\" Colson Performa Wheel (0.875\" WD, 1/2\" Hex Bore)",
+    "partNumber": "217-4045",
+    "configurationKey": "",
+    "share": 0.247
+   },
+   {
+    "name": "4\" Colson Performa Wheel (2\" WD, 1/2\" Hex Bore)",
+    "partNumber": "217-4054",
+    "configurationKey": "List_CfiSMhe7ErVpb7=_4__x_2__WD__1_2__Hex_Bore",
+    "share": 0.155
+   },
+   {
+    "name": "2.5\" Colson Performa Wheel (1.25\" WD, 1/2\" Hex Bore)",
+    "partNumber": "217-4046",
+    "configurationKey": "List_CfiSMhe7ErVpb7=_2_5__OD_x_1_25__WD__1_2__Hex_Bore",
+    "share": 0.085
+   },
+   {
+    "name": "4\" Colson Performa Wheel (0.875\" WD, 1/2\" Hex Bore)",
+    "partNumber": "217-4050",
+    "configurationKey": "List_CfiSMhe7ErVpb7=_4__x_0_875__WD__1_2__Hex_Bore",
+    "share": 0.067
+   }
+  ],
+  "coverage": 0.83,
+  "listed": 18
+ },
+ {
+  "lib": "config-lib",
+  "name": "Servo Hub (GB)",
+  "group": "Motors & Servos",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 1220,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "df5895c68c65c3efcd94641d",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "66ac9818-fe0c-4a6b-a132-0ee70ce0a1d5",
+  "pick": [
+   {
+    "name": "Servo Hub (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.647
+   },
+   {
+    "name": "Servo Hub Shaft - 16mm (GB)",
+    "partNumber": null,
+    "configurationKey": "List_PZWfR9Bl81TyLR=Default",
+    "share": 0.204
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "USB Camera (38mm Square)",
+  "group": "Sensors & Cameras",
+  "vendors": [
+   "Custom"
+  ],
+  "uses": 1210,
+  "decision": "NEED (missing)",
+  "documentId": "990a1de0f0e5dded8f3cec1b",
+  "versionId": "b569e2bd005e19abd4ac33e7",
+  "elementId": "637ff5d3a56f11612404c109",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "b487ae9d-fecb-441a-bf08-0be92be48ce3",
+  "pick": [
+   {
+    "name": "Arducam OV9281",
+    "partNumber": "B0332",
+    "configurationKey": "",
+    "share": 0.744
+   },
+   {
+    "name": "Arducam OV9281",
+    "partNumber": null,
+    "configurationKey": "Show_FOV=false",
+    "share": 0.075
+   }
+  ],
+  "coverage": 0.82,
+  "listed": 12
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "REV Through Bore Encoder",
+  "group": "Sensors & Cameras",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 1198,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "990a1de0f0e5dded8f3cec1b",
+  "versionId": "b569e2bd005e19abd4ac33e7",
+  "elementId": "b390bf5b909ab15065c832d6",
+  "elementType": "ASSEMBLY",
+  "insertableId": "35012da3-9a76-41ec-8ad9-0079a9546d19",
+  "pick": [
+   {
+    "name": "REV Through Bore Encoder",
+    "partNumber": "REV-11-1271",
+    "configurationKey": "",
+    "share": 0.905
+   }
+  ],
+  "coverage": 0.9,
+  "listed": 8
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "REV MAXSwerve (Simplified)",
+  "group": "Swerve",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 1197,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "698e922b5304f1d6a2b06339",
+  "versionId": "c0e332281e7818bd4639a234",
+  "elementId": "891f113fdd0f5989308f7206",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "98f6a3a3-4d16-4662-aaa5-8697ae2826c7",
+  "pick": [
+   {
+    "name": "Simplified MAXSwerve Module",
+    "partNumber": "REV-21-3005",
+    "configurationKey": "",
+    "share": 0.268
+   },
+   {
+    "name": "Simplified MAXSwerve Module",
+    "partNumber": "REV-21-3005",
+    "configurationKey": "Motor_Controller_Bracket=false",
+    "share": 0.132
+   },
+   {
+    "name": "Simplified MAXSwerve Module",
+    "partNumber": "REV-21-3005",
+    "configurationKey": "List_htqVBWrE7LBQSf=Right",
+    "share": 0.119
+   },
+   {
+    "name": "Simplified MAXSwerve Module",
+    "partNumber": "REV-21-3005",
+    "configurationKey": "List_YXzCTUhyB9Ul5W=NEO_V1_0",
+    "share": 0.104
+   }
+  ],
+  "coverage": 0.62,
+  "listed": 48
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#10-32 Aluminum Standoff - 3/8\" Hex (MCM)",
+  "group": "Spacers & Standoffs",
+  "vendors": [
+   "MCM"
+  ],
+  "uses": 1181,
+  "decision": "NEED (missing)",
+  "documentId": "c4dcc85e670893bc8e75e785",
+  "versionId": "2073a074395a6cc522f964d8",
+  "elementId": "90edae9b997289184b8625fd",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "63bea2da-2c57-4b47-940d-83e689550fe2",
+  "pick": [
+   {
+    "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1\" L)",
+    "partNumber": "91780A300",
+    "configurationKey": "",
+    "share": 0.29
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (3/8\" Hex, 2\" L)",
+    "partNumber": "91780A343",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_2__L",
+    "share": 0.075
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (3/8\" Hex, 6\" L)",
+    "partNumber": "91780A094",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_6__L",
+    "share": 0.071
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1/2\" L)",
+    "partNumber": "91780A284",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_3_8__Hex_8__L",
+    "share": 0.054
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1 1/2\" L)",
+    "partNumber": "91780A308",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_1_1_2__L",
+    "share": 0.048
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (3/8\" Hex, 1 1/4\" L)",
+    "partNumber": "91780A304",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_1_1_4__L",
+    "share": 0.047
+   }
+  ],
+  "coverage": 0.59,
+  "listed": 33
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#10-32 Aluminum Standoff - 7mm Round (SWYFT)",
+  "group": "Spacers & Standoffs",
+  "vendors": [
+   "SWYFT"
+  ],
+  "uses": 1172,
+  "decision": "NEED (missing)",
+  "documentId": "c4dcc85e670893bc8e75e785",
+  "versionId": "2073a074395a6cc522f964d8",
+  "elementId": "ba3e939ff8f6b9ff7b710d8f",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "e8d3ea9c-f148-4d0d-bf25-70f65d941e05",
+  "pick": [
+   {
+    "name": "#10-32 Aluminum Standoff (7mm OD, 3/4\" L)",
+    "partNumber": "SR-STANDOFF-1032-07",
+    "configurationKey": "",
+    "share": 0.293
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (7mm OD, 1\" L)",
+    "partNumber": "SR-STANDOFF-1032-10",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_3_8__Hex_3__L",
+    "share": 0.251
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (7mm OD, 1-1/2\" L)",
+    "partNumber": "SR-STANDOFF-1032-15",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_3_8__Hex_5__L",
+    "share": 0.134
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (7mm OD, 2\" L)",
+    "partNumber": "SR-STANDOFF-1032-20",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_3_8__Hex_7__L",
+    "share": 0.117
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (7mm OD, 1-1/4\" L)",
+    "partNumber": "SR-STANDOFF-1032-12",
+    "configurationKey": "List_Wstj2lqgwUHYCL=_3_8__Hex_4__L",
+    "share": 0.077
+   }
+  ],
+  "coverage": 0.87,
+  "listed": 9
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Elevator Gusset (TTB)",
+  "group": "Structure",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 1149,
+  "decision": "NEED (missing)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "8212fee0aa7f9bbee8485cdf",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "a402d4f1-6993-44c8-b124-48a49e33d1fb",
+  "pick": [
+   {
+    "name": "Regular Elevator Gusset",
+    "partNumber": "ELEV-GUSSETS-001",
+    "configurationKey": "",
+    "share": 0.885
+   }
+  ],
+  "coverage": 0.88,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#10 Aluminum Spacer (MCM)",
+  "group": "Spacers & Standoffs",
+  "vendors": [
+   "MCM"
+  ],
+  "uses": 1142,
+  "decision": "NEED (missing)",
+  "documentId": "c4dcc85e670893bc8e75e785",
+  "versionId": "2073a074395a6cc522f964d8",
+  "elementId": "03fe942eed39b775105e23f4",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "e81775e6-6641-47ec-900c-a39010e5343d",
+  "pick": [
+   {
+    "name": "#10 Aluminum Spacer (1/16\" L 3/8\" OD)",
+    "partNumber": "92510A392",
+    "configurationKey": "",
+    "share": 0.218
+   },
+   {
+    "name": "#10 Aluminum Spacer (1\" L 3/8\" OD)",
+    "partNumber": "92510A649",
+    "configurationKey": "List_9bJhZ08CUnN69u=_10_Aluminum_Spacer__1__L_3_8__OD_",
+    "share": 0.084
+   },
+   {
+    "name": "#10 Aluminum Spacer (1/8\" L 3/8\" OD)",
+    "partNumber": "92510A640",
+    "configurationKey": "List_9bJhZ08CUnN69u=_10_Aluminum_Spacer__1_8__L_3_8__OD_",
+    "share": 0.076
+   },
+   {
+    "name": "#10 Aluminum Spacer (1/4\" L 3/8\" OD)",
+    "partNumber": "92510A642",
+    "configurationKey": "List_9bJhZ08CUnN69u=_10_Aluminum_Spacer__1_4__L_3_8__OD_",
+    "share": 0.064
+   },
+   {
+    "name": "#10 Aluminum Spacer (1/2\" L 3/8\" OD)",
+    "partNumber": "92510A645",
+    "configurationKey": "List_9bJhZ08CUnN69u=_10_Aluminum_Spacer__1_2__L_3_8__OD_",
+    "share": 0.053
+   },
+   {
+    "name": "#10 Aluminum Spacer (3/4\" L 3/8\" OD)",
+    "partNumber": "92510A647",
+    "configurationKey": "List_9bJhZ08CUnN69u=_10_Aluminum_Spacer__3_4__L_3_8__OD_",
+    "share": 0.046
+   }
+  ],
+  "coverage": 0.54,
+  "listed": 38
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "GT2 3mm Pulley - 1/2\" Hex Bore (VEX)",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 1133,
+  "decision": "NEED (missing)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "e0b78b7fc5296db321f026d1",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "be68af94-99f3-4995-a9a5-87f2799267ae",
+  "pick": [
+   {
+    "name": "24t Aluminum Pulley (GT2 3mm, 9mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "217-5875",
+    "configurationKey": "",
+    "share": 0.772
+   },
+   {
+    "name": "36t Aluminum Pulley (GT2 3mm, 9mm Wide, 1/2\" Hex Bore)",
+    "partNumber": "217-5873",
+    "configurationKey": "List_daRtfpZmE8sXxM=_36t_x_9mm",
+    "share": 0.103
+   }
+  ],
+  "coverage": 0.87,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "10 DP Gear - 1/2\" Hex Bore (VEX)",
+  "group": "Gears",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 1128,
+  "decision": "NEED (missing)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "08145b6d167fc593742f5601",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "3f16b321-a710-4653-b9bb-7572488536b9",
+  "pick": [
+   {
+    "name": "10 DP Gear - 1/2\" Hex Bore (VEX)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "RT25 Pulley - 1/2\" Hex Bore (REV)",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 1124,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "b2b2c7e65105d8b88f38a7f0",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "800fd98e-0c34-4b32-a9ac-552b1781c084",
+  "pick": [
+   {
+    "name": "16t Aluminum Pulley (RT25, 1/2\" Wide, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-2205",
+    "configurationKey": "",
+    "share": 0.899
+   }
+  ],
+  "coverage": 0.9,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "MAXHub (REV)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 1110,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "1b213f07575357beead780b0",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "b3f28a47-6c78-43ae-8f73-ff4006d97091",
+  "pick": [
+   {
+    "name": "1/2\" Hex Bore MAXHub (Aluminum)",
+    "partNumber": "REV-21-2037",
+    "configurationKey": "",
+    "share": 0.88
+   }
+  ],
+  "coverage": 0.88,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Shaft Collar (REV)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 1081,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "8b3b6bb4059e7c135f69d16c",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "1b97dc10-017c-4703-ab17-1828fb63df86",
+  "pick": [
+   {
+    "name": "MAXSpline Clamping Shaft Collar",
+    "partNumber": "REV-21-2581",
+    "configurationKey": "List_M1jDz2wQuSVtcz=Default",
+    "share": 0.432
+   },
+   {
+    "name": "1/2\" Hex Clamping Shaft Collar",
+    "partNumber": "REV-21-1911",
+    "configurationKey": "",
+    "share": 0.398
+   }
+  ],
+  "coverage": 0.83,
+  "listed": 10
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "ION Compliant Wheel (REV)",
+  "group": "Wheels",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 1035,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "bd49ba5a3feb9b44c7ed00b7",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "b132c527-b7b6-4d68-8548-1d4e3805cbab",
+  "pick": [
+   {
+    "name": "2\" ION Compliant Wheel (30A, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-2029",
+    "configurationKey": "",
+    "share": 0.437
+   },
+   {
+    "name": "2\" ION Compliant Wheel (60A, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-2031",
+    "configurationKey": "List_XsVsi4dWZoD7P0=_2____Hard",
+    "share": 0.217
+   },
+   {
+    "name": "2\" ION Compliant Wheel (40A, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-2030",
+    "configurationKey": "List_XsVsi4dWZoD7P0=_2____Medium",
+    "share": 0.157
+   }
+  ],
+  "coverage": 0.81,
+  "listed": 14
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "ION Omni Wheel (REV)",
+  "group": "Wheels",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 986,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "44f484e3bab14da94c87894a",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "9ba42f20-4d51-4d9a-8de0-5685d463c993",
+  "pick": [
+   {
+    "name": "6\" ION Omni Wheel (MAXSpline Bore)",
+    "partNumber": "REV-21-2476",
+    "configurationKey": "List_w7K2gIDWf8hT0j=_6_",
+    "share": 0.521
+   },
+   {
+    "name": "2\" ION Omni Wheel (1/2\" Hex Bore)",
+    "partNumber": "REV-21-2472",
+    "configurationKey": "",
+    "share": 0.161
+   },
+   {
+    "name": "4\" ION Omni Wheel (MAXSpline Bore)",
+    "partNumber": "REV-21-2474",
+    "configurationKey": "List_w7K2gIDWf8hT0j=_4_",
+    "share": 0.114
+   },
+   {
+    "name": "3\" ION Omni Wheel (MAXSpline Bore)",
+    "partNumber": "REV-21-2473",
+    "configurationKey": "List_w7K2gIDWf8hT0j=_3_",
+    "share": 0.113
+   }
+  ],
+  "coverage": 0.91,
+  "listed": 10
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#25 Sprocket - 1.125\" Round Bore (VEX)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 983,
+  "decision": "NEED (missing)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "e3678c5d4f5e133a4af5b614",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "7f4bb486-ffa6-4f86-b410-804715e7f51e",
+  "pick": [
+   {
+    "name": "32t Aluminum Plate Sprocket (#25, 1.125\" Round Bore)",
+    "partNumber": "217-2690 (Discontinued)",
+    "configurationKey": "",
+    "share": 0.417
+   },
+   {
+    "name": "36t Aluminum Plate Sprocket (#25, 1.125\" Round Bore)",
+    "partNumber": "217-2639 (Discontinued)",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_24t_Aluminum_Plate",
+    "share": 0.154
+   },
+   {
+    "name": "48t Aluminum Plate Sprocket (#25, 1.125\" Round Bore)",
+    "partNumber": "217-2634 (Discontinued)",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_60t_Aluminum__Plate_",
+    "share": 0.113
+   },
+   {
+    "name": "60t Aluminum Plate Sprocket (#25, 1.125\" Round Bore)",
+    "partNumber": "217-2631 (Discontinued)",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_Copy_of_62t_Aluminum_Plate",
+    "share": 0.072
+   },
+   {
+    "name": "40t Aluminum Plate Sprocket (#25, 1.125\" Round Bore)",
+    "partNumber": "217-2637 (Discontinued)",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_28t_Aluminum_Plate",
+    "share": 0.05
+   }
+  ],
+  "coverage": 0.81,
+  "listed": 13
+ },
+ {
+  "lib": "config-lib",
+  "name": "Hubs (REV)",
+  "group": "Electronics",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 979,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "a72d2028886661407d06bbb9",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "ea132da9-0849-4ff0-b741-25c4c825e524",
+  "pick": [
+   {
+    "name": "Control Hub",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.637
+   },
+   {
+    "name": "Expansion Hub",
+    "partNumber": null,
+    "configurationKey": "List_3N0V5Vx23ew5Zh=Expansion_Hub",
+    "share": 0.328
+   }
+  ],
+  "coverage": 0.97,
+  "listed": 3
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#25 Sprocket - 1/2\" Hex Bore (VEX)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 925,
+  "decision": "NEED (missing)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "bdf0ad4d225446fcf5e8cf83",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "9ff6cd1c-a770-4c37-8496-2f6c648419c5",
+  "pick": [
+   {
+    "name": "16t Aluminum Sprocket (#25, 1/2\" Hex Bore, Single Hub)",
+    "partNumber": "217-2642 (Discontinued)",
+    "configurationKey": "",
+    "share": 0.535
+   },
+   {
+    "name": "18t Aluminum Sprocket (#25, 1/2\" Hex Bore, Single Hub)",
+    "partNumber": "217-3488 (Discontinued)",
+    "configurationKey": "List_miHamtgOhdzyeP=_16t_Aluminum_Double",
+    "share": 0.239
+   },
+   {
+    "name": "22t Aluminum Sprocket (#25, 1/2\" Hex Bore, Single Hub)",
+    "partNumber": "217-2640 (Discontinued)",
+    "configurationKey": "List_miHamtgOhdzyeP=_17t_Aluminum",
+    "share": 0.184
+   }
+  ],
+  "coverage": 0.96,
+  "listed": 7
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Omni Wheel (VEX)",
+  "group": "Wheels",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 851,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "99969f91cdd1d7e25cec6f49",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "51f34b32-dea8-4207-afff-33b80cc7d69f",
+  "pick": [
+   {
+    "name": "6\" Omni Wheel (1.125\" Bearing Bore)",
+    "partNumber": "217-2585",
+    "configurationKey": "List_HVDwcCTUs5jS9J=_6_",
+    "share": 0.283
+   },
+   {
+    "name": "4\" Omni Wheel (1.125\" Bearing Bore)",
+    "partNumber": "217-6194",
+    "configurationKey": "List_HVDwcCTUs5jS9J=_4_",
+    "share": 0.23
+   },
+   {
+    "name": "3.25\" Omni Wheel (1/2\" Hex Bore)",
+    "partNumber": "217-4775",
+    "configurationKey": "",
+    "share": 0.178
+   },
+   {
+    "name": "6\" Omni Wheel (1.125\" Bearing Bore)",
+    "partNumber": "217-6200",
+    "configurationKey": "List_HVDwcCTUs5jS9J=_6__V2",
+    "share": 0.164
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 12
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#25 Sprocket - MAXSpline Bore (REV)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 845,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "7598650e2d59d03c0911badd",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "8b56ec45-6bdc-4247-a9bf-bee8243cf138",
+  "pick": [
+   {
+    "name": "48t Aluminum Plate Sprocket (#25, MAXSpline Bore)",
+    "partNumber": "REV-21-1964",
+    "configurationKey": "List_miHamtgOhdzyeP=_16t_Aluminum",
+    "share": 0.206
+   },
+   {
+    "name": "24t Aluminum Sprocket (#25, MAXSpline Bore, Double Hub)",
+    "partNumber": "REV-21-2015",
+    "configurationKey": "",
+    "share": 0.181
+   },
+   {
+    "name": "40t Aluminum Billet Sprocket (#25, MAXSpline Bore)",
+    "partNumber": "REV-21-3370",
+    "configurationKey": "List_miHamtgOhdzyeP=_48t_Aluminum",
+    "share": 0.173
+   },
+   {
+    "name": "64t Aluminum Plate Sprocket (#25, MAXSpline Bore)",
+    "partNumber": "REV-21-1972",
+    "configurationKey": "List_miHamtgOhdzyeP=_42t_Aluminum",
+    "share": 0.127
+   },
+   {
+    "name": "48t Aluminum Billet Sprocket (#25, MAXSpline Bore)",
+    "partNumber": "REV-21-3374",
+    "configurationKey": "List_miHamtgOhdzyeP=_54t_Aluminum",
+    "share": 0.107
+   },
+   {
+    "name": "32t Aluminum Sprocket (#25, MAXSpline Bore, Double Hub)",
+    "partNumber": "REV-21-2019",
+    "configurationKey": "List_miHamtgOhdzyeP=_14t_Steel",
+    "share": 0.091
+   }
+  ],
+  "coverage": 0.88,
+  "listed": 9
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#10 Nylon Spacer (REV)",
+  "group": "Spacers & Standoffs",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 835,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "c4dcc85e670893bc8e75e785",
+  "versionId": "2073a074395a6cc522f964d8",
+  "elementId": "c9ec94ebc3e17813e4a8d914",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "fe6a1771-e076-42aa-a6f2-d26e8a0c3c98",
+  "pick": [
+   {
+    "name": "#10 Nylon Spacer (1/8\" L, 0.380\" OD)",
+    "partNumber": "REV-21-2085",
+    "configurationKey": "",
+    "share": 0.334
+   },
+   {
+    "name": "#10 Nylon Spacer (1/4\" L, 0.380\" OD)",
+    "partNumber": "REV-21-2085",
+    "configurationKey": "List_vZOfGt3RS19F3N=_10_Nylon_Spacer__1_4__L__0_380__OD_",
+    "share": 0.211
+   },
+   {
+    "name": "#10 Nylon Spacer (1\" L, 0.380\" OD)",
+    "partNumber": "REV-21-2090",
+    "configurationKey": "List_vZOfGt3RS19F3N=_10_Nylon_Spacer__1__L__0_380__OD_",
+    "share": 0.121
+   },
+   {
+    "name": "#10 Nylon Spacer (1/2\" L, 0.380\" OD)",
+    "partNumber": "REV-21-2088",
+    "configurationKey": "List_vZOfGt3RS19F3N=_10_Nylon_Spacer__1_2__L__0_380__OD_",
+    "share": 0.116
+   },
+   {
+    "name": "#10 Nylon Spacer (3/4\" L, 0.380\" OD)",
+    "partNumber": "REV-21-2089",
+    "configurationKey": "List_vZOfGt3RS19F3N=_10_Nylon_Spacer__3_4__L__0_380__OD_",
+    "share": 0.087
+   }
+  ],
+  "coverage": 0.87,
+  "listed": 8
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Shaft Collar (TTB)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 827,
+  "decision": "NEED (missing)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "96e8adf959ecaa70da8b6422",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "d5b02e54-c11e-41ec-ba3e-2a1696fc4967",
+  "pick": [
+   {
+    "name": "1/2\" Hex Clamping Shaft Collar (Split, Balanced)",
+    "partNumber": "TTB-0013",
+    "configurationKey": "",
+    "share": 0.862
+   }
+  ],
+  "coverage": 0.86,
+  "listed": 2
+ },
+ {
+  "lib": "config-lib",
+  "name": "Axon Servo (AXON)",
+  "group": "Motors & Servos",
+  "vendors": [
+   "AXON"
+  ],
+  "uses": 804,
+  "decision": "NEED (missing)",
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "1d37fe6c2b67833bc72ba9d1",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "235f12a3-bf3f-4f77-84a6-b00875fe929d",
+  "pick": [
+   {
+    "name": "Max Servo - 25t spline (AXON)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.663
+   },
+   {
+    "name": "Mini Servo - 25t spline (AXON)",
+    "partNumber": null,
+    "configurationKey": "List_Lw45WBHgEM8zOe=Axon_Mini",
+    "share": 0.325
+   }
+  ],
+  "coverage": 0.99,
+  "listed": 3
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Thrifty Cycloidal (TTB)",
+  "group": "Gearboxes",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 798,
+  "decision": "NEED (missing)",
+  "documentId": "5661b13bbebaf6fd4bef03aa",
+  "versionId": "4a9838de07dbe8da58d76f67",
+  "elementId": "9111f0a5986d7fbfc7fd59b0",
+  "elementType": "ASSEMBLY",
+  "insertableId": "6055d490-dd6f-492a-b7a9-33fc3e3b853e",
+  "pick": [
+   {
+    "name": "Thrifty Cycloidal (TTB)",
+    "partNumber": "TTB-0300",
+    "configurationKey": "",
+    "share": 0.366
+   },
+   {
+    "name": "Thrifty Cycloidal (TTB)",
+    "partNumber": "TTB-0300",
+    "configurationKey": "List_ZJLS9AyJtkUZN0=Motor_Input",
+    "share": 0.219
+   },
+   {
+    "name": "Thrifty Cycloidal (TTB)",
+    "partNumber": "TTB-0300",
+    "configurationKey": "List_ZJLS9AyJtkUZN0=Gearbox___Output_Adapter",
+    "share": 0.189
+   },
+   {
+    "name": "Thrifty Cycloidal (TTB)",
+    "partNumber": "TTB-0300",
+    "configurationKey": "List_ZJLS9AyJtkUZN0=Arm_Kit",
+    "share": 0.122
+   }
+  ],
+  "coverage": 0.9,
+  "listed": 11
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Vectored Intake Wheel (TTB)",
+  "group": "Wheels",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 794,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "6cf854cfe784409f377e64b6",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "c31ea1f4-3b8b-483e-895f-4a4e838fa57e",
+  "pick": [
+   {
+    "name": "2\" Vectored Intake Wheel (Left-Hand, 1/2\" Hex Bore, Black)",
+    "partNumber": "TTB-0010-BLACK",
+    "configurationKey": "",
+    "share": 0.628
+   },
+   {
+    "name": "2\" Vectored Intake Wheel (Right-Hand, 1/2\" Hex Bore, Black)",
+    "partNumber": "TTB-0010-BLACK",
+    "configurationKey": "List_uMpmXOyMpSIdpO=_2___Right_Hand",
+    "share": 0.372
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Elevator Bearing Block (TTB)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 753,
+  "decision": "NEED (missing)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "f406f2bc26f9f428ea3dd70a",
+  "elementType": "ASSEMBLY",
+  "insertableId": "287c74e5-fe02-4885-b8ea-c6c6e281228f",
+  "pick": [
+   {
+    "name": "Elevator Bearing Block (TTB)",
+    "partNumber": "TTB-ELEV-SLIDE",
+    "configurationKey": "",
+    "share": 0.9
+   }
+  ],
+  "coverage": 0.9,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Tube Roller Hub (TTB)",
+  "group": "Wheels",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 748,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "127063e606dc268072814718",
+  "elementType": "ASSEMBLY",
+  "insertableId": "e112314f-03f7-4e7a-8e59-985f96f12f1d",
+  "pick": [
+   {
+    "name": "24t HTD 5mm Pulley x 1-1/8\" OD Aluminum Tube Roller Hub (#10 Clearance Bore)",
+    "partNumber": "TTB-0098",
+    "configurationKey": "",
+    "share": 0.388
+   },
+   {
+    "name": "24t HTD 5mm Pulley x 1-1/8\" OD Aluminum Tube Roller Hub (1/2\" Hex Bore)",
+    "partNumber": "TTB-0098",
+    "configurationKey": "List_G3IHjoZU9wgrbn=Hex_Shaft",
+    "share": 0.342
+   },
+   {
+    "name": "1/2\" Hex Bore Tube Roller Hub (1-1/8\" OD, 3/4\" WD)",
+    "partNumber": "TTB-0097",
+    "configurationKey": "List_G3IHjoZU9wgrbn=Live_Axle",
+    "share": 0.119
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 7
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "20 DP Gear - 3/8\" Hex Bore (VEX)",
+  "group": "Gears",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 745,
+  "decision": "NEED (missing)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "5b59a89d27863ce39dd9e54b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "8a7e093f-8c9e-483d-a178-e4c6efa076c3",
+  "pick": [
+   {
+    "name": "14t Steel Spur Gear (20 DP, 3/8\" Hex Bore)",
+    "partNumber": "217-3100",
+    "configurationKey": "",
+    "share": 0.298
+   },
+   {
+    "name": "20t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
+    "partNumber": "217-2701",
+    "configurationKey": "List_xoLkEwzwbBw6K0=_20t_Aluminum",
+    "share": 0.097
+   },
+   {
+    "name": "24t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
+    "partNumber": "217-2703",
+    "configurationKey": "List_xoLkEwzwbBw6K0=_24t_Aluminum",
+    "share": 0.086
+   },
+   {
+    "name": "28t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
+    "partNumber": "217-5454",
+    "configurationKey": "List_xoLkEwzwbBw6K0=_28t_Aluminum",
+    "share": 0.067
+   },
+   {
+    "name": "14t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
+    "partNumber": "217-2699",
+    "configurationKey": "List_xoLkEwzwbBw6K0=_14t_Aluminum",
+    "share": 0.066
+   },
+   {
+    "name": "50t Aluminum Spur Gear (20 DP, 3/8\" Hex Bore)",
+    "partNumber": "217-3571",
+    "configurationKey": "List_xoLkEwzwbBw6K0=_50t_Aluminum",
+    "share": 0.064
+   }
+  ],
+  "coverage": 0.68,
+  "listed": 15
+ },
+ {
+  "lib": "config-lib",
+  "name": "Rhino Wheels (GB)",
+  "group": "Wheels",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 733,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "c6fbf316c10d829979ef75a3",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "5bbeba5a-1564-4826-9189-565d4052bdd6",
+  "pick": [
+   {
+    "name": "3601 Series Rhino Wheel (14mm Bore, 96mm Diameter)",
+    "partNumber": null,
+    "configurationKey": "List_WhoA95TjYeFqs9=_96mm",
+    "share": 0.871
+   }
+  ],
+  "coverage": 0.87,
+  "listed": 6
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "MAXSpline Spacer (REV)",
+  "group": "Spacers & Standoffs",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 715,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "c4dcc85e670893bc8e75e785",
+  "versionId": "2073a074395a6cc522f964d8",
+  "elementId": "1e7953a6e39e9656f73c7c2e",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "66b6a36b-9a31-4b58-8824-2103f27a7e10",
+  "pick": [
+   {
+    "name": "MAXSpline Spacer (1/16\" L, 1-1/2\" OD, Acetal)",
+    "partNumber": "REV-21-2540",
+    "configurationKey": "",
+    "share": 0.316
+   },
+   {
+    "name": "MAXSpline Spacer (1/2\" L, 1-1/2\" OD, Acetal)",
+    "partNumber": "REV-21-2543",
+    "configurationKey": "List_fvQa9r2xf5Zoxd=_1_2",
+    "share": 0.231
+   },
+   {
+    "name": "MAXSpline Spacer (1/8\" L, 1-1/2\" OD, Acetal)",
+    "partNumber": "REV-21-2541",
+    "configurationKey": "List_fvQa9r2xf5Zoxd=_1_8",
+    "share": 0.224
+   },
+   {
+    "name": "MAXSpline Spacer (1/4\" L, 1-1/2\" OD, Acetal)",
+    "partNumber": "REV-21-2542",
+    "configurationKey": "List_fvQa9r2xf5Zoxd=_1_4",
+    "share": 0.204
+   }
+  ],
+  "coverage": 0.97,
+  "listed": 5
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "WCP Swerve X Flipped",
+  "group": "Swerve",
+  "vendors": [
+   "WCP"
+  ],
+  "uses": 710,
+  "decision": "NEED (missing)",
+  "documentId": "698e922b5304f1d6a2b06339",
+  "versionId": "e135cc530403ab0d63edd718",
+  "elementId": "b092fe572cbc977455df3590",
+  "elementType": "ASSEMBLY",
+  "insertableId": "e057a072-9695-43f2-8689-e82ad5ada078",
+  "pick": [
+   {
+    "name": "WCP Swerve X Flipped",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Bracket/Gusset (REV)",
+  "group": "Structure",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 710,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "50053d6646729904fe2a5e58",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "5b2f9cc5-0648-4e87-a6be-6ccae6c1db01",
+  "pick": [
+   {
+    "name": "90 Degree Gusset, Sharp Corner (#10, 0.098\" Thick)",
+    "partNumber": "REV-21-2295",
+    "configurationKey": "List_54WubwhEveJXRc=_90_Degree__Sharp_",
+    "share": 0.407
+   },
+   {
+    "name": "T Gusset, Sharp Corners (#10, 0.098\" Thick)",
+    "partNumber": "REV-21-2328",
+    "configurationKey": "List_54WubwhEveJXRc=T__Sharp_Corners_",
+    "share": 0.137
+   },
+   {
+    "name": "30 Degree Gusset (V1, #10, 0.125\" Thick)",
+    "partNumber": "REV-21-1570",
+    "configurationKey": "",
+    "share": 0.109
+   },
+   {
+    "name": "T Gusset (#10, 0.098\" Thick)",
+    "partNumber": "REV-21-2329",
+    "configurationKey": "List_54WubwhEveJXRc=T",
+    "share": 0.075
+   },
+   {
+    "name": "90 Degree Gusset (#10, 0.098\" Thick)",
+    "partNumber": "REV-21-2296",
+    "configurationKey": "List_54WubwhEveJXRc=_90_Degree",
+    "share": 0.062
+   },
+   {
+    "name": "30 Degree Gusset (V2, #10, 0.098\" Thick)",
+    "partNumber": "REV-21-2291",
+    "configurationKey": "List_54WubwhEveJXRc=Default",
+    "share": 0.043
+   }
+  ],
+  "coverage": 0.83,
+  "listed": 25
+ },
+ {
+  "lib": "config-lib",
+  "name": "Servo Mounts & Blocks (GB)",
+  "group": "Motors & Servos",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 701,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "ba8966f91db482df2f94df4f",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "7cf4b730-77cf-4787-80f2-c913e3c498c1",
+  "pick": [
+   {
+    "name": "Servo Frame (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.407
+   },
+   {
+    "name": "Servo Block (GB)",
+    "partNumber": null,
+    "configurationKey": "List_2ysBmichWDuVSh=Servo_Block",
+    "share": 0.355
+   },
+   {
+    "name": "Compact Servo Block (GB)",
+    "partNumber": null,
+    "configurationKey": "List_2ysBmichWDuVSh=Compact_Servo_Block",
+    "share": 0.131
+   }
+  ],
+  "coverage": 0.89,
+  "listed": 6
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Mecanum Wheel (VEX)",
+  "group": "Wheels",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 700,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "8ceadcfbbc0d48392787282a",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "527c277a-78d6-409f-a6f9-de264f6cf04e",
+  "pick": [
+   {
+    "name": "2\" Mecanum Wheel (Left-Hand, V1, 1/2\" Hex Bore)",
+    "partNumber": "217-7400",
+    "configurationKey": "",
+    "share": 0.396
+   },
+   {
+    "name": "2\" Mecanum Wheel (Right-Hand, V1, 1/2\" Hex Bore)",
+    "partNumber": "217-7400",
+    "configurationKey": "List_4aPeg7Baq9o072=Right",
+    "share": 0.163
+   },
+   {
+    "name": "4\" Mecanum Wheel (Left-Hand, 1/2\" Hex Bore)",
+    "partNumber": "217-3645",
+    "configurationKey": "List_8nu1ZXXnnLGaWX=_4___Left_Hand",
+    "share": 0.136
+   },
+   {
+    "name": "2\" Mecanum Wheel (Left-Hand, V2, 1/2\" Hex Bore)",
+    "partNumber": "276-9041-801",
+    "configurationKey": "List_8nu1ZXXnnLGaWX=Copy_of_2__V1",
+    "share": 0.094
+   },
+   {
+    "name": "4\" Mecanum Wheel (Right-Hand, 1/2\" Hex Bore)",
+    "partNumber": "217-3644",
+    "configurationKey": "List_8nu1ZXXnnLGaWX=_4___Left_Hand;List_4aPeg7Baq9o072=Right",
+    "share": 0.056
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 20
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Bevel Gear (GB)",
+  "group": "Gears & Gearboxes",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 678,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f01abb325fb036370240bc19",
+  "versionId": "56e6d33d1edde17cbf80f438",
+  "elementId": "57b4602d0194a7cdd2ed26ba",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "fa725fe4-87cc-4b12-b5d9-557230d08c66",
+  "pick": [
+   {
+    "name": "8mm REX  MOD 1 (24T) (GB)",
+    "partNumber": "24T (24T) Straight Bevel",
+    "configurationKey": "",
+    "share": 0.628
+   },
+   {
+    "name": "8mm REX  MOD 1.25  (30T, Set-Screw) (GB)",
+    "partNumber": "30T (30T) Straight Bevel",
+    "configurationKey": "List_TyRkUDy0PKA56T=MOD_1_25___1_1__Set_Screw_",
+    "share": 0.128
+   },
+   {
+    "name": "8mm REX  MOD 1 (24T) (GB)",
+    "partNumber": "24T (24T) Straight Bevel",
+    "configurationKey": "List_PrstvNeZVnxJ5B=Default",
+    "share": 0.074
+   }
+  ],
+  "coverage": 0.83,
+  "listed": 17
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "WCP Swerve X2S",
+  "group": "Swerve",
+  "vendors": [
+   "WCP"
+  ],
+  "uses": 677,
+  "decision": "NEED (missing)",
+  "documentId": "698e922b5304f1d6a2b06339",
+  "versionId": "e135cc530403ab0d63edd718",
+  "elementId": "3ebc6fdcf50cf5876ec4e12a",
+  "elementType": "ASSEMBLY",
+  "insertableId": "02046d80-610e-41ca-bde2-0595117a06ad",
+  "pick": [
+   {
+    "name": "WCP Swerve X2S",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - 14mm Hub Mount Gear (GB)",
+  "group": "Gears & Gearboxes",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 674,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f01abb325fb036370240bc19",
+  "versionId": "56e6d33d1edde17cbf80f438",
+  "elementId": "09fef6e5abe862f75ce14fea",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "46d4d0fa-4127-4d2a-bb5e-c997a7e23d54",
+  "pick": [
+   {
+    "name": "48t Hub Mount Gear - 14mm Round Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.383
+   },
+   {
+    "name": "60t Hub Mount Gear - 14mm Round Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "List_1ntT47KS6Kp1A2=_60t",
+    "share": 0.231
+   },
+   {
+    "name": "100t Hub Mount Gear - 14mm Round Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "List_1ntT47KS6Kp1A2=_100t",
+    "share": 0.098
+   },
+   {
+    "name": "108t Hub Mount Gear - 14mm Round Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "List_1ntT47KS6Kp1A2=_108t",
+    "share": 0.088
+   },
+   {
+    "name": "80t Hub Mount Gear - 14mm Round Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "List_1ntT47KS6Kp1A2=_80t",
+    "share": 0.085
+   }
+  ],
+  "coverage": 0.88,
+  "listed": 9
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#35 Sprocket - 1/2\" Hex Bore (REV)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 674,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "fb97615572be6b67d1e1eaa3",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "e38d0f1c-9680-4ccf-a240-59929cfd6206",
+  "pick": [
+   {
+    "name": "12t Steel Sprocket (#35, 1/2\" Hex Bore, Double Hub)",
+    "partNumber": "REV-21-3709",
+    "configurationKey": "List_miHamtgOhdzyeP=_16t_Aluminum_Double",
+    "share": 0.233
+   },
+   {
+    "name": "24t Aluminum Sprocket (#35, 1/2\" Hex Bore, Double Hub)",
+    "partNumber": "REV-21-3713",
+    "configurationKey": "List_miHamtgOhdzyeP=_24t_Aluminum",
+    "share": 0.193
+   },
+   {
+    "name": "9t Steel Sprocket (#35, 1/2\" Rounded Hex Bore, Double Hub)",
+    "partNumber": "REV-21-3706",
+    "configurationKey": "",
+    "share": 0.178
+   },
+   {
+    "name": "16t Aluminum Sprocket (#35, 1/2\" Hex Bore, Double Hub)",
+    "partNumber": "REV-21-3710",
+    "configurationKey": "List_miHamtgOhdzyeP=_16t_Steel",
+    "share": 0.116
+   },
+   {
+    "name": "10t Steel Sprocket (#35, 1/2\" Hex Bore, Double Hub)",
+    "partNumber": "REV-21-3707",
+    "configurationKey": "List_miHamtgOhdzyeP=_14t_Steel",
+    "share": 0.102
+   }
+  ],
+  "coverage": 0.82,
+  "listed": 8
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Hub - Thrifty (TTB)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 670,
+  "decision": "NEED (missing)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "1607977665433b3fc056bf49",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "0d983c08-059e-4548-8214-b04a96d00fe8",
+  "pick": [
+   {
+    "name": "1/2\" Hex Hub (1.125\" OD, #10 Clearance, 0.75\" WD)",
+    "partNumber": "TTB-0273",
+    "configurationKey": "",
+    "share": 0.549
+   },
+   {
+    "name": "1/2\" Hex Hub (1.125\" OD, #10 Clearance, 0.375\" WD)",
+    "partNumber": "TTB-0272",
+    "configurationKey": "List_Z7pLmppKCynHZs=_1_2__Hex_Bore___Thin_Hub",
+    "share": 0.246
+   },
+   {
+    "name": "1/2\" Hex Hub (1.125\" OD, #8 Clearance, 0.75\" WD)",
+    "partNumber": "TTB-0005",
+    "configurationKey": "List_Z7pLmppKCynHZs=_1_2__Hex_Bore___Legacy",
+    "share": 0.161
+   }
+  ],
+  "coverage": 0.96,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Pinion Gear - Falcon Spline Bore (VEX)",
+  "group": "Gears",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 662,
+  "decision": "NEED (missing)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "2df47f857ce274874e440014",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "d5b8cbc9-6688-43c8-9e1d-4ec269bfb9a2",
+  "pick": [
+   {
+    "name": "12t Steel Spur Gear (20 DP, Falcon Spline Bore)",
+    "partNumber": "217-6919",
+    "configurationKey": "List_aajWRBcxQ22TzF=_12t_Steel",
+    "share": 0.45
+   },
+   {
+    "name": "14t Steel Spur Gear (20 DP, Falcon Spline Bore)",
+    "partNumber": "217-6922",
+    "configurationKey": "",
+    "share": 0.387
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 8
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#25 Sprocket - 1.125\" Round Bore (TTB)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 659,
+  "decision": "NEED (missing)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "fef9a4f4d997523086cbad2e",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "52233919-0028-4b97-b96c-8116221497e2",
+  "pick": [
+   {
+    "name": "36t Aluminum Billet Sprocket (#25, 1.125\" Round Bore)",
+    "partNumber": "TTB-0248",
+    "configurationKey": "",
+    "share": 0.359
+   },
+   {
+    "name": "36t Aluminum Plate Sprocket (#25, 1.125\" Round Bore)",
+    "partNumber": "TTB-0274",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_36t_Aluminum__Billet_",
+    "share": 0.269
+   },
+   {
+    "name": "48t Aluminum Plate Sprocket (#25, 1.125\" Round Bore)",
+    "partNumber": "TTB-0275",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_36t_Aluminum__Plate_",
+    "share": 0.143
+   },
+   {
+    "name": "60t Aluminum Plate Sprocket (#25, 1.125\" Round Bore)",
+    "partNumber": "TTB-0276",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_60t_Aluminum__Billet_",
+    "share": 0.073
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 8
+ },
+ {
+  "lib": "config-lib",
+  "name": "C - Hyper Hub (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 650,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "5af9fa25651ac35fd2802e2f",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "ee4692f8-a549-4749-ae55-fa5466c93e67",
+  "pick": [
+   {
+    "name": "8mm REX Hyper Hub Hub",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.731
+   },
+   {
+    "name": "12mm REX Hyper Hub Hub",
+    "partNumber": null,
+    "configurationKey": "List_aANTwwpEsEALvz=_12mm",
+    "share": 0.229
+   }
+  ],
+  "coverage": 0.96,
+  "listed": 11
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#25 Chain Attachment Part (TTB)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 616,
+  "decision": "NEED (missing)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "e9f8a2e191da036615b20d0b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "d5e74a55-ebcf-4384-a134-e09b4625bdf4",
+  "pick": [
+   {
+    "name": "#25 Chain Attachment Part (TTB)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "config-lib",
+  "name": "4-Bar Odo Pod (GB)",
+  "group": "Electronics",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 590,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "a85cc1dad4a61f57851f0eca",
+  "elementType": "ASSEMBLY",
+  "insertableId": "a4677dc0-feb1-473e-ad6c-02eff5ac4bd2",
+  "pick": [
+   {
+    "name": "4-Bar Odo Pod (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.8
+   }
+  ],
+  "coverage": 0.8,
+  "listed": 3
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "MAXSpline Shaft Bearing Block (REV)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 590,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "5e46916f9cd4fca1cb9befe7",
+  "elementType": "ASSEMBLY",
+  "insertableId": "b835a710-6343-4c39-b33b-10e64436f356",
+  "pick": [
+   {
+    "name": "MAXSpline Shaft Bearing Block (Side Mount, Non-Flanged Bearings)",
+    "partNumber": "REV-21-3298",
+    "configurationKey": "List_4kzM7Uhl81WUo7=Side_Mount",
+    "share": 0.286
+   },
+   {
+    "name": "MAXSpline Shaft Bearing Block (Top Mount, Non-Flanged Bearings)",
+    "partNumber": "REV-21-3297",
+    "configurationKey": "",
+    "share": 0.18
+   },
+   {
+    "name": "MAXSpline Shaft Bearing Block (Side Mount, Flanged Bearings)",
+    "partNumber": "REV-21-3298",
+    "configurationKey": "List_4kzM7Uhl81WUo7=Side_Mount;List_wFn72troIS7tE0=Flanged",
+    "share": 0.168
+   },
+   {
+    "name": "MAXSpline Shaft Bearing Block (Parallel Mount, Non-Flanged Bearings)",
+    "partNumber": "REV-21-3299",
+    "configurationKey": "List_4kzM7Uhl81WUo7=Parallel_Mount",
+    "share": 0.123
+   },
+   {
+    "name": "MAXSpline Shaft Bearing Block (Top Mount, Flanged Bearings)",
+    "partNumber": "REV-21-3297",
+    "configurationKey": "List_wFn72troIS7tE0=Flanged",
+    "share": 0.105
+   }
+  ],
+  "coverage": 0.86,
+  "listed": 8
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#35 Sprocket - MAXSpline Bore (REV)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 583,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "072494e1435e9ebbb4e52ce3",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "5ca58131-164e-4aa5-b4c0-ca91277b5529",
+  "pick": [
+   {
+    "name": "16t Aluminum Sprocket (#35, MAXSpline Bore, Double Hub)",
+    "partNumber": "REV-21-3714",
+    "configurationKey": "",
+    "share": 0.189
+   },
+   {
+    "name": "28t Aluminum Billet Sprocket (#35, MAXSpline Bore)",
+    "partNumber": "REV-21-3718",
+    "configurationKey": "List_miHamtgOhdzyeP=_48t_Aluminum",
+    "share": 0.12
+   },
+   {
+    "name": "36t Aluminum Billet Sprocket (#35, MAXSpline Bore)",
+    "partNumber": "REV-21-3720",
+    "configurationKey": "List_miHamtgOhdzyeP=_60t_Aluminum",
+    "share": 0.103
+   },
+   {
+    "name": "32t Aluminum Billet Sprocket (#35, MAXSpline Bore)",
+    "partNumber": "REV-21-3719",
+    "configurationKey": "List_miHamtgOhdzyeP=_54t_Aluminum",
+    "share": 0.081
+   },
+   {
+    "name": "48t Aluminum Billet Sprocket (#35, MAXSpline Bore)",
+    "partNumber": "REV-21-3723",
+    "configurationKey": "List_miHamtgOhdzyeP=_48t_Billet_Aluminum",
+    "share": 0.072
+   },
+   {
+    "name": "60t Aluminum Billet Sprocket (#35, MAXSpline Bore)",
+    "partNumber": "REV-21-3726",
+    "configurationKey": "List_miHamtgOhdzyeP=_60t_Billet_Aluminum",
+    "share": 0.065
+   }
+  ],
+  "coverage": 0.63,
+  "listed": 18
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Set Screw Collars (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 579,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "75c60af193d8be0b98e237cb",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "b6448738-cee8-4174-a1eb-9d2892bf6b64",
+  "pick": [
+   {
+    "name": "Set Screw Collar - 8mm REX Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.822
+   }
+  ],
+  "coverage": 0.82,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Orange Pi 5",
+  "group": "Control System",
+  "vendors": [],
+  "uses": 571,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "32d27df09a9bd15e6218b814",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "567a6de9-d4ff-4c80-a769-4da062876da0",
+  "pick": [
+   {
+    "name": "Orange Pi 5",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "OrangePi5 Case (Redux)",
+  "group": "Control System",
+  "vendors": [
+   "Redux"
+  ],
+  "uses": 567,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "fab1cc1c13074af6425f633a",
+  "elementType": "ASSEMBLY",
+  "insertableId": "37ef86f9-223b-4832-98d7-362b89a6c74b",
+  "pick": [
+   {
+    "name": "OrangePi5 Case (Redux)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.333
+   },
+   {
+    "name": "OrangePi5 Case (Redux)",
+    "partNumber": null,
+    "configurationKey": "List_3kC3YPummbq6UL=Internal",
+    "share": 0.125
+   },
+   {
+    "name": "OrangePi5 Case (Redux)",
+    "partNumber": null,
+    "configurationKey": "Fan=true",
+    "share": 0.108
+   },
+   {
+    "name": "OrangePi5 Case (Redux)",
+    "partNumber": null,
+    "configurationKey": "List_3kC3YPummbq6UL=Internal_Zinc_V__Vented",
+    "share": 0.091
+   },
+   {
+    "name": "OrangePi5 Case (Redux)",
+    "partNumber": null,
+    "configurationKey": "Simplified_Model=false",
+    "share": 0.078
+   },
+   {
+    "name": "OrangePi5 Case (Redux)",
+    "partNumber": null,
+    "configurationKey": "List_3kC3YPummbq6UL=Internal;Fan=true",
+    "share": 0.041
+   }
+  ],
+  "coverage": 0.78,
+  "listed": 24
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#35 Sprocket - 1.125\" Round Bore (VEX)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 557,
+  "decision": "NEED (missing)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "18090f93cf941fea743de808",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "c397fb93-3c82-4f1f-9192-8d0b0f01e2bb",
+  "pick": [
+   {
+    "name": "28t Aluminum Plate Sprocket (#35, 1.125\" Round Bore)",
+    "partNumber": "217-2653 (Discontinued)",
+    "configurationKey": "",
+    "share": 0.169
+   },
+   {
+    "name": "22t Aluminum Plate Sprocket (#35, 1.125\" Round Bore)",
+    "partNumber": "217-2688 (Discontinued)",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_32t_Aluminum_Plate__Legacy_",
+    "share": 0.138
+   },
+   {
+    "name": "24t Aluminum Plate Sprocket (#35, 1.125\" Round Bore)",
+    "partNumber": "217-2655 (Discontinued)",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_38t_Aluminum_Plate",
+    "share": 0.124
+   },
+   {
+    "name": "36t Aluminum Plate Sprocket (#35, 1.125\" Round Bore)",
+    "partNumber": "217-2649 (Discontinued)",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_36t_Aluminum__Plate_",
+    "share": 0.118
+   },
+   {
+    "name": "32t Aluminum Plate Sprocket (#35, 1.125\" Round Bore)",
+    "partNumber": "217-2651 (Discontinued)",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_30t_Aluminum_Plate",
+    "share": 0.09
+   },
+   {
+    "name": "30t Aluminum Plate Sprocket (#35, 1.125\" Round Bore)",
+    "partNumber": "217-2652 (Discontinued)",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_28t_Aluminum_Plate",
+    "share": 0.086
+   }
+  ],
+  "coverage": 0.73,
+  "listed": 11
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Telescoping Tube Kit (TTB)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 548,
+  "decision": "NEED (missing)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "73a9a47f0d6762528c83e9fd",
+  "elementType": "ASSEMBLY",
+  "insertableId": "f37057b8-50fb-4af8-a60c-212b59be7b1a",
+  "pick": [
+   {
+    "name": "Thrifty Telescoping Tube Bearing Block (1.5\" Tube)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.583
+   },
+   {
+    "name": "Thrifty Telescoping Tube Slider Block (1.5\" Tube)",
+    "partNumber": null,
+    "configurationKey": "List_k7KKqneSBYc6E2=Internal",
+    "share": 0.262
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Bearing Retention Plate (REV)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 508,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "80a27e534bcf454aa9b15f79",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "f8fe7eed-24dd-4c7c-a1e8-e09f8bcf0975",
+  "pick": [
+   {
+    "name": "Bearing Retention Plate (REV)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Pinion Gear - 8mm CIM/NEO Bore (REV)",
+  "group": "Gears",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 501,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "ccd66f2acfa1863d18d07571",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "305e8576-7467-4a76-aa27-8fc6fa87e705",
+  "pick": [
+   {
+    "name": "10t Steel Spur Gear (20 DP, 12t Center Distance, 8mm Keyed Bore)",
+    "partNumber": "REV-21-1998",
+    "configurationKey": "",
+    "share": 0.383
+   },
+   {
+    "name": "12t Steel Spur Gear (20 DP, 8mm Keyed Bore)",
+    "partNumber": "REV-21-2000",
+    "configurationKey": "List_59C1ibIfPNvxEr=_12t_Steel",
+    "share": 0.319
+   },
+   {
+    "name": "14t Steel Spur Gear (20 DP, 8mm Keyed Bore)",
+    "partNumber": "REV-21-2002",
+    "configurationKey": "List_59C1ibIfPNvxEr=_14t_Steel",
+    "share": 0.271
+   }
+  ],
+  "coverage": 0.97,
+  "listed": 5
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "ION Flap Wheel (REV)",
+  "group": "Wheels",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 495,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "2af9f5b5cf5340d1267d1aa4",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "bdc6c5ab-0589-45c1-ab60-d5b99eac080d",
+  "pick": [
+   {
+    "name": "4\" ION Flap Wheel (30A, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-2704",
+    "configurationKey": "",
+    "share": 0.623
+   },
+   {
+    "name": "4\" ION Flap Wheel (40A, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-2705",
+    "configurationKey": "List_pMwguVlgZXrDBN=Medium__40A_",
+    "share": 0.157
+   },
+   {
+    "name": "4\" ION Flap Wheel (60A, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-2706",
+    "configurationKey": "List_pMwguVlgZXrDBN=Hard__60A_",
+    "share": 0.072
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 54
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Clamping Collars (GB)",
+  "group": "Shafts & Collars & Bearings",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 483,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "51595963ff8376d871dc5832",
+  "versionId": "e0f63a8acf48981c7944af84",
+  "elementId": "5dbb557d37574b60414ceb05",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "b53c5dba-800c-489f-ba62-16675f94a923",
+  "pick": [
+   {
+    "name": "Clamping Collar - 8mm REX Bore (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.885
+   }
+  ],
+  "coverage": 0.89,
+  "listed": 7
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "MAXSpline Shaft Endcap (REV)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 469,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "5f01870230825e6c4d633654",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "a9490af9-8e48-4e91-b345-c86134fa978c",
+  "pick": [
+   {
+    "name": "MAXSpline Shaft Endcap (1/2\" Hex Bore, Aluminum)",
+    "partNumber": "REV-21-2589",
+    "configurationKey": "List_MthkkvWcnMkvmo=_1_2__Hex__Aluminum_",
+    "share": 0.487
+   },
+   {
+    "name": "MAXSpline Shaft Endcap (1/2\" Hex Bore, Plastic)",
+    "partNumber": "REV-21-2393",
+    "configurationKey": "List_MthkkvWcnMkvmo=_1_2__Hex__Plastic_",
+    "share": 0.261
+   },
+   {
+    "name": "MAXSpline Shaft Endcap (Needle Bearing Carrier)",
+    "partNumber": "REV-21-2385",
+    "configurationKey": "",
+    "share": 0.252
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 3
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Compliant Intake Wheel (Swyft)",
+  "group": "Wheels",
+  "vendors": [
+   "SWYFT"
+  ],
+  "uses": 460,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "d5807d38348213a33167410f",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "5eec6e4e-fd18-40a0-bf7c-4edeb4440198",
+  "pick": [
+   {
+    "name": "4.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+    "partNumber": "SR-INTAKEWHEEL-45-12",
+    "configurationKey": "",
+    "share": 0.4
+   },
+   {
+    "name": "2.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+    "partNumber": "SR-INTAKEWHEEL-25-12",
+    "configurationKey": "List_1ANtrrslD9w28l=_2_5_",
+    "share": 0.201
+   },
+   {
+    "name": "3.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+    "partNumber": "SR-INTAKEWHEEL-35-12",
+    "configurationKey": "List_1ANtrrslD9w28l=_3_5_",
+    "share": 0.159
+   },
+   {
+    "name": "1.5\" Compliant Intake Wheel (30A, 1/2\" Wide, 1/2\" Hex Bore)",
+    "partNumber": "SR-INTAKEWHEEL-15-12",
+    "configurationKey": "List_1ANtrrslD9w28l=Default",
+    "share": 0.11
+   }
+  ],
+  "coverage": 0.87,
+  "listed": 16
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "20 DP Gear - 1.125\" Bearing Bore (VEX)",
+  "group": "Gears",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 448,
+  "decision": "NEED (missing)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "2ae37e779958e22514b9192e",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "d5dfe1fc-d3d2-4606-8953-08e08df973e2",
+  "pick": [
+   {
+    "name": "48t Aluminum Spur Gear (20 DP, 1.125\" Bearing Bore, VersaKeys)",
+    "partNumber": "217-3338",
+    "configurationKey": "",
+    "share": 0.577
+   },
+   {
+    "name": "72t Aluminum Spur Gear (20 DP, 1.125\" Bearing Bore, VersaKeys)",
+    "partNumber": "217-3996",
+    "configurationKey": "List_fR7SC977Tyurbw=_72t_Aluminum",
+    "share": 0.152
+   },
+   {
+    "name": "60t Aluminum Spur Gear (20 DP, 1.125\" Bearing Bore, VersaKeys)",
+    "partNumber": "217-3342",
+    "configurationKey": "List_fR7SC977Tyurbw=_60t_Aluminum",
+    "share": 0.114
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 7
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Bracket/Gusset (VEX)",
+  "group": "Structure",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 445,
+  "decision": "NEED (missing)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "2497e6e6473eaddd892c56b2",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "09e4b34c-560e-41d5-af75-0ba28937f667",
+  "pick": [
+   {
+    "name": "90 Degree Gusset (#8, 0.09\" Thick)",
+    "partNumber": "217-3548",
+    "configurationKey": "List_gfMKUrayDyhO49=_90_Degree",
+    "share": 0.382
+   },
+   {
+    "name": "30 Degree Gusset (#8, 0.09\" Thick)",
+    "partNumber": "217-3555",
+    "configurationKey": "",
+    "share": 0.18
+   },
+   {
+    "name": "T Gusset (#8, 0.09\" Thick)",
+    "partNumber": "217-3547",
+    "configurationKey": "List_gfMKUrayDyhO49=T_Gusset",
+    "share": 0.119
+   },
+   {
+    "name": "Corner Bracket (#8, 0.125\" Thick)",
+    "partNumber": "217-4238",
+    "configurationKey": "List_gfMKUrayDyhO49=Corner_Gusset",
+    "share": 0.101
+   },
+   {
+    "name": "60 Degree Gusset (#8, 0.09\" Thick)",
+    "partNumber": "217-3551",
+    "configurationKey": "List_gfMKUrayDyhO49=_60_Degree",
+    "share": 0.072
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 10
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Radio Power Module (RPM)",
+  "group": "Control System",
+  "vendors": [],
+  "uses": 438,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "738c68c3e357f7bcca4ee76f",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "129d6eba-2a2e-4311-96db-97c1abf18ec2",
+  "pick": [
+   {
+    "name": "Radio Power Module (RPM)",
+    "partNumber": "REV-11-1856",
+    "configurationKey": "",
+    "share": 0.911
+   }
+  ],
+  "coverage": 0.91,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Brainboxes SW-005 Network Switch",
+  "group": "Control System",
+  "vendors": [],
+  "uses": 426,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "e3284f1070dc420d6047c336",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "b8a8a9b9-12ab-4418-a8e2-ee05985594cf",
+  "pick": [
+   {
+    "name": "Brainboxes SW-005 Network Switch",
+    "partNumber": "SW-005",
+    "configurationKey": "",
+    "share": 0.944
+   }
+  ],
+  "coverage": 0.94,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "10 DP Involute Gear Profile (VEX)",
+  "group": "Gears",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 425,
+  "decision": "NEED (missing)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "43d9c59218c9a9ebb8db020b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "2051ccc0-ab28-48f6-ba3e-0b4ce967f6d2",
+  "pick": [
+   {
+    "name": "100t 10DP External",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.581
+   },
+   {
+    "name": "240t 10DP External",
+    "partNumber": null,
+    "configurationKey": "List_yUoP6rIc4QPI0A=_240t",
+    "share": 0.087
+   },
+   {
+    "name": "160t 10DP External",
+    "partNumber": null,
+    "configurationKey": "List_yUoP6rIc4QPI0A=_160t",
+    "share": 0.052
+   },
+   {
+    "name": "180t 10DP External",
+    "partNumber": null,
+    "configurationKey": "List_yUoP6rIc4QPI0A=_180t",
+    "share": 0.047
+   },
+   {
+    "name": "150t 10DP External",
+    "partNumber": null,
+    "configurationKey": "List_yUoP6rIc4QPI0A=_150t",
+    "share": 0.038
+   }
+  ],
+  "coverage": 0.8,
+  "listed": 15
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Tube Plug (Swyft)",
+  "group": "Structure",
+  "vendors": [
+   "SWYFT"
+  ],
+  "uses": 423,
+  "decision": "NEED (missing)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "66a07e58c084ddc2bca354c0",
+  "elementType": "ASSEMBLY",
+  "insertableId": "23e45daf-2ba8-4514-9e2f-956d0a20772a",
+  "pick": [
+   {
+    "name": "Aluminum Tube Plug w/ Sleeve (2\" x 1\" x 1/16\" Tube)",
+    "partNumber": "SR-TUBEBLOCK-11",
+    "configurationKey": "",
+    "share": 0.641
+   },
+   {
+    "name": "Aluminum Tube Plug (2\" x 1\" x 1/16\" Tube, Lightened)",
+    "partNumber": "SR-TUBEBLOCK-12",
+    "configurationKey": "Light_Weight_=true",
+    "share": 0.148
+   },
+   {
+    "name": "Aluminum Tube Plug (1\" x 1\" MAXTube)",
+    "partNumber": "SR-TUBEBLOCK-11",
+    "configurationKey": "List_4oeAl1Fp1ZAXsL=MAXTube",
+    "share": 0.112
+   }
+  ],
+  "coverage": 0.9,
+  "listed": 8
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Aluminum Round Groove Pulley (TTB)",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 423,
+  "decision": "NEED (missing)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "effb33e95351c8ca3a435cdc",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "88028d59-1afe-41d5-b2ad-c735247f0362",
+  "pick": [
+   {
+    "name": "Aluminum Round Groove Pulley (TTB)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "HTD 5mm Pulley - Bearing Bore",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 415,
+  "decision": "NEED (missing)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "d148072de8ea8b794663e7a0",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "3e1d0509-a111-4ccd-88f5-f8b3d749f34e",
+  "pick": [
+   {
+    "name": "HTD 5mm Pulley - Bearing Bore",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Spline - MAXSpline Gear (REV)",
+  "group": "Gears",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 412,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "e2b04d3fd719ef08f5d08438",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "a8ffbb37-a6fe-4b10-9fd1-8402426be3f2",
+  "pick": [
+   {
+    "name": "32t Steel Spur Gear (20 DP, MAXSpline Bore)",
+    "partNumber": "REV-21-3010",
+    "configurationKey": "",
+    "share": 0.272
+   },
+   {
+    "name": "60t Pocketed Steel Spur Gear (20 DP, MAXSpline Bore)",
+    "partNumber": "REV-21-3024",
+    "configurationKey": "List_qGugu6fp7hU4pf=_60t_Steel",
+    "share": 0.162
+   },
+   {
+    "name": "80t Pocketed Steel Spur Gear (20 DP, MAXSpline Bore)",
+    "partNumber": "REV-21-3034",
+    "configurationKey": "List_qGugu6fp7hU4pf=_80t_Pocketed_Steel",
+    "share": 0.126
+   },
+   {
+    "name": "40t Steel Spur Gear (20 DP, MAXSpline Bore)",
+    "partNumber": "REV-21-3014",
+    "configurationKey": "List_qGugu6fp7hU4pf=_40t_Steel",
+    "share": 0.063
+   },
+   {
+    "name": "36t Steel Spur Gear (20 DP, MAXSpline Bore)",
+    "partNumber": "REV-21-3012",
+    "configurationKey": "List_qGugu6fp7hU4pf=_36t_Steel",
+    "share": 0.061
+   },
+   {
+    "name": "64t Pocketed Steel Spur Gear (20 DP, MAXSpline Bore)",
+    "partNumber": "REV-21-3026",
+    "configurationKey": "List_qGugu6fp7hU4pf=_64t_Steel",
+    "share": 0.036
+   }
+  ],
+  "coverage": 0.72,
+  "listed": 21
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Elevator Rope Pulley Mounting Kit (TTB)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 403,
+  "decision": "NEED (missing)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "bbeebed7525e13011e689b85",
+  "elementType": "ASSEMBLY",
+  "insertableId": "69d25bf6-4f21-4fd7-8413-2f5ff283349d",
+  "pick": [
+   {
+    "name": "Elevator Rope Pulley Mounting Kit (TTB)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "REV MAXSwerve (Full Detail)",
+  "group": "Swerve",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 401,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "698e922b5304f1d6a2b06339",
+  "versionId": "e135cc530403ab0d63edd718",
+  "elementId": "4dcccc6d387b373282509c0c",
+  "elementType": "ASSEMBLY",
+  "insertableId": "c0c8257a-1f71-4d07-bca9-3de79bbb2dcc",
+  "pick": [
+   {
+    "name": "REV MAXSwerve (Full Detail)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Intake Wheels (SWYFT)",
+  "group": "Wheels",
+  "vendors": [
+   "SWYFT"
+  ],
+  "uses": 399,
+  "decision": "NEED (missing)",
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "2431ac002affc2e18147c996",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "4eadb3fe-e7cb-464a-a70f-e3b34efa6ee7",
+  "pick": [
+   {
+    "name": "3.5in OD 7mm Hex Bore",
+    "partNumber": null,
+    "configurationKey": "List_vTy3j3pYwq5sot=_3_5_",
+    "share": 0.285
+   },
+   {
+    "name": "2.5in OD 7mm Hex Bore",
+    "partNumber": null,
+    "configurationKey": "List_vTy3j3pYwq5sot=_2_5_",
+    "share": 0.248
+   },
+   {
+    "name": "4.5in OD 7mm Hex Bore",
+    "partNumber": null,
+    "configurationKey": "List_vTy3j3pYwq5sot=_4_5_",
+    "share": 0.207
+   },
+   {
+    "name": "1.5in OD 7mm Hex Bore",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.149
+   }
+  ],
+  "coverage": 0.89,
+  "listed": 8
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Tube Plug (LAI)",
+  "group": "Structure",
+  "vendors": [
+   "LAI"
+  ],
+  "uses": 393,
+  "decision": "NEED (missing)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "5eb1d6d5a0dc90f29c08dbb3",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "2cf379bc-0c58-4f5c-845b-e5a9b927c691",
+  "pick": [
+   {
+    "name": "Aluminum Tube Plug (1\" x 1\" x 0.0625\" Tube)",
+    "partNumber": "240102",
+    "configurationKey": "",
+    "share": 0.513
+   },
+   {
+    "name": "Aluminum Tube Plug (2\" x 1\" x 0.0625\" Tube)",
+    "partNumber": "240104",
+    "configurationKey": "List_yABz7nNfEU88ad=_1__x_1___1_16__Wall0",
+    "share": 0.26
+   },
+   {
+    "name": "Aluminum Tube Plug (1\" x 1\" x 0.125\" Tube)",
+    "partNumber": "240103",
+    "configurationKey": "List_g1LlOVAnFKlaT5=_0_125",
+    "share": 0.151
+   }
+  ],
+  "coverage": 0.92,
+  "listed": 4
+ },
+ {
+  "lib": "config-lib",
+  "name": "Motors (REV)",
+  "group": "Motors & Servos",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 391,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "c253016af033a5002a0457ee",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "48479d3a-4aaf-493c-9f64-43995693dc1f",
+  "pick": [
+   {
+    "name": "0 Stage HD Hex Motor (REV)",
+    "partNumber": null,
+    "configurationKey": "List_xq0YU2cMsbz7Ng=_0___6000rpm",
+    "share": 0.25
+   },
+   {
+    "name": "1 Stage HD Hex Motor (REV)",
+    "partNumber": null,
+    "configurationKey": "List_xq0YU2cMsbz7Ng=_1",
+    "share": 0.198
+   },
+   {
+    "name": "2 Stage HD Hex Motor (REV)",
+    "partNumber": null,
+    "configurationKey": "List_xq0YU2cMsbz7Ng=_2",
+    "share": 0.151
+   },
+   {
+    "name": "0 Stage HD Hex Motor (REV)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.147
+   }
+  ],
+  "coverage": 0.75,
+  "listed": 19
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Pinion Pulley - 550 Bore",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "WCP",
+   "REV",
+   "VEX"
+  ],
+  "uses": 390,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "b1a5445f24f8c62c0f09e66d",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "9a4afa5c-9df2-41a9-a00c-827804174289",
+  "pick": [
+   {
+    "name": "12t Aluminum Pulley (GT2 3mm, 9mm Wide, 550 Bore)",
+    "partNumber": "WCP-0614",
+    "configurationKey": "",
+    "share": 0.874
+   }
+  ],
+  "coverage": 0.87,
+  "listed": 3
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Elevator Rope Clamp Plate (TTB)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 385,
+  "decision": "NEED (missing)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "8b60fe0706123fbd15995f15",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "2159e97f-b2e1-44e1-8e6f-8b9c3587aa60",
+  "pick": [
+   {
+    "name": "Cable Clamp Base Plate",
+    "partNumber": "ELEV-PULLEY-004",
+    "configurationKey": "",
+    "share": 0.678
+   },
+   {
+    "name": "Cable Clamp Top Plate",
+    "partNumber": "ELEV-PULLEY-005",
+    "configurationKey": "List_YB4388t8Ke1vph=Cable_Clamp_Top_Plate",
+    "share": 0.322
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Nut Strip (LAI)",
+  "group": "Structure",
+  "vendors": [
+   "LAI"
+  ],
+  "uses": 381,
+  "decision": "NEED (missing)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "ec1ee75c39fcb52457ac2896",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "fbb33a81-151c-490a-a3ed-4b3b5ff57564",
+  "pick": [
+   {
+    "name": "Nut Strip (1\" L, 1/2\" Square, #10-32 Tapped, Alternating .5\" Hole Spacing",
+    "partNumber": "240111",
+    "configurationKey": "",
+    "share": 0.99
+   }
+  ],
+  "coverage": 0.99,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Elevator Bearing Block - MAXLift Face-Mount (REV)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 370,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "6ccae7d07b45d8353b288467",
+  "elementType": "ASSEMBLY",
+  "insertableId": "088376e3-0b0f-4589-a368-40a97b304854",
+  "pick": [
+   {
+    "name": "Elevator Bearing Block - MAXLift Face-Mount (REV)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.824
+   }
+  ],
+  "coverage": 0.82,
+  "listed": 2
+ },
+ {
+  "lib": "config-lib",
+  "name": "Limelight 3A Camera",
+  "group": "Electronics",
+  "vendors": [],
+  "uses": 368,
+  "decision": "NEED (missing)",
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "910001a30ff96a22f0473578",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "ebef9497-aaca-4403-9f54-2c47a2c4092e",
+  "pick": [
+   {
+    "name": "Limelight 3A Camera",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.951
+   }
+  ],
+  "coverage": 0.95,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Tube Plug (TTB)",
+  "group": "Structure",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 365,
+  "decision": "NEED (missing)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "cd41f32a8a902d161b24abbb",
+  "elementType": "ASSEMBLY",
+  "insertableId": "55930e8e-8ea6-4528-bfa7-61bd5760ced1",
+  "pick": [
+   {
+    "name": "Tube Plug (TTB)",
+    "partNumber": null,
+    "configurationKey": "List_mrye4CrKWalQXP=_2__x_1_",
+    "share": 0.251
+   },
+   {
+    "name": "Tube Plug (TTB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.24
+   },
+   {
+    "name": "Tube Plug (TTB)",
+    "partNumber": null,
+    "configurationKey": "List_mrye4CrKWalQXP=_2__x_1_;List_wMsyRWLAASuvZS=_1_16__Wall",
+    "share": 0.114
+   },
+   {
+    "name": "Tube Plug (TTB)",
+    "partNumber": null,
+    "configurationKey": "List_lE9Eo8FAifh4fB=Copy_of_No_Sleeve__1_8__Wall_",
+    "share": 0.11
+   },
+   {
+    "name": "Tube Plug (TTB)",
+    "partNumber": null,
+    "configurationKey": "List_mrye4CrKWalQXP=_2__x_2_",
+    "share": 0.104
+   }
+  ],
+  "coverage": 0.82,
+  "listed": 12
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Pinion Gear - 8mm CIM/NEO Bore (VEX)",
+  "group": "Gears",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 360,
+  "decision": "NEED (missing)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "42db143b8e28c6bc9c4c92a1",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "0c2b75c9-8672-4412-a236-9061441bc995",
+  "pick": [
+   {
+    "name": "14t Steel Spur Gear (20 DP, 8mm Keyed Bore)",
+    "partNumber": "217-3414",
+    "configurationKey": "",
+    "share": 0.475
+   },
+   {
+    "name": "12t Steel Spur Gear (20 DP, 8mm Keyed Bore)",
+    "partNumber": "217-3099",
+    "configurationKey": "List_K6gZh3grUaAgqh=_12t_Steel",
+    "share": 0.306
+   },
+   {
+    "name": "12t Aluminum Spur Gear (20 DP, 8mm Keyed Bore)",
+    "partNumber": "217-2614",
+    "configurationKey": "List_K6gZh3grUaAgqh=_12t_Aluminum",
+    "share": 0.108
+   }
+  ],
+  "coverage": 0.89,
+  "listed": 7
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Bevel Gear (VEX)",
+  "group": "Gears",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 357,
+  "decision": "NEED (missing)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "10ba9c3cb953a8c910af93a6",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "f52c8e70-b84e-459f-9252-ad1b2479e5e6",
+  "pick": [
+   {
+    "name": "Bevel Gear (VEX)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Elevator Bearing Block - Clamping (REV)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 355,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "05d2b4929d087acaffc148f3",
+  "elementType": "ASSEMBLY",
+  "insertableId": "7988bfc6-7192-46ef-a34d-4357781e67a2",
+  "pick": [
+   {
+    "name": "Elevator Bearing Block - Clamping (REV)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#35 Sprocket - 1/2\" Hex Bore (VEX)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 353,
+  "decision": "NEED (missing)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "f2f7a9798bccab05e02168cf",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "942873db-0ad4-48e2-b02b-e2acd6146e22",
+  "pick": [
+   {
+    "name": "12t Aluminum Sprocket (#35, 1/2\" Hex Bore, Single Hub)",
+    "partNumber": "217-2662 (Discontinued)",
+    "configurationKey": "",
+    "share": 0.482
+   },
+   {
+    "name": "15t Aluminum Sprocket (#35, 1/2\" Hex Bore, Single Hub)",
+    "partNumber": "217-2660 (Discontinued)",
+    "configurationKey": "List_miHamtgOhdzyeP=_16t_Steel",
+    "share": 0.235
+   },
+   {
+    "name": "15t Steel Sprocket (#35, 1/2\" Hex Bore, Single Hub)",
+    "partNumber": "217-5844 (Discontinued)",
+    "configurationKey": "List_miHamtgOhdzyeP=_18t_Aluminum",
+    "share": 0.13
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 8
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "32 DP Gear - 3/8\" Hex Bore (VEX)",
+  "group": "Gears",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 349,
+  "decision": "NEED (missing)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "0d598dd043ff6461c59fad85",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "e5095772-823b-49e0-9169-59b3d0a0d77c",
+  "pick": [
+   {
+    "name": "40t Steel Spur Gear (32 DP, 3/8\" Hex Bore)",
+    "partNumber": "217-5866",
+    "configurationKey": "",
+    "share": 0.664
+   },
+   {
+    "name": "60t Pocketed Steel Spur Gear (32 DP, 3/8\" Hex Bore)",
+    "partNumber": "217-5867",
+    "configurationKey": "List_3aoCSV5ExXSo6h=_60t_Steel",
+    "share": 0.336
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "config-lib",
+  "name": "Simba's Vector Wheel - 6 Rollers (Custom)",
+  "group": "Wheels",
+  "vendors": [
+   "Custom"
+  ],
+  "uses": 332,
+  "decision": "NEED (missing)",
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "5d101287bb93eb3f2f014a72",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "1fb2cad5-de6f-42ac-b682-3128d60c787f",
+  "pick": [
+   {
+    "name": "Cores",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.717
+   },
+   {
+    "name": "Cores",
+    "partNumber": null,
+    "configurationKey": "Mirror=true",
+    "share": 0.13
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 12
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Bevel Gear (TTB)",
+  "group": "Gears",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 332,
+  "decision": "NEED (missing)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "2577abfecd49ae9e1a74a0fe",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "257b49cc-1e6f-45da-8fcf-3a0ae9eb380f",
+  "pick": [
+   {
+    "name": "15t v1 Steel Bevel Gear (1.25 Module, 3/8\" Hex Bore)",
+    "partNumber": "TTB-S-015",
+    "configurationKey": "",
+    "share": 0.433
+   },
+   {
+    "name": "45t v2 Steel Bevel Gear (1.25 Module, 1\" Round Bore, 1.25\" Bolt Circle)",
+    "partNumber": "TTB-S-07",
+    "configurationKey": "List_sqxylYFT0tmOLS=_45t_v1__1_25_Module__1__Round_Bore_",
+    "share": 0.255
+   },
+   {
+    "name": "45t v1 Steel Bevel Gear (1.25 Module, 1\" Round Bore, 1.25\" Bolt Circle)",
+    "partNumber": "TTB-S-016",
+    "configurationKey": "List_sqxylYFT0tmOLS=_45t__1_25_Module__1_125__Bearing_Bore_",
+    "share": 0.156
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Elevator Bearing Block - MAXLift End-Mount (REV)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 331,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "cbe0f01b13e9c51051ec1965",
+  "elementType": "ASSEMBLY",
+  "insertableId": "8c45de3f-656e-450c-9522-d782a8883785",
+  "pick": [
+   {
+    "name": "Elevator Bearing Block - MAXLift End-Mount (REV)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "RT25 Pulley - MAXSpline Bore (REV)",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 327,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "e1e749203c17965a05557e98",
+  "elementType": "ASSEMBLY",
+  "insertableId": "1a6afdb5-70e9-4365-995d-3ea00a111f2f",
+  "pick": [
+   {
+    "name": "24t Plastic Pulley (RT25, 1/2\" Wide, MAXSpline Bore)",
+    "partNumber": "REV-25-2224",
+    "configurationKey": "List_KOc9hmQqjnTpbV=Default",
+    "share": 0.349
+   },
+   {
+    "name": "40t Plastic Pulley (RT25, 1/2\" Wide, MAXSpline Bore)",
+    "partNumber": "REV-25-2248",
+    "configurationKey": "",
+    "share": 0.217
+   },
+   {
+    "name": "32t Plastic Pulley (RT25, 1/2\" Wide, MAXSpline Bore)",
+    "partNumber": "REV-25-2236",
+    "configurationKey": "List_KOc9hmQqjnTpbV=_32t",
+    "share": 0.143
+   },
+   {
+    "name": "64t Plastic Pulley (RT25, 1/2\" Wide, MAXSpline Bore)",
+    "partNumber": "REV-25-2284",
+    "configurationKey": "List_KOc9hmQqjnTpbV=_64t",
+    "share": 0.077
+   },
+   {
+    "name": "24t Plastic Pulley (RT25, 1\" Wide, MAXSpline Bore)",
+    "partNumber": "REV-25-2224",
+    "configurationKey": "List_KOc9hmQqjnTpbV=Default;List_aNwPoODfdqNaXN=Double",
+    "share": 0.054
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 12
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Redux Canandgyro",
+  "group": "Sensors & Cameras",
+  "vendors": [
+   "Redux"
+  ],
+  "uses": 317,
+  "decision": "NEED (missing)",
+  "documentId": "990a1de0f0e5dded8f3cec1b",
+  "versionId": "b569e2bd005e19abd4ac33e7",
+  "elementId": "287d14868f69a970259d18e8",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "ca4f846e-8560-4557-8d6c-8d0ac7253291",
+  "pick": [
+   {
+    "name": "BORON Canandgyro",
+    "partNumber": "boron-canandgyro",
+    "configurationKey": "",
+    "share": 0.958
+   }
+  ],
+  "coverage": 0.96,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#35 Sprocket - 1.125\" Round Bore (TTB)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 316,
+  "decision": "NEED (missing)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "3601466dbcf87aba1b0ae7b3",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "01a0c55d-b60f-45bb-9cad-10bc5141dc27",
+  "pick": [
+   {
+    "name": "36t Aluminum Billet Sprocket (#35, 1.125\" Round Bore)",
+    "partNumber": "TTB-0245",
+    "configurationKey": "",
+    "share": 0.222
+   },
+   {
+    "name": "24t Aluminum Plate Sprocket (#35, 1.125\" Round Bore)",
+    "partNumber": "TTB-0279",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_36t_Aluminum_Billet",
+    "share": 0.206
+   },
+   {
+    "name": "36t Aluminum Plate Sprocket (#35, 1.125\" Round Bore)",
+    "partNumber": "TTB-0280",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_36t_Aluminum__Billet_",
+    "share": 0.146
+   },
+   {
+    "name": "48t Aluminum Plate Sprocket (#35, 1.125\" Round Bore)",
+    "partNumber": "TTB-0281",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_36t_Aluminum__Plate_",
+    "share": 0.111
+   },
+   {
+    "name": "60t Aluminum Plate Sprocket (#35, 1.125\" Round Bore)",
+    "partNumber": "TTB-0284",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_60t_Aluminum__Billet_",
+    "share": 0.089
+   },
+   {
+    "name": "72t Aluminum Plate Sprocket (#35, 1.125\" Round Bore)",
+    "partNumber": "TTB-0282",
+    "configurationKey": "List_p0IV4hyyRmgk0X=Copy_of_60t_Aluminum__Plate_",
+    "share": 0.082
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 9
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#25 Sprocket - 1/2\" Hex Bore (TTB)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 312,
+  "decision": "NEED (missing)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "ba1f2f46eaf2ee8879a0c3e6",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "604519cf-a879-4b39-add0-fcc3ba2b3bfc",
+  "pick": [
+   {
+    "name": "14t Steel Sprocket (#25, 1/2\" Hex Bore, Double Hub)",
+    "partNumber": "TTB-0253",
+    "configurationKey": "",
+    "share": 0.617
+   },
+   {
+    "name": "22t Aluminum Sprocket (#25, 1/2\" Hex Bore, Single Hub)",
+    "partNumber": "ELEV-DRIVE-003",
+    "configurationKey": "List_miHamtgOhdzyeP=_20t_Aluminum",
+    "share": 0.357
+   }
+  ],
+  "coverage": 0.97,
+  "listed": 3
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "REV Magnetic Limit Switch",
+  "group": "Sensors & Cameras",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 308,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "990a1de0f0e5dded8f3cec1b",
+  "versionId": "b569e2bd005e19abd4ac33e7",
+  "elementId": "3e86e93c626019fa3e068357",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "13ed5c18-077a-4794-846a-d41d9716b139",
+  "pick": [
+   {
+    "name": "REV Magnetic Limit Switch (Sensor Assembly)",
+    "partNumber": "REV-31-1462",
+    "configurationKey": "",
+    "share": 0.594
+   },
+   {
+    "name": "REV Magnetic Limit Switch (Magnet Assembly)",
+    "partNumber": "REV-31-1462",
+    "configurationKey": "List_0DtPbTerlk9Ns3=Copy_of_Magnet",
+    "share": 0.39
+   }
+  ],
+  "coverage": 0.98,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Smart Robot Servo (REV)",
+  "group": "Motors & Servos",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 308,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "1e490f667f2060acc06d66b0",
+  "versionId": "10c0d00e492c5231f90f1b24",
+  "elementId": "9e7c0d51cfe8518f0454c537",
+  "elementType": "ASSEMBLY",
+  "insertableId": "1b5dce15-67bb-49f5-9c39-d02c6dc2a3bc",
+  "pick": [
+   {
+    "name": "Smart Robot Servo (REV)",
+    "partNumber": "REV-41-1097",
+    "configurationKey": "Face_Mount=false",
+    "share": 0.297
+   },
+   {
+    "name": "Smart Robot Servo (REV)",
+    "partNumber": "REV-41-1097",
+    "configurationKey": "",
+    "share": 0.228
+   },
+   {
+    "name": "Smart Robot Servo (REV)",
+    "partNumber": "REV-41-1097",
+    "configurationKey": "List_mtfRlrZDbotEBP=None;Face_Mount=false",
+    "share": 0.077
+   },
+   {
+    "name": "Smart Robot Servo (REV)",
+    "partNumber": "REV-41-1097",
+    "configurationKey": "List_mtfRlrZDbotEBP=Aluminum_Servo_Horn_V2;Face_Mount=false",
+    "share": 0.072
+   },
+   {
+    "name": "Smart Robot Servo (REV)",
+    "partNumber": "REV-41-1097",
+    "configurationKey": "List_mtfRlrZDbotEBP=None",
+    "share": 0.059
+   },
+   {
+    "name": "Smart Robot Servo (REV)",
+    "partNumber": "REV-41-1097",
+    "configurationKey": "List_mtfRlrZDbotEBP=Aluminum_Double_Servo_Arm;Face_Mount=false",
+    "share": 0.056
+   }
+  ],
+  "coverage": 0.79,
+  "listed": 28
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "HTD 5mm VersaPulley (VEX)",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 303,
+  "decision": "NEED (missing)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "079fa13fd1a76926aa28d7de",
+  "elementType": "ASSEMBLY",
+  "insertableId": "6113d8e6-b710-4549-bfb0-507f5a9e68ff",
+  "pick": [
+   {
+    "name": "42t Plastic VersaPulley (HTD 5mm, 9mm Wide, 1.125\" Round Bore)",
+    "partNumber": "217-3199",
+    "configurationKey": "",
+    "share": 0.745
+   },
+   {
+    "name": "42t Plastic VersaPulley (HTD 5mm, 18mm Wide, 1.125\" Round Bore)",
+    "partNumber": "217-3199",
+    "configurationKey": "List_37juCscApTb4b7=_42t_x_18mm",
+    "share": 0.228
+   }
+  ],
+  "coverage": 0.97,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "20 DP Gear - 8mm SplineXS Bore (REV)",
+  "group": "Gears",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 302,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "602c8331de635367f992163c",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "6f3c495e-dd7b-4ffc-9b45-0d4383903735",
+  "pick": [
+   {
+    "name": "18t Steel Spur Gear (20 DP, SplineXS Bore)",
+    "partNumber": "REV-21-4008",
+    "configurationKey": "",
+    "share": 0.487
+   },
+   {
+    "name": "24t Steel Spur Gear (20 DP, SplineXS Bore)",
+    "partNumber": "REV-21-4005",
+    "configurationKey": "List_L1o796dTzPRwtk=_24t",
+    "share": 0.258
+   },
+   {
+    "name": "20t Steel Spur Gear (20 DP, SplineXS Bore)",
+    "partNumber": "REV-21-4007",
+    "configurationKey": "List_L1o796dTzPRwtk=_20t",
+    "share": 0.222
+   }
+  ],
+  "coverage": 0.97,
+  "listed": 4
+ },
+ {
+  "lib": "config-lib",
+  "name": "Set Screw Sprocket (GB)",
+  "group": "Pulleys & Sprockets",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 300,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "10f95c1c843890d2c6bc8e1c",
+  "versionId": "8ce7a35d0c65f450b5f1b41a",
+  "elementId": "1c6559834479256a4a50f19f",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "2a0c5b47-cbd0-41d0-9ed5-ea3562be9aa9",
+  "pick": [
+   {
+    "name": "10t Set Screw Sprocket - 8mm REX (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.997
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Tube Roller Hub (VEX)",
+  "group": "Wheels",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 300,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "eca4355f657df929ed87a8f3",
+  "elementType": "ASSEMBLY",
+  "insertableId": "180c6222-fac4-4839-b9d0-9e5b25937873",
+  "pick": [
+   {
+    "name": "1/2\" Hex Bore Round Roller Hub (1-1/8\" OD, 1/2\" WD, Aluminum)",
+    "partNumber": "217-5895",
+    "configurationKey": "",
+    "share": 0.409
+   },
+   {
+    "name": "VersaRoller Hub (For 2\" Tube, 30t HTD 5mm Pulley, 1/2\" Hex Bore)",
+    "partNumber": "217-9038",
+    "configurationKey": "List_6kiclmiafBknUs=Live_Axle_Hub",
+    "share": 0.22
+   },
+   {
+    "name": "VersaRoller Hub (For 2\" Tube, 1/2\" Hex Bore)",
+    "partNumber": "217-9038",
+    "configurationKey": "List_6kiclmiafBknUs=Live_Axle_Hub;Pulley=false",
+    "share": 0.177
+   }
+  ],
+  "coverage": 0.81,
+  "listed": 6
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "ION Grip Wheel - MAXSpline Bore (REV)",
+  "group": "Wheels",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 286,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "e1f35f715789a418ed6cfcb0",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "c88bbeff-8371-49de-8a2e-ecafcdec3e7d",
+  "pick": [
+   {
+    "name": "4\" ION Grip Wheel (60A, MAXSpline Bore)",
+    "partNumber": "REV-21-2444",
+    "configurationKey": "List_MhOwXhvzGQp5bI=_4____Hard",
+    "share": 0.309
+   },
+   {
+    "name": "2\" ION Grip Wheel (30A, MAXSpline Bore)",
+    "partNumber": "REV-21-2432",
+    "configurationKey": "",
+    "share": 0.214
+   },
+   {
+    "name": "3\" ION Grip Wheel (30A, MAXSpline Bore)",
+    "partNumber": "REV-21-2433",
+    "configurationKey": "List_MhOwXhvzGQp5bI=_3____Soft",
+    "share": 0.099
+   },
+   {
+    "name": "2\" ION Grip Wheel (60A, MAXSpline Bore)",
+    "partNumber": "REV-21-2442",
+    "configurationKey": "List_MhOwXhvzGQp5bI=_2____Hard",
+    "share": 0.078
+   },
+   {
+    "name": "3\" ION Grip Wheel (45A, MAXSpline Bore)",
+    "partNumber": "REV-21-2438",
+    "configurationKey": "List_MhOwXhvzGQp5bI=_3____Medium",
+    "share": 0.078
+   },
+   {
+    "name": "3\" ION Grip Wheel (60A, MAXSpline Bore)",
+    "partNumber": "REV-21-2443",
+    "configurationKey": "List_MhOwXhvzGQp5bI=_3____Hard",
+    "share": 0.075
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 18
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Servo Gear (GB)",
+  "group": "Gears & Gearboxes",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 281,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f01abb325fb036370240bc19",
+  "versionId": "56e6d33d1edde17cbf80f438",
+  "elementId": "884b36f35327c12e74ef31f6",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "20fba899-63d4-4b14-8949-3976df02f719",
+  "pick": [
+   {
+    "name": "12t Servo Gear - 25t Spline (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.267
+   },
+   {
+    "name": "40t Servo Gear - 25t Spline (GB)",
+    "partNumber": null,
+    "configurationKey": "List_DJiXBBvhs07PbZ=_40",
+    "share": 0.228
+   },
+   {
+    "name": "48t Servo Gear - 25t Spline (GB)",
+    "partNumber": null,
+    "configurationKey": "List_DJiXBBvhs07PbZ=_48",
+    "share": 0.164
+   },
+   {
+    "name": "24t Servo Gear - 25t Spline (GB)",
+    "partNumber": null,
+    "configurationKey": "List_DJiXBBvhs07PbZ=_24",
+    "share": 0.114
+   },
+   {
+    "name": "30t Servo Gear - 25t Spline (GB)",
+    "partNumber": null,
+    "configurationKey": "List_DJiXBBvhs07PbZ=_30",
+    "share": 0.1
+   }
+  ],
+  "coverage": 0.87,
+  "listed": 7
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "WCP Swerve X2S (Simplified)",
+  "group": "Swerve",
+  "vendors": [
+   "WCP"
+  ],
+  "uses": 271,
+  "decision": "NEED (missing)",
+  "documentId": "698e922b5304f1d6a2b06339",
+  "versionId": "c0e332281e7818bd4639a234",
+  "elementId": "a84b55f1d0dbf7be60f2e2fb",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "8174a01c-863c-4fa7-8f0b-c778c67c763c",
+  "pick": [
+   {
+    "name": "WCP Swerve X2S (Simplified)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "config-lib",
+  "name": "Hogback Wheels (GB)",
+  "group": "Wheels",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 265,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "fc358a5d56ab9b80088880f5",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "80e635f2-60fe-475d-ad5d-e6cb4f0427e6",
+  "pick": [
+   {
+    "name": "72mm Hogback Wheel (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.818
+   }
+  ],
+  "coverage": 0.82,
+  "listed": 3
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "SystemCore",
+  "group": "Control System",
+  "vendors": [],
+  "uses": 263,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "a0e28e4531551bc2e36f5d72",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "44ce7baa-202f-4ef2-b494-32c0cd29b8f4",
+  "pick": [
+   {
+    "name": "SystemCore",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.848
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Solid Rubber Wheel - Fairlane Style (MCM)",
+  "group": "Wheels",
+  "vendors": [
+   "MCM"
+  ],
+  "uses": 261,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "5ab5dd1b6fdeb25d9fbc4648",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "e80f1885-94d6-4b85-b742-0ecd8b614bcc",
+  "pick": [
+   {
+    "name": "4\" Neoprene Roller (35A, 1-15/16\" WD, 1-1/4\" Round Bore)",
+    "partNumber": "2476K37",
+    "configurationKey": "List_cNbIpbjQzWO63s=_4_OD_1_1_4_WD_1_15_16_ID",
+    "share": 0.189
+   },
+   {
+    "name": "4\" Neoprene Roller (60A, 1-15/16\" WD, 1-1/4\" Round Bore)",
+    "partNumber": "2476K37",
+    "configurationKey": "List_cNbIpbjQzWO63s=_4_OD_1_1_4_WD_1_15_16_ID;List_CfFDa76FlmwE0R=_65A",
+    "share": 0.168
+   },
+   {
+    "name": "1-1/2\" Neoprene Roller (35A, 1-1/4\" WD, 7/8\" Round Bore)",
+    "partNumber": "2476K31",
+    "configurationKey": "",
+    "share": 0.103
+   },
+   {
+    "name": "1-1/2\" Neoprene Roller (60A, 1-1/4\" WD, 7/8\" Round Bore)",
+    "partNumber": "2476K31",
+    "configurationKey": "List_CfFDa76FlmwE0R=_65A",
+    "share": 0.092
+   },
+   {
+    "name": "4\" Urethane Roller (35A, 1-15/16\" WD, 1-1/4\" Round Bore)",
+    "partNumber": "2477K37",
+    "configurationKey": "List_cNbIpbjQzWO63s=_4_OD_1_1_4_WD_1_15_16_ID;List_R1c8lQ6YtPpOXm=Urethane",
+    "share": 0.063
+   },
+   {
+    "name": "4\" Urethane Roller (60A, 1-15/16\" WD, 1-1/4\" Round Bore)",
+    "partNumber": "2477K37",
+    "configurationKey": "List_cNbIpbjQzWO63s=_4_OD_1_1_4_WD_1_15_16_ID;List_R1c8lQ6YtPpOXm=Urethane;List_CfFDa76FlmwE0R=_65A",
+    "share": 0.056
+   }
+  ],
+  "coverage": 0.67,
+  "listed": 28
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Motor Mount Spacer (TTB)",
+  "group": "Spacers & Standoffs",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 256,
+  "decision": "NEED (missing)",
+  "documentId": "c4dcc85e670893bc8e75e785",
+  "versionId": "2073a074395a6cc522f964d8",
+  "elementId": "2f320923090b4c6fc967d97e",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "0e541ffd-815f-4c77-907b-445e34177218",
+  "pick": [
+   {
+    "name": "Motor Spacer (2\" Bolt Circle, 1-1/8\" L)",
+    "partNumber": "TTB-0286",
+    "configurationKey": "",
+    "share": 0.73
+   },
+   {
+    "name": "Motor Spacer (Kraken X44 Bolt Circle, 1-1/8\" L)",
+    "partNumber": "TTB-0293",
+    "configurationKey": "List_UFzbg6MqsxmkKV=_1_875",
+    "share": 0.27
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Linear Actuator (REV)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 256,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "e0d66756595d7f4fbe4cb3f1",
+  "elementType": "ASSEMBLY",
+  "insertableId": "133959fe-0d93-4400-9e5d-50f6cd415893",
+  "pick": [
+   {
+    "name": "Linear Actuator (REV)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.573
+   },
+   {
+    "name": "Linear Actuator (REV)",
+    "partNumber": null,
+    "configurationKey": "List_CTwkyGecjnv3FJ=_7_8__Shaft",
+    "share": 0.13
+   },
+   {
+    "name": "Linear Actuator (REV)",
+    "partNumber": null,
+    "configurationKey": "List_CTwkyGecjnv3FJ=_2__Input_Shaft",
+    "share": 0.09
+   },
+   {
+    "name": "Linear Actuator (REV)",
+    "partNumber": null,
+    "configurationKey": "List_MK2MrssPe9ChuF=Square",
+    "share": 0.072
+   }
+  ],
+  "coverage": 0.86,
+  "listed": 18
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Shims (GB)",
+  "group": "Standoffs, Spacers, & Beams",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 253,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "c35c5483f4a0608a90dbbef3",
+  "versionId": "281ee39032350068a0a37afb",
+  "elementId": "d15943de1cb66d256d7941d2",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "bb4a9575-39b3-415b-8b4e-192947d0384e",
+  "pick": [
+   {
+    "name": "Configurable Shim",
+    "partNumber": null,
+    "configurationKey": "List_w7u4jtUAYO04Ex=_1mm__Plastic_",
+    "share": 0.564
+   },
+   {
+    "name": "Configurable Shim",
+    "partNumber": null,
+    "configurationKey": "List_w7u4jtUAYO04Ex=_0_5mm",
+    "share": 0.188
+   },
+   {
+    "name": "Configurable Shim",
+    "partNumber": null,
+    "configurationKey": "List_XFfePQsUHtsb0k=_4mm;List_w7u4jtUAYO04Ex=_1mm__Plastic_",
+    "share": 0.107
+   }
+  ],
+  "coverage": 0.86,
+  "listed": 22
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Flywheels (GB)",
+  "group": "Wheels",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 243,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "fcdcdbce6cfd9ac9f342ee2c",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "a0a0c4f9-6d66-45d8-9fd8-440affe0ad03",
+  "pick": [
+   {
+    "name": "Gobilda 60mm Steel Flywheel",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.679
+   },
+   {
+    "name": "Gobilda 82mm Steel Flywheel",
+    "partNumber": null,
+    "configurationKey": "List_pQgSQAVt6Czimt=_82mm",
+    "share": 0.321
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Pinion Gear - 550 Bore",
+  "group": "Gears",
+  "vendors": [
+   "VEX",
+   "AM",
+   "REV"
+  ],
+  "uses": 241,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "8ca1bcd2ce433ef31ae559db",
+  "versionId": "3b6bb2afc54c21e3691d79c4",
+  "elementId": "a0c4ec5102ef9e420451ba56",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "7767dc66-ee73-48a1-9663-8a4736251f0c",
+  "pick": [
+   {
+    "name": "12t Steel Spur Gear (32 DP, 550 Bore)",
+    "partNumber": "am-4032",
+    "configurationKey": "",
+    "share": 0.519
+   },
+   {
+    "name": "12t Brass Spur Gear (32 DP, 550 Bore)",
+    "partNumber": "REV-41-1660",
+    "configurationKey": "List_8JB6L5byAyxAqy=_12t_Brass__32_DP___REV_",
+    "share": 0.112
+   },
+   {
+    "name": "8t Steel Spur Gear (20 DP, 10t Center Distance, 550 Bore)",
+    "partNumber": "217-6367",
+    "configurationKey": "List_8JB6L5byAyxAqy=_8t_Steel__10t_Center_Distance___VEX_",
+    "share": 0.071
+   },
+   {
+    "name": "15t Steel Spur Gear (32 DP, 550 Bore)",
+    "partNumber": "am-4320",
+    "configurationKey": "List_8JB6L5byAyxAqy=_15t_Steel__32_DP_",
+    "share": 0.071
+   },
+   {
+    "name": "40t Steel Spur Gear (32 DP, 550 Bore)",
+    "partNumber": "am-3202",
+    "configurationKey": "List_8JB6L5byAyxAqy=_40t_Steel__32_DP_",
+    "share": 0.062
+   }
+  ],
+  "coverage": 0.83,
+  "listed": 10
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Boot Wheels (GB)",
+  "group": "Wheels",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 240,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "40101a2f1d9c42a10cdd302e",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "46d74e22-883b-497d-a65c-f8ca71cad072",
+  "pick": [
+   {
+    "name": "48mm Bootleg",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.487
+   },
+   {
+    "name": "72mm Bootleg",
+    "partNumber": null,
+    "configurationKey": "List_1kHAupb3JRLXBc=_72mm",
+    "share": 0.283
+   },
+   {
+    "name": "96mm Bootleg",
+    "partNumber": null,
+    "configurationKey": "List_1kHAupb3JRLXBc=_96mm",
+    "share": 0.229
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 3
+ },
+ {
+  "lib": "config-lib",
+  "name": "Swyft Servo (SWYFT)",
+  "group": "Motors & Servos",
+  "vendors": [
+   "SWYFT"
+  ],
+  "uses": 235,
+  "decision": "NEED (missing)",
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "40f4d72a52f151e0e62f0e08",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "668ff0cc-46fc-45d7-9106-de3eda3a3a5a",
+  "pick": [
+   {
+    "name": "Servo - Balance (SWYFT)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.454
+   },
+   {
+    "name": "Servo - Torque (SWYFT)",
+    "partNumber": null,
+    "configurationKey": "List_z5d3wV9cbsm3eO=Torque",
+    "share": 0.198
+   },
+   {
+    "name": "Servo - Speed (SWYFT)",
+    "partNumber": null,
+    "configurationKey": "List_z5d3wV9cbsm3eO=Slim",
+    "share": 0.168
+   }
+  ],
+  "coverage": 0.82,
+  "listed": 10
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "VersaWheel (VEX)",
+  "group": "Wheels",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 226,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "35591e671e93a63279cfefa7",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "83a89b45-9d7e-44f5-aeb9-c3cdb33aea0f",
+  "pick": [
+   {
+    "name": "4\" VersaWheel DT (1.125\" Bearing Bore)",
+    "partNumber": "217-3197",
+    "configurationKey": "",
+    "share": 0.662
+   },
+   {
+    "name": "4\" VersaWheel (1.125\" Bearing Bore)",
+    "partNumber": "217-2903",
+    "configurationKey": "List_6EfAFcCFR5R8kv=Default",
+    "share": 0.175
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 8
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Constant Force Spring (TTB)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 225,
+  "decision": "NEED (missing)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "163bdf09ed341654005e0a06",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "378972b2-08bb-4205-aaae-65670e25a335",
+  "pick": [
+   {
+    "name": "Constant Force Spring (16.5 lbs, 50\" Travel, 1.25\" Width)",
+    "partNumber": "ELEV-SPRING-002",
+    "configurationKey": "",
+    "share": 0.564
+   },
+   {
+    "name": "Constant Force Spring (6 lbs, 39\" Travel, 0.75\" Width)",
+    "partNumber": "TTB-TUBE-003",
+    "configurationKey": "List_xF74UuXFdN0Lb9=_6_lbs__39__Travel",
+    "share": 0.436
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "MAX 180 Degree Gearbox",
+  "group": "Gearboxes",
+  "vendors": [],
+  "uses": 219,
+  "decision": "NEED (missing)",
+  "documentId": "5661b13bbebaf6fd4bef03aa",
+  "versionId": "4a9838de07dbe8da58d76f67",
+  "elementId": "0c80afb9226db81956e07a0f",
+  "elementType": "ASSEMBLY",
+  "insertableId": "d6659c80-a3a3-4026-a0c8-f890265e584c",
+  "pick": [
+   {
+    "name": "MAX 180 Degree Gearbox",
+    "partNumber": "REV-25-2741",
+    "configurationKey": "",
+    "share": 0.804
+   }
+  ],
+  "coverage": 0.8,
+  "listed": 2
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Threaded L Bracket (GB)",
+  "group": "Structure",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 218,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "445dc4cebedffdf4b7a2f6fb",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "fc2c2049-f4f4-44a9-95dc-a14963526f1f",
+  "pick": [
+   {
+    "name": "1 hole Threaded L-Bracket (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.431
+   },
+   {
+    "name": "3 hole Threaded L-Bracket (GB)",
+    "partNumber": null,
+    "configurationKey": "List_3rxoyrCkUau022=_3_holes",
+    "share": 0.298
+   },
+   {
+    "name": "5 hole Threaded L-Bracket (GB)",
+    "partNumber": null,
+    "configurationKey": "List_3rxoyrCkUau022=_5_holes",
+    "share": 0.271
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 3
+ },
+ {
+  "lib": "config-lib",
+  "name": "Servo Arm (GB)",
+  "group": "Motors & Servos",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 213,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "025de3996a76d47e372998f2",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "14445939-1536-483f-92ec-de5eeb608d54",
+  "pick": [
+   {
+    "name": "Servo Arm - 4 holes",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.913
+   }
+  ],
+  "coverage": 0.91,
+  "listed": 3
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Thrust Bushing (MCM)",
+  "group": "Bearings & Bushings",
+  "vendors": [
+   "MCM"
+  ],
+  "uses": 213,
+  "decision": "NEED (missing)",
+  "documentId": "836cd26e60025118646fa104",
+  "versionId": "012dfd9839386d9ff4af51d2",
+  "elementId": "71ceff3dc22d2fd097c97651",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "86049ce3-8367-4996-9d3e-15f4a3e5ae38",
+  "pick": [
+   {
+    "name": ".875\" ID Thrust Bronze Bushing (1.5\" OD x .125\" WD)",
+    "partNumber": "5906K571",
+    "configurationKey": "List_VKEzogELe7l1VM=Default;List_DNcZU1IrX2ok0n=Untitled_39",
+    "share": 0.304
+   },
+   {
+    "name": ".375\" ID Thrust Bronze Bushing (.75\" OD x .125\" WD)",
+    "partNumber": "5906K533",
+    "configurationKey": "List_VKEzogELe7l1VM=Default;List_DNcZU1IrX2ok0n=Untitled_26",
+    "share": 0.202
+   },
+   {
+    "name": "4\" ID Thrust Bronze Bushing (5.5\" OD x .125\" WD)",
+    "partNumber": "5906K626",
+    "configurationKey": "List_VKEzogELe7l1VM=Default;List_DNcZU1IrX2ok0n=Untitled_72",
+    "share": 0.152
+   },
+   {
+    "name": "1.125\" ID Thrust Bronze Bushing (1.875\" OD x .125\" WD)",
+    "partNumber": "5906K576",
+    "configurationKey": "List_VKEzogELe7l1VM=Default;List_DNcZU1IrX2ok0n=Untitled_47",
+    "share": 0.101
+   },
+   {
+    "name": "1.1875\" ID Thrust Bronze Bushing (2\" OD x .125\" WD)",
+    "partNumber": "5906K577",
+    "configurationKey": "List_VKEzogELe7l1VM=Default;List_DNcZU1IrX2ok0n=Untitled_48",
+    "share": 0.051
+   }
+  ],
+  "coverage": 0.81,
+  "listed": 73
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#10-32 Aluminum Standoff - 1/4\" (MCM)",
+  "group": "Spacers & Standoffs",
+  "vendors": [
+   "MCM"
+  ],
+  "uses": 212,
+  "decision": "NEED (missing)",
+  "documentId": "c4dcc85e670893bc8e75e785",
+  "versionId": "2073a074395a6cc522f964d8",
+  "elementId": "edb65cb253a29f14e152a778",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "b82777a7-4bab-4380-8e35-b88668bd9f3d",
+  "pick": [
+   {
+    "name": "#10-32 Aluminum Standoff (1\" L, 1/4\" Hex)",
+    "partNumber": "91780A188",
+    "configurationKey": "",
+    "share": 0.12
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (2\" L, 1/4\" Hex)",
+    "partNumber": "91780A176",
+    "configurationKey": "List_1D1MYzLOKDR0U5=_2_",
+    "share": 0.12
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (1.5\" L, 1/4\" Hex)",
+    "partNumber": "91780A190",
+    "configurationKey": "List_1D1MYzLOKDR0U5=_1_1_2_",
+    "share": 0.103
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (0.625\" L, 1/4\" Hex)",
+    "partNumber": "91780A186",
+    "configurationKey": "List_1D1MYzLOKDR0U5=_5_8_",
+    "share": 0.068
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (1\" L, 1/4\" Hex)",
+    "partNumber": "91780A188",
+    "configurationKey": "Custom_Length=true",
+    "share": 0.063
+   },
+   {
+    "name": "#10-32 Aluminum Standoff (1\" L,\" 1/4\\\" Round)\"",
+    "partNumber": "93330A476",
+    "configurationKey": "List_DCGtPz5uP6iWHr=Round",
+    "share": 0.053
+   }
+  ],
+  "coverage": 0.53,
+  "listed": 53
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "ION Grip Wheel - 1/2\" Hex Bore (REV)",
+  "group": "Wheels",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 207,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "86dd2bce6fb7d2705fdf4d24",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "6d8c3451-d514-4794-a963-f3622d0cbc82",
+  "pick": [
+   {
+    "name": "2\" ION Grip Wheel (30A, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-2044",
+    "configurationKey": "",
+    "share": 0.338
+   },
+   {
+    "name": "2\" ION Grip Wheel (45A, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-2043",
+    "configurationKey": "List_dzwpj8ZUpMi4j6=Medium__45A_",
+    "share": 0.161
+   },
+   {
+    "name": "1\" ION Grip Wheel (30A, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-2048",
+    "configurationKey": "List_MhOwXhvzGQp5bI=_1_",
+    "share": 0.158
+   },
+   {
+    "name": "2\" ION Grip Wheel (60A, 1/2\" Hex Bore)",
+    "partNumber": "REV-21-2026",
+    "configurationKey": "List_dzwpj8ZUpMi4j6=Hard__60A_",
+    "share": 0.155
+   }
+  ],
+  "coverage": 0.81,
+  "listed": 12
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Constant Force Spring Mounting Kit (TTB)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 200,
+  "decision": "NEED (missing)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "d8c05789b4441494a8755bea",
+  "elementType": "ASSEMBLY",
+  "insertableId": "caa8bdc5-b36b-404e-9deb-856b656db92d",
+  "pick": [
+   {
+    "name": "Constant Force Spring Mounting Kit (TTB)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "SWYFT CANnect - Direct",
+  "group": "Control System",
+  "vendors": [
+   "SWYFT"
+  ],
+  "uses": 199,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "ef36daf1084a1745e23557ae",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "4fec5285-9680-4d9c-9833-f4047da6c239",
+  "pick": [
+   {
+    "name": "SWYFT CANnect - Direct",
+    "partNumber": "SR-CAN-10",
+    "configurationKey": "",
+    "share": 0.91
+   }
+  ],
+  "coverage": 0.91,
+  "listed": 2
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Rollers (GB)",
+  "group": "Wheels",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 193,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "fcfb413599e04e140073cd55",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "dfe487ed-35ef-47cc-81dd-b189adf2bbe7",
+  "pick": [
+   {
+    "name": "Part 1",
+    "partNumber": null,
+    "configurationKey": "List_MdANuloNGF3uA5=_16mm_expanded__on_a_shaft_",
+    "share": 0.373
+   },
+   {
+    "name": "Part 1",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.363
+   },
+   {
+    "name": "Part 1",
+    "partNumber": null,
+    "configurationKey": "List_MdANuloNGF3uA5=_16mm",
+    "share": 0.181
+   }
+  ],
+  "coverage": 0.92,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#25 Sprocket - 3/8\" Hex Bore (TTB)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 192,
+  "decision": "NEED (missing)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "0bc142783619d42368199384",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "26db8579-5dd0-42d0-a413-930ea2e1f627",
+  "pick": [
+   {
+    "name": "12t Steel Sprocket (#25, 3/8\" Hex Bore, Double Hub)",
+    "partNumber": "TTB-0252",
+    "configurationKey": "List_miHamtgOhdzyeP=_18t_Aluminum_Double",
+    "share": 0.516
+   },
+   {
+    "name": "9t Steel Sprocket (#25, 3/8\" Hex Bore, Double Hub)",
+    "partNumber": "TTB-0250",
+    "configurationKey": "",
+    "share": 0.484
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "MAX Pattern Bracket (REV)",
+  "group": "Structure",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 191,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "25129e42f2434bca1ff5ca8b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "c2ef3161-f0bc-400e-b617-62f9a37274da",
+  "pick": [
+   {
+    "name": "MAX Pattern Stacked Bracket (0.118\" Thick)",
+    "partNumber": "REV-21-2350",
+    "configurationKey": "",
+    "share": 0.325
+   },
+   {
+    "name": "MAX Pattern T Bracket (0.118\" Thick)",
+    "partNumber": "REV-21-2353",
+    "configurationKey": "List_9l30Sl5OGPNSAT=MAX_Pattern_T",
+    "share": 0.209
+   },
+   {
+    "name": "MAX Pattern Bent Motor Mount (0.118\" Thick)",
+    "partNumber": "REV-21-2361",
+    "configurationKey": "List_9l30Sl5OGPNSAT=Motor_Mount___Bent",
+    "share": 0.168
+   },
+   {
+    "name": "MAX Pattern Offset Mount (0.118\" Thick)",
+    "partNumber": "REV-21-2351",
+    "configurationKey": "List_9l30Sl5OGPNSAT=Offset_Mount",
+    "share": 0.12
+   }
+  ],
+  "coverage": 0.82,
+  "listed": 7
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "TP-Link TL-SF1005D Network Switch",
+  "group": "Control System",
+  "vendors": [],
+  "uses": 191,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "476d00a436fe08300a4b9e6e",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "80216c55-095b-4ae3-b193-82c4151e08b8",
+  "pick": [
+   {
+    "name": "TP-Link TL-SF1005D Network Switch",
+    "partNumber": "TL-SF1005D",
+    "configurationKey": "",
+    "share": 0.921
+   }
+  ],
+  "coverage": 0.92,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Mounting Plate (REV)",
+  "group": "Structure",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 190,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "b597e10eaf1c78b8eec34d91",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "3d62ee92-59c8-4231-b9b5-3d6fe928fe1c",
+  "pick": [
+   {
+    "name": "Mounting Plate (REV)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Thrifty Pulsar 775 Brushless Motor",
+  "group": "Motors & Servos",
+  "vendors": [],
+  "uses": 189,
+  "decision": "NEED (missing)",
+  "documentId": "1e490f667f2060acc06d66b0",
+  "versionId": "10c0d00e492c5231f90f1b24",
+  "elementId": "eefed883790305479b0d9b1d",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "903faf5e-81e3-4826-b804-2751daa8bb69",
+  "pick": [
+   {
+    "name": "Thrifty Pulsar 775 Brushless Motor",
+    "partNumber": "TTB-0350",
+    "configurationKey": "",
+    "share": 0.771
+   },
+   {
+    "name": "Thrifty Pulsar 775 Brushless Motor",
+    "partNumber": "TTB-0350",
+    "configurationKey": "Simplified_Model=true",
+    "share": 0.229
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Mounting Plate (TTB)",
+  "group": "Structure",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 187,
+  "decision": "NEED (missing)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "f1d3ec82fa631ef6b91cd666",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "79637d9d-b368-4769-9cf7-e59a9ba26259",
+  "pick": [
+   {
+    "name": "Thrifty Bearing Megaplate (#10, 0.157\" Thick)",
+    "partNumber": "TTB-0042",
+    "configurationKey": "",
+    "share": 0.652
+   },
+   {
+    "name": "Thrifty Motor Megaplate (#8, 0.157\" Thick)",
+    "partNumber": "TTB-0035",
+    "configurationKey": "List_tx2pljIhR0f7gr=Universal_Motor_Plate",
+    "share": 0.283
+   }
+  ],
+  "coverage": 0.94,
+  "listed": 3
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "MAX Pattern Plate (REV)",
+  "group": "Structure",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 185,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "41c00a942ac39b8303fc4bff",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "eed94f2e-884f-4892-95ed-6468fbccbc4d",
+  "pick": [
+   {
+    "name": "MAX Pattern Plate (2-Position, 0.118\" Thick)",
+    "partNumber": "REV-21-2861",
+    "configurationKey": "",
+    "share": 0.562
+   },
+   {
+    "name": "MAX Pattern Plate (1-Position, 0.118\" Thick)",
+    "partNumber": "REV-21-2860",
+    "configurationKey": "List_vRWWRnVIL9oQd4=_1_Position__2_48__Wide_",
+    "share": 0.178
+   },
+   {
+    "name": "MAX Pattern Plate (3-Position, 0.118\" Thick)",
+    "partNumber": "REV-21-2862",
+    "configurationKey": "List_vRWWRnVIL9oQd4=_3_Position__6_48__Wide_",
+    "share": 0.141
+   }
+  ],
+  "coverage": 0.88,
+  "listed": 6
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Mounting Bracket (VEX)",
+  "group": "Structure",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 182,
+  "decision": "NEED (missing)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "15e2f01643d8418022c3a798",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "92094eed-403a-4eef-a9ee-cdd860661187",
+  "pick": [
+   {
+    "name": "End Bearing Mount (#8, 0.09\" Thick)",
+    "partNumber": "217-3554",
+    "configurationKey": "",
+    "share": 0.533
+   },
+   {
+    "name": "Side Bearing Mount (#8, 0.09\" Thick)",
+    "partNumber": "217-3553",
+    "configurationKey": "List_OeUL3qhvs0tvds=Side_Bearing_Mount",
+    "share": 0.275
+   }
+  ],
+  "coverage": 0.81,
+  "listed": 7
+ },
+ {
+  "lib": "config-lib",
+  "name": "Servo Shaft (GB)",
+  "group": "Motors & Servos",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 179,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "e95b6d59a5f8408e165838d1",
+  "versionId": "377a39f9e29fd592e9f89b08",
+  "elementId": "8f4b31a25ad47ba29b1c6a2c",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "3b6c6e63-2dcc-4369-9d60-c5199a9652bc",
+  "pick": [
+   {
+    "name": "Servo Shaft (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.989
+   }
+  ],
+  "coverage": 0.99,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "WCP Swerve X",
+  "group": "Swerve",
+  "vendors": [
+   "WCP"
+  ],
+  "uses": 174,
+  "decision": "NEED (missing)",
+  "documentId": "698e922b5304f1d6a2b06339",
+  "versionId": "e135cc530403ab0d63edd718",
+  "elementId": "68efbc4dce92e3b8727782c4",
+  "elementType": "ASSEMBLY",
+  "insertableId": "bd54f5fe-fd9e-492b-8031-5a7ced95caad",
+  "pick": [
+   {
+    "name": "WCP Swerve X",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Belt Idler Pulley (LAI)",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "LAI"
+  ],
+  "uses": 168,
+  "decision": "NEED (missing)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "56fb4d2c094b992a6d3b423b",
+  "elementType": "ASSEMBLY",
+  "insertableId": "0c405cfa-121f-4bc9-9b80-9336bca2e8ae",
+  "pick": [
+   {
+    "name": "Smooth Belt Idler Pulley (LAI)",
+    "partNumber": "250152",
+    "configurationKey": "",
+    "share": 0.821
+   }
+  ],
+  "coverage": 0.82,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "EVO Slim",
+  "group": "Gearboxes",
+  "vendors": [],
+  "uses": 165,
+  "decision": "NEED (missing)",
+  "documentId": "5661b13bbebaf6fd4bef03aa",
+  "versionId": "4a9838de07dbe8da58d76f67",
+  "elementId": "bef09d840d6118bb0791e108",
+  "elementType": "ASSEMBLY",
+  "insertableId": "02e310c1-5f5b-4270-a1db-e1294acbb90d",
+  "pick": [
+   {
+    "name": "EVO Slim",
+    "partNumber": "am-3805",
+    "configurationKey": "",
+    "share": 0.602
+   },
+   {
+    "name": "EVO Slim",
+    "partNumber": "am-3805",
+    "configurationKey": "List_5ovnrHNUVqvegF=_3_Motor",
+    "share": 0.118
+   },
+   {
+    "name": "EVO Slim",
+    "partNumber": "am-3805",
+    "configurationKey": "List_BOh9AU37jO5bnl=_22_67_1",
+    "share": 0.072
+   },
+   {
+    "name": "EVO Slim",
+    "partNumber": "am-3805",
+    "configurationKey": "List_1ryMsdBr13Etp4=_2_",
+    "share": 0.069
+   }
+  ],
+  "coverage": 0.86,
+  "listed": 56
+ },
+ {
+  "lib": "config-lib",
+  "name": "Simba's Vector Wheel - 7 Rollers (Custom)",
+  "group": "Wheels",
+  "vendors": [
+   "Custom"
+  ],
+  "uses": 164,
+  "decision": "NEED (missing)",
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "9979e678d0a176ff1453038e",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "de658338-a6dd-4638-8e2d-86a5eba58372",
+  "pick": [
+   {
+    "name": "Cores",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.801
+   }
+  ],
+  "coverage": 0.8,
+  "listed": 12
+ },
+ {
+  "lib": "config-lib",
+  "name": "Omni Wheels (GB)",
+  "group": "Wheels",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 161,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f7a0a9366a9ce3ea1a41f4ff",
+  "versionId": "c19e6d2e5947f4f07861ab23",
+  "elementId": "b934fb70b4ddb6f8ed145728",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "57d499dc-e693-467f-8b06-fdbdaa8fc3d7",
+  "pick": [
+   {
+    "name": "96mm Omni Wheel (GB)",
+    "partNumber": null,
+    "configurationKey": "List_q01sfzYuIAp3N2=_96mm",
+    "share": 0.435
+   },
+   {
+    "name": "32mm Omni Wheel (GB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.348
+   },
+   {
+    "name": "48mm Omni Wheel (GB)",
+    "partNumber": null,
+    "configurationKey": "List_q01sfzYuIAp3N2=_48mm",
+    "share": 0.149
+   }
+  ],
+  "coverage": 0.93,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "MAXTube Internal Support (REV)",
+  "group": "Structure",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 160,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "2fe7e28def11e4c2a4c5f12b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "b0b6e54b-9dd1-4961-8216-b62b3b0f0995",
+  "pick": [
+   {
+    "name": "MAXTube Internal Support (2\" x 1\" x 1/16\" Tube)",
+    "partNumber": "REV-21-3620",
+    "configurationKey": "",
+    "share": 0.33
+   },
+   {
+    "name": "MAXTube Internal Support (2\" x 1\" Classic Normal MAXTube)",
+    "partNumber": "REV-21-2715",
+    "configurationKey": "List_e3xW4LkZkfUeXg=_2_x1___Classic",
+    "share": 0.154
+   },
+   {
+    "name": "MAXTube Internal Support (2\" x 1\" x 1/8\" Tube)",
+    "partNumber": "REV-21-3619",
+    "configurationKey": "List_e3xW4LkZkfUeXg=_2__x_1____1_16__Wall0",
+    "share": 0.12
+   },
+   {
+    "name": "MAXTube Internal Support (1\" x 1\" x 1/16\" Tube)",
+    "partNumber": "REV-21-3717",
+    "configurationKey": "List_e3xW4LkZkfUeXg=_1x1__1_16",
+    "share": 0.097
+   },
+   {
+    "name": "MAXTube Internal Support (1\" x 1\" Classic MAXTube)",
+    "partNumber": "REV-21-2717",
+    "configurationKey": "List_e3xW4LkZkfUeXg=Default",
+    "share": 0.074
+   },
+   {
+    "name": "MAXTube Internal Support (2\" x 1\" Classic Light MAXTube)",
+    "partNumber": "REV-21-2716",
+    "configurationKey": "List_e3xW4LkZkfUeXg=_2__x_1____Classic_Light",
+    "share": 0.063
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 32
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Greyt Telescope Gearbox (WCP)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "WCP"
+  ],
+  "uses": 160,
+  "decision": "NEED (missing)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "1822be61eb996a68afd54913",
+  "elementType": "ASSEMBLY",
+  "insertableId": "965bcc0d-ed90-4787-9f33-23369695126b",
+  "pick": [
+   {
+    "name": "Greyt Telescope Gearbox (WCP)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.391
+   },
+   {
+    "name": "Greyt Telescope Gearbox (WCP)",
+    "partNumber": null,
+    "configurationKey": "List_RZvdo3TjBJ0LiG=_1_5_",
+    "share": 0.135
+   },
+   {
+    "name": "Greyt Telescope Gearbox (WCP)",
+    "partNumber": null,
+    "configurationKey": "List_G260EpuhjBTTmC=_20_25_1",
+    "share": 0.1
+   },
+   {
+    "name": "Greyt Telescope Gearbox (WCP)",
+    "partNumber": null,
+    "configurationKey": "Output_Encoder=true",
+    "share": 0.079
+   }
+  ],
+  "coverage": 0.71,
+  "listed": 36
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#25 Sprocket - 3/8\" Hex Bore (VEX)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 155,
+  "decision": "NEED (missing)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "38ec6ebd93364b0ef6c6cc8b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "f9722496-69bc-46e6-8b47-649fe63670f1",
+  "pick": [
+   {
+    "name": "16t Aluminum Sprocket (#25, 3/8\" Hex Bore, Single Hub)",
+    "partNumber": "217-5833 (Discontinued)",
+    "configurationKey": "",
+    "share": 0.812
+   }
+  ],
+  "coverage": 0.81,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "ION Traction Wheel (REV)",
+  "group": "Wheels",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 155,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "5a2a5b6fb2f5cdf9498ed5e2",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "c95c6cb3-6e75-446b-ab2b-7e2d1583a7aa",
+  "pick": [
+   {
+    "name": "2\" ION Traction Wheel (60A, MAXSpline Bore)",
+    "partNumber": "REV-21-2422",
+    "configurationKey": "",
+    "share": 0.365
+   },
+   {
+    "name": "4\" ION Traction Wheel (60A, MAXSpline Bore)",
+    "partNumber": "REV-21-2424",
+    "configurationKey": "List_MhOwXhvzGQp5bI=_4____Hard",
+    "share": 0.244
+   },
+   {
+    "name": "3\" ION Traction Wheel (60A, MAXSpline Bore)",
+    "partNumber": "REV-21-2423",
+    "configurationKey": "List_MhOwXhvzGQp5bI=_3____Hard",
+    "share": 0.173
+   },
+   {
+    "name": "6\" ION Traction Wheel (60A, MAXSpline Bore)",
+    "partNumber": "REV-21-2426",
+    "configurationKey": "List_MhOwXhvzGQp5bI=_6____Hard",
+    "share": 0.173
+   }
+  ],
+  "coverage": 0.95,
+  "listed": 10
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Elevator Chain Drive Plate (TTB)",
+  "group": "Structure",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 153,
+  "decision": "NEED (missing)",
+  "documentId": "b0e317da377b0565c96fc265",
+  "versionId": "4a7c76d786b648b09dc8e6ce",
+  "elementId": "93638e90e4ef566e7be8535f",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "eb2e8b16-9fd0-43c2-8d94-1a49f26424aa",
+  "pick": [
+   {
+    "name": "Top Elevator Bearing Plate",
+    "partNumber": "ELEV-DRIVE-002",
+    "configurationKey": "",
+    "share": 0.869
+   }
+  ],
+  "coverage": 0.87,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "VersaHex Adapter (VEX)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 152,
+  "decision": "NEED (missing)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "25bc1b523a938983b845df9b",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "0ad8a50a-9807-460b-a113-9521695c441b",
+  "pick": [
+   {
+    "name": "1/2\" VersaHex Adapter (1/4\" L, 3/8\" Hex Bore, V2, Steel)",
+    "partNumber": "217-7949",
+    "configurationKey": "",
+    "share": 0.854
+   }
+  ],
+  "coverage": 0.85,
+  "listed": 9
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Bumper Mounting Stud (MCM)",
+  "group": "Bumper Mounting",
+  "vendors": [
+   "MCM"
+  ],
+  "uses": 151,
+  "decision": "NEED (missing)",
+  "documentId": "c559dc1b8f5457e1ea9357b1",
+  "versionId": "dc9f4e7eabd283b750628255",
+  "elementId": "b3eda92400a77f53717826e6",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "b8325446-ed5f-48b3-bb1c-b8fbd6dd2f25",
+  "pick": [
+   {
+    "name": "5/16-18 Bumper Mounting Stud (1-1/2\" L)",
+    "partNumber": "97590A440",
+    "configurationKey": "",
+    "share": 0.523
+   },
+   {
+    "name": "1/4-20 Bumper Mounting Stud (1-1/2\" L)",
+    "partNumber": "97590A340",
+    "configurationKey": "List_hDXDGs36EeNvm9=Default",
+    "share": 0.477
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Push-On External Retaining Ring",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "MCM",
+   "REV"
+  ],
+  "uses": 151,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "f0dac7892927913aced1c966",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "429c4eb3-b174-411a-9bd6-f20d9b22337b",
+  "pick": [
+   {
+    "name": "8mm Push-On External Retaining Ring",
+    "partNumber": "98430A132",
+    "configurationKey": "",
+    "share": 0.82
+   }
+  ],
+  "coverage": 0.82,
+  "listed": 6
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Luma P1",
+  "group": "Sensors & Cameras",
+  "vendors": [],
+  "uses": 147,
+  "decision": "NEED (missing)",
+  "documentId": "990a1de0f0e5dded8f3cec1b",
+  "versionId": "b569e2bd005e19abd4ac33e7",
+  "elementId": "f6a3c877dc49e9e75182c549",
+  "elementType": "ASSEMBLY",
+  "insertableId": "add56a97-e007-46f1-b0a4-4254ff9b2905",
+  "pick": [
+   {
+    "name": "Luma P1",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.409
+   },
+   {
+    "name": "Luma P1",
+    "partNumber": null,
+    "configurationKey": "Airflow_Spacer=false",
+    "share": 0.23
+   },
+   {
+    "name": "Luma P1",
+    "partNumber": null,
+    "configurationKey": "Show_FOV=false",
+    "share": 0.109
+   },
+   {
+    "name": "Luma P1",
+    "partNumber": null,
+    "configurationKey": "Simplified_Model=false",
+    "share": 0.096
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 8
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Traction Wheel (VEX)",
+  "group": "Wheels",
+  "vendors": [
+   "VEX"
+  ],
+  "uses": 147,
+  "decision": "NEED (missing)",
+  "documentId": "8293a9c30ec90f3f3078fde2",
+  "versionId": "f080f573743e308adfbe756d",
+  "elementId": "7a705f5f066301e820b03189",
+  "elementType": "ASSEMBLY",
+  "insertableId": "aef75ac8-60e6-41c3-8a84-febdf8985b8a",
+  "pick": [
+   {
+    "name": "4.25\" Traction Wheel (1\" WD)",
+    "partNumber": "217-2588",
+    "configurationKey": "",
+    "share": 0.746
+   },
+   {
+    "name": "6.25\" Traction Wheel (1\" WD)",
+    "partNumber": "217-2589",
+    "configurationKey": "List_6CZjLXpW2SrOrL=_6_25_",
+    "share": 0.145
+   }
+  ],
+  "coverage": 0.89,
+  "listed": 6
+ },
+ {
+  "lib": "config-lib",
+  "name": "S - Clamping Mount (GB)",
+  "group": "Structure",
+  "vendors": [
+   "GB"
+  ],
+  "uses": 146,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "d27f6611d9012810fbaf7f9a",
+  "versionId": "e023fa3ffe1390d1f2f2b5bb",
+  "elementId": "d8be578c9c0e6415b8176091",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "5f3d8b3f-9846-44af-85d9-a40f3ace1171",
+  "pick": [
+   {
+    "name": "1 Side 2 Post 36mm Bore Clamping Mount",
+    "partNumber": null,
+    "configurationKey": "List_pMXVwT4rFcadne=_36",
+    "share": 0.388
+   },
+   {
+    "name": "1 Side 2 Post 32mm Bore Clamping Mount",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.256
+   },
+   {
+    "name": "2 Side 2 Post 36mm Bore Clamping Mount",
+    "partNumber": null,
+    "configurationKey": "List_pMXVwT4rFcadne=_36;List_xUmLpg8NH1tcuF=_1_Side_2_Post",
+    "share": 0.215
+   }
+  ],
+  "coverage": 0.86,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "SWYFT Nano Servo",
+  "group": "Motors & Servos",
+  "vendors": [
+   "SWYFT"
+  ],
+  "uses": 144,
+  "decision": "NEED (missing)",
+  "documentId": "1e490f667f2060acc06d66b0",
+  "versionId": "10c0d00e492c5231f90f1b24",
+  "elementId": "ae608af1e99fb1544c5ffe44",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "98ea3db5-ce5f-4a6b-b956-d6273c394d93",
+  "pick": [
+   {
+    "name": "SWYFT Nano Servo",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "config-lib",
+  "name": "Throughbore Encoders",
+  "group": "Electronics",
+  "vendors": [
+   "REV",
+   "ELC",
+   "MB",
+   "SO"
+  ],
+  "uses": 143,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "a17c3f45387f5824075bd871",
+  "versionId": "eaa1f0acd9cf9313db6bbf52",
+  "elementId": "da9a6419989320ea8979ac2f",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "9639c5c9-e1fe-4349-a293-54725c19518f",
+  "pick": [
+   {
+    "name": "Absolute Encoder (REV)",
+    "partNumber": null,
+    "configurationKey": "List_DVEVpzKOUVpYqc=REV",
+    "share": 0.538
+   },
+   {
+    "name": "Absolute Encoder (MB)",
+    "partNumber": null,
+    "configurationKey": "",
+    "share": 0.357
+   }
+  ],
+  "coverage": 0.9,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Servo Adapter, 25t Input (REV)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 141,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "11336d8b88be36d6b4925e10",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "21785f8c-c67a-452d-81bb-8bb9ac70bc8b",
+  "pick": [
+   {
+    "name": "1/2\" Rounded Hex Servo Adapter (25t Input)",
+    "partNumber": "REV-21-2892",
+    "configurationKey": "",
+    "share": 0.823
+   }
+  ],
+  "coverage": 0.82,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Shaft Collar (SWYFT)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "SWYFT"
+  ],
+  "uses": 138,
+  "decision": "NEED (missing)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "ade94dd95e09fd3079e759f4",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "628b8046-8c9f-4ca2-a7c3-0fe0b861b724",
+  "pick": [
+   {
+    "name": "1/2\" Hex Clamping Shaft Collar (High Strength)",
+    "partNumber": "SR-HUB-01",
+    "configurationKey": "",
+    "share": 0.543
+   },
+   {
+    "name": "8mm Round Shaft Collar (Set Screw)",
+    "partNumber": "SR-COLLAR-8mm-SETSCREW",
+    "configurationKey": "List_JYqg9z85d6Rvtz=_8mm_Round",
+    "share": 0.188
+   },
+   {
+    "name": "8mm Round Shaft Collar (Clamping)",
+    "partNumber": "SR-COLLAR-8mm-CLAMPING",
+    "configurationKey": "List_JYqg9z85d6Rvtz=_8mm_Round_Clamping",
+    "share": 0.109
+   }
+  ],
+  "coverage": 0.84,
+  "listed": 7
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Zinc-V Step-Down Regulator",
+  "group": "Control System",
+  "vendors": [],
+  "uses": 138,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "b6e4e62116f44cb967013855",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "a361b501-c2d1-442f-8656-a0c15e896c25",
+  "pick": [
+   {
+    "name": "Zinc-V Step-Down Regulator",
+    "partNumber": "zinc-v",
+    "configurationKey": "",
+    "share": 0.783
+   },
+   {
+    "name": "Zinc-V Step-Down Regulator",
+    "partNumber": "zinc-v",
+    "configurationKey": "List_F8YRWnHpPaqsER=Full_Detail",
+    "share": 0.123
+   }
+  ],
+  "coverage": 0.91,
+  "listed": 3
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#25 Chain Idler Sprocket (LAI)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "LAI"
+  ],
+  "uses": 133,
+  "decision": "NEED (missing)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "83aea52a64dd223e166ac4d4",
+  "elementType": "ASSEMBLY",
+  "insertableId": "081846a5-37db-464a-bd9e-178ea03a3129",
+  "pick": [
+   {
+    "name": "#25 Chain Idler Sprocket (LAI)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Belt Tensioner - Closed Loop (LAI)",
+  "group": "Pulleys & Belt Accessories",
+  "vendors": [
+   "LAI"
+  ],
+  "uses": 132,
+  "decision": "NEED (missing)",
+  "documentId": "7348c911d6b36d3b222c1dfe",
+  "versionId": "5db200ca6057ca8ec4e643fd",
+  "elementId": "b473f1fe9e8a0ecd64e63485",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "ffe7968a-4c96-402c-8dbc-74afa47f9a7d",
+  "pick": [
+   {
+    "name": "Belt Tensioner - Closed Loop (LAI)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Servo Horn - 25t Input (REV)",
+  "group": "Shaft & Bearing Accessories",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 132,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "871d0cad06b1c23db69c5d1e",
+  "versionId": "96dcf73d9a1fac9d5508c552",
+  "elementId": "5962988558e93ce4898face7",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "b60aec6b-7059-4a9e-afa2-94793000d94b",
+  "pick": [
+   {
+    "name": "Aluminum Servo Horn V2",
+    "partNumber": "REV-41-1828",
+    "configurationKey": "",
+    "share": 0.705
+   },
+   {
+    "name": "Aluminum Double Servo Arm",
+    "partNumber": "REV-41-1820",
+    "configurationKey": "List_aej2OWBkthG4dC=Aluminum_Double_Servo_Arm",
+    "share": 0.295
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "NEO Vortex Solo Adapter",
+  "group": "Control System",
+  "vendors": [],
+  "uses": 131,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "42fa14634bb2b746fb6f9829",
+  "elementType": "ASSEMBLY",
+  "insertableId": "2a6f5281-cbe7-407c-9406-014930471f5c",
+  "pick": [
+   {
+    "name": "NEO Vortex Solo Adapter",
+    "partNumber": "REV-11-2828",
+    "configurationKey": "",
+    "share": 0.954
+   }
+  ],
+  "coverage": 0.95,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "#35 Sprocket - 1/2\" Hex Bore (TTB)",
+  "group": "Sprockets & Chain Accessories",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 130,
+  "decision": "NEED (missing)",
+  "documentId": "a7548e2dd12e2a920f212fae",
+  "versionId": "adec08a8f5ff1338e5c1976f",
+  "elementId": "dcc120db65e6d812533added",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "2235edb2-73b9-46a9-8760-5f48052e310f",
+  "pick": [
+   {
+    "name": "10t Steel Sprocket (#35, 1/2\" Hex Bore, Double Hub)",
+    "partNumber": "TTB-0257",
+    "configurationKey": "",
+    "share": 0.877
+   }
+  ],
+  "coverage": 0.88,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "MitoCANdria",
+  "group": "Control System",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 130,
+  "decision": "NEED (missing)",
+  "documentId": "913294293c53429a987b0e72",
+  "versionId": "1935affef663e243a4b4ba57",
+  "elementId": "7a86611b933e271500e43a7e",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "aca2631d-78bf-4bb3-8151-e24b0d68976f",
+  "pick": [
+   {
+    "name": "MitoCANdria",
+    "partNumber": "TTB-0237",
+    "configurationKey": "",
+    "share": 0.9
+   }
+  ],
+  "coverage": 0.9,
+  "listed": 2
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "1\" Linear Motion Kit (REV)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "REV"
+  ],
+  "uses": 126,
+  "decision": "NEED (ours uncoloured)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "4d91b7b4b798fbe69068ffe3",
+  "elementType": "ASSEMBLY",
+  "insertableId": "be0fa091-dfa3-4413-be20-8a6325dbb3b6",
+  "pick": [
+   {
+    "name": "1\" Linear Motion Kit (REV)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Rope Tensioning Cam (TTB)",
+  "group": "Linear Mechanism Components",
+  "vendors": [
+   "TTB"
+  ],
+  "uses": 125,
+  "decision": "NEED (missing)",
+  "documentId": "f984b6b78196881d9906e72e",
+  "versionId": "c943e74bfaf1c16445719ea3",
+  "elementId": "52310f05e075e4daed365399",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "2475f299-f4e7-4496-a1cc-e2943855aae9",
+  "pick": [
+   {
+    "name": "Rope Tensioning Cam (TTB)",
+    "partNumber": "",
+    "configurationKey": "",
+    "share": 1.0
+   }
+  ],
+  "coverage": 1.0,
+  "listed": 1
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Bumper Mounting Nut (MCM)",
+  "group": "Bumper Mounting",
+  "vendors": [
+   "MCM"
+  ],
+  "uses": 120,
+  "decision": "NEED (missing)",
+  "documentId": "c559dc1b8f5457e1ea9357b1",
+  "versionId": "dc9f4e7eabd283b750628255",
+  "elementId": "a06cdf4bafb736feb936cfb7",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "e056b60b-dd1e-42e5-94f9-d8103e9aca0d",
+  "pick": [
+   {
+    "name": "5/16-18 Flanged Nylon-Insert Locknut (0.68\" OD)",
+    "partNumber": "93298A120",
+    "configurationKey": "",
+    "share": 0.481
+   },
+   {
+    "name": "1/4-20 Flanged Nylon-Insert Locknut (0.56\" OD)",
+    "partNumber": "93298A110",
+    "configurationKey": "List_J1IX9zOPLCa951=_1_4_20",
+    "share": 0.435
+   }
+  ],
+  "coverage": 0.92,
+  "listed": 4
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "Fitting (KOP, Parker)",
+  "group": "Pneumatics",
+  "vendors": [
+   "Parker"
+  ],
+  "uses": 119,
+  "decision": "NEED (missing)",
+  "documentId": "b03982302b9bdf74a4b349e0",
+  "versionId": "0f095f8e6b9cc57402b3d77e",
+  "elementId": "44b7775b7fd2132a95732e3c",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "57f5724e-7922-4901-9879-94ec800490e0",
+  "pick": [
+   {
+    "name": "Brass Pneumatic Union Tee (1/8\" NPT, Parker)",
+    "partNumber": "2203P-2",
+    "configurationKey": "",
+    "share": 0.336
+   },
+   {
+    "name": "Push-Connect Male Connector (1/8\" NPT to 1/4\" Tube)",
+    "partNumber": "W68PLP-4-2",
+    "configurationKey": "List_Zj7t0qKAJsYZbb=Prestolok_Male_Connector",
+    "share": 0.227
+   },
+   {
+    "name": "Brass Pneumatic Hex Nipple (1/8\" NPT, Parker)",
+    "partNumber": "216P-2",
+    "configurationKey": "List_Zj7t0qKAJsYZbb=_1_8__Hex_Nipple",
+    "share": 0.143
+   },
+   {
+    "name": "Push-Connect Elbow Connector (1/8\" NPT to 1/4\" Tube)",
+    "partNumber": "W369PLP-4-2",
+    "configurationKey": "List_Zj7t0qKAJsYZbb=Prestolok_Elbow_Connector",
+    "share": 0.126
+   }
+  ],
+  "coverage": 0.83,
+  "listed": 10
+ },
+ {
+  "lib": "frc-design-lib",
+  "name": "ThriftyCam",
+  "group": "Sensors & Cameras",
+  "vendors": [],
+  "uses": 119,
+  "decision": "NEED (missing)",
+  "documentId": "990a1de0f0e5dded8f3cec1b",
+  "versionId": "b569e2bd005e19abd4ac33e7",
+  "elementId": "ba42c686c987405bbade724d",
+  "elementType": "PARTSTUDIO",
+  "insertableId": "e6e96763-b6d0-407b-8d4f-b7166df94db1",
+  "pick": [
+   {
+    "name": "ThriftyCam (80 Degree Lens)",
+    "partNumber": "TTB-0241",
+    "configurationKey": "",
+    "share": 0.646
+   }
+  ],
+  "coverage": 0.65,
+  "listed": 4
+ }
+]
