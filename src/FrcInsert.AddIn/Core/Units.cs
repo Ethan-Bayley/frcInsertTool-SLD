@@ -7,7 +7,7 @@ namespace FrcInsert.Core
     /// <summary>
     /// Length units for number boxes: what a value typed with or without a unit means, and conversions.
     /// "25.4", "25.4mm", "1in", "1 in", "1\"", "1/2in", "1 1/2\"", "2.5cm", "0.1m", "1ft", "3'" and sums like
-    /// "1in + 5mm" all work; a number without a unit is in the box's unit.
+    /// "19*2", "1in + 5mm" or "(100 - 2*3.5)/2" all work; a number without a unit is in the box's unit.
     /// </summary>
     public static class Units
     {
@@ -47,66 +47,137 @@ namespace FrcInsert.Core
 
         public static double Convert(double value, string from, string to) => value * MetresPer(from) / MetresPer(to);
 
-        // one term: a number (1, 1.5, .5, 1/2, 1 1/2) and an optional unit
-        static readonly Regex Term = new Regex(
-            "^\\s*(?<num>(?:\\d+\\s+\\d+/\\d+)|(?:\\d+/\\d+)|(?:\\d*\\.?\\d+))\\s*(?<unit>mm|cm|m|in|inch|inches|ft|feet|foot|\"|″|''|'|′)?\\s*$",
-            RegexOptions.IgnoreCase);
-
         /// <summary>
-        /// Parses a length typed in a box whose unit is <paramref name="boxUnit"/>. Returns the value in
-        /// <paramref name="unit"/>: the one the person typed if they typed exactly one, else the box's.
+        /// Works out what was typed in a box whose unit is <paramref name="boxUnit"/>: a number or a sum with + - * / and
+        /// brackets. Returns the value in <paramref name="unit"/>: the one the person typed if they typed exactly one,
+        /// else the box's. False when it isn't a sum yet (still being typed), or makes no sense ("2in * 3in", "1/0").
         /// </summary>
         public static bool TryParse(string text, string boxUnit, out double value, out string unit)
         {
             value = 0; unit = Length(boxUnit) ?? boxUnit;
             if (string.IsNullOrWhiteSpace(text)) return false;
-            // split "1in + 5mm - 2mm" into signed terms
-            var terms = Regex.Split(text.Trim(), "(?<=[0-9a-zA-Z\"'′″])\\s*(?=[+-])");
-            double metres = 0;
-            string onlyUnit = null;
-            var mixed = false;
-            foreach (var raw in terms)
-            {
-                var t = raw.Trim();
-                var sign = 1.0;
-                if (t.StartsWith("+")) t = t.Substring(1);
-                else if (t.StartsWith("-")) { sign = -1; t = t.Substring(1); }
-                var m = Term.Match(t);
-                if (!m.Success || !TryNumber(m.Groups["num"].Value, out var n)) return false;
-                var u = m.Groups["unit"].Success ? Length(m.Groups["unit"].Value) : null;
-                if (u == null && !IsLength(boxUnit))
-                {
-                    if (terms.Length > 1) return false;   // sums only make sense for lengths
-                    value = sign * n;
-                    return true;
-                }
-                var termUnit = u ?? Length(boxUnit);
-                if (onlyUnit == null) onlyUnit = termUnit; else if (onlyUnit != termUnit) mixed = true;
-                metres += sign * n * MetresPer(termUnit);
-            }
-            unit = !mixed && onlyUnit != null ? onlyUnit : Length(boxUnit) ?? "mm";
-            value = metres / MetresPer(unit);
+            if (!new Sum(text, boxUnit).TryRun(out var q)) return false;
+            value = q.Value;
+            unit = q.Unit ?? unit;
             return true;
         }
 
-        static bool TryNumber(string s, out double v)
+        /// <summary>A number in a sum: a length in <see cref="Unit"/>, or a plain number when that is null.</summary>
+        struct Quantity
         {
-            s = s.Trim();
-            var mixed = Regex.Match(s, "^(\\d+)\\s+(\\d+)/(\\d+)$");
-            if (mixed.Success)
+            public double Value;
+            public string Unit;
+            public Quantity(double value, string unit) { Value = value; Unit = unit; }
+            public double In(string unit) => Unit == unit ? Value : Convert(Value, Unit, unit);
+        }
+
+        /// <summary>
+        /// The calculator behind the number boxes. A plain number times or over a length scales it ("2 * 1in" is 2 in);
+        /// added to a length, it is in the box's unit ("1in + 5" in a mm box is 30.4 mm).
+        /// </summary>
+        sealed class Sum
+        {
+            static readonly Regex Number = new Regex("\\G(?:(?<whole>\\d+)\\s+(?<top>\\d+)\\s*/\\s*(?<bottom>\\d+)|(?<num>\\d+\\.?\\d*|\\.\\d+))");
+            static readonly Regex UnitText = new Regex("\\G(?:mm|cm|m|inches|inch|in|feet|foot|ft|\"|″|''|'|′)(?!(?!x)[a-z])", RegexOptions.IgnoreCase);
+
+            readonly string _s, _box, _boxUnit;
+            int _i, _depth;
+
+            public Sum(string text, string boxUnit) { _s = text.Trim(); _box = Length(boxUnit); _boxUnit = (boxUnit ?? "").Trim(); }
+
+            public bool TryRun(out Quantity q)
             {
-                v = double.Parse(mixed.Groups[1].Value, CultureInfo.InvariantCulture) +
-                    double.Parse(mixed.Groups[2].Value, CultureInfo.InvariantCulture) / double.Parse(mixed.Groups[3].Value, CultureInfo.InvariantCulture);
+                if (_s.StartsWith("=")) _i = 1;                  // as in a spreadsheet
+                if (!Add(out q)) return false;
+                Space();
+                return _i == _s.Length && !double.IsNaN(q.Value) && !double.IsInfinity(q.Value);
+            }
+
+            void Space() { while (_i < _s.Length && char.IsWhiteSpace(_s[_i])) _i++; }
+
+            bool Take(string anyOf, out char c)
+            {
+                Space();
+                c = _i < _s.Length ? _s[_i] : '\0';
+                if (c == '\0' || anyOf.IndexOf(c) < 0) return false;
+                _i++;
                 return true;
             }
-            var frac = Regex.Match(s, "^(\\d+)/(\\d+)$");
-            if (frac.Success)
+
+            bool Add(out Quantity left)
             {
-                var d = double.Parse(frac.Groups[2].Value, CultureInfo.InvariantCulture);
-                v = d == 0 ? 0 : double.Parse(frac.Groups[1].Value, CultureInfo.InvariantCulture) / d;
-                return d != 0;
+                if (!Multiply(out left)) return false;
+                while (Take("+-−", out var op))
+                {
+                    if (!Multiply(out var right)) return false;
+                    var sign = op == '+' ? 1 : -1;
+                    if (left.Unit == right.Unit) { left.Value += sign * right.Value; continue; }
+                    if (_box == null && (left.Unit == null || right.Unit == null)) return false;      // "5 teeth + 1in"
+                    var unit = _box ?? left.Unit;
+                    double InBox(Quantity x) => x.Unit == null ? x.Value : x.In(unit);
+                    left = new Quantity(InBox(left) + sign * InBox(right), unit);
+                }
+                return true;
             }
-            return double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out v);
+
+            bool Multiply(out Quantity left)
+            {
+                if (!Signed(out left)) return false;
+                while (Take("*/xX×÷", out var op))
+                {
+                    if (!Signed(out var right)) return false;
+                    if (op != '/' && op != '÷')
+                    {
+                        if (left.Unit != null && right.Unit != null) return false;                    // an area
+                        left = new Quantity(left.Value * right.Value, left.Unit ?? right.Unit);
+                    }
+                    else if (right.Value == 0) return false;
+                    else if (left.Unit != null && right.Unit != null) left = new Quantity(left.In(right.Unit) / right.Value, null);
+                    else left = new Quantity(left.Value / right.Value, left.Unit ?? right.Unit);      // "1/2in" is half an inch
+                }
+                return true;
+            }
+
+            bool Signed(out Quantity q)
+            {
+                var negative = false;
+                while (Take("+-−", out var sign)) negative ^= sign != '+';
+                if (!Single(out q)) return false;
+                if (negative) q.Value = -q.Value;
+                return true;
+            }
+
+            bool Single(out Quantity q)
+            {
+                q = default(Quantity);
+                if (Take("(", out _))
+                {
+                    if (++_depth > 50 || !Add(out q) || !Take(")", out _)) return false;
+                    _depth--;
+                }
+                else
+                {
+                    Space();
+                    var m = Number.Match(_s, _i);
+                    if (!m.Success) return false;
+                    double D(string group) => double.Parse(m.Groups[group].Value, NumberStyles.Float, CultureInfo.InvariantCulture);
+                    if (m.Groups["num"].Success) q.Value = D("num");
+                    else if (D("bottom") == 0) return false;
+                    else q.Value = D("whole") + D("top") / D("bottom");                                // 1 1/2
+                    _i += m.Length;
+                }
+                Space();
+                var u = UnitText.Match(_s, _i);
+                if (u.Success)
+                {
+                    if (q.Unit != null) return false;                                                 // "(1in) mm"
+                    q.Unit = Length(u.Value);
+                    _i += u.Length;
+                }
+                else if (_box == null && _boxUnit.Length > 0 && string.Compare(_s, _i, _boxUnit, 0, _boxUnit.Length, StringComparison.OrdinalIgnoreCase) == 0)
+                    _i += _boxUnit.Length;                                                            // "45 deg" in a degrees box
+                return true;
+            }
         }
 
         /// <summary>
@@ -118,6 +189,13 @@ namespace FrcInsert.Core
         {
             if (!IsLength(boxUnit) || !TryParse(text, boxUnit, out var v, out var u)) return null;
             return v.ToString("0.######", CultureInfo.InvariantCulture) + " " + u;
+        }
+
+        /// <summary>The same for a box that isn't a length (teeth, degrees): "19*2" -> "38". Null if it isn't a number.</summary>
+        public static string NormaliseNumber(string text, string boxUnit)
+        {
+            if (IsLength(boxUnit) || !TryParse(text, boxUnit, out var v, out var u) || IsLength(u)) return null;
+            return (v.ToString("0.######", CultureInfo.InvariantCulture) + " " + boxUnit).Trim();
         }
 
         /// <summary>"25.4 mm", "1 in": a value for showing in a box.</summary>

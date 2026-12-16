@@ -161,8 +161,22 @@ namespace FrcInsert.UI
                 {
                     if (e.KeyCode != Keys.Enter || e.Modifiers != Keys.None) return;
                     e.Handled = e.SuppressKeyPress = true;
+                    Tidy();
                     InsertClicked?.Invoke();
                 };
+                box.Box.Leave += (s, e) => Tidy();
+                // "4*2" shows as 8, "1in" in a mm box as 25.4 (already read into the bearing as it was typed)
+                void Tidy()
+                {
+                    var unit = Inch ? "in" : "mm";
+                    if (!Units.TryParse(box.Text, unit, out var v, out var u)) return;
+                    var tidy = Units.Convert(v, u, unit).ToString(Inch ? "0.####" : "0.###", CultureInfo.InvariantCulture);
+                    if (tidy == box.Text.Trim()) return;
+                    var was = _updating;
+                    _updating = true;
+                    box.Text = tidy;
+                    _updating = was;
+                }
             }
 
             Theme.Changed += ApplyTheme;

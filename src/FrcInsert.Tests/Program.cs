@@ -408,6 +408,44 @@ namespace FrcInsert.Tests
             P("1ft", "in", 1, "ft");
             P("1in + 5mm", "mm", 30.4, "mm");
             P("10 - 2mm", "mm", 8, "mm");
+            // sums
+            P("19*2", "mm", 38, "mm");
+            P("19 x 2", "in", 38, "in");
+            P("=19×2", "mm", 38, "mm");
+            P("2+3*4", "mm", 14, "mm");
+            P("(2+3)*4", "mm", 20, "mm");
+            P("(100 - 2*3.5)/2", "mm", 46.5, "mm");
+            P("100-10-5", "mm", 85, "mm");
+            P("100/10/2", "mm", 5, "mm");
+            P("-5 + 10", "mm", 5, "mm");
+            P("10 - -5", "mm", 15, "mm");
+            P("2*1in", "mm", 2, "in");
+            P("2x1in", "mm", 2, "in");
+            P("1inx2", "mm", 2, "in");
+            P("3*1 1/2\"", "mm", 4.5, "in");
+            P("3*1/2in", "mm", 1.5, "in");
+            P("(19*2)in", "mm", 38, "in");
+            P("1in + 2*5", "mm", 35.4, "mm");
+            P("2*(1in + 5)", "mm", 60.8, "mm");
+            P("1in/2 + 1in", "mm", 1.5, "in");
+            P("10in/2in", "mm", 5, "mm");
+            P("1ft - 1in", "in", 11, "in");
+            P("5.", "mm", 5, "mm");
+            P("19*2", "", 38, "");
+            P("90/4 deg", "deg", 22.5, "deg");
+            P("45 deg", "deg", 45, "deg");
+            foreach (var bad in new[] { "19*", "*2", "(19*2", "19*2)", "19**2", "1/0", "1/(2-2)", "2in*3in", "5 5", "1..2", "()", "=", "19*2 bolts", "1inmm", "(1in)mm",
+                                        new string('(', 5000) })
+                True(!Units.TryParse(bad, "mm", out _, out _), $"rejects '{(bad.Length > 20 ? "((((…" : bad)}'");
+            True(!Units.TryParse("5 + 1in", "deg", out _, out _), "a length plus a plain number in a box that isn't a length");
+            Eq("38 mm", Units.Normalise("19*2", "mm"));
+            Eq("38", Units.NormaliseNumber("19*2", ""));
+            Eq("22.5 deg", Units.NormaliseNumber("90/4", "deg"));
+            Eq(null, Units.NormaliseNumber("19*2", "mm"), "lengths go through Normalise");
+            var sums = Builtins.Shaft();
+            var typed = VariantResolver.DefaultSelection(sums); typed["Length"] = Units.Normalise("19*2", "mm");
+            var plain = VariantResolver.DefaultSelection(sums); plain["Length"] = "38 mm";
+            Eq(VariantResolver.ConfigurationName(sums, plain), VariantResolver.ConfigurationName(sums, typed), "19*2 is the 38 mm shaft");
             True(Math.Abs(Units.Convert(1, "in", "mm") - 25.4) < 1e-12, "1 in = 25.4 mm");
             True(!Units.TryParse("abc", "mm", out _, out _) && !Units.TryParse("", "mm", out _, out _), "rejects junk");
 

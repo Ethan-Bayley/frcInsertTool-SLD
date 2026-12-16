@@ -234,7 +234,7 @@ namespace FrcInsert.UI
                         var raw = box.Box.Text.Trim();
                         // one value in one unit ("1in + 5" in a mm box is 30.4 mm), the same reading the preview, the
                         // insert and the tidy on leaving the box use
-                        var single = Units.Normalise(raw, unit);
+                        var single = Units.Normalise(raw, unit) ?? Units.NormaliseNumber(raw, unit);
                         if (single != null) raw = single;
                         // a bare number is in the unit the box shows
                         else if (raw.Length > 0 && !System.Text.RegularExpressions.Regex.IsMatch(raw, "[A-Za-z\"'′″°]") && !string.IsNullOrEmpty(unit))
@@ -247,6 +247,7 @@ namespace FrcInsert.UI
                     {
                         if (e.KeyCode != Keys.Enter || e.Modifiers != Keys.None) return;
                         e.Handled = e.SuppressKeyPress = true;   // no beep
+                        Tidy();                                  // "19*2" shows as 38 mm
                         InsertClicked?.Invoke();
                     };
                     void Tidy()
@@ -264,6 +265,8 @@ namespace FrcInsert.UI
                                 Selection[key] = exact;
                             }
                         }
+                        else if (Units.NormaliseNumber(box.Box.Text, unit) is string number && number != box.Box.Text.Trim())
+                            box.Box.Text = number;
                         SelectionChanged?.Invoke();
                     }
                     box.Box.Leave += (s, e) => Tidy();
@@ -276,7 +279,8 @@ namespace FrcInsert.UI
                     _tips.SetToolTip(box.Box, (prm.Min.HasValue || prm.Max.HasValue
                         ? $"{R(prm.Min ?? 0)} to {(prm.Max.HasValue ? R(prm.Max.Value) : "∞")}" : unit) +
                         (Units.IsLength(unit) ? (prm.Suggest != null ? "\nType any value, or pick a common one from the list" : "") +
-                        "\nType any unit: 25 mm, 1 in, 1/2\", 2.5 cm" : ""));
+                        "\nType any unit: 25 mm, 1 in, 1/2\", 2.5 cm" : "") +
+                        "\nSums work too: 19*2, (100 - 6)/2" + (Units.IsLength(unit) ? ", 1in + 5mm" : ""));
                     input = box;
                 }
                 else if (IsBoolean(prm, options))

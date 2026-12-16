@@ -300,7 +300,8 @@ part), saved as `.sldprt`, cached, and copied into `COTS/` with its vendor, part
 ## Units
 
 ⚙ › **Default units** sets what length boxes show: **Metric (mm)**, the default, or **Inch**. Any unit can be typed in
-any length box: `25.4`, `25.4mm`, `1in`, `1"`, `1/2in`, `1 1/2"`, `2.5cm`, `0.1m`, `1ft`, even `1in + 5mm`. A bare number
+any length box: `25.4`, `25.4mm`, `1in`, `1"`, `1/2in`, `1 1/2"`, `2.5cm`, `0.1m`, `1ft`, even `1in + 5mm`. Sums work in every
+number box, with `+ - * /` and brackets: `19*2`, `(100 - 2*3.5)/2`, `3*1/2in`. A bare number
 is in the box's unit, and leaving the box tidies it into that unit (`1in` becomes `25.4 mm`). The value goes into
 SOLIDWORKS exactly as typed, so `152.4 mm` and `6 in` are both exact, and configurations are named in the option's own
 unit, so they are also the same configuration whichever unit the boxes show. Screw lengths stay in the screw's own unit
