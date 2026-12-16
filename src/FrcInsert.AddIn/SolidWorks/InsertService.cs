@@ -84,8 +84,7 @@ namespace FrcInsert.SolidWorks
 
             if (prepared.IsAssembly) throw new UserException($"{part.Name} is an assembly; insert it into an assembly instead.");
             var placed = PlaceInProject(doc, prepared, part);
-            var source2 = part.Mode == PartMode.Variants ? _preparer.OpenFileWithSameName(placed) ?? placed : placed;
-            var feat = ((PartDoc)doc).InsertPart3(source2,
+            var feat = ((PartDoc)doc).InsertPart3(placed,
                 (int)swInsertPartOptions_e.swInsertPartImportSolids, prepared.Configuration ?? "");
             if (feat == null) throw new UserException($"SolidWorks couldn't insert {part.Name} into this part.");
             doc.GraphicsRedraw2();
@@ -139,7 +138,7 @@ namespace FrcInsert.SolidWorks
             // a dropped file opens in its saved configuration, so make the chosen one active
             _preparer.MakeActiveConfiguration(prepared);
             if (doc != null) Reactivate(doc);
-            return isAsm ? PlaceInProject(doc, prepared, part) : prepared.Path;
+            return isAsm ? PlaceInProject(doc, prepared, part) : _preparer.OpenFileWithSameName(prepared.Path) ?? prepared.Path;
         }
 
         /// <summary>Reads which library part/values the selected component came from.</summary>
@@ -176,20 +175,33 @@ namespace FrcInsert.SolidWorks
                 LastNote = "kept in this PC's cache (the document isn't saved yet)";
                 return null;
             }
-            var folder = string.IsNullOrWhiteSpace(settings.CotsFolderName) ? "COTS" : settings.CotsFolderName.Trim();
-            return AppPaths.Ensure(Path.Combine(Path.GetDirectoryName(asmPath), folder));
+            return Path.Combine(Path.GetDirectoryName(asmPath), settings.CotsFolder());
         }
 
         /// <summary>Equation-driven parts are created directly in the COTS folder (one file, many configurations).</summary>
         string ParametricProjectDir(ModelDoc2 asm, CatalogPart part) => part.Mode == PartMode.Parametric ? CotsDir(asm) : null;
 
-        /// <summary>Copies a per-variant file into the COTS folder (parametric files are already there).</summary>
+        /// <summary>
+        /// Puts a per-variant file into the project (parametric files are already there). One copy per project: a copy
+        /// another subsystem already has is used instead, since SOLIDWORKS can't open two files with the same name.
+        /// </summary>
         string PlaceInProject(ModelDoc2 asm, PreparedPart prepared, CatalogPart part)
         {
             if (part.Mode == PartMode.Parametric || prepared.IsAssembly) return prepared.Path;
             var dir = CotsDir(asm);
-            if (dir == null) return prepared.Path;
+            if (dir == null) return _preparer.OpenFileWithSameName(prepared.Path) ?? prepared.Path;
             var target = Path.Combine(dir, Path.GetFileName(prepared.Path));
+            var root = ProjectFiles.Root(Path.GetDirectoryName(dir));
+
+            var twin = _preparer.OpenFileWithSameName(target);
+            if (twin != null && ProjectFiles.Contains(root, twin)) return Shared(root, twin);
+            // the open one belongs to another project (or this PC's cache): this project gets its own, under another name
+            if (twin != null) target = ProjectFiles.OtherName(target, p => _preparer.OpenFileWithSameName(p) != null);
+            else if (!File.Exists(target))
+            {
+                var shared = ProjectFiles.FindInCots(root, Path.GetFileName(dir), Path.GetFileName(target));
+                if (shared != null) return Shared(root, shared);
+            }
 
             if (File.Exists(target))
             {
@@ -201,9 +213,17 @@ namespace FrcInsert.SolidWorks
                 }
                 catch (IOException) { return target; } // locked by something else: keep using it
             }
+            AppPaths.Ensure(dir);
             File.Copy(prepared.Path, target, true);
             File.SetAttributes(target, FileAttributes.Normal);
             return target;
+        }
+
+        string Shared(string root, string path)
+        {
+            AppPaths.WriteLog($"using the project's copy {path}");
+            LastNote = $"shared from {ProjectFiles.Relative(root, Path.GetDirectoryName(path))}";
+            return path;
         }
 
         // Typed as object on purpose: with embedded interop an `object` return is `dynamic`, and dynamic
@@ -223,7 +243,9 @@ namespace FrcInsert.SolidWorks
             {
                 int e = 0, w = 0;
                 if (_sw.OpenDoc6(path, type, (int)swOpenDocOptions_e.swOpenDocOptions_Silent, "", ref e, ref w) == null)
-                    throw new UserException($"Couldn't open {Path.GetFileName(path)} (error {e}).");
+                    throw new UserException((e & (int)swFileLoadError_e.swFileWithSameTitleAlreadyOpen) != 0
+                        ? $"Another file named {Path.GetFileName(path)} is open, and SOLIDWORKS can't open two with the same name. Close the other one and insert again."
+                        : $"Couldn't open {Path.GetFileName(path)} (error {e}).");
             }
             finally
             {

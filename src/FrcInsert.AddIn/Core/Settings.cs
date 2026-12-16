@@ -52,6 +52,7 @@ namespace FrcInsert.Core
         public string CatalogSource { get; set; } = DefaultCatalog;
         public bool CopyIntoProject { get; set; } = true;
         public string CotsFolderName { get; set; } = "COTS";
+        public string CotsFolder() => string.IsNullOrWhiteSpace(CotsFolderName) ? "COTS" : CotsFolderName.Trim();
         /// <summary>No longer used (list pictures have a fixed size); kept so old settings files still load.</summary>
         public int ThumbnailSize { get; set; } = 72;
         public string Theme { get; set; } = "dark";

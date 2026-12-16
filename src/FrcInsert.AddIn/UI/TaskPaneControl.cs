@@ -851,7 +851,7 @@ namespace FrcInsert.UI
         {
             if (_askedUnsaved) return true;
             var doc = isAssembly ? "assembly" : "part";
-            var folder = string.IsNullOrWhiteSpace(_ctx.Settings.CotsFolderName) ? "COTS" : _ctx.Settings.CotsFolderName.Trim();
+            var folder = _ctx.Settings.CotsFolder();
             var answer = MessageBox.Show(this,
                 $"This {doc} hasn't been saved yet, so inserted parts can't go into its {folder} folder. They'd link to files " +
                 $"on this PC only, and be missing on other computers.\n\nSave the {doc} first?\n\n" +

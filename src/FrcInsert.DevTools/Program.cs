@@ -58,6 +58,7 @@ namespace FrcInsert.DevTools
                     case "inspect": return Inspect(Path.GetFullPath(args[1]));
                     case "packandgo-test": return PackAndGoTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
                     case "shaft-test": return ShaftTest(Path.GetFullPath(args[1]));
+                    case "shared-cots-test": return SharedCotsTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
                     case "cut-insert-test": return CutInsertTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
                     case "cut-test": return CutTest(Path.GetFullPath(args[1]), args.Skip(2).ToArray());
                     case "loadaddin-test":
@@ -347,6 +348,113 @@ namespace FrcInsert.DevTools
                 }
             }
             Console.WriteLine(fails == 0 ? "\nCut test passed." : $"\n{fails} cut check(s) FAILED.");
+            return fails == 0 ? 0 : 1;
+        }
+
+        /// <summary>
+        /// shared-cots-test &lt;libraryDir&gt; &lt;outDir&gt; [--own-instance]: two subsystems of one Git project, each with
+        /// its own assembly, plus another project, all inserting the same parts while the others are open. $env:RDL_DLL tests
+        /// another build of the add-in.
+        /// </summary>
+        static int SharedCotsTest(string libraryDir, string outDir)
+        {
+            int fails = 0;
+            void Check(bool ok, string what) { Console.WriteLine((ok ? "  ok    " : "  FAIL  ") + what); if (!ok) fails++; }
+            var dll = System.Environment.GetEnvironmentVariable("RDL_DLL");
+            var asm = System.Reflection.Assembly.LoadFrom(!string.IsNullOrEmpty(dll) ? dll
+                : Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "Release", "FrcInsert.dll")));
+            Console.WriteLine("  add-in: " + asm.Location);
+            Type T(string n) => asm.GetType(n, true);
+            object Func(Type t, object value) => System.Linq.Expressions.Expression.Lambda(typeof(Func<>).MakeGenericType(t),
+                System.Linq.Expressions.Expression.Constant(value, t)).Compile();
+            var libType = T("FrcInsert.Core.Library");
+            var lib = Activator.CreateInstance(libType, libraryDir, null);
+            var catalog = libType.GetMethod("Load").Invoke(lib, null);
+            var preparer = Activator.CreateInstance(T("FrcInsert.SolidWorks.PartPreparer"), _sw, Func(libType, lib));
+            var settingsType = T("FrcInsert.Core.Settings");
+            var inserter = Activator.CreateInstance(T("FrcInsert.SolidWorks.InsertService"), _sw, preparer, Func(settingsType, Activator.CreateInstance(settingsType)));
+            object Vendor(string id) => catalog.GetType().GetMethod("Find").Invoke(catalog, new object[] { id });
+            var mount = Vendor("gb-1204-series-gusseted-angle-mount");
+            var rex = Vendor("gb-12mm-rex-shaft");
+            var shaft = T("FrcInsert.Core.Builtins").GetMethod("Shaft").Invoke(null, null);
+            Dictionary<string, string> D(params string[] kv) => Enumerable.Range(0, kv.Length / 2).ToDictionary(i => kv[i * 2], i => kv[i * 2 + 1]);
+            var resolver = T("FrcInsert.Core.VariantResolver");
+            Dictionary<string, string> Default(object part) => new Dictionary<string, string>(
+                (IDictionary<string, string>)resolver.GetMethod("DefaultSelection").Invoke(null, new[] { part }));
+
+            if (Directory.Exists(outDir)) Directory.Delete(outDir, true);
+            Directory.CreateDirectory(Path.Combine(outDir, "robot", ".git"));
+            Directory.CreateDirectory(Path.Combine(outDir, "other", ".git"));
+            int e = 0, w = 0;
+            ModelDoc2 New(params string[] path)
+            {
+                var file = Path.Combine(new[] { outDir }.Concat(path).ToArray());
+                Directory.CreateDirectory(Path.GetDirectoryName(file));
+                var d = (ModelDoc2)_sw.NewDocument(_sw.GetUserPreferenceStringValue((int)swUserPreferenceStringValue_e.swDefaultTemplateAssembly), 0, 0, 0);
+                d.Extension.SaveAs3(file, 0, (int)swSaveAsOptions_e.swSaveAsOptions_Silent, null, null, ref e, ref w);
+                return d;
+            }
+            void Insert(string step, ModelDoc2 into, object part, Dictionary<string, string> sel, string want)
+            {
+                _sw.ActivateDoc3(into.GetTitle(), false, (int)swRebuildOnActivation_e.swDontRebuildActiveDoc, ref e);
+                var count = Components((AssemblyDoc)into).Count;
+                try
+                {
+                    var got = (string)inserter.GetType().GetMethod("Insert").Invoke(inserter, new object[] { part, sel, null, null });
+                    var comps = Components((AssemblyDoc)into);
+                    got = got.Substring(outDir.Length + 1);
+                    Check(got.Equals(want, StringComparison.OrdinalIgnoreCase) && comps.Count == count + 1 &&
+                          comps.Any(c => c.GetPathName().EndsWith(want, StringComparison.OrdinalIgnoreCase)),
+                        $"{step}: {got}" + (got == want ? "" : $" (want {want})") + "  " + inserter.GetType().GetProperty("LastNote").GetValue(inserter));
+                }
+                catch (System.Reflection.TargetInvocationException x) { Check(false, $"{step}: {x.InnerException.Message}"); }
+            }
+            void Save(ModelDoc2 d) => d.Save3((int)swSaveAsOptions_e.swSaveAsOptions_Silent, ref e, ref w);
+            const string mountFile = "gb-1204-series-gusseted-angle-mount__1-1.SLDPRT", rexFile = "gb-12mm-rex-shaft__Stainless-Steel-cut-77.7mm.SLDPRT";
+            var rexSel = D("Type", "Stainless Steel", "Length", "77.7 mm");
+            Dictionary<string, string> Shaft(string l) => D("Shape", "Round", "Size", "10 mm", "Length", l, "End1", "Plain", "End2", "Plain");
+            var mountSel = Default(mount);
+
+            var intake = New("robot", "Intake", "Intake.SLDASM");
+            Insert("intake, mount", intake, mount, mountSel, "robot\\Intake\\COTS\\" + mountFile);
+            Insert("intake, cut shaft", intake, rex, rexSel, "robot\\Intake\\COTS\\" + rexFile);
+            Insert("intake, built shaft", intake, shaft, Shaft("50 mm"), "robot\\Intake\\COTS\\frc-shaft.SLDPRT");
+            Save(intake);
+            var transition = New("robot", "Transition", "Transition.SLDASM");
+            // what an earlier failed insert left behind
+            Directory.CreateDirectory(Path.Combine(outDir, "robot", "Transition", "COTS"));
+            File.Copy(Path.Combine(outDir, "robot", "Intake", "COTS", mountFile), Path.Combine(outDir, "robot", "Transition", "COTS", mountFile));
+            Insert("transition, same mount", transition, mount, mountSel, "robot\\Intake\\COTS\\" + mountFile);
+            Insert("transition, same cut shaft", transition, rex, rexSel, "robot\\Intake\\COTS\\" + rexFile);
+            Insert("transition, another built shaft", transition, shaft, Shaft("60 mm"), "robot\\Intake\\COTS\\frc-shaft.SLDPRT");
+            Save(transition);
+            var other = New("other", "Other.SLDASM");
+            Insert("another project, same mount", other, mount, mountSel, "other\\COTS\\" + mountFile.Replace(".SLDPRT", " (2).SLDPRT"));
+            Insert("another project, mount again", other, mount, mountSel, "other\\COTS\\" + mountFile.Replace(".SLDPRT", " (2).SLDPRT"));
+            Insert("another project, built shaft", other, shaft, Shaft("70 mm"), "other\\COTS\\frc-shaft (2).SLDPRT");
+            Save(other);
+            _sw.CloseAllDocuments(true);
+
+            // the other subsystem closed: still one copy
+            var climber = New("robot", "Climber", "Climber.SLDASM");
+            Insert("intake closed, cut shaft", climber, rex, rexSel, "robot\\Intake\\COTS\\" + rexFile);
+            Insert("intake closed, built shaft", climber, shaft, Shaft("80 mm"), "robot\\Intake\\COTS\\frc-shaft.SLDPRT");
+            Save(climber);
+            _sw.CloseAllDocuments(true);
+
+            // Intake open with its parts lightweight
+            var light = (ModelDoc2)_sw.OpenDoc6(Path.Combine(outDir, "robot", "Intake", "Intake.SLDASM"), (int)swDocumentTypes_e.swDocASSEMBLY,
+                (int)(swOpenDocOptions_e.swOpenDocOptions_Silent | swOpenDocOptions_e.swOpenDocOptions_OverrideDefaultLoadLightweight | swOpenDocOptions_e.swOpenDocOptions_LoadLightweight), "", ref e, ref w);
+            Console.WriteLine("        intake reopened, component states: " + string.Join(",", Components((AssemblyDoc)light).Select(c => c.GetSuppression2())));
+            var shooter = New("robot", "Shooter", "Shooter.SLDASM");
+            Insert("intake lightweight, mount", shooter, mount, mountSel, "robot\\Intake\\COTS\\" + mountFile);
+            Insert("intake lightweight, built shaft", shooter, shaft, Shaft("90 mm"), "robot\\Intake\\COTS\\frc-shaft.SLDPRT");
+            Insert("shooter, its own new length", shooter, rex, D("Type", "Stainless Steel", "Length", "91.3 mm"), "robot\\Shooter\\COTS\\" + rexFile.Replace("77.7", "91.3"));
+            Save(shooter);
+
+            foreach (var f in Directory.GetFiles(outDir, "*.SLDPRT", SearchOption.AllDirectories).Where(f => !Path.GetFileName(f).StartsWith("~")))
+                Console.WriteLine("        " + f.Substring(outDir.Length + 1));
+            Console.WriteLine(fails == 0 ? "\nShared COTS test passed." : $"\n{fails} check(s) FAILED.");
             return fails == 0 ? 0 : 1;
         }
 

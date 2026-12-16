@@ -310,8 +310,18 @@ namespace FrcInsert.SolidWorks
                 int errors = 0, warnings = 0;
                 var options = (int)swSaveAsOptions_e.swSaveAsOptions_Silent;
                 if (isAsm) options |= (int)swSaveAsOptions_e.swSaveAsOptions_SaveReferenced;
-                if (!doc.Extension.SaveAs3(target, (int)swSaveAsVersion_e.swSaveAsCurrentVersion, options, null, null, ref errors, ref warnings))
+                // a project's copy of this part is open: SOLIDWORKS won't save a second file with that name, so rename it after
+                var saveAs = !isAsm && OpenFileWithSameName(target) != null
+                    ? Path.Combine(outDir, "importing-" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".SLDPRT") : target;
+                if (!doc.Extension.SaveAs3(saveAs, (int)swSaveAsVersion_e.swSaveAsCurrentVersion, options, null, null, ref errors, ref warnings))
                     throw new UserException($"Couldn't save converted part to {target} (error {errors}).");
+                if (saveAs != target)
+                {
+                    _sw.CloseDoc(doc.GetTitle());
+                    doc = null;
+                    if (File.Exists(target)) File.Delete(target);
+                    File.Move(saveAs, target);
+                }
                 AppPaths.WriteLog($"converted {source} -> {target}");
                 return new PreparedPart { Path = target, IsAssembly = isAsm };
             }
@@ -399,14 +409,14 @@ namespace FrcInsert.SolidWorks
             if (forcedTarget != null) target = forcedTarget;
             // SOLIDWORKS can't open two files with the same name: if this part's file from another folder
             // (e.g. a project's COTS copy) is already open, add the configuration there instead of the cache.
+            // One file per project: another subsystem's copy is shared too.
+            var root = projectDir != null ? ProjectFiles.Root(Path.GetDirectoryName(Path.GetFullPath(projectDir))) : null;
             var twin = OpenFileWithSameName(target);
-            if (twin != null)
-            {
-                var root = projectDir != null ? Path.GetDirectoryName(Path.GetFullPath(projectDir)) : null;
-                if (root != null && !Path.GetFullPath(twin).StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
-                    throw new UserException($"Close {twin} first: SOLIDWORKS can't open two files named {Path.GetFileName(target)}.");
-                target = twin;                                   // the same project's copy, e.g. moved by Pack and Go
-            }
+            if (twin != null && (root == null || ProjectFiles.Contains(root, twin))) target = twin;
+            // open from another project or the cache: this project gets its own file, under another name
+            else if (twin != null) target = ProjectFiles.OtherName(target, p => OpenFileWithSameName(p) != null);
+            else if (root != null && !File.Exists(target))
+                target = ProjectFiles.FindInCots(root, Path.GetFileName(projectDir), Path.GetFileName(target)) ?? target;
             if (!File.Exists(target))
             {
                 Directory.CreateDirectory(dir);
@@ -479,7 +489,7 @@ namespace FrcInsert.SolidWorks
         }
 
         /// <summary>
-        /// This part's existing file in the project (the assembly's folder, its COTS folder, or below): an open document
+        /// This part's existing file in the project (its Git repository, else the assembly's folder and below): an open document
         /// whose part-id property matches (so Pack and Go prefixes/suffixes don't matter), else a file with the usual
         /// name in the assembly's folder (where a flattened Pack and Go puts it). Null when there is none.
         /// </summary>
@@ -487,13 +497,14 @@ namespace FrcInsert.SolidWorks
         {
             var root = Path.GetDirectoryName(Path.GetFullPath(projectDir));
             if (string.IsNullOrEmpty(root)) return null;
+            var project = ProjectFiles.Root(root);
             object docs = _sw.GetDocuments();
             foreach (var o in (object[])docs ?? new object[0])
             {
                 if (!(o is ModelDoc2 d)) continue;
                 var path = d.GetPathName();
                 if (string.IsNullOrEmpty(path) || !path.EndsWith(ext, StringComparison.OrdinalIgnoreCase) ||
-                    !Path.GetFullPath(path).StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) continue;
+                    !ProjectFiles.Contains(project, path)) continue;
                 d.Extension.CustomPropertyManager[""].Get6(PropId, false, out var val, out var resolved, out _, out _);
                 if (string.Equals(string.IsNullOrEmpty(resolved) ? val : resolved, part.Id, StringComparison.OrdinalIgnoreCase)) return path;
             }
@@ -504,14 +515,21 @@ namespace FrcInsert.SolidWorks
         /// <summary>Path of an open document with the same file name as <paramref name="path"/> but in another folder.</summary>
         public string OpenFileWithSameName(string path)
         {
+            bool Twin(string open) => !string.IsNullOrEmpty(open) &&
+                string.Equals(Path.GetFileName(open), Path.GetFileName(path), StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(Path.GetFullPath(open), Path.GetFullPath(path), StringComparison.OrdinalIgnoreCase);
+
             object docs = _sw.GetDocuments();
-            foreach (var o in (object[])docs ?? new object[0])
+            var open = ((object[])docs ?? new object[0]).OfType<ModelDoc2>().ToList();
+            foreach (var d in open)
+                if (Twin(d.GetPathName())) return d.GetPathName();
+            // lightweight components hold their file's name too, but aren't listed as documents
+            foreach (var asm in open.Where(d => d.Visible).OfType<AssemblyDoc>())
             {
-                var open = (o as ModelDoc2)?.GetPathName();
-                if (string.IsNullOrEmpty(open)) continue;
-                if (string.Equals(Path.GetFileName(open), Path.GetFileName(path), StringComparison.OrdinalIgnoreCase) &&
-                    !string.Equals(Path.GetFullPath(open), Path.GetFullPath(path), StringComparison.OrdinalIgnoreCase))
-                    return open;
+                object comps = asm.GetComponents(false);
+                foreach (var c in ((object[])comps ?? new object[0]).OfType<Component2>())
+                    if (c.GetSuppression2() != (int)swComponentSuppressionState_e.swComponentSuppressed && Twin(c.GetPathName()))
+                        return c.GetPathName();
             }
             return null;
         }

@@ -559,6 +559,34 @@ namespace FrcInsert.Tests
             Eq("8mm round x 152.4 mm T-P", VariantResolver.ConfigurationName(shaft, e));
         }
 
+        static void TestOneCopyPerProject()
+        {
+            var top = Path.Combine(Path.GetTempPath(), "rdl-projectfiles-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                string Dir(params string[] p) => Directory.CreateDirectory(Path.Combine(new[] { top }.Concat(p).ToArray())).FullName;
+                Dir("robot", ".git", "COTS");
+                var intake = Dir("robot", "CAD", "Intake", "COTS");
+                var transition = Dir("robot", "CAD", "Transition");
+                var loose = Dir("loose");
+                var robot = Path.Combine(top, "robot");
+                File.WriteAllText(Path.Combine(intake, "a.SLDPRT"), "");
+                File.WriteAllText(Path.Combine(robot, ".git", "COTS", "b.SLDPRT"), "");
+                File.WriteAllText(Path.Combine(transition, "c.SLDPRT"), "");
+
+                Eq(robot, ProjectFiles.Root(transition));
+                Eq(loose, ProjectFiles.Root(loose));
+                Eq(true, ProjectFiles.Contains(robot, Path.Combine(intake, "a.SLDPRT")));
+                Eq(false, ProjectFiles.Contains(robot, robot + "2\\a.SLDPRT"));
+                Eq(Path.Combine(intake, "a.SLDPRT"), ProjectFiles.FindInCots(robot, "COTS", "a.SLDPRT"));
+                Eq(null, ProjectFiles.FindInCots(robot, "COTS", "b.SLDPRT")); // Git's own folder
+                Eq(null, ProjectFiles.FindInCots(robot, "COTS", "c.SLDPRT")); // not a COTS folder
+                Eq("CAD\\Intake\\COTS", ProjectFiles.Relative(robot, intake));
+                Eq("C:\\x\\p (3).SLDPRT", ProjectFiles.OtherName("C:\\x\\p.SLDPRT", p => p.EndsWith(" (2).SLDPRT")));
+            }
+            finally { Directory.Delete(top, true); }
+        }
+
         static void TestCutToLength()
         {
             string Part(string cat, params string[] options) => "{\"parts\":[{\"id\":\"s\",\"name\":\"S\",\"vendor\":\"goBILDA\",\"category\":\"" + cat + "\",\"parameters\":[{\"key\":\"Option\",\"type\":\"enum\",\"options\":[" +

@@ -123,6 +123,10 @@ unsaved document asks first. A part page goes back with ← or Esc; Enter in a n
 row for its menu. A fresh install with no vendor library uses the repo's sample library
 (`samples/library` on GitHub); choose another in ⚙ › Library.
 
+**One copy per project.** SOLIDWORKS can't open two files with the same name, so assemblies in the same Git repository
+share parts: if any subsystem's `COTS` folder already has the part, that copy is used (the status line says
+`shared from CAD\Intake\COTS`). If a different project has the same part open, this project's copy is named `<part> (2)`.
+
 ## The parts library
 
 A library is a folder (or URL) with `catalog.json`, the part files, and thumbnails. There are two kinds of part.
