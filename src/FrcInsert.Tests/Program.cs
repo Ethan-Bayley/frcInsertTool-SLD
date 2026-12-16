@@ -80,6 +80,31 @@ namespace FrcInsert.Tests
             Eq(64, p.Variants[0].Sha256.Length, "sha");
         }
 
+        static void TestPartSearchAndComplete()
+        {
+            var cat = Builtins.AddTo(Catalog.Parse(Fixture("python_catalog.json")));
+            var shaft = cat.Find("frc-shaft");
+            var sel = PartSearch.Complete(shaft, Sel("Across flats", "7 mm", "Length", "300 mm + 19 mm"));
+            Eq("7mm hex x 319 mm", VariantResolver.ConfigurationName(shaft, sel), "shaft by label, with a sum");
+            Throws<FormatException>(() => PartSearch.Complete(shaft, Sel("Colour", "red")), "It has: Shape, Size");
+            Throws<FormatException>(() => PartSearch.Complete(shaft, Sel("Shape", "Square")), "Hex, Round");
+
+            var bearing = cat.Find("frc-bearing");
+            True(VariantResolver.ConfigurationName(bearing, PartSearch.Complete(bearing, Sel("Code", "6205ZZ"))).StartsWith("6205ZZ 25x52x15"), "bearing from its code");
+            True(VariantResolver.ConfigurationName(bearing, PartSearch.Complete(bearing, Sel("ID", "1 in", "OD", "60", "Width", "12 mm"))).StartsWith("Custom 25.4x60x12"), "custom bearing, plain mm");
+            Throws<FormatException>(() => PartSearch.Complete(bearing, Sel("Code", "banana")), "isn't a bearing code");
+
+            // one pick on a vendor part: the rest follow it
+            var p = cat.Find("test-bearing");
+            foreach (var v in p.Variants)
+                foreach (var kv in v.Values)
+                    True(VariantResolver.FindVariant(p, PartSearch.Complete(p, Sel(kv.Key, kv.Value))).Values[kv.Key] == kv.Value, $"pick {kv.Key}={kv.Value}");
+
+            Eq("frc-bearing", PartSearch.Find(cat.Parts, "608ZZ")[0].Id, "a code finds the builder first");
+            Eq("M5", PartSearch.Selection(cat.Find("frc-screw-metric"), "M5x12")["Size"], "screw typed in search");
+            Eq(0, PartSearch.Find(cat.Parts, "no such thing").Count);
+        }
+
         static void TestDefaultSelectionAndFindVariant()
         {
             var p = Catalog.Parse(Fixture("python_catalog.json")).Parts[0];

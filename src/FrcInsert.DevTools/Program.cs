@@ -20,7 +20,7 @@ namespace FrcInsert.DevTools
     ///   smoke-test &lt;workDir&gt; [libraryDir]    insert parts through the add-in's automation API and check them
     /// Start SOLIDWORKS with the "SOLIDWORKS + Redbacks Design Lib" shortcut first.
     /// </summary>
-    static class Program
+    static partial class Program
     {
         const double IN = 0.0254;
         const string AddinProgId = "FrcInsert.SwAddin";
@@ -59,6 +59,7 @@ namespace FrcInsert.DevTools
                     case "packandgo-test": return PackAndGoTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
                     case "shaft-test": return ShaftTest(Path.GetFullPath(args[1]));
                     case "shared-cots-test": return SharedCotsTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
+                    case "cli-test": return CliTest(Path.GetFullPath(args[1]));
                     case "cut-insert-test": return CutInsertTest(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
                     case "cut-test": return CutTest(Path.GetFullPath(args[1]), args.Skip(2).ToArray());
                     case "loadaddin-test":

@@ -42,6 +42,9 @@ namespace FrcInsert.UI
         protected override void OnLeave(EventArgs e) { _keyboardFocus = false; Invalidate(); base.OnLeave(e); }
         protected override bool IsInputKey(Keys keyData) => keyData == Keys.Enter || keyData == Keys.Space || base.IsInputKey(keyData);
 
+        protected override AccessibleObject CreateAccessibilityInstance() =>
+            new ControlAccessible(this, AccessibleRole.PushButton, "Press", () => OnClick(EventArgs.Empty));
+
         protected override void OnKeyDown(KeyEventArgs e)
         {
             if ((e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space) && e.Modifiers == Keys.None && Enabled)
@@ -370,6 +373,18 @@ namespace FrcInsert.UI
             menu.Show(this, new Point(0, Height));
         }
 
+        // automation can also write the value: the option with that text is picked
+        protected override AccessibleObject CreateAccessibilityInstance() =>
+            new ControlAccessible(this, AccessibleRole.ComboBox, "Open", OpenList)
+            {
+                ReadValue = () => SelectedItem ?? "",
+                WriteValue = v =>
+                {
+                    var i = Array.FindIndex(_items, x => FrcInsert.Core.VariantResolver.OptionMatches(x.ToString(), v));
+                    if (i >= 0) SelectedIndex = i;
+                },
+            };
+
         // arrows step through the options; Enter, Space or Alt+Down open the list (like a Windows combo box)
         protected override bool IsInputKey(Keys keyData)
         {
@@ -540,6 +555,14 @@ namespace FrcInsert.UI
 
         int IndexAt(int x) => Math.Max(0, Math.Min(_items.Length - 1, x * _items.Length / Math.Max(1, Width)));
 
+        protected override AccessibleObject CreateAccessibilityInstance() => new ListAccessible(this, AccessibleRole.PageTabList, () => _items.Length,
+            (parent, i) => new ItemAccessible(this, parent, i, _items[i])
+            {
+                ItemRole = AccessibleRole.PageTab, Verb = "Switch", Press = () => Selected = _items[i],
+                Area = () => new Rectangle(i * Width / _items.Length, 0, Width / _items.Length, Height),
+                MoreState = () => AccessibleStates.Selectable | (i == _index ? AccessibleStates.Selected : AccessibleStates.None),
+            }, p => IndexAt(p.X));
+
         protected override void OnMouseMove(MouseEventArgs e) { var i = IndexAt(e.X); if (i != _hover) { _hover = i; Invalidate(); } base.OnMouseMove(e); }
         protected override void OnMouseLeave(EventArgs e) { _hover = -1; Invalidate(); base.OnMouseLeave(e); }
         protected override void OnMouseClick(MouseEventArgs e) { Selected = _items[IndexAt(e.X)]; base.OnMouseClick(e); }
@@ -585,6 +608,10 @@ namespace FrcInsert.UI
         }
 
         protected override void OnClick(EventArgs e) { Checked = !Checked; base.OnClick(e); }
+
+        protected override AccessibleObject CreateAccessibilityInstance() =>
+            new ControlAccessible(this, AccessibleRole.CheckButton, "Toggle", () => OnClick(EventArgs.Empty))
+                { MoreState = () => _checked ? AccessibleStates.Checked : AccessibleStates.None };
         protected override void OnEnabledChanged(EventArgs e) { Cursor = Enabled ? Cursors.Hand : Cursors.Default; Invalidate(); base.OnEnabledChanged(e); }
 
         protected override void OnPaint(PaintEventArgs e)

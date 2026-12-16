@@ -428,6 +428,31 @@ docs/OUTLINE.md           design notes and roadmap
 
 ## Scripting
 
+### Command line
+
+`RedbacksParts.exe` (next to the add-in) is the panel's search and Insert button for scripts. It prints JSON, and works on
+the SOLIDWORKS that's already open without the mouse, the panel or bringing the window to the front.
+
+```powershell
+RedbacksParts search 1204 gusseted --library FTC
+RedbacksParts options gb-12mm-rex-shaft
+RedbacksParts insert frc-shaft --into C:\robot\CAD\Turret\Turret.SLDASM --set "Size=7 mm" --set "Length=319 mm"
+RedbacksParts get gb-1204-series-gusseted-angle-mount --folder C:\robot\CAD\Turret\COTS --set "Option=1-2"
+RedbacksParts status
+```
+
+- `insert` gives the new component's name, its file and configuration. Files are named and shared between subsystems exactly
+  as the panel does it. The part goes in at the origin, and the assembly isn't saved.
+- `get` only saves the file. If the project already has that part, it gives that copy's path instead of making a second one
+  (SOLIDWORKS can't open two files with the same name).
+- Options you don't `--set` keep their defaults. A number without a unit is in the option's own unit (see `options`).
+- On a problem it prints `{"ok":false,"error":"..."}` and the exit code is 1.
+
+The panel itself also answers UI Automation (screen readers, background clicks): every button, tab, row and box has a name
+and can be pressed or filled in without the mouse.
+
+### From a macro or another language
+
 The running add-in is reachable from VBA, PowerShell or Python:
 
 ```vb
@@ -435,5 +460,5 @@ Set frc = GetObject(, "FrcInsert.SwAddin")
 frc.Insert "sample-tube", "{""Size"":""2x1"",""Wall"":""0.125 in"",""Length"":""12""}"
 ```
 
-From another process, use `InsertDeferred` and poll `LastResult`. SOLIDWORKS refuses equation edits inside a
+From another process, use `InsertDeferred` and poll `LastResult` (or just run `RedbacksParts.exe`). SOLIDWORKS refuses equation edits inside a
 cross-process call.

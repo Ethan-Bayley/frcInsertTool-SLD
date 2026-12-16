@@ -97,6 +97,9 @@ namespace FrcInsert.SolidWorks
         /// <summary>Like <see cref="Prepare"/> but queued like <see cref="InsertDeferred"/>; poll LastResult for the file path.
         /// Used to pre-convert a vendor library (STEP -> SLDPRT) so later inserts are instant.</summary>
         string PrepareDeferred(string partId, string valuesJson);
+        /// <summary>Like <see cref="PrepareDeferred"/>, but a builder part (shaft, bearing, screw, nut) goes into
+        /// <paramref name="folder"/>, as a new configuration of the file that is already there if there is one.</summary>
+        string PrepareIntoDeferred(string partId, string valuesJson, string folder);
     }
 
     [ComVisible(true)]
@@ -273,6 +276,12 @@ namespace FrcInsert.SolidWorks
         public string InsertDeferred(string partId, string valuesJson) => Deferred(() => Insert(partId, valuesJson));
 
         public string PrepareDeferred(string partId, string valuesJson) => Deferred(() => Prepare(partId, valuesJson));
+
+        public string PrepareIntoDeferred(string partId, string valuesJson, string folder) => Deferred(() =>
+        {
+            var (part, sel) = Resolve(partId, valuesJson);
+            return _ctx.Preparer.Prepare(part, sel, null, part.Mode == PartMode.Parametric ? folder : null).Path;
+        });
 
         string Deferred(Func<string> work)
         {

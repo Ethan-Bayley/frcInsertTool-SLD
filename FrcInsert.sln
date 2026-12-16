@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrcInsert.Tests", "src\FrcI
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrcInsert.Launcher", "src\FrcInsert.Launcher\FrcInsert.Launcher.csproj", "{6C2D8E4A-9B1F-4E37-A5D2-3F8B7C1E0A94}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrcInsert.Cli", "src\FrcInsert.Cli\FrcInsert.Cli.csproj", "{D2B7F0C4-58E1-4A93-9C6D-7E30A1B4F825}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PartLighten.AddIn", "src\PartLighten.AddIn\PartLighten.AddIn.csproj", "{A41C6E2B-7D3F-4C58-9B1E-5F2D8A7C3E19}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PartLighten.Tests", "src\PartLighten.Tests\PartLighten.Tests.csproj", "{3F7A9C21-5D84-4B6E-9E12-8C4B2A6D1F53}"
@@ -29,6 +31,10 @@ Global
 		{8E0C2B44-1D2F-4B8E-A3F1-7C5D9E6A2B31}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8E0C2B44-1D2F-4B8E-A3F1-7C5D9E6A2B31}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8E0C2B44-1D2F-4B8E-A3F1-7C5D9E6A2B31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D2B7F0C4-58E1-4A93-9C6D-7E30A1B4F825}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2B7F0C4-58E1-4A93-9C6D-7E30A1B4F825}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D2B7F0C4-58E1-4A93-9C6D-7E30A1B4F825}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D2B7F0C4-58E1-4A93-9C6D-7E30A1B4F825}.Release|Any CPU.Build.0 = Release|Any CPU
 		{6C2D8E4A-9B1F-4E37-A5D2-3F8B7C1E0A94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6C2D8E4A-9B1F-4E37-A5D2-3F8B7C1E0A94}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6C2D8E4A-9B1F-4E37-A5D2-3F8B7C1E0A94}.Release|Any CPU.ActiveCfg = Release|Any CPU

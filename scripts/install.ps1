@@ -62,6 +62,8 @@ if (-not $Dev) {
     if (Test-Path $resources) { Copy-Retry $resources $target }
     $launcherExe = Join-Path $sourceDir "$LauncherName.exe"
     if (Test-Path $launcherExe) { Copy-Retry $launcherExe $target }
+    $partsExe = Join-Path $sourceDir 'RedbacksParts.exe'   # the library from the command line
+    if (Test-Path $partsExe) { Copy-Retry $partsExe $target }
     $DllPath = Join-Path $target 'FrcInsert.dll'
 }
 

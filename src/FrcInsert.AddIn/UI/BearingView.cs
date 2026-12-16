@@ -66,7 +66,7 @@ namespace FrcInsert.UI
             {
                 _editMode = value;
                 _insert.Glyph = value ? Glyphs.Refresh : Glyphs.Add;
-                _tips.SetToolTip(_insert, value ? "Replace the selected component with this bearing" : "Insert into the active part or assembly");
+                _tips.Name(_insert, value ? "Replace the selected component with this bearing" : "Insert into the active part or assembly");
                 LayoutFooter();
             }
         }
@@ -99,6 +99,7 @@ namespace FrcInsert.UI
             _code.Dock = DockStyle.Fill;
             codeRow.Controls.Add(_code, 0, 0);
             codeRow.Controls.Add(_pick, 1, 0);
+            _code.Box.AccessibleName = "Bearing code";
             AddRow("Code", codeRow);
             AddRow("", _status);
             AddRow("Units", _units);
@@ -126,11 +127,11 @@ namespace FrcInsert.UI
             Controls.Add(_footer);
             Controls.Add(_header);
 
-            _tips.SetToolTip(_close, "Back to the list (Esc)");
-            _tips.SetToolTip(_pick, "Pick a standard bearing");
-            _tips.SetToolTip(_reset, "Back to a 608ZZ");
-            _tips.SetToolTip(_insert, "Insert into the active part or assembly");
-            _tips.SetToolTip(_mate, "Select a coordinate system in the assembly first, then Insert: the bearing's face snaps onto it");
+            _tips.Name(_close, "Back to the list (Esc)");
+            _tips.Name(_pick, "Pick a standard bearing");
+            _tips.Name(_reset, "Back to a 608ZZ");
+            _tips.Name(_insert, "Insert into the active part or assembly");
+            _tips.Name(_mate, "Select a coordinate system in the assembly first, then Insert: the bearing's face snaps onto it");
 
             // events
             _close.Click += (s, e) => Closed?.Invoke();
@@ -187,6 +188,7 @@ namespace FrcInsert.UI
         {
             var l = new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(4, 10, 10, 4) };
             if (!(input is ThemedCheck)) input.Margin = input.Margin == Padding.Empty || input is InputBox || input is OptionPicker ? new Padding(0, 4, 4, 4) : input.Margin;
+            (input is InputBox b ? b.Box : input).AccessibleName = label;
             _grid.RowCount++;
             _grid.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             _grid.Controls.Add(l, 0, _grid.RowCount - 1);

@@ -125,11 +125,14 @@ namespace FrcInsert.UI
                 SetStatus($"{Filtered.Count()} {_programTabs.Selected} parts");
             });
 
-            _tips.SetToolTip(_home, "Home");
-            _tips.SetToolTip(_editSel, "Edit the selected component's options");
-            _tips.SetToolTip(_refresh, "Reload library");
-            _tips.SetToolTip(_settingsBtn, "Settings");
-            _tips.SetToolTip(_filter, "Filter by vendor");
+            _search.Box.AccessibleName = "Search parts";
+            _list.AccessibleName = "Parts";
+            _programTabs.AccessibleName = "Library";
+            _tips.Name(_home, "Home");
+            _tips.Name(_editSel, "Edit the selected component's options");
+            _tips.Name(_refresh, "Reload library");
+            _tips.Name(_settingsBtn, "Settings");
+            _tips.Name(_filter, "Filter by vendor");
 
             _searchTimer.Tick += (s, e) => Guard(() =>
             {
@@ -237,7 +240,7 @@ namespace FrcInsert.UI
             _status.BackColor = t.Bg;
             _status.ForeColor = StatusColor;
             _themeBtn.Glyph = t == Theme.Dark ? Glyphs.Sun : Glyphs.Moon;
-            _tips.SetToolTip(_themeBtn, t == Theme.Dark ? "Light theme" : "Dark theme");
+            _tips.Name(_themeBtn, t == Theme.Dark ? "Light theme" : "Dark theme");
             // builder drawings bake the theme's colours in: redraw, or their captions vanish on the new background
             if (_detail.Visible) UpdatePreview();
             Invalidate(true);
@@ -266,12 +269,12 @@ namespace FrcInsert.UI
                     if (LabLibraryStillDownloading())
                     {
                         SetStatus("Vendor parts are still downloading to this PC (first time only): they appear here by themselves when done.");
-                        _tips.SetToolTip(_status, "Progress: " + Path.Combine(AppPaths.Machine, "updater.log") + "\nThe built-in parts work now.");
+                        _tips.Name(_status, "Progress: " + Path.Combine(AppPaths.Machine, "updater.log") + "\nThe built-in parts work now.");
                         _waitForLibrary.Start();
                         return;
                     }
                     SetStatus(Unwrap(err).Message.Split('\n')[0], true);
-                    _tips.SetToolTip(_status, Unwrap(err).Message);
+                    _tips.Name(_status, Unwrap(err).Message);
                 });
         }
 
@@ -304,7 +307,7 @@ namespace FrcInsert.UI
             LoadThumbnailsAsync(cat);
             var lib = _ctx.Library;
             SetStatus($"{cat.Parts.Count} parts" + (lib != null && lib.LoadedFromCache ? "  ·  offline, using cached library" : ""));
-            _tips.SetToolTip(_status, lib?.CatalogUri.ToString());
+            _tips.Name(_status, lib?.CatalogUri.ToString());
             if (_detail.Visible && _detail.Part != null)
             {
                 var again = cat.Find(_detail.Part.Id);
@@ -324,50 +327,8 @@ namespace FrcInsert.UI
         IEnumerable<CatalogPart> Filtered => _catalog?.Parts.Where(p => p.IsFor(_programTabs.Selected) && (_vendor == null || p.Vendor == _vendor))
                                              ?? Enumerable.Empty<CatalogPart>();
 
-        /// <summary>
-        /// While searching, the option that best matches the search ("x60" in a page of Kraken parts, "24t" in a
-        /// pulley table), so opening or inserting a result picks it instead of the first option.
-        /// </summary>
-        IDictionary<string, string> SearchSelection(CatalogPart p)
-        {
-            var builder = BuilderSelection(p);
-            if (builder != null) return builder;
-            var tokens = _search.Text.ToLowerInvariant().Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            if (tokens.Length == 0 || p.Mode != PartMode.Variants || p.Variants.Count < 2) return null;
-            CatalogVariant best = null;
-            int bestScore = 0;
-            foreach (var v in p.Variants)
-            {
-                var s = string.Join(" ", v.Values.Values.Concat(new[] { v.PartNo ?? "" })).ToLowerInvariant();
-                var score = tokens.Count(s.Contains);
-                if (score > bestScore) { best = v; bestScore = score; }
-            }
-            return best == null ? null : new Dictionary<string, string>(best.Values, StringComparer.OrdinalIgnoreCase);
-        }
-
-        /// <summary>A bearing code ("6205ZZ") or metric screw ("M5x12") typed in search: that builder, already filled in.</summary>
-        IDictionary<string, string> BuilderSelection(CatalogPart p)
-        {
-            var text = _search.Text.Trim();
-            if (text.Length < 2 || p.Builtin == null) return null;
-            if (p.Builtin == "bearing")
-            {
-                var m = Bearings.Parse(text);
-                return m == null ? null : Bearings.ToSelection(m.Spec, m.Code);
-            }
-            if (p.Builtin == "screw-metric")
-            {
-                var m = Regex.Match(text, "^(M\\d+(?:\\.\\d+)?)\\s*[x×]\\s*(\\d+(?:\\.\\d+)?)$", RegexOptions.IgnoreCase);
-                var size = m.Success ? p.Parameters.FirstOrDefault(x => x.Key == "Size")?.Options
-                    .FirstOrDefault(o => o.Equals(m.Groups[1].Value, StringComparison.OrdinalIgnoreCase)) : null;
-                if (size == null) return null;
-                var sel = VariantResolver.DefaultSelection(p);
-                sel["Size"] = size;
-                sel["Length"] = m.Groups[2].Value;
-                return sel;
-            }
-            return null;
-        }
+        /// <summary>While searching, the option that best matches the search; null for the part's first option.</summary>
+        IDictionary<string, string> SearchSelection(CatalogPart p) => PartSearch.Selection(p, _search.Text);
 
         static bool InCategory(CatalogPart p, string cat) =>
             p.Category.Equals(cat, StringComparison.OrdinalIgnoreCase) || p.Category.StartsWith(cat + "/", StringComparison.OrdinalIgnoreCase);
@@ -397,8 +358,8 @@ namespace FrcInsert.UI
             var tokens = _search.Text.ToLowerInvariant().Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             if (tokens.Length > 0)
             {
-                bool Match(CatalogPart p) { var s = p.SearchText; return tokens.All(s.Contains) || BuilderSelection(p) != null; }
-                var hits = Filtered.Where(Match).OrderBy(p => p.Builtin != null && BuilderSelection(p) != null ? 0 : 1).ThenBy(p => p.Name, byName).ToList();
+                bool Match(CatalogPart p) => PartSearch.Matches(p, _search.Text);
+                var hits = PartSearch.Find(Filtered, _search.Text);
                 rows.Add(new BrowserList.Row { Kind = BrowserList.Kind.Section, Key = "search", Title = $"Results ({hits.Count})", Glyph = Glyphs.Search, Collapsible = false });
                 rows.AddRange(hits.Select(PartRow));
                 if (hits.Count == 0)

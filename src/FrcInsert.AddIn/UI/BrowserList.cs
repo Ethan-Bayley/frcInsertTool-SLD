@@ -312,7 +312,12 @@ namespace FrcInsert.UI
                 return;
             }
             if (wasDrag || i < 0 || i != _downIndex || e.Button != MouseButtons.Left) { base.OnMouseUp(e); return; }
-            var row = _rows[i];
+            Press(_rows[i], ZoneAt(_rows[i], rect, e.Location), rect);
+            base.OnMouseUp(e);
+        }
+
+        void Press(Row row, Zone zone, Rectangle rect)
+        {
             switch (row.Kind)
             {
                 case Kind.Section: if (row.Collapsible) ToggleSection?.Invoke(row); break;
@@ -320,7 +325,7 @@ namespace FrcInsert.UI
                 case Kind.Back: Back?.Invoke(); break;
                 case Kind.Category: OpenCategory?.Invoke(row.Category); break;
                 case Kind.Part:
-                    switch (ZoneAt(row, rect, e.Location))
+                    switch (zone)
                     {
                         case Zone.Insert: InsertPart?.Invoke(row.Part); break;
                         case Zone.Heart: ToggleFavorite?.Invoke(row.Part); Invalidate(); break;
@@ -329,7 +334,49 @@ namespace FrcInsert.UI
                     }
                     break;
             }
-            base.OnMouseUp(e);
+        }
+
+        // ============================================================== accessibility
+        protected override AccessibleObject CreateAccessibilityInstance() =>
+            new ListAccessible(this, AccessibleRole.List, () => _rows.Count, AccessibleRow, p => RowAt(p).index);
+
+        ItemAccessible AccessibleRow(AccessibleObject parent, int index)
+        {
+            var row = _rows[index];
+            // the list may have changed since: a row that's gone has no place and does nothing
+            Rectangle Where() { var i = _rows.IndexOf(row); return i < 0 ? Rectangle.Empty : RowRect(i); }
+            void Act(Zone zone)
+            {
+                var i = _rows.IndexOf(row);
+                if (i < 0) return;
+                if (zone == Zone.More) { ScrollTo(i); Update(); }      // its menu opens beside the row
+                Press(row, zone, RowRect(i));
+            }
+            var part = row.Kind == Kind.Part;
+            var canPress = row.Kind == Kind.Section ? row.Collapsible : (row.Kind != Kind.Hint && row.Kind != Kind.Empty) || row.Click != null;
+            var item = new ItemAccessible(this, parent, index, part ? row.Part.Name : row.Subtitle == null ? row.Title : row.Title + ". " + row.Subtitle)
+            {
+                ItemRole = canPress ? AccessibleRole.PushButton : AccessibleRole.StaticText, Verb = canPress ? "Open" : null, Area = Where,
+                Press = canPress ? () => Act(Zone.Row) : (Action)null,
+            };
+            if (!part) return item;
+            ItemAccessible Button(int n, string name, Zone zone, Func<Rectangle, Rectangle> area) => new ItemAccessible(this, item, n, name)
+                { ItemRole = AccessibleRole.PushButton, Verb = "Press", Area = () => area(Where()), Press = () => Act(zone) };
+            item.Items = new[]
+            {
+                Button(0, "Insert " + row.Part.Name, Zone.Insert, InsertRect),
+                Button(1, (IsFavorite?.Invoke(row.Part) == true ? "Remove from favourites: " : "Add to favourites: ") + row.Part.Name, Zone.Heart, HeartRect),
+                Button(2, "More actions: " + row.Part.Name, Zone.More, MoreRect),
+            };
+            return item;
+        }
+
+        void ScrollTo(int index)
+        {
+            var r = RowRect(index);
+            if (r.Top < 0) _scroll += r.Top; else if (r.Bottom > Height) _scroll += r.Bottom - Height;
+            ClampScroll();
+            Invalidate();
         }
 
         protected override void OnMouseWheel(MouseEventArgs e)

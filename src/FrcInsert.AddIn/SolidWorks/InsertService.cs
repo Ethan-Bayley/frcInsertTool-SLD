@@ -190,8 +190,16 @@ namespace FrcInsert.SolidWorks
             if (part.Mode == PartMode.Parametric || prepared.IsAssembly) return prepared.Path;
             var dir = CotsDir(asm);
             if (dir == null) return _preparer.OpenFileWithSameName(prepared.Path) ?? prepared.Path;
-            var target = Path.Combine(dir, Path.GetFileName(prepared.Path));
-            var root = ProjectFiles.Root(Path.GetDirectoryName(dir));
+            return PlaceInFolder(dir, prepared.Path, ProjectFiles.Root(Path.GetDirectoryName(dir)));
+        }
+
+        /// <summary>
+        /// Copies a prepared vendor file into a folder of the project at <paramref name="root"/>, or finds the project's own
+        /// copy. Returns the file to use; <see cref="LastNote"/> says when it is another folder's.
+        /// </summary>
+        public string PlaceInFolder(string dir, string prepared, string root)
+        {
+            var target = Path.Combine(dir, Path.GetFileName(prepared));
 
             var twin = _preparer.OpenFileWithSameName(target);
             if (twin != null && ProjectFiles.Contains(root, twin)) return Shared(root, twin);
@@ -199,7 +207,10 @@ namespace FrcInsert.SolidWorks
             if (twin != null) target = ProjectFiles.OtherName(target, p => _preparer.OpenFileWithSameName(p) != null);
             else if (!File.Exists(target))
             {
-                var shared = ProjectFiles.FindInCots(root, Path.GetFileName(dir), Path.GetFileName(target));
+                var cots = _settings().CotsFolder();
+                var shared = ProjectFiles.FindInCots(root, cots, Path.GetFileName(target));
+                if (shared == null && !VariantResolver.Same(Path.GetFileName(dir), cots))      // saved to a folder with another name
+                    shared = ProjectFiles.FindInCots(root, Path.GetFileName(dir), Path.GetFileName(target));
                 if (shared != null) return Shared(root, shared);
             }
 
@@ -209,12 +220,12 @@ namespace FrcInsert.SolidWorks
                 if (IsOpen(target)) return target;
                 try
                 {
-                    if (Library.Sha256(target) == Library.Sha256(prepared.Path)) return target;
+                    if (Library.Sha256(target) == Library.Sha256(prepared)) return target;
                 }
                 catch (IOException) { return target; } // locked by something else: keep using it
             }
             AppPaths.Ensure(dir);
-            File.Copy(prepared.Path, target, true);
+            File.Copy(prepared, target, true);
             File.SetAttributes(target, FileAttributes.Normal);
             return target;
         }

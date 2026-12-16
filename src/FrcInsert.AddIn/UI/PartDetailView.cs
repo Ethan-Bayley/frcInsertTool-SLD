@@ -48,7 +48,7 @@ namespace FrcInsert.UI
             {
                 _editMode = value;
                 _insert.Glyph = value ? Glyphs.Refresh : Glyphs.Add;
-                _tips.SetToolTip(_insert, value ? "Replace the selected component with these options" : "Insert into the active part or assembly");
+                _tips.Name(_insert, value ? "Replace the selected component with these options" : "Insert into the active part or assembly");
                 LayoutFooter();
             }
         }
@@ -100,10 +100,10 @@ namespace FrcInsert.UI
             _fav.Click += (s, e) => { FavoriteClicked?.Invoke(); UpdateFav(); };
             _reset.Click += (s, e) => { if (Part != null) Show(Part, null); SelectionChanged?.Invoke(); };
             _more.Click += (s, e) => MoreClicked?.Invoke(_more.PointToScreen(new Point(0, _more.Height)));
-            _tips.SetToolTip(_close, "Back to the list (Esc)");
-            _tips.SetToolTip(_reset, "Reset options to defaults");
-            _tips.SetToolTip(_more, "More actions");
-            _tips.SetToolTip(_insert, "Insert into the active part or assembly");
+            _tips.Name(_close, "Back to the list (Esc)");
+            _tips.Name(_reset, "Reset options to defaults");
+            _tips.Name(_more, "More actions");
+            _tips.Name(_insert, "Insert into the active part or assembly");
 
             Theme.Changed += ApplyTheme;
             ApplyTheme();
@@ -160,7 +160,7 @@ namespace FrcInsert.UI
         {
             var fav = Part != null && IsFavorite?.Invoke(Part) == true;
             _fav.Glyph = fav ? Glyphs.HeartFill : Glyphs.Heart;
-            _tips.SetToolTip(_fav, fav ? "Remove from favourites" : "Add to favourites");
+            _tips.Name(_fav, fav ? "Remove from favourites" : "Add to favourites");
         }
 
         /// <summary>Shows a part; <paramref name="values"/> pre-fills options (e.g. from a selected component).</summary>
@@ -276,7 +276,7 @@ namespace FrcInsert.UI
                         box.Picked += Tidy;
                     }
                     string R(double x) => Units.IsLength(prm.Unit) ? Units.Format(Units.Convert(x, prm.Unit, unit), unit) : $"{VariantResolver.FormatNumber(x)} {unit}";
-                    _tips.SetToolTip(box.Box, (prm.Min.HasValue || prm.Max.HasValue
+                    _tips.Name(box.Box, (prm.Min.HasValue || prm.Max.HasValue
                         ? $"{R(prm.Min ?? 0)} to {(prm.Max.HasValue ? R(prm.Max.Value) : "∞")}" : unit) +
                         (Units.IsLength(unit) ? (prm.Suggest != null ? "\nType any value, or pick a common one from the list" : "") +
                         "\nType any unit: 25 mm, 1 in, 1/2\", 2.5 cm" : "") +
@@ -296,6 +296,7 @@ namespace FrcInsert.UI
                     picker.SelectedIndexChanged += (s, e) => { if (!_updating) OnOptionChanged(key, picker.SelectedItem); };
                     input = picker;
                 }
+                (input is InputBox b ? b.Box : input).AccessibleName = label.Text;
                 _params.RowCount++;
                 _params.RowStyles.Add(new RowStyle(SizeType.AutoSize));
                 _params.Controls.Add(label, 0, _params.RowCount - 1);
@@ -310,9 +311,10 @@ namespace FrcInsert.UI
                 _matePicker = new OptionPicker { Margin = new Padding(0, 4, 4, 4) };
                 _matePicker.SetItems(connectors.Concat(new[] { NoMate }));
                 _matePicker.SelectedIndex = 0;
+                _matePicker.AccessibleName = "Mate by";
                 _mateChosen = false;
                 _matePicker.SelectedIndexChanged += (s, e) => _mateChosen = true;
-                _tips.SetToolTip(_matePicker, "Select a coordinate system in the assembly, then Insert: this connector snaps onto it");
+                _tips.Name(_matePicker, "Select a coordinate system in the assembly, then Insert: this connector snaps onto it");
                 _params.RowCount++;
                 _params.RowStyles.Add(new RowStyle(SizeType.AutoSize));
                 _params.Controls.Add(new Label
@@ -347,7 +349,10 @@ namespace FrcInsert.UI
             _updating = true;
             foreach (var l in _params.Controls.OfType<Label>())
                 if (Part.Parameters.FirstOrDefault(p => p.Key == l.Name)?.LabelFor is Func<IDictionary<string, string>, string> labelFor)
+                {
                     l.Text = labelFor(Selection);
+                    if (_params.Controls.OfType<InputBox>().FirstOrDefault(i => (string)i.Tag == l.Name) is InputBox box) box.Box.AccessibleName = l.Text;
+                }
             if (Part.Cut != null) UpdateMeta();
             foreach (Control c in _params.Controls)
             {
@@ -369,7 +374,7 @@ namespace FrcInsert.UI
                     check.Checked = on;
                     // only one boolean value exists for this combination: lock it
                     check.Enabled = options.Count > 1;
-                    _tips.SetToolTip(check, check.Enabled ? null : "Only this value exists for the other options chosen");
+                    _tips.Name(check, check.Enabled ? null : "Only this value exists for the other options chosen");
                 }
             }
             _updating = false;

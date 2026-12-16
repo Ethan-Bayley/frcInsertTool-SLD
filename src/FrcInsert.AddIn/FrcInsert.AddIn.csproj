@@ -67,6 +67,7 @@
     <Compile Include="Core\Shafts.cs" />
     <Compile Include="Core\CutStock.cs" />
     <Compile Include="Core\ProjectFiles.cs" />
+    <Compile Include="Core\PartSearch.cs" />
     <Compile Include="Core\Nuts.cs" />
     <Compile Include="Core\Units.cs" />
     <Compile Include="Core\Settings.cs" />
@@ -84,6 +85,7 @@
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="UI\BuiltinPreview.cs" />
+    <Compile Include="UI\Accessible.cs" />
     <Compile Include="UI\BrowserList.cs" />
     <Compile Include="UI\Controls.cs" />
     <Compile Include="UI\ImageTools.cs" />
